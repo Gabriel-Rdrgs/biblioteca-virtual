@@ -3,16 +3,16 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 
 /**
- * Som para focar: ruídos e ambientes gerados na hora pelo próprio
- * navegador (Web Audio), sem arquivo nenhum — nada para baixar, nada para
- * licenciar, e funciona offline.
+ * Som para focar.
  *
- * - Ruído marrom, rosa e branco: o mesmo chiado com mais ou menos grave.
- *   O marrom é o mais pedido para estudar; o branco é o mais áspero.
- * - Chuva: chiado filtrado e gotas soltas, cada uma num lado.
- * - Mar: ruído grave que sobe e desce como onda, a cada ~10 s.
- * - Cabine de avião: o ronco grave e constante de um voo de cruzeiro.
- * - Lareira: um fundo grave e estalos ao acaso.
+ * Cinco gravações reais, de campo, em domínio público ou CC0 (os créditos
+ * estão em AMBIENTS) — chuva, mar, floresta, avião e lareira — e o ruído
+ * marrom, que é sintético por natureza. As gravações foram recortadas no
+ * trecho mais estável, com os agudos e os picos amaciados e todas niveladas
+ * num volume baixo (scripts/sons/preparar.py); ficam em public/sons.
+ *
+ * Tocam em loop com uma transição longa e de potência constante entre o fim
+ * de uma volta e o começo da próxima, então a emenda não se ouve.
  *
  * O som mora num módulo, não num componente: continua tocando quando a
  * pessoa navega para os flashcards ou abre um livro. O navegador só deixa
@@ -20,16 +20,68 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
  * (ou destrava o áudio nele, com `unlockAmbient`).
  */
 
-export type AmbientKind = "marrom" | "rosa" | "branco" | "chuva" | "mar" | "aviao" | "lareira";
+export type AmbientKind = "chuva" | "mar" | "floresta" | "aviao" | "lareira" | "marrom";
 
-export const AMBIENTS: Record<AmbientKind, { readonly label: string; readonly hint: string }> = {
-  marrom: { label: "Ruído marrom", hint: "grave e macio" },
-  rosa: { label: "Ruído rosa", hint: "equilibrado" },
-  branco: { label: "Ruído branco", hint: "abafa conversa" },
-  chuva: { label: "Chuva", hint: "chiado e gotas" },
-  mar: { label: "Mar", hint: "ondas lentas" },
-  aviao: { label: "Avião", hint: "cabine em voo" },
-  lareira: { label: "Lareira", hint: "fogo estalando" },
+export interface Ambient {
+  readonly label: string;
+  readonly hint: string;
+  /** Gravação em public/sons; sem ela, o som é gerado (ruído marrom). */
+  readonly file?: string;
+  readonly credit?: { readonly text: string; readonly url: string; readonly license: string };
+}
+
+export const AMBIENTS: Record<AmbientKind, Ambient> = {
+  chuva: {
+    label: "Chuva",
+    hint: "nas folhas, de manhã",
+    file: "/sons/chuva.mp3",
+    credit: {
+      text: "Øivind Weingaarde (audiotraction), Langeland, Dinamarca",
+      url: "https://archive.org/details/aporee_58350_66941",
+      license: "domínio público",
+    },
+  },
+  mar: {
+    label: "Mar",
+    hint: "praia vazia",
+    file: "/sons/mar.mp3",
+    credit: {
+      text: "Sukanta Majumdar, praia de Cox's Bazar, Bangladesh",
+      url: "https://archive.org/details/aporee_55131_63018",
+      license: "domínio público",
+    },
+  },
+  floresta: {
+    label: "Floresta",
+    hint: "vento e pássaros",
+    file: "/sons/floresta.mp3",
+    credit: {
+      text: "pedrolotti, mata subtropical em São Sebastião da Grama (SP)",
+      url: "https://archive.org/details/aporee_56410_64527",
+      license: "domínio público",
+    },
+  },
+  aviao: {
+    label: "Avião",
+    hint: "cabine em voo",
+    file: "/sons/aviao.mp3",
+    credit: {
+      text: "Wilfredor, cabine de um voo da Copa Airlines",
+      url: "https://commons.wikimedia.org/wiki/File:Sound_inside_the_Copa_Airlines_flight.flac",
+      license: "CC0",
+    },
+  },
+  lareira: {
+    label: "Lareira",
+    hint: "fogo crepitando",
+    file: "/sons/lareira.mp3",
+    credit: {
+      text: "Hoerma, Neuffen, Alemanha",
+      url: "https://archive.org/details/aporee_51595_58876",
+      license: "domínio público",
+    },
+  },
+  marrom: { label: "Ruído marrom", hint: "grave e contínuo" },
 };
 
 export interface AmbientPrefs {
@@ -42,17 +94,21 @@ export interface AmbientPrefs {
 
 export interface AmbientSnapshot {
   readonly playing: AmbientKind | null;
+  /** Baixando a gravação. */
+  readonly loading: AmbientKind | null;
+  readonly failed: AmbientKind | null;
   readonly prefs: AmbientPrefs;
 }
 
 const PREFS_KEY = "atlas:som:v1";
-const defaultPrefs: AmbientPrefs = { kind: "marrom", volume: 0.5, followFocus: true };
+const defaultPrefs: AmbientPrefs = { kind: "chuva", volume: 0.5, followFocus: true };
 
 function loadPrefs(): AmbientPrefs {
   if (typeof window === "undefined") return defaultPrefs;
   try {
     const raw = window.localStorage.getItem(PREFS_KEY);
     const data = raw ? (JSON.parse(raw) as Partial<AmbientPrefs>) : {};
+    // Quem tinha escolhido um dos sons sintéticos que saíram volta ao padrão.
     const kind = data.kind && data.kind in AMBIENTS ? data.kind : defaultPrefs.kind;
     const volume =
       typeof data.volume === "number" ? Math.min(1, Math.max(0, data.volume)) : defaultPrefs.volume;
@@ -68,12 +124,12 @@ let snap: AmbientSnapshot | null = null;
 const listeners = new Set<() => void>();
 
 function current(): AmbientSnapshot {
-  snap ??= { playing: null, prefs: loadPrefs() };
+  snap ??= { playing: null, loading: null, failed: null, prefs: loadPrefs() };
   return snap;
 }
 
-function publish(next: AmbientSnapshot): void {
-  snap = next;
+function publish(patch: Partial<AmbientSnapshot>): void {
+  snap = { ...current(), ...patch };
   for (const listener of listeners) listener();
 }
 
@@ -97,21 +153,21 @@ export function setAmbientPrefs(patch: Partial<AmbientPrefs>): void {
   if (patch.volume !== undefined && ctx && master) {
     master.gain.setTargetAtTime(gainFor(prefs.volume), ctx.currentTime, 0.05);
   }
-  publish({ ...current(), prefs });
+  publish({ prefs });
 }
 
 /* ---------- o motor ---------- */
 
-type Color = "white" | "pink" | "brown";
-
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 let scene: { kind: AmbientKind; fader: GainNode; stop: () => void } | null = null;
-const buffers = new Map<Color, AudioBuffer>();
+/** Cada pedido de tocar ganha um número; um download que chega atrasado é ignorado. */
+let request = 0;
+const decoded = new Map<AmbientKind, Promise<AudioBuffer>>();
 
 /** O volume do controle (0–1) em ganho: quadrático, como o ouvido percebe. */
 function gainFor(volume: number): number {
-  return volume * volume * 0.9;
+  return volume * volume * 1.6;
 }
 
 function context(): AudioContext | null {
@@ -135,256 +191,165 @@ export function unlockAmbient(): void {
   if (c && c.state === "suspended") void c.resume().catch(() => undefined);
 }
 
-/**
- * Dez segundos de ruído em estéreo, com o fim misturado ao começo para a
- * emenda do loop não estalar.
- */
-function noise(c: AudioContext, color: Color): AudioBuffer {
-  const cached = buffers.get(color);
-  if (cached) return cached;
-  const rate = c.sampleRate;
-  const length = rate * 10;
-  const fade = Math.floor(rate * 0.5);
-  const buffer = c.createBuffer(2, length, rate);
-  for (let ch = 0; ch < 2; ch++) {
-    const data = buffer.getChannelData(ch);
-    let b0 = 0,
-      b1 = 0,
-      b2 = 0,
-      b3 = 0,
-      b4 = 0,
-      b5 = 0,
-      b6 = 0,
-      last = 0;
-    for (let i = 0; i < length; i++) {
-      const w = Math.random() * 2 - 1;
-      if (color === "white") data[i] = w * 0.5;
-      else if (color === "pink") {
-        // Filtro de Paul Kellet: 1/f, cai 3 dB por oitava.
-        b0 = 0.99886 * b0 + w * 0.0555179;
-        b1 = 0.99332 * b1 + w * 0.0750759;
-        b2 = 0.969 * b2 + w * 0.153852;
-        b3 = 0.8665 * b3 + w * 0.3104856;
-        b4 = 0.55 * b4 + w * 0.5329522;
-        b5 = -0.7616 * b5 - w * 0.016898;
-        data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11;
-        b6 = w * 0.115926;
-      } else {
-        // Marrom: o branco integrado, cai 6 dB por oitava.
-        last = (last + 0.02 * w) / 1.02;
-        data[i] = last * 3.5;
-      }
-    }
-    for (let i = 0; i < fade; i++) {
-      const k = i / fade;
-      data[i] = (data[i] ?? 0) * k + (data[length - fade + i] ?? 0) * (1 - k);
-    }
+/** A gravação, baixada e decodificada uma vez por página. */
+function recording(c: AudioContext, kind: AmbientKind, file: string): Promise<AudioBuffer> {
+  let pending = decoded.get(kind);
+  if (!pending) {
+    pending = fetch(file)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.arrayBuffer();
+      })
+      .then((data) => c.decodeAudioData(data));
+    // Uma falha (rede caiu) não fica guardada: o próximo toque tenta de novo.
+    pending.catch(() => decoded.delete(kind));
+    decoded.set(kind, pending);
   }
-  buffers.set(color, buffer);
-  return buffer;
+  return pending;
 }
 
-function loop(c: AudioContext, color: Color, to: AudioNode): AudioBufferSourceNode {
-  const src = c.createBufferSource();
-  const buffer = noise(c, color);
-  src.buffer = buffer;
-  src.loop = true;
-  src.loopEnd = buffer.duration - 0.5;
-  src.connect(to);
-  src.start(c.currentTime, Math.random() * 8);
-  return src;
+/** Curvas de potência constante: as duas voltas somadas não afundam no meio. */
+function curve(up: boolean): Float32Array {
+  const n = 64;
+  const out = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1);
+    out[i] = up ? Math.sin((t * Math.PI) / 2) : Math.cos((t * Math.PI) / 2);
+  }
+  return out;
 }
 
-function filter(c: AudioContext, type: BiquadFilterType, frequency: number, q = 0.7) {
-  const f = c.createBiquadFilter();
-  f.type = type;
-  f.frequency.value = frequency;
-  f.Q.value = q;
-  return f;
-}
+/**
+ * Toca o áudio sem fim: cada volta começa `fade` segundos antes de a
+ * anterior acabar, uma subindo e a outra descendo. O agendamento é feito
+ * no relógio do áudio, com folga, para aguentar a aba em segundo plano.
+ */
+function loopBuffer(c: AudioContext, buffer: AudioBuffer, out: AudioNode): () => void {
+  const fade = Math.min(4, buffer.duration / 4);
+  const nodes = new Set<AudioBufferSourceNode>();
+  let timer = 0;
+  let stopped = false;
 
-function gain(c: AudioContext, value: number) {
-  const g = c.createGain();
-  g.gain.value = value;
-  return g;
-}
-
-/** Um estalo ou uma gota: ruído curtinho, filtrado, num ponto do estéreo. */
-function grain(
-  c: AudioContext,
-  out: AudioNode,
-  { freq, q, peak, length, type }: { freq: number; q: number; peak: number; length: number; type: BiquadFilterType },
-) {
-  const t = c.currentTime + Math.random() * 0.05;
-  const src = c.createBufferSource();
-  src.buffer = noise(c, "white");
-  const f = filter(c, type, freq, q);
-  const env = c.createGain();
-  env.gain.setValueAtTime(0.0001, t);
-  env.gain.exponentialRampToValueAtTime(peak, t + 0.003);
-  env.gain.exponentialRampToValueAtTime(0.0001, t + length);
-  const pan = c.createStereoPanner();
-  pan.pan.value = Math.random() * 1.6 - 0.8;
-  src.connect(f).connect(env).connect(pan).connect(out);
-  src.start(t, Math.random() * 8, length + 0.02);
-}
-
-/** Monta o ambiente e devolve como desligar. */
-function build(c: AudioContext, kind: AmbientKind, out: AudioNode): () => void {
-  const sources: AudioScheduledSourceNode[] = [];
-  const timers: number[] = [];
-  const every = (min: number, max: number, fn: () => void) => {
-    const tick = () => {
-      fn();
-      timers[0] = window.setTimeout(tick, min + Math.random() * (max - min));
+  const play = (when: number, offset: number, fadeIn: boolean) => {
+    const length = buffer.duration - offset;
+    const src = c.createBufferSource();
+    src.buffer = buffer;
+    const g = c.createGain();
+    src.connect(g).connect(out);
+    if (fadeIn) g.gain.setValueCurveAtTime(curve(true), when, fade);
+    else g.gain.setValueAtTime(1, when);
+    g.gain.setValueCurveAtTime(curve(false), when + length - fade, fade);
+    src.start(when, offset);
+    src.stop(when + length + 0.05);
+    nodes.add(src);
+    src.onended = () => {
+      nodes.delete(src);
+      g.disconnect();
     };
-    timers[0] = window.setTimeout(tick, min);
+    const next = when + length - fade;
+    // Pula os primeiros 100 ms nas voltas seguintes: o MP3 tem um respiro no começo.
+    timer = window.setTimeout(
+      () => {
+        if (!stopped) play(next, 0.1, true);
+      },
+      Math.max(0, (next - c.currentTime - 8) * 1000),
+    );
   };
 
-  switch (kind) {
-    case "marrom": {
-      const lp = filter(c, "lowpass", 1200);
-      lp.connect(out);
-      sources.push(loop(c, "brown", lp));
-      break;
-    }
-    case "rosa": {
-      const level = gain(c, 0.9);
-      level.connect(out);
-      sources.push(loop(c, "pink", level));
-      break;
-    }
-    case "branco": {
-      const lp = filter(c, "lowpass", 9000);
-      lp.connect(gain(c, 0.55)).connect(out);
-      sources.push(loop(c, "white", lp));
-      break;
-    }
-    case "chuva": {
-      const hp = filter(c, "highpass", 450);
-      const lp = filter(c, "lowpass", 6500);
-      hp.connect(lp).connect(gain(c, 0.85)).connect(out);
-      sources.push(loop(c, "pink", hp));
-      const bed = filter(c, "lowpass", 300);
-      bed.connect(gain(c, 0.35)).connect(out);
-      sources.push(loop(c, "brown", bed));
-      every(25, 120, () => {
-        const drops = 1 + Math.floor(Math.random() * 3);
-        for (let i = 0; i < drops; i++) {
-          grain(c, out, {
-            type: "bandpass",
-            freq: 1800 + Math.random() * 5000,
-            q: 2 + Math.random() * 5,
-            peak: 0.04 + Math.random() * 0.12,
-            length: 0.02 + Math.random() * 0.05,
-          });
-        }
-      });
-      break;
-    }
-    case "mar": {
-      // Uma onda a cada ~11 s: o mesmo oscilador lento abre o filtro e o volume.
-      const lp = filter(c, "lowpass", 650);
-      const swell = gain(c, 0.55);
-      lp.connect(swell).connect(out);
-      sources.push(loop(c, "brown", lp));
-      const foamHp = filter(c, "highpass", 1400);
-      const foam = gain(c, 0.08);
-      foamHp.connect(foam).connect(out);
-      sources.push(loop(c, "pink", foamHp));
-      const lfo = c.createOscillator();
-      lfo.frequency.value = 0.09;
-      lfo.connect(gain(c, 0.42)).connect(swell.gain);
-      lfo.connect(gain(c, 450)).connect(lp.frequency);
-      lfo.connect(gain(c, 0.07)).connect(foam.gain);
-      lfo.start();
-      sources.push(lfo);
-      break;
-    }
-    case "aviao": {
-      const lp = filter(c, "lowpass", 380);
-      lp.connect(gain(c, 1)).connect(out);
-      sources.push(loop(c, "brown", lp));
-      const air = filter(c, "bandpass", 950, 0.5);
-      air.connect(gain(c, 0.14)).connect(out);
-      sources.push(loop(c, "pink", air));
-      for (const [freq, level] of [
-        [98, 0.012],
-        [196, 0.005],
-      ] as const) {
-        const hum = c.createOscillator();
-        hum.frequency.value = freq;
-        hum.connect(gain(c, level)).connect(out);
-        hum.start();
-        sources.push(hum);
-      }
-      break;
-    }
-    case "lareira": {
-      const lp = filter(c, "lowpass", 480);
-      lp.connect(gain(c, 0.7)).connect(out);
-      sources.push(loop(c, "brown", lp));
-      every(40, 520, () => {
-        const pops = Math.random() < 0.15 ? 3 + Math.floor(Math.random() * 4) : 1;
-        for (let i = 0; i < pops; i++) {
-          grain(c, out, {
-            type: "highpass",
-            freq: 1200 + Math.random() * 2500,
-            q: 0.8,
-            peak: 0.05 + Math.random() * 0.25,
-            length: 0.004 + Math.random() * 0.012,
-          });
-        }
-      });
-      break;
-    }
-  }
+  // A primeira volta começa num ponto qualquer, para não ser sempre igual.
+  play(c.currentTime + 0.05, Math.random() * buffer.duration * 0.5, false);
 
   return () => {
-    for (const id of timers) window.clearTimeout(id);
-    timers.length = 0;
-    for (const src of sources) {
+    stopped = true;
+    window.clearTimeout(timer);
+    for (const src of nodes) {
       try {
         src.stop();
       } catch {
         // Já parado.
       }
-      src.disconnect();
     }
+    nodes.clear();
   };
 }
 
-/** Toca um ambiente (trocando o que estiver tocando), com fade de 1 s. */
+/** Ruído marrom: branco integrado, grave, filtrado em 500 Hz e baixo. */
+let brownBuffer: AudioBuffer | null = null;
+
+function brownNoise(c: AudioContext, out: AudioNode): () => void {
+  if (!brownBuffer) {
+    const rate = c.sampleRate;
+    const length = rate * 12;
+    brownBuffer = c.createBuffer(2, length, rate);
+    for (let ch = 0; ch < 2; ch++) {
+      const data = brownBuffer.getChannelData(ch);
+      let last = 0;
+      let sum = 0;
+      for (let i = 0; i < length; i++) {
+        last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02;
+        data[i] = last;
+        sum += last * last;
+      }
+      // Nivelado no mesmo volume das gravações (cerca de −30 dBFS).
+      const scale = 0.032 / Math.sqrt(sum / length);
+      for (let i = 0; i < length; i++) data[i] = (data[i] ?? 0) * scale;
+    }
+  }
+  const lowpass = c.createBiquadFilter();
+  lowpass.type = "lowpass";
+  lowpass.frequency.value = 500;
+  lowpass.connect(out);
+  // Duas voltas cruzadas, como as gravações: sem emenda.
+  const stop = loopBuffer(c, brownBuffer, lowpass);
+  return () => {
+    stop();
+    lowpass.disconnect();
+  };
+}
+
+/** Toca um ambiente (trocando o que estiver tocando), entrando em 2 s. */
 export function playAmbient(kind: AmbientKind): void {
   const c = context();
   if (!c || !master) return;
-  if (scene?.kind === kind && c.state === "running") return;
   if (c.state === "suspended") void c.resume().catch(() => undefined);
-  stopScene(0.6);
-
-  const fader = c.createGain();
-  fader.gain.setValueAtTime(0.0001, c.currentTime);
-  fader.gain.exponentialRampToValueAtTime(1, c.currentTime + 1);
-  fader.connect(master);
-  const stop = build(c, kind, fader);
-  scene = {
-    kind,
-    fader,
-    stop: () => {
-      stop();
-      fader.disconnect();
-    },
-  };
-  // Se o navegador ainda não deixou tocar, a tela não deve dizer que toca.
-  publish({ ...current(), playing: c.state === "suspended" ? null : kind });
-  if (c.state === "suspended") {
-    void c.resume().then(
-      () => {
-        if (scene?.kind === kind) publish({ ...current(), playing: kind });
-      },
-      () => undefined,
-    );
+  if (scene?.kind === kind) {
+    publish({ playing: kind, loading: null, failed: null });
+    return;
   }
+  stopScene(1.2);
+  const id = ++request;
+  const out = master;
+
+  const start = (build: (fader: GainNode) => () => void) => {
+    if (id !== request) return;
+    const fader = c.createGain();
+    fader.gain.setValueAtTime(0.0001, c.currentTime);
+    fader.gain.exponentialRampToValueAtTime(1, c.currentTime + 2);
+    fader.connect(out);
+    const stop = build(fader);
+    scene = {
+      kind,
+      fader,
+      stop: () => {
+        stop();
+        fader.disconnect();
+      },
+    };
+    publish({ playing: kind, loading: null, failed: null });
+  };
+
+  const { file } = AMBIENTS[kind];
+  if (!file) {
+    start((fader) => brownNoise(c, fader));
+    return;
+  }
+  publish({ loading: kind, failed: null, playing: null });
+  recording(c, kind, file).then(
+    (buffer) => start((fader) => loopBuffer(c, buffer, fader)),
+    () => {
+      if (id === request) publish({ loading: null, failed: kind });
+    },
+  );
 }
 
 /** Abaixa a cena atual até sumir e só então a desmonta: corte sem estalo. */
@@ -398,8 +363,9 @@ function stopScene(seconds: number): void {
 }
 
 export function stopAmbient(): void {
-  stopScene(0.8);
-  publish({ ...current(), playing: null });
+  request++;
+  stopScene(1.2);
+  publish({ playing: null, loading: null });
 }
 
 /**

@@ -22,7 +22,7 @@ export function AmbientControls() {
   const [open, setOpen] = useState(false);
 
   if (!ambient) return <div className="mt-3 h-11" aria-hidden="true" />;
-  const { playing, prefs } = ambient;
+  const { playing, loading, failed, prefs } = ambient;
 
   function choose(kind: AmbientKind) {
     setAmbientPrefs({ kind });
@@ -42,9 +42,21 @@ export function AmbientControls() {
         >
           <Headphones className="text-gold size-4 shrink-0" aria-hidden="true" />
           <span className="truncate">
-            {playing ? AMBIENTS[playing].label : "Som para focar"}
+            {playing
+              ? AMBIENTS[playing].label
+              : loading
+                ? AMBIENTS[loading].label
+                : "Som para focar"}
             <span className="text-[#8a8a90]">
-              {playing ? " · tocando" : prefs.followFocus ? " · toca com o foco" : ""}
+              {playing
+                ? " · tocando"
+                : loading
+                  ? " · carregando…"
+                  : failed
+                    ? " · não carregou, tente de novo"
+                    : prefs.followFocus
+                      ? " · toca com o foco"
+                      : ""}
             </span>
           </span>
           <ChevronDown
@@ -57,11 +69,11 @@ export function AmbientControls() {
         </button>
         <button
           type="button"
-          onClick={() => (playing ? stopAmbient() : playAmbient(prefs.kind))}
-          aria-label={playing ? "Parar o som" : `Tocar ${AMBIENTS[prefs.kind].label}`}
+          onClick={() => (playing || loading ? stopAmbient() : playAmbient(prefs.kind))}
+          aria-label={playing || loading ? "Parar o som" : `Tocar ${AMBIENTS[prefs.kind].label}`}
           className="grid size-9 shrink-0 place-items-center rounded-lg bg-white/[0.08] hover:bg-white/[0.16]"
         >
-          {playing ? (
+          {playing || loading ? (
             <Square className="size-3.5 fill-current" aria-hidden="true" />
           ) : (
             <Volume2 className="size-4" aria-hidden="true" />
@@ -97,7 +109,7 @@ export function AmbientControls() {
                   <span
                     className={cn("block text-[0.7rem]", on ? "text-[#241703]/70" : "text-[#8a8a90]")}
                   >
-                    {AMBIENTS[kind].hint}
+                    {loading === kind ? "carregando…" : AMBIENTS[kind].hint}
                   </span>
                 </button>
               );
@@ -134,9 +146,32 @@ export function AmbientControls() {
             </span>
           </label>
           <p className="mt-3 text-xs leading-relaxed text-[#8a8a90]">
-            Gerados no navegador, sem baixar nada. Use fone e volume baixo: o som deve sumir no
-            fundo, não competir com a leitura.
+            Gravações reais, baixadas na primeira vez que tocam. Use fone e volume baixo: o som
+            deve sumir no fundo, não competir com a leitura.
           </p>
+          <details className="mt-2 text-xs text-[#8a8a90]">
+            <summary className="cursor-pointer hover:text-white">Créditos das gravações</summary>
+            <ul className="mt-2 space-y-1">
+              {(Object.keys(AMBIENTS) as AmbientKind[]).map((kind) => {
+                const credit = AMBIENTS[kind].credit;
+                return credit ? (
+                  <li key={kind}>
+                    {AMBIENTS[kind].label}:{" "}
+                    <a
+                      href={credit.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline hover:text-white"
+                    >
+                      {credit.text}
+                    </a>{" "}
+                    ({credit.license})
+                  </li>
+                ) : null;
+              })}
+              <li>Ruído marrom: gerado no navegador.</li>
+            </ul>
+          </details>
         </div>
       ) : null}
     </div>
