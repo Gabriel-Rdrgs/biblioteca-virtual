@@ -31,6 +31,7 @@ export function Footer() {
               ["/livros", "Biblioteca"],
               ["/resumos", "Resumos"],
               ["/calendario", "Agenda"],
+              ["/turma", "Turma XVI"],
               ["/notas", "Minhas notas"],
               ["/planos-de-ensino", "Planos de ensino"],
               ["/busca", "Busca"],

@@ -1,17 +1,15 @@
 "use client";
 
-import { dayKey } from "@/lib/domain/study-stats";
-
 /**
  * O que a home guarda no aparelho, além do que os outros modos já guardam:
- * o cronômetro do modo foco, as metas do dia, o nome e a foto do banner e
- * as revisões que a pessoa agenda à mão.
+ * as metas do dia, o nome e a foto do banner e as revisões agendadas — à
+ * mão, no fim de um bloco de foco ou pelo plano até a prova. (O cronômetro
+ * mora em lib/focus.ts.)
  *
  * Como o resto do Atlas, sem conta individual: é de quem segura o aparelho.
  * Uma foto de perfil fica aqui reduzida a 320px, para caber com folga.
  */
 
-const FOCUS_KEY = "atlas:foco:v1";
 const GOALS_KEY = "atlas:metas:v1";
 const PROFILE_KEY = "atlas:perfil:v1";
 const PLAN_KEY = "atlas:revisoes:v1";
@@ -34,58 +32,6 @@ function writeJson(key: string, value: unknown): boolean {
     // Janela anônima ou cota cheia: a home funciona, só não lembra.
     return false;
   }
-}
-
-/* ---------- modo foco ---------- */
-
-export interface FocusState {
-  /** Segundos de estudo por dia (AAAA-MM-DD), já fechados. */
-  readonly days: Record<string, number>;
-  /** Quantas vezes o cronômetro foi ligado em cada dia. */
-  readonly sessions: Record<string, number>;
-  /** Quando foi ligado, em ms; null se está parado. */
-  readonly run: number | null;
-  /** "O que você está estudando?" */
-  readonly subject: string;
-}
-
-const emptyFocus: FocusState = { days: {}, sessions: {}, run: null, subject: "" };
-
-export function loadFocus(): FocusState {
-  return readJson(FOCUS_KEY, emptyFocus);
-}
-
-export function saveFocus(state: FocusState): void {
-  writeJson(FOCUS_KEY, state);
-}
-
-/** Os segundos de hoje, contando o trecho que está correndo agora. */
-export function focusSeconds(state: FocusState, now: number): number {
-  const closed = state.days[dayKey(now)] ?? 0;
-  return closed + (state.run ? Math.max(0, Math.floor((now - state.run) / 1000)) : 0);
-}
-
-/** Liga ou pausa. Pausar fecha o trecho no dia de hoje. */
-export function toggleFocus(state: FocusState, now: number): FocusState {
-  const today = dayKey(now);
-  if (state.run) {
-    return { ...state, days: { ...state.days, [today]: focusSeconds(state, now) }, run: null };
-  }
-  return {
-    ...state,
-    run: now,
-    sessions: { ...state.sessions, [today]: (state.sessions[today] ?? 0) + 1 },
-  };
-}
-
-export function resetFocusToday(state: FocusState, now: number): FocusState {
-  const today = dayKey(now);
-  return {
-    ...state,
-    run: null,
-    days: { ...state.days, [today]: 0 },
-    sessions: { ...state.sessions, [today]: 0 },
-  };
 }
 
 /* ---------- metas ---------- */
@@ -154,9 +100,10 @@ export function shrinkImage(file: File, max = 320): Promise<string> {
 
 /* ---------- revisões agendadas à mão ---------- */
 
-export type PlanKind = "roteiro" | "flashcards" | "questoes" | "erros" | "leitura";
+export type PlanKind = "revisao" | "roteiro" | "flashcards" | "questoes" | "erros" | "leitura";
 
 export const PLAN_KINDS: Record<PlanKind, string> = {
+  revisao: "Revisão espaçada",
   roteiro: "Roteiro",
   flashcards: "Flashcards",
   questoes: "Questões",
@@ -182,4 +129,47 @@ export function loadPlan(): PlanItem[] {
 
 export function savePlan(items: readonly PlanItem[]): void {
   writeJson(PLAN_KEY, { items });
+}
+
+/** Junta itens à agenda, sem repetir os que já estão lá (mesmo id). */
+export function addToPlan(items: readonly PlanItem[]): PlanItem[] {
+  const current = loadPlan();
+  const ids = new Set(current.map((p) => p.id));
+  const next = [...current, ...items.filter((p) => !ids.has(p.id))];
+  savePlan(next);
+  return next;
+}
+
+function addDays(key: string, n: number): string {
+  const [y, m, d] = key.split("-").map(Number);
+  const date = new Date(y ?? 1970, (m ?? 1) - 1, (d ?? 1) + n);
+  const pad = (v: number) => String(v).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+/** Os intervalos da curva do esquecimento: amanhã, em uma semana, em um mês. */
+export const SPACED_DAYS = [1, 7, 30] as const;
+
+/**
+ * As três revisões espaçadas de um assunto estudado hoje. O id sai do
+ * assunto e do dia, para o mesmo bloco não agendar duas vezes.
+ */
+export function spacedReviews(topic: string, studiedOn: string, time = "19:00"): PlanItem[] {
+  const slug = topic
+    .normalize("NFD")
+    .split("")
+    // Tira os acentos que o NFD separou (U+0300 a U+036F).
+    .filter((c) => c.charCodeAt(0) < 0x300 || c.charCodeAt(0) > 0x36f)
+    .join("")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .slice(0, 40);
+  return SPACED_DAYS.map((n) => ({
+    id: `esp-${studiedOn}-${slug}-d${n}`,
+    date: addDays(studiedOn, n),
+    time,
+    title: `Revisar: ${topic} (D+${n})`.slice(0, 120),
+    kind: "revisao" as const,
+    done: false,
+  }));
 }

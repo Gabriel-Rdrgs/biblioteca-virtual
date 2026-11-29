@@ -16,6 +16,7 @@ import {
   BookOpenText,
   BookX,
   CalendarDays,
+  CalendarPlus,
   Camera,
   Check,
   ChevronLeft,
@@ -28,7 +29,9 @@ import {
   Pencil,
   Play,
   Plus,
+  Repeat,
   RotateCcw,
+  SkipForward,
   Target,
   Timer,
   Trash2,
@@ -41,23 +44,34 @@ import { inputClass } from "@/components/ui/field";
 import { dayKey } from "@/lib/domain/study-stats";
 import { loadAllReviews } from "@/lib/flashcard-storage";
 import {
+  FOCUS_MODES,
+  askToNotify,
+  emptyFocus,
+  focusSeconds,
+  remaining,
+  resetFocusToday,
+  setFocus,
+  startFocus,
+  stopFocus,
+  useFocus,
+  useFocusClock,
+  type FocusMode,
+  type FocusState,
+} from "@/lib/focus";
+import {
   DEFAULT_NAME,
   GOAL_LIMITS,
   NAME_MAX,
   PLAN_KINDS,
-  focusSeconds,
-  loadFocus,
+  addToPlan,
   loadGoals,
   loadPlan,
   loadProfile,
-  resetFocusToday,
-  saveFocus,
   saveGoals,
   savePlan,
   saveProfile,
   shrinkImage,
-  toggleFocus,
-  type FocusState,
+  spacedReviews,
   type Goals,
   type PlanItem,
   type PlanKind,
@@ -70,7 +84,8 @@ import { cn } from "@/lib/utils";
  * O painel da home, no mosaico do Córtex.
  *
  * Em cima, o banner (a estrada à noite, a sua foto com o anel da meta de
- * horas, os dias seguidos) e o brasão da turma. No meio, o modo foco e os
+ * horas, os dias seguidos) e o brasão da turma, que leva à jornada do
+ * curso. No meio, o modo foco (lib/focus) e os
  * quatro números do dia: tempo, questões, flashcards, caderno de erros. Em
  * baixo, a semana — o que vence em cada dia — e o mês com as datas de
  * prova.
@@ -99,6 +114,21 @@ export interface HomeEvent {
 export interface DeckRef {
   readonly title: string;
   readonly href: string;
+}
+
+export interface HomeDiscipline {
+  readonly id: string;
+  readonly shortName: string;
+}
+
+/** A jornada da turma, já calculada no servidor (lib/domain/course). */
+export interface HomeJourney {
+  /** "1º período" */
+  readonly periodLabel: string;
+  readonly termPercent: number;
+  /** Já formatado: "2.050". */
+  readonly daysToGraduation: string;
+  readonly graduationTerm: string;
 }
 
 /* ---------- datas e números ---------- */
@@ -440,10 +470,16 @@ function Hero({
 
 /* ---------- o brasão ---------- */
 
-function CrestCard() {
+/**
+ * O brasão é a porta da jornada da turma: o anel dourado em volta dele
+ * enche com o semestre, embaixo vêm o período e os dias até a formatura, e
+ * o toque abre a página da turma.
+ */
+function CrestCard({ journey }: { journey: HomeJourney }) {
   const tilt = useRef<HTMLSpanElement>(null);
+  const ring = 2 * Math.PI * 97;
 
-  function onMove(e: ReactPointerEvent<HTMLButtonElement>) {
+  function onMove(e: ReactPointerEvent<HTMLAnchorElement>) {
     const el = tilt.current;
     if (!el || e.pointerType === "touch") return;
     const box = el.getBoundingClientRect();
@@ -460,14 +496,6 @@ function CrestCard() {
     tilt.current?.style.setProperty("--ry", "0deg");
   }
 
-  function spin() {
-    const el = tilt.current;
-    if (!el) return;
-    el.classList.remove("is-spinning");
-    void el.offsetWidth;
-    el.classList.add("is-spinning");
-  }
-
   return (
     <section
       aria-label="Turma XVI"
@@ -477,22 +505,32 @@ function CrestCard() {
           "radial-gradient(circle at 50% 42%, rgb(226 181 82 / 0.25), rgb(226 181 82 / 0) 62%), #0b0b0c",
       }}
     >
-      <button
-        type="button"
+      <Link
+        href="/turma"
         className="crest-btn flex flex-col items-center select-none [perspective:900px]"
         onPointerMove={onMove}
         onPointerLeave={onLeave}
-        onClick={spin}
-        aria-label="Brasão da Turma XVI de Medicina do UNIEURO"
+        aria-label={`Jornada da Turma XVI: ${journey.periodLabel}, ${journey.termPercent}% do semestre`}
       >
         <span
           ref={tilt}
-          // Terminado o giro, a classe sai para o brasão voltar a flutuar.
-          onAnimationEnd={(e) => {
-            if (e.animationName === "crest-spin") e.currentTarget.classList.remove("is-spinning");
-          }}
-          className="crest-tilt relative block size-[176px] rounded-full border border-white/30 bg-white/[0.07] shadow-[inset_0_0_0_7px_rgb(255_255_255/0.05),0_20px_40px_rgb(0_0_0/0.35)] backdrop-blur-sm sm:size-[200px]"
+          className="crest-tilt relative block size-[176px] rounded-full bg-white/[0.07] shadow-[inset_0_0_0_7px_rgb(255_255_255/0.05),0_20px_40px_rgb(0_0_0/0.35)] backdrop-blur-sm sm:size-[200px]"
         >
+          {/* O semestre, em volta do brasão. */}
+          <svg viewBox="0 0 200 200" className="absolute inset-0 -rotate-90" aria-hidden="true">
+            <circle cx="100" cy="100" r="97" fill="none" stroke="rgb(255 255 255 / 0.22)" strokeWidth="2" />
+            <circle
+              cx="100"
+              cy="100"
+              r="97"
+              fill="none"
+              stroke="#e2b552"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeDasharray={ring}
+              strokeDashoffset={ring * (1 - journey.termPercent / 100)}
+            />
+          </svg>
           <span className="absolute inset-[20px] sm:inset-[22px]">
             <Image
               src="/brasao/brasao-detalhado-480.png"
@@ -509,9 +547,14 @@ function CrestCard() {
         <span className="text-gold text-on-photo mt-3.5 text-[0.8125rem] font-medium tracking-[0.28em]">
           TURMA XVI
         </span>
-      </button>
-      <p className="mt-1.5 text-sm tracking-[0.02em] text-white/55 italic">Primum non nocere</p>
-      <p className="mt-3 text-xs text-white/40">Medicina UNIEURO · 2026.2–2032.1</p>
+      </Link>
+      <p className="mt-2 text-sm text-white/80">
+        {journey.periodLabel} · {journey.termPercent}% do semestre
+      </p>
+      <p className="mt-0.5 text-xs text-white/50">
+        {journey.daysToGraduation} dias até a formatura · {journey.graduationTerm}
+      </p>
+      <p className="mt-2 text-sm tracking-[0.02em] text-white/45 italic">Primum non nocere</p>
     </section>
   );
 }
@@ -519,23 +562,15 @@ function CrestCard() {
 /* ---------- modo foco ---------- */
 
 function FocusTimer({
-  ready,
-  seconds,
-  sessions,
-  running,
-  subject,
-  onToggle,
-  onReset,
-  onSubject,
+  focus,
+  now,
+  disciplines,
+  onSchedule,
 }: {
-  ready: boolean;
-  seconds: number;
-  sessions: number;
-  running: boolean;
-  subject: string;
-  onToggle: () => void;
-  onReset: () => void;
-  onSubject: (value: string) => void;
+  focus: FocusState | null;
+  now: number | null;
+  disciplines: readonly HomeDiscipline[];
+  onSchedule: (items: PlanItem[]) => void;
 }) {
   const [armed, setArmed] = useState(false);
 
@@ -545,46 +580,122 @@ function FocusTimer({
     return () => window.clearTimeout(id);
   }, [armed]);
 
+  const ready = focus !== null && now !== null;
+  const state = focus ?? emptyFocus;
+  const t = now ?? 0;
+  const today = ready ? dayKey(t) : "";
+  const total = ready ? focusSeconds(state, t) : 0;
+  const left = ready ? remaining(state, t) : null;
+  const running = Boolean(state.run);
+  const pausing = Boolean(state.pauseUntil);
+  const sessions = ready ? (state.sessions[today] ?? 0) : 0;
+  const blocks = ready ? (state.blocks[today] ?? 0) : 0;
+  const mode = FOCUS_MODES[state.mode];
+  const disciplineName = (id: string) => disciplines.find((d) => d.id === id)?.shortName ?? "";
+
+  // No ritmo com fim, o número grande é o que falta; no livre, o total.
+  const big = left !== null ? clock(left) : clock(total);
+  const phase = pausing ? "Pausa" : running && mode.focus ? "Foco" : null;
+
+  const last = state.last;
+  const lastTopic = last
+    ? [disciplineName(last.discipline), last.subject].filter(Boolean).join(" — ")
+    : "";
+
   return (
     <section
+      id="foco"
       aria-labelledby="foco-titulo"
-      className="rounded-panel bg-night col-span-12 flex flex-col border border-[#2a2a2e] p-6 text-white shadow-[var(--shadow-float)] lg:col-span-4 lg:row-span-2"
+      className="rounded-panel bg-night col-span-12 flex scroll-mt-24 flex-col border border-[#2a2a2e] p-6 text-white shadow-[var(--shadow-float)] lg:col-span-4 lg:row-span-2"
     >
-      <h2 id="foco-titulo" className="text-gold flex items-center gap-2 font-sans text-[0.95rem] font-medium">
-        <Timer className="size-4" aria-hidden="true" />
-        Modo foco
-      </h2>
+      <div className="flex items-center justify-between gap-2">
+        <h2 id="foco-titulo" className="text-gold flex items-center gap-2 font-sans text-[0.95rem] font-medium">
+          <Timer className="size-4" aria-hidden="true" />
+          Modo foco
+        </h2>
+        {phase ? (
+          <span
+            className={cn(
+              "rounded-full px-2.5 py-0.5 text-xs font-medium",
+              pausing ? "bg-white/10 text-white" : "bg-gold text-[#241703]",
+            )}
+          >
+            {phase}
+          </span>
+        ) : null}
+      </div>
+
+      <div role="radiogroup" aria-label="Ritmo" className="mt-4 flex gap-1 rounded-full bg-white/[0.06] p-1">
+        {(Object.keys(FOCUS_MODES) as FocusMode[]).map((key) => (
+          <button
+            key={key}
+            type="button"
+            role="radio"
+            aria-checked={state.mode === key}
+            disabled={!ready || running || pausing}
+            onClick={() => setFocus({ ...state, mode: key })}
+            className={cn(
+              "flex-1 rounded-full px-2 py-1.5 text-xs whitespace-nowrap transition-colors disabled:cursor-not-allowed",
+              state.mode === key ? "bg-white text-[#0b0b0c]" : "text-[#c4c4c9] hover:text-white",
+            )}
+          >
+            {key === "livre" ? "Livre" : key === "pomodoro" ? "25/5" : "50/10"}
+          </button>
+        ))}
+      </div>
+
       <p
         role="timer"
-        aria-label="Tempo estudado hoje"
-        className="mt-5 mb-1.5 text-[clamp(3.6rem,7vw,5.6rem)] leading-none font-light tracking-[-0.05em] tabular-nums"
+        aria-label={left !== null ? "Tempo que falta" : "Tempo estudado hoje"}
+        className="mt-5 mb-1.5 text-[clamp(3.4rem,6.5vw,5.2rem)] leading-none font-light tracking-[-0.05em] tabular-nums"
       >
-        {ready ? clock(seconds) : "00:00"}
+        {ready ? big : "00:00"}
       </p>
       <p className="text-sm text-[#a3a3a9]">
-        Estudo líquido · {plural(sessions, "sessão", "sessões")} hoje · pausas não contam
+        {left !== null
+          ? `${pausing ? "de pausa" : "para o fim do bloco"} · ${hoursMinutes(total)} hoje`
+          : `Estudo líquido · ${plural(sessions, "sessão", "sessões")} hoje · pausas não contam`}
+        {blocks ? ` · ${plural(blocks, "bloco completo", "blocos completos")}` : ""}
       </p>
 
-      <div className="mt-auto flex gap-2.5 pt-6">
-        <button
-          type="button"
-          onClick={onToggle}
-          disabled={!ready}
-          className="btn-gold flex min-h-14 flex-1 items-center justify-center gap-2.5 rounded-[14px] text-base font-medium disabled:opacity-60"
-        >
-          {running ? (
-            <Pause className="size-4" aria-hidden="true" />
-          ) : (
-            <Play className="size-4" aria-hidden="true" />
-          )}
-          {running ? "Pausar" : seconds ? "Retomar" : "Começar"}
-        </button>
+      <div className="mt-auto flex gap-2.5 pt-5">
+        {pausing ? (
+          <button
+            type="button"
+            onClick={() => setFocus({ ...state, pauseUntil: null })}
+            className="flex min-h-14 flex-1 items-center justify-center gap-2.5 rounded-[14px] border border-white/15 bg-white/[0.06] text-base font-medium hover:bg-white/[0.12]"
+          >
+            <SkipForward className="size-4" aria-hidden="true" />
+            Pular a pausa
+          </button>
+        ) : (
+          <button
+            type="button"
+            disabled={!ready}
+            onClick={() => {
+              const at = Date.now();
+              if (running) setFocus(stopFocus(state, at));
+              else {
+                if (state.mode !== "livre") askToNotify();
+                setFocus(startFocus(state, at));
+              }
+            }}
+            className="btn-gold flex min-h-14 flex-1 items-center justify-center gap-2.5 rounded-[14px] text-base font-medium disabled:opacity-60"
+          >
+            {running ? (
+              <Pause className="size-4" aria-hidden="true" />
+            ) : (
+              <Play className="size-4" aria-hidden="true" />
+            )}
+            {running ? "Pausar" : total ? "Retomar" : "Começar"}
+          </button>
+        )}
         <button
           type="button"
           disabled={!ready}
           onClick={() => {
             if (armed) {
-              onReset();
+              setFocus(resetFocusToday(state, Date.now()));
               setArmed(false);
             } else setArmed(true);
           }}
@@ -604,17 +715,72 @@ function FocusTimer({
           Toque de novo para zerar o tempo de hoje.
         </p>
       ) : null}
-      <label htmlFor="foco-assunto" className="sr-only">
-        O que você está estudando?
-      </label>
-      <input
-        id="foco-assunto"
-        value={subject}
-        maxLength={80}
-        onChange={(e) => onSubject(e.target.value)}
-        placeholder="O que você está estudando? Ex.: Roteiro P4"
-        className="mt-3 w-full rounded-xl border border-white/[0.12] bg-black/25 px-3.5 py-3 text-base text-white placeholder:text-[#8a8a90]"
-      />
+
+      <div className="mt-3 grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-2">
+        <label htmlFor="foco-materia" className="sr-only">
+          Matéria
+        </label>
+        <select
+          id="foco-materia"
+          value={state.discipline}
+          disabled={!ready}
+          onChange={(e) => setFocus({ ...state, discipline: e.target.value })}
+          className="w-full rounded-xl border border-white/[0.12] bg-black/25 px-3 py-3 text-base text-white"
+        >
+          <option value="">Sem matéria</option>
+          {disciplines.map((d) => (
+            <option key={d.id} value={d.id}>
+              {d.shortName}
+            </option>
+          ))}
+        </select>
+        <label htmlFor="foco-assunto" className="sr-only">
+          O que você está estudando?
+        </label>
+        <input
+          id="foco-assunto"
+          value={state.subject}
+          maxLength={80}
+          disabled={!ready}
+          onChange={(e) => setFocus({ ...state, subject: e.target.value })}
+          placeholder="Assunto. Ex.: Roteiro P4"
+          className="w-full rounded-xl border border-white/[0.12] bg-black/25 px-3.5 py-3 text-base text-white placeholder:text-[#8a8a90]"
+        />
+      </div>
+
+      {last && !running ? (
+        <div role="status" className="mt-3 rounded-xl border border-[#e2b552]/30 bg-[#e2b552]/10 p-3.5">
+          <p className="text-sm text-white">
+            Bloco de {Math.round(last.seconds / 60)} min
+            {lastTopic ? ` em ${lastTopic}` : ""} registrado.
+          </p>
+          <p className="mt-0.5 text-xs text-[#c4c4c9]">
+            Revisar amanhã, em uma semana e em um mês é o que fixa — a curva do esquecimento.
+          </p>
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            <button
+              type="button"
+              disabled={!lastTopic}
+              title={lastTopic ? undefined : "Escolha a matéria ou escreva o assunto"}
+              onClick={() => {
+                onSchedule(spacedReviews(lastTopic, dayKey(last.at)));
+                setFocus({ ...state, last: null });
+              }}
+              className="bg-gold inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[0.8125rem] font-medium text-[#241703] disabled:opacity-50"
+            >
+              <CalendarPlus className="size-3.5" aria-hidden="true" />
+              Agendar D+1, D+7, D+30
+            </button>
+            <button
+              type="button"
+              onClick={() => setFocus({ ...state, last: null })}
+              className="rounded-full px-3 py-1.5 text-[0.8125rem] text-[#c4c4c9] hover:text-white"
+            >
+              Agora não
+            </button>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }
@@ -734,6 +900,7 @@ interface DayItem {
 }
 
 const PLAN_ICONS: Record<PlanKind, LucideIcon> = {
+  revisao: Repeat,
   roteiro: BookOpenText,
   flashcards: Layers,
   questoes: ListChecks,
@@ -1351,13 +1518,17 @@ function ProfileDialog({
 export function HomeDashboard({
   events,
   decks,
+  disciplines,
+  journey,
 }: {
   events: readonly HomeEvent[];
   decks: Readonly<Record<string, DeckRef>>;
+  disciplines: readonly HomeDiscipline[];
+  journey: HomeJourney;
 }) {
-  const [now, setNow] = useState<number | null>(null);
+  const focus = useFocus();
+  const now = useFocusClock(focus);
   const [study, setStudy] = useState<Study | null>(null);
-  const [focus, setFocus] = useState<FocusState | null>(null);
   const [goals, setGoals] = useState<Goals | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [plan, setPlan] = useState<PlanItem[]>([]);
@@ -1366,25 +1537,14 @@ export function HomeDashboard({
   const [editing, setEditing] = useState(false);
 
   useEffect(() => {
-    const t = Date.now();
-    const d = new Date(t);
-    setNow(t);
+    const d = new Date();
     setStudy(readStudy(d));
-    setFocus(loadFocus());
     setGoals(loadGoals());
     setProfile(loadProfile());
     setPlan(loadPlan());
     setSelected(dayKey(d));
     setMonth({ y: d.getFullYear(), m: d.getMonth() });
   }, []);
-
-  // O relógio só anda enquanto o cronômetro corre.
-  const running = Boolean(focus?.run);
-  useEffect(() => {
-    if (!running) return;
-    const id = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(id);
-  }, [running]);
 
   const ready = now !== null && study !== null && focus !== null && goals !== null;
   const today = now !== null ? dayKey(now) : "";
@@ -1404,11 +1564,6 @@ export function HomeDashboard({
         return { key, label, studied: active.has(key), today: key === today };
       })
     : [];
-
-  function updateFocus(next: FocusState) {
-    setFocus(next);
-    saveFocus(next);
-  }
 
   function updateGoals(patch: Partial<Goals>) {
     if (!goals) return;
@@ -1443,27 +1598,13 @@ export function HomeDashboard({
         week={week}
         onEdit={() => setEditing(true)}
       />
-      <CrestCard />
+      <CrestCard journey={journey} />
 
       <FocusTimer
-        ready={ready}
-        seconds={seconds}
-        sessions={focus && today ? (focus.sessions[today] ?? 0) : 0}
-        running={running}
-        subject={focus?.subject ?? ""}
-        onToggle={() => {
-          if (!focus) return;
-          const t = Date.now();
-          setNow(t);
-          updateFocus(toggleFocus(focus, t));
-        }}
-        onReset={() => {
-          if (!focus) return;
-          const t = Date.now();
-          setNow(t);
-          updateFocus(resetFocusToday(focus, t));
-        }}
-        onSubject={(subject) => focus && updateFocus({ ...focus, subject })}
+        focus={focus}
+        now={now}
+        disciplines={disciplines}
+        onSchedule={(items) => updatePlan(addToPlan(items))}
       />
 
       <Metric

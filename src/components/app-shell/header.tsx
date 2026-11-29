@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { LogOut, Search } from "lucide-react";
 import { Brasao } from "@/components/ui/brasao";
 import { isActive, navItems } from "@/lib/navigation";
+import { FocusPill } from "./focus-pill";
 import { ThemeToggle } from "./theme-toggle";
 import { cn } from "@/lib/utils";
 
@@ -50,6 +51,7 @@ export function Header({ gated }: { gated: boolean }) {
         </nav>
 
         <div className="flex items-center justify-end gap-2">
+          <FocusPill />
           <Link
             href="/busca"
             className="bg-surface-sunken border-line text-ink hover:bg-surface-sunken-2 inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-[0.8125rem] transition-colors"

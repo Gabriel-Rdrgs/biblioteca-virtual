@@ -14,6 +14,7 @@ import {
   Zap,
 } from "lucide-react";
 import { BookGrid } from "@/components/book/book-grid";
+import { ExamPlan } from "@/components/exam/exam-plan";
 import { DeckUnits } from "@/components/flashcards/deck-units";
 import { SummaryTimeline } from "@/components/summaries/summary-timeline";
 import { Badge, Breadcrumbs, ButtonLink } from "@/components/ui/primitives";
@@ -316,6 +317,15 @@ export default async function ExamPrepPage({ params }: { params: Promise<{ id: s
           <p className="mt-3 text-xs leading-relaxed text-white/75">{assessment.note}</p>
         ) : null}
       </header>
+
+      {daysLeft > 0 && isExam(assessment) && assessment.content.length > 0 ? (
+        <ExamPlan
+          examId={assessment.id}
+          examLabel={`${label} de ${discipline.shortName}`}
+          examDate={assessment.date}
+          topics={assessment.content}
+        />
+      ) : null}
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_17rem]">
         {/* ------------------------------------------------ o roteiro */}

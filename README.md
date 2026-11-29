@@ -114,6 +114,24 @@ flashcards, caderno de erros); a semana com o que vence em cada dia e as
 revisões que você agenda; e o mês com as datas de prova. Cronômetro, metas,
 nome, foto e revisões agendadas ficam no aparelho (`src/lib/home-storage.ts`).
 
+**Modo foco** (`src/lib/focus.ts`): cronômetro de estudo líquido em três
+ritmos — livre (para sozinho em 3 h), pomodoro 25/5 e bloco 50/10, com som e
+notificação no fim do bloco. Cada bloco fecha no dia e na matéria escolhida;
+o histórico (horas por dia e por matéria) fica em Desempenho. Enquanto corre,
+uma pílula no cabeçalho mostra o relógio em qualquer página. Um bloco de
+10 min ou mais oferece agendar as revisões D+1, D+7 e D+30 do assunto.
+
+**Plano até a prova** (`src/lib/domain/study-plan.ts`): na página de cada prova,
+o que cai distribuído pelos dias que faltam — cada assunto estudado uma vez e
+revisto no meio do caminho, a véspera só de revisão — e um botão que põe tudo
+nas revisões programadas da home.
+
+**Turma XVI** (`/turma`, `src/lib/domain/course.ts`): o brasão da home leva à
+jornada da turma — os doze períodos até 2032.1, o semestre de agora (o anel
+dourado em volta do brasão), as matérias com a próxima prova de cada uma e
+os dias até a formatura. As datas de semestre são estimadas até a faculdade
+publicar o calendário.
+
 O **brasão da Turma XVI** entra no cabeçalho, no rodapé, no início e na entrada
 (`src/components/ui/brasao.tsx`, renderizado do vetor oficial em
 `public/brasao/`) — sempre inteiro, sem recorte nem recoloração, como pede o

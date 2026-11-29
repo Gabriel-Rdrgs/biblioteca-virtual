@@ -14,11 +14,17 @@ import {
 } from "lucide-react";
 import { BookGrid } from "@/components/book/book-grid";
 import { DisciplineCard } from "@/components/discipline/discipline-card";
-import { HomeDashboard, type DeckRef, type HomeEvent } from "@/components/home/home-dashboard";
+import {
+  HomeDashboard,
+  type DeckRef,
+  type HomeEvent,
+  type HomeJourney,
+} from "@/components/home/home-dashboard";
 import { Badge, SectionHeading } from "@/components/ui/primitives";
 import { bankQuestions } from "@/lib/data/questions";
 import { isAdminRequest } from "@/lib/audience";
 import { assessmentLabel, isExam } from "@/lib/domain/assessment-types";
+import { formatCount, journey } from "@/lib/domain/course";
 import type { AssessmentKind } from "@/lib/domain/exam-types";
 import { periodLabel } from "@/lib/domain/types";
 import {
@@ -143,6 +149,19 @@ export default async function HomePage() {
   });
 
   const disciplines = allDisciplines.filter((d) => d.period === currentPeriod);
+
+  // O anel do brasão: o semestre, empurrado até a última prova conhecida.
+  const lastExam = assessments.reduce<string | undefined>(
+    (max, a) => (!max || a.date > max ? a.date : max),
+    undefined,
+  );
+  const path = journey(new Date(), currentPeriod, lastExam);
+  const homeJourney: HomeJourney = {
+    periodLabel: periodLabel(path.current.period),
+    termPercent: Math.round(path.termProgress * 100),
+    daysToGraduation: formatCount(path.daysToGraduation),
+    graduationTerm: `formatura em ${path.terms[path.terms.length - 1]?.term ?? "2032.1"}`,
+  };
   const otherPeriods = allDisciplines.some((d) => d.period !== currentPeriod);
   const mostUsed = toCatalogEntries(core, { admin });
   const latest = toCatalogEntries(recent, { admin });
@@ -227,7 +246,12 @@ export default async function HomePage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 pt-4 pb-6 sm:px-6 sm:pt-5">
-      <HomeDashboard events={events} decks={deckRefs} />
+      <HomeDashboard
+        events={events}
+        decks={deckRefs}
+        disciplines={disciplines.map((d) => ({ id: d.id, shortName: d.shortName }))}
+        journey={homeJourney}
+      />
 
       {/* ----------------------------------------------------- ferramentas */}
       <section className="pt-12" aria-label="Ferramentas de estudo">
