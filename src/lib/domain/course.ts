@@ -26,10 +26,6 @@ export const COURSE = {
   internshipFrom: 9,
 } as const;
 
-function pad(n: number): string {
-  return String(n).padStart(2, "0");
-}
-
 /** Os doze semestres do curso, com as datas estimadas. */
 export function courseTerms(): Term[] {
   const terms: Term[] = [];
