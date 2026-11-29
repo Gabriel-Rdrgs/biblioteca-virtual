@@ -4,7 +4,6 @@ import { redirect } from "next/navigation";
 import { ArrowRight, Bone, GraduationCap, PersonStanding, RotateCcw, Target } from "lucide-react";
 import { AtlasSearch, type SearchEntry } from "@/components/anatomia/atlas-search";
 import { StudyToday } from "@/components/anatomia/study-today";
-import { Breadcrumbs } from "@/components/ui/primitives";
 import {
   allTrainableMuscles,
   anatomyData,
@@ -54,16 +53,6 @@ export default async function AnatomiaPage({
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-4 sm:px-6 sm:py-6">
-      <div className="hidden sm:block">
-        <Breadcrumbs
-          trail={[
-            { label: "Início", href: "/" },
-            { label: "Estudar", href: "/estudar" },
-            { label: "Atlas de anatomia" },
-          ]}
-        />
-      </div>
-
       <header className="space-y-4">
         <div>
           <p className="text-ink-faint text-micro font-semibold tracking-[0.14em] uppercase">

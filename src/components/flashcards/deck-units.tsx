@@ -2,18 +2,20 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRight, Images } from "lucide-react";
+import { ChevronDown, ChevronRight, Images } from "lucide-react";
 import { countDeck, type CardReview } from "@/lib/domain/flashcard-review";
 import type { DeckSummary } from "@/lib/domain/flashcard-types";
 import { loadAllReviews } from "@/lib/flashcard-storage";
 import { cn } from "@/lib/utils";
 
 /**
- * Baralhos em unidades, numerados na ordem em que se estudam.
+ * Baralhos em lista, do jeito que se escolhe um: o nome, o tamanho, quanto
+ * já está dominado e quantos venceram — numa linha só. A descrição fica no
+ * próprio baralho; aqui ela só faria a lista ficar três vezes mais longa.
  *
- * Cada linha diz o que importa antes de abrir: quantos cartões, quantos
- * vencidos e quanto já está dominado. O progresso vem do aparelho, então
- * aparece depois de montar; o resto já vem pronto do servidor.
+ * As unidades (a ordem do plano de ensino) se recolhem: aberta só a que tem
+ * cartão vencido, ou a primeira. O progresso vem do aparelho, então aparece
+ * depois de montar.
  */
 
 export interface DeckUnitView {
@@ -22,7 +24,7 @@ export interface DeckUnitView {
   readonly decks: readonly DeckSummary[];
 }
 
-type Reviews = Record<string, Record<string, CardReview>>;
+export type Reviews = Record<string, Record<string, CardReview>>;
 
 export function useReviews(): Reviews | null {
   const [reviews, setReviews] = useState<Reviews | null>(null);
@@ -30,74 +32,119 @@ export function useReviews(): Reviews | null {
   return reviews;
 }
 
+export interface DeckStats {
+  readonly total: number;
+  readonly due: number;
+  readonly mastered: number;
+  readonly started: boolean;
+}
+
+export function deckStats(deck: DeckSummary, reviews: Reviews | null): DeckStats | null {
+  if (!reviews) return null;
+  const c = countDeck(deck.cardIds, reviews[deck.id] ?? {}, new Date());
+  return {
+    total: c.total,
+    due: c.revisar,
+    mastered: c.total ? Math.round((c.dominados / c.total) * 100) : 0,
+    started: c.total - c.novos > 0,
+  };
+}
+
 export function DeckRow({
   deck,
-  index,
   reviews,
   color,
+  meta,
 }: {
   deck: DeckSummary;
-  index: number;
   reviews: Reviews | null;
   color?: string;
+  /** Texto extra na segunda linha (autor, matéria). */
+  meta?: string;
 }) {
-  const counts = reviews ? countDeck(deck.cardIds, reviews[deck.id] ?? {}, new Date()) : null;
-  const mastered = counts && counts.total ? Math.round((counts.dominados / counts.total) * 100) : 0;
-  const started = counts ? counts.total - counts.novos : 0;
+  const stats = deckStats(deck, reviews);
+  const parts = [
+    `${deck.cardIds.length} cartões`,
+    stats ? (stats.started ? `${stats.mastered}% dominado` : "não começado") : null,
+    meta ?? null,
+  ].filter(Boolean);
 
   return (
     <li>
       <Link
         href={deck.href}
-        className="glass hover:glass-strong rounded-panel group flex items-center gap-4 p-4 transition-colors"
+        title={deck.description}
+        className="hover:bg-surface-sunken group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors"
       >
         <span
-          className="font-display grid size-11 shrink-0 place-items-center rounded-full text-lg text-white tabular-nums"
-          style={{ background: deck.color ?? color ?? "var(--primary)" }}
           aria-hidden="true"
-        >
-          {String(index + 1).padStart(2, "0")}
-        </span>
+          className="size-2.5 shrink-0 rounded-full"
+          style={{ background: deck.color ?? color ?? "var(--ink-faint)" }}
+        />
         <span className="min-w-0 flex-1">
-          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="font-semibold">{deck.title}</span>
+          <span className="flex items-center gap-2">
+            <span className="truncate text-[0.95rem] font-medium">{deck.title}</span>
             {deck.imageCards > 0 ? (
-              <span className="text-accent inline-flex items-center gap-1 text-xs">
-                <Images className="size-3" aria-hidden="true" />
-                {deck.imageCards}
-              </span>
-            ) : null}
-            {counts && counts.revisar > 0 ? (
-              <span className="bg-danger-soft text-danger rounded-full px-2 py-0.5 text-[0.7rem] font-semibold">
-                {counts.revisar} para revisar
-              </span>
-            ) : null}
-          </span>
-          <span className="text-ink-muted mt-0.5 line-clamp-1 block text-sm">
-            {deck.description}
-          </span>
-          <span className="mt-2 flex items-center gap-3">
-            <span className="bg-line h-1.5 max-w-48 flex-1 overflow-hidden rounded-full">
-              <span
-                className="bg-primary block h-full rounded-full transition-[width]"
-                style={{ width: `${mastered}%` }}
+              <Images
+                className="text-ink-faint size-3.5 shrink-0"
+                aria-label={`${deck.imageCards} cartões com figura`}
               />
-            </span>
-            <span className="text-ink-faint text-xs tabular-nums">
-              {counts
-                ? started === 0
-                  ? `${counts.total} cartões · novo`
-                  : `${counts.dominados}/${counts.total} dominados`
-                : `${deck.cardIds.length} cartões`}
-            </span>
+            ) : null}
           </span>
+          <span className="text-ink-faint block truncate text-xs">{parts.join(" · ")}</span>
         </span>
-        <ArrowRight
-          className="text-ink-faint group-hover:text-primary size-4 shrink-0 transition-colors"
+        {stats && stats.started ? (
+          <span
+            aria-hidden="true"
+            className="bg-surface-sunken-2 hidden h-1.5 w-16 shrink-0 overflow-hidden rounded-full sm:block"
+          >
+            <span className="seg-on block h-full" style={{ width: `${stats.mastered}%` }} />
+          </span>
+        ) : null}
+        {stats && stats.due > 0 ? (
+          <span className="bg-danger-soft text-danger shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums">
+            {stats.due}
+            <span className="sr-only"> para revisar</span>
+          </span>
+        ) : null}
+        <ChevronRight
+          className="text-ink-faint group-hover:text-ink size-4 shrink-0 transition-colors"
           aria-hidden="true"
         />
       </Link>
     </li>
+  );
+}
+
+/** Uma lista de baralhos num cartão, linhas separadas por fio. */
+export function DeckList({
+  decks,
+  reviews,
+  color,
+  metaFor,
+  className,
+}: {
+  decks: readonly DeckSummary[];
+  reviews: Reviews | null;
+  color?: string;
+  metaFor?: (deck: DeckSummary) => string | undefined;
+  className?: string;
+}) {
+  return (
+    <ul className={cn("divide-line divide-y", className)}>
+      {decks.map((deck) => {
+        const meta = metaFor?.(deck);
+        return (
+          <DeckRow
+            key={deck.id}
+            deck={deck}
+            reviews={reviews}
+            {...(color ? { color } : {})}
+            {...(meta ? { meta } : {})}
+          />
+        );
+      })}
+    </ul>
   );
 }
 
@@ -111,21 +158,48 @@ export function DeckUnits({
   className?: string;
 }) {
   const reviews = useReviews();
+  const dueIn = (unit: DeckUnitView) =>
+    unit.decks.reduce((n, d) => n + (deckStats(d, reviews)?.due ?? 0), 0);
+  const anyDue = units.some((u) => dueIn(u) > 0);
+
   return (
-    <div className={cn("space-y-6", className)}>
-      {units.map((unit) => (
-        <div key={unit.title}>
-          <div className="mb-2 flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-            <h3 className="text-base font-semibold">{unit.title}</h3>
-            {unit.note ? <span className="text-ink-faint text-sm">{unit.note}</span> : null}
-          </div>
-          <ol className="grid gap-2 lg:grid-cols-2">
-            {unit.decks.map((deck, i) => (
-              <DeckRow key={deck.id} deck={deck} index={i} reviews={reviews} color={color} />
-            ))}
-          </ol>
-        </div>
-      ))}
+    <div className={cn("space-y-2", className)}>
+      {units.map((unit, i) => {
+        const due = dueIn(unit);
+        const cards = unit.decks.reduce((n, d) => n + d.cardIds.length, 0);
+        const open = anyDue ? due > 0 : i === 0;
+        return (
+          <details
+            // Muda a chave quando o progresso chega, para abrir a unidade certa.
+            key={`${unit.title}-${reviews ? "p" : "s"}`}
+            open={open}
+            className="glass rounded-panel group/unit overflow-hidden"
+          >
+            <summary className="hover:bg-surface-sunken flex cursor-pointer list-none items-center gap-3 px-4 py-3.5 [&::-webkit-details-marker]:hidden">
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-medium">{unit.title}</span>
+                <span className="text-ink-faint block truncate text-xs">
+                  {unit.decks.length} {unit.decks.length === 1 ? "baralho" : "baralhos"} · {cards}{" "}
+                  cartões{unit.note ? ` · ${unit.note}` : ""}
+                </span>
+              </span>
+              {due > 0 ? (
+                <span className="bg-danger-soft text-danger shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums">
+                  {due}
+                  <span className="sr-only"> para revisar</span>
+                </span>
+              ) : null}
+              <ChevronDown
+                className="text-ink-faint size-4 shrink-0 transition-transform group-open/unit:rotate-180"
+                aria-hidden="true"
+              />
+            </summary>
+            <div className="border-line border-t px-1 py-1">
+              <DeckList decks={unit.decks} reviews={reviews} {...(color ? { color } : {})} />
+            </div>
+          </details>
+        );
+      })}
     </div>
   );
 }

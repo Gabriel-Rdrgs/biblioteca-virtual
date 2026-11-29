@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Breadcrumbs, SectionHeading } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/primitives";
 import { ImageExam, type ImageDeck } from "@/components/exam/image-exam";
 import { isImageExamCard } from "@/lib/domain/flashcard-types";
 import { getImageDecks } from "@/lib/repository/flashcards";
@@ -33,18 +33,7 @@ export default async function ImagemPage({
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-      <Breadcrumbs
-        trail={[
-          { label: "Início", href: "/" },
-          { label: "Estudar", href: "/estudar" },
-          { label: "Simulado de imagem" },
-        ]}
-      />
-      <SectionHeading
-        as="h1"
-        title="Simulado de imagem"
-        description={`O formato da TV da prova prática: uma figura por vez, sem legenda. Escreva o nome no papel, revele e marque se acertou. ${total} figuras — fotos de semiologia e estruturas marcadas do Moore.`}
-      />
+      <PageHeader title="Simulado de imagem" description={`Uma figura por vez, sem legenda, como na TV da prova prática. ${total} figuras.`} />
       <ImageExam
         decks={decks}
         {...(materia

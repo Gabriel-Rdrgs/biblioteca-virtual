@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Breadcrumbs, SectionHeading } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/primitives";
 import { DeckHub, type HubGroup } from "@/components/flashcards/deck-hub";
 import { orderDecks } from "@/lib/data/flashcards/units";
 import { assessmentLabel, countdownLabel, isExam } from "@/lib/domain/assessment-types";
@@ -58,24 +58,19 @@ export default async function FlashcardsPage({
     .sort((a, b) => a.soon - b.soon)
     .map(({ soon: _soon, ...group }) => group);
 
-  const decks = all.length;
   const cards = all.reduce((n, d) => n + d.cardIds.length, 0);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-      <Breadcrumbs
-        trail={[
-          { label: "Início", href: "/" },
-          { label: "Estudar", href: "/estudar" },
-          { label: "Flashcards" },
-        ]}
-      />
-      <SectionHeading
-        as="h1"
+    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+      <PageHeader
         title="Flashcards"
-        description={`${decks} baralhos e ${cards} cartões, por matéria e na ordem do plano de ensino — a matéria da prova mais próxima vem primeiro. Vire o cartão, diga se sabia, e o que você errar volta amanhã.`}
+        description={`${all.length} baralhos e ${cards.toLocaleString("pt-BR")} cartões. Vire, diga se sabia, e o que você errar volta no dia certo.`}
       />
-      <DeckHub groups={groups} {...(materia ? { initialFilter: materia } : {})} />
+      <DeckHub
+        groups={groups}
+        shared={summaries.turma}
+        {...(materia ? { initialFilter: materia } : {})}
+      />
     </div>
   );
 }

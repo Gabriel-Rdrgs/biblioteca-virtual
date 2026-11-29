@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CalendarDays } from "lucide-react";
 import { SummaryTimeline } from "@/components/summaries/summary-timeline";
-import { Breadcrumbs, ButtonLink, EmptyState, SectionHeading } from "@/components/ui/primitives";
+import { ButtonLink, EmptyState, PageHeader } from "@/components/ui/primitives";
 import { assessmentLabel, isExam } from "@/lib/domain/assessment-types";
 import { getAssessments, getUpcomingAssessments } from "@/lib/repository/assessments";
 import { getSummaries } from "@/lib/repository/summaries";
@@ -45,18 +45,7 @@ export default async function ResumosPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-      <Breadcrumbs
-        trail={[
-          { label: "Início", href: "/" },
-          { label: "Biblioteca", href: "/livros" },
-          { label: "Resumos" },
-        ]}
-      />
-      <SectionHeading
-        as="h1"
-        title="Resumos"
-        description="Feitos pela turma, a partir das aulas: por matéria, agrupados pela prova em que o conteúdo cai, e na ordem em que as aulas aconteceram. O grupo da próxima prova já vem aberto."
-      />
+      <PageHeader title="Resumos" description="Feitos pela turma a partir das aulas, por matéria e pela prova em que caem." />
 
       {porDisciplina.length === 0 ? (
         <EmptyState

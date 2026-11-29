@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Breadcrumbs, SectionHeading } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/primitives";
 import { StudyNow, type StudyNowDeck, type StudyNowExam } from "@/components/exam/study-now";
 import { WeeklySummaryCard } from "@/components/exam/weekly-summary";
 import { assessmentLabel, isExam } from "@/lib/domain/assessment-types";
@@ -46,18 +46,7 @@ export default async function StudyNowPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
-      <Breadcrumbs
-        trail={[
-          { label: "Início", href: "/" },
-          { label: "Estudar", href: "/estudar" },
-          { label: "Estudar agora" },
-        ]}
-      />
-      <SectionHeading
-        as="h1"
-        title="Estudar agora"
-        description="Diga quanto tempo você tem: o Atlas junta a fila de erros, os cartões vencidos, as revisões de hoje e questões da próxima prova, nessa ordem."
-      />
+      <PageHeader title="Estudar agora" description="Diga quanto tempo tem: o Atlas monta a sessão com o que mais precisa de você hoje." />
       <StudyNow
         decks={deckRefs}
         {...(nextExam ? { nextExam } : {})}

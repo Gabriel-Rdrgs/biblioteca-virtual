@@ -16,6 +16,7 @@ import {
 import { BookGrid } from "@/components/book/book-grid";
 import { ExamPlan } from "@/components/exam/exam-plan";
 import { ExamReadiness, type ReadinessScope } from "@/components/exam/exam-readiness";
+import { Tabs } from "@/components/ui/tabs";
 import { DeckUnits } from "@/components/flashcards/deck-units";
 import { SummaryTimeline } from "@/components/summaries/summary-timeline";
 import { Badge, Breadcrumbs, ButtonLink } from "@/components/ui/primitives";
@@ -110,6 +111,8 @@ export default async function ExamPrepPage({ params }: { params: Promise<{ id: s
     label: assessmentLabel(a),
     date: a.date,
   }));
+
+  const upcoming = daysLeft >= 0 && isExam(assessment);
 
   // O que o semáforo da prova precisa saber do servidor; o resto vem do aparelho.
   const readinessScope: ReadinessScope = {
@@ -332,86 +335,118 @@ export default async function ExamPrepPage({ params }: { params: Promise<{ id: s
         ) : null}
       </header>
 
-      {daysLeft >= 0 && isExam(assessment) ? <ExamReadiness scope={readinessScope} /> : null}
+      {/*
+        Três abas em vez de três blocos empilhados: como você está, o plano
+        dia a dia e o material da matéria. Antes da prova abre em "Como estou";
+        depois dela, direto no material.
+      */}
+      <Tabs
+        className="mt-8"
+        label="Esta prova"
+        initial={upcoming ? "prontidao" : "material"}
+        items={[
+          ...(upcoming
+            ? [
+                {
+                  id: "prontidao",
+                  label: "Como estou",
+                  content: <ExamReadiness scope={readinessScope} />,
+                },
+              ]
+            : []),
+          ...(daysLeft > 0 && isExam(assessment) && assessment.content.length > 0
+            ? [
+                {
+                  id: "plano",
+                  label: "Plano até a prova",
+                  content: (
+                    <ExamPlan
+                      examId={assessment.id}
+                      examLabel={`${label} de ${discipline.shortName}`}
+                      examDate={assessment.date}
+                      topics={assessment.content}
+                    />
+                  ),
+                },
+              ]
+            : []),
+          {
+            id: "material",
+            label: "Material",
+            content: (
+                <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_17rem]">
+                  {/* ------------------------------------------------ o roteiro */}
+                  <div className="min-w-0 space-y-12">
+                    {steps.length > 0 ? (
+                      steps
+                    ) : (
+                      <p className="glass rounded-panel text-ink-muted p-6 text-sm leading-relaxed">
+                        Ainda não há material no Atlas para {discipline.shortName}. Veja o plano de ensino e
+                        a bibliografia na página da matéria.
+                      </p>
+                    )}
+                  </div>
 
-      {daysLeft > 0 && isExam(assessment) && assessment.content.length > 0 ? (
-        <ExamPlan
-          examId={assessment.id}
-          examLabel={`${label} de ${discipline.shortName}`}
-          examDate={assessment.date}
-          topics={assessment.content}
-        />
-      ) : null}
+                  {/* --------------------------------- o plano, para não esquecer nada */}
+                  <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+                    {discipline.syllabus.length > 0 ? (
+                      <div className="glass rounded-panel p-5">
+                        <h2 className="flex items-center gap-2 text-sm font-semibold">
+                          <FileText className="text-primary size-4" aria-hidden="true" />
+                          Conteúdos do plano
+                        </h2>
+                        <ol className="mt-3 space-y-3">
+                          {discipline.syllabus.map((unit) => (
+                            <li key={unit.title}>
+                              <p className="text-sm font-medium leading-snug">{unit.title}</p>
+                              <ul className="text-ink-muted mt-1 space-y-0.5 text-xs leading-relaxed">
+                                {unit.items.map((item) => (
+                                  <li key={item}>· {item}</li>
+                                ))}
+                              </ul>
+                            </li>
+                          ))}
+                        </ol>
+                        {discipline.teachingPlanFile ? (
+                          <a
+                            href={discipline.teachingPlanFile}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-primary mt-4 inline-flex items-center gap-1 text-sm font-medium hover:underline"
+                          >
+                            Abrir o plano de ensino
+                            <ArrowRight className="size-3.5" aria-hidden="true" />
+                          </a>
+                        ) : null}
+                      </div>
+                    ) : null}
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_17rem]">
-        {/* ------------------------------------------------ o roteiro */}
-        <div className="min-w-0 space-y-12">
-          {steps.length > 0 ? (
-            steps
-          ) : (
-            <p className="glass rounded-panel text-ink-muted p-6 text-sm leading-relaxed">
-              Ainda não há material no Atlas para {discipline.shortName}. Veja o plano de ensino e
-              a bibliografia na página da matéria.
-            </p>
-          )}
-        </div>
-
-        {/* --------------------------------- o plano, para não esquecer nada */}
-        <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-          {discipline.syllabus.length > 0 ? (
-            <div className="glass rounded-panel p-5">
-              <h2 className="flex items-center gap-2 text-sm font-semibold">
-                <FileText className="text-primary size-4" aria-hidden="true" />
-                Conteúdos do plano
-              </h2>
-              <ol className="mt-3 space-y-3">
-                {discipline.syllabus.map((unit) => (
-                  <li key={unit.title}>
-                    <p className="text-sm font-medium leading-snug">{unit.title}</p>
-                    <ul className="text-ink-muted mt-1 space-y-0.5 text-xs leading-relaxed">
-                      {unit.items.map((item) => (
-                        <li key={item}>· {item}</li>
-                      ))}
-                    </ul>
-                  </li>
-                ))}
-              </ol>
-              {discipline.teachingPlanFile ? (
-                <a
-                  href={discipline.teachingPlanFile}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary mt-4 inline-flex items-center gap-1 text-sm font-medium hover:underline"
-                >
-                  Abrir o plano de ensino
-                  <ArrowRight className="size-3.5" aria-hidden="true" />
-                </a>
-              ) : null}
-            </div>
-          ) : null}
-
-          {prep.siblings.length > 0 ? (
-            <nav aria-label="Outras datas da matéria" className="glass rounded-panel p-5">
-              <h2 className="text-sm font-semibold">Outras datas de {discipline.shortName}</h2>
-              <ul className="mt-3 space-y-2">
-                {prep.siblings.map((other) => (
-                  <li key={other.id}>
-                    <Link
-                      href={prepHref(other.id)}
-                      className="hover:text-primary flex items-baseline justify-between gap-3 text-sm"
-                    >
-                      <span className={cn(!isExam(other) && "text-ink-muted")}>
-                        {assessmentLabel(other)}
-                      </span>
-                      <Badge tom="contorno">{formatAssessmentDate(other.date)}</Badge>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ) : null}
-        </aside>
-      </div>
+                    {prep.siblings.length > 0 ? (
+                      <nav aria-label="Outras datas da matéria" className="glass rounded-panel p-5">
+                        <h2 className="text-sm font-semibold">Outras datas de {discipline.shortName}</h2>
+                        <ul className="mt-3 space-y-2">
+                          {prep.siblings.map((other) => (
+                            <li key={other.id}>
+                              <Link
+                                href={prepHref(other.id)}
+                                className="hover:text-primary flex items-baseline justify-between gap-3 text-sm"
+                              >
+                                <span className={cn(!isExam(other) && "text-ink-muted")}>
+                                  {assessmentLabel(other)}
+                                </span>
+                                <Badge tom="contorno">{formatAssessmentDate(other.date)}</Badge>
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </nav>
+                    ) : null}
+                  </aside>
+                </div>
+            ),
+          },
+        ]}
+      />
     </div>
   );
 }

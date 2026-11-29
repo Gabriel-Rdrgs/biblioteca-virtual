@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Breadcrumbs, SectionHeading } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/primitives";
 import { ErrorQueueView } from "@/components/exam/error-queue-view";
 import { getDisciplines } from "@/lib/repository";
 import { getQuestionAreas } from "@/lib/repository/exams";
@@ -22,18 +22,7 @@ export default async function ErrosPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
-      <Breadcrumbs
-        trail={[
-          { label: "Início", href: "/" },
-          { label: "Estudar", href: "/estudar" },
-          { label: "Fila de erros" },
-        ]}
-      />
-      <SectionHeading
-        as="h1"
-        title="Fila de erros"
-        description="Toda objetiva que você errou — no modo rápido ou num simulado corrigido — fica aqui. Acertar uma vez logo depois do gabarito é memória curta; ela só sai com dois acertos seguidos."
-      />
+      <PageHeader title="Fila de erros" description="Toda objetiva que você errou fica aqui até você acertá-la duas vezes seguidas." />
       <ErrorQueueView areas={areas} />
     </div>
   );

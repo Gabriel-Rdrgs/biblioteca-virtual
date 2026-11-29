@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Breadcrumbs, SectionHeading } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/primitives";
+import { Tabs } from "@/components/ui/tabs";
 import { FocusHistory } from "@/components/exam/focus-history";
 import { ProgressView } from "@/components/exam/progress-view";
 import { StudyDashboard } from "@/components/exam/study-dashboard";
@@ -8,51 +9,45 @@ import { getDisciplines } from "@/lib/repository";
 
 export const metadata: Metadata = {
   title: "Desempenho",
-  description: "Tudo o que você respondeu, por área e por assunto, e como cada simulado evoluiu.",
+  description: "Sua semana, o acerto por área e por assunto, o tempo de foco e a evolução nos simulados.",
   robots: { index: false },
 };
 
 // As matérias vêm do catálogo, que o admin muda; renderiza a cada pedido.
 export const dynamic = "force-dynamic";
 
+/**
+ * Desempenho, em três abas — a semana (o que mais se olha), as respostas
+ * por área e assunto, e os simulados completos — em vez de quatro painéis
+ * empilhados numa rolagem só.
+ */
 export default async function ProgressoPage() {
   const disciplines = Object.fromEntries(
     (await getDisciplines()).map((d) => [d.id, { shortName: d.shortName, color: d.color }]),
   );
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-      <Breadcrumbs
-        trail={[
-          { label: "Início", href: "/" },
-          { label: "Estudar", href: "/estudar" },
-          { label: "Desempenho" },
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+      <PageHeader
+        title="Desempenho"
+        description="Tudo vem do que você fez neste aparelho: respostas, cartões e o tempo do modo foco."
+      />
+      <Tabs
+        label="Desempenho"
+        items={[
+          {
+            id: "semana",
+            label: "Semana e foco",
+            content: (
+              <div className="space-y-6">
+                <WeeklySummaryCard />
+                <FocusHistory disciplines={disciplines} />
+              </div>
+            ),
+          },
+          { id: "respostas", label: "Respostas", content: <StudyDashboard /> },
+          { id: "simulados", label: "Simulados", content: <ProgressView /> },
         ]}
       />
-      <SectionHeading
-        as="h1"
-        title="Desempenho"
-        description="Tudo o que você respondeu — modo rápido, simulado de imagem, flashcards e simulados — e, principalmente, onde ainda está errando."
-      />
-      <div className="mb-10">
-        <WeeklySummaryCard />
-      </div>
-      <StudyDashboard />
-
-      <section className="mt-14">
-        <SectionHeading
-          title="Modo foco"
-          description="Quanto tempo você estudou de verdade, por dia e por matéria."
-        />
-        <FocusHistory disciplines={disciplines} />
-      </section>
-
-      <section className="mt-14">
-        <SectionHeading
-          title="Simulados completos"
-          description="Prova a prova: se o assunto em que você foi mal continua fraco."
-        />
-        <ProgressView />
-      </section>
     </div>
   );
 }

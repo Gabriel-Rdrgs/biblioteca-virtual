@@ -34,7 +34,7 @@ export default async function SimuladoPage({ params }: { params: Promise<{ slug:
       <Breadcrumbs
         trail={[
           { label: "Início", href: "/" },
-          { label: "Simulados", href: "/simulados" },
+          { label: "Questões", href: "/simulados" },
           { label: exam.title },
         ]}
       />

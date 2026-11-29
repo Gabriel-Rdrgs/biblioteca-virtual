@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/app-shell/header";
+import { StudyNav } from "@/components/app-shell/study-nav";
 import { MobileNav } from "@/components/app-shell/mobile-nav";
 import { Footer } from "@/components/app-shell/footer";
 import { gateConfigured } from "@/lib/auth";
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </p>
           ) : null}
           <Header gated={gated} />
+          <StudyNav />
           <main id="conteudo" className="flex-1 pb-24 md:pb-4">
             {children}
           </main>

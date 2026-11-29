@@ -95,7 +95,7 @@ function adviceHref(advice: Advice, scope: ReadinessScope): string | null {
     case "questoes":
       return scope.areaIds.length ? `/estudar/rapido?areas=${scope.areaIds.join(",")}&n=20` : null;
     case "plano":
-      return "#plano-titulo";
+      return "#plano";
     case "foco":
       return "/#foco";
     default:
@@ -116,13 +116,13 @@ export function ExamReadiness({ scope }: { scope: ReadinessScope }) {
     return () => document.removeEventListener("visibilitychange", onVisible);
   }, [scope]);
 
-  if (!result) return <div className="mt-6 min-h-48" aria-hidden="true" />;
+  if (!result) return <div className="min-h-48" aria-hidden="true" />;
 
   const style = LEVEL_STYLE[result.level];
   const ring = 2 * Math.PI * 42;
 
   return (
-    <section aria-labelledby="prontidao" className="glass rounded-hero mt-6 p-5 sm:p-6">
+    <section aria-labelledby="prontidao" className="glass rounded-hero p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-5">
         <div className="relative size-24 shrink-0">
           <svg viewBox="0 0 100 100" className="size-full -rotate-90" aria-hidden="true">
@@ -200,7 +200,12 @@ export function ExamReadiness({ scope }: { scope: ReadinessScope }) {
                 "bg-surface-sunken flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm";
               return (
                 <li key={`${advice.kind}-${i}`}>
-                  {href ? (
+                  {href?.startsWith("#") ? (
+                    // Âncora comum: troca de aba na mesma página (as abas ouvem o #).
+                    <a href={href} className={cn(cls, "hover:bg-surface-sunken-2")}>
+                      {body}
+                    </a>
+                  ) : href ? (
                     <Link href={href} className={cn(cls, "hover:bg-surface-sunken-2")}>
                       {body}
                     </Link>

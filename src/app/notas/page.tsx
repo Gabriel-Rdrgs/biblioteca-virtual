@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GradePanel, type GradeDiscipline } from "@/components/grades/grade-panel";
-import { Breadcrumbs, SectionHeading } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/primitives";
 import { getDisciplines } from "@/lib/repository";
 
 export const metadata: Metadata = {
@@ -35,12 +35,7 @@ export default async function NotasPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
-      <Breadcrumbs trail={[{ label: "Início", href: "/" }, { label: "Minhas notas" }]} />
-      <SectionHeading
-        as="h1"
-        title="Minhas notas"
-        description="O semestre inteiro de uma vez: a nota de cada bimestral, a média parcial e quanto falta na outra para fechar 6,0. Toque em uma matéria para anotar."
-      />
+      <PageHeader title="Minhas notas" description="A nota de cada prova, a média parcial e quanto falta na próxima para fechar 6,0." />
 
       <GradePanel disciplinas={disciplinas} />
 

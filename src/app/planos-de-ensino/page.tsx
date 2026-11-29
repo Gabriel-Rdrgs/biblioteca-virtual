@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Download, FileText } from "lucide-react";
-import { Breadcrumbs, ButtonAnchor, SectionHeading } from "@/components/ui/primitives";
+import { ButtonAnchor, PageHeader } from "@/components/ui/primitives";
 import { bibliographyLabels } from "@/components/book/book-badge";
 import { getBooksForDiscipline, getDisciplines, getTeachingPlans } from "@/lib/repository";
 
@@ -29,18 +29,7 @@ export default async function TeachingPlansPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-      <Breadcrumbs
-        trail={[
-          { label: "Início", href: "/" },
-          { label: "Matérias", href: "/disciplinas" },
-          { label: "Planos de ensino" },
-        ]}
-      />
-      <SectionHeading
-        as="h1"
-        title="Planos de ensino"
-        description="Os documentos oficiais das oito unidades curriculares de 2026.2. Toda a bibliografia do Atlas foi transcrita destes arquivos — cada livro guarda a seção e a página de onde veio."
-      />
+      <PageHeader title="Planos de ensino" description="Os documentos oficiais de cada matéria; toda a bibliografia do Atlas vem deles." />
 
       <ul className="space-y-5">
         {rows.map(({ plan, discipline, books }) => {

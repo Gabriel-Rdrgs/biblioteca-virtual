@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CalendarViews, type DisciplineChip } from "@/components/calendar/calendar-views";
 import type { EventLinks } from "@/components/calendar/event-item";
-import { Breadcrumbs, SectionHeading } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/primitives";
 import { toKey } from "@/lib/domain/calendar-types";
 import { isLesson, lessonLabel, summaryLabel } from "@/lib/domain/summary-types";
 import { getAxesByAssessment, getCalendarEvents } from "@/lib/repository/calendar";
@@ -77,12 +77,7 @@ export default async function CalendarioPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
-      <Breadcrumbs trail={[{ label: "Início", href: "/" }, { label: "Agenda" }]} />
-      <SectionHeading
-        as="h1"
-        title="Agenda"
-        description="As datas do semestre, transcritas dos cronogramas dos planos de ensino, com o que cai em cada avaliação, o simulado para treinar, o resumo da aula — e, na aba Notas, o que você tirou."
-      />
+      <PageHeader title="Agenda" description="As datas do semestre, com o que cai em cada prova e como estudar para ela." />
 
       <CalendarViews
         eventos={eventos}

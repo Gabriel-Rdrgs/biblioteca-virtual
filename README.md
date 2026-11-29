@@ -94,10 +94,23 @@ linguagem visual por área. A página do livro deixa isso explícito.
 ## Navegação
 
 Cinco destinos, iguais no topo e na barra do celular (`src/lib/navigation.ts`):
-**Início** (o painel do dia), **Estudar** (simulados, modo rápido, simulado de
-imagem, flashcards, anatomia 3D, fila de erros e desempenho), **Matérias**, **Biblioteca**
-(livros e resumos) e **Agenda** (datas e notas). Os endereços antigos valem
-todos.
+**Início** (o seu dia, e só ele), **Estudar**, **Matérias**, **Biblioteca** e
+**Agenda**. Cada destino com mais de uma tela ganha, logo abaixo do cabeçalho,
+uma barra de abas fixa (`src/components/app-shell/study-nav.tsx`):
+
+- Estudar: Visão geral · Flashcards · Questões · Prova prática · Anatomia 3D · Desempenho;
+- Matérias: Matérias · Planos de ensino;
+- Biblioteca: Livros · Resumos;
+- Agenda: Datas (com a página de cada prova) · Minhas notas.
+
+A barra some nas telas que pedem a tela inteira (simulado em andamento,
+leitura de livro ou resumo). Dentro de uma página, o que é a mesma coisa vista
+de jeitos diferentes vai em abas (`src/components/ui/tabs.tsx`), com a aba no
+endereço (`#aba`): os baralhos (para revisar, por matéria, meus, da turma), a
+matéria (estudar, notas, plano de ensino, bibliografia), a prova (como estou,
+plano, material) e o desempenho (semana, respostas, simulados). Toda página
+abre com o mesmo cabeçalho (`PageHeader`): título, uma frase, a ação principal.
+Os endereços antigos continuam valendo.
 
 ## Visual
 

@@ -85,7 +85,7 @@ export function ExamPlan({
   const studyDays = days.length;
 
   return (
-    <section aria-labelledby="plano-titulo" className="glass rounded-hero mt-6 p-5 sm:p-6">
+    <section aria-labelledby="plano-titulo" className="glass rounded-hero p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 id="plano-titulo" className="text-lg font-semibold">

@@ -34,7 +34,7 @@ export const navItems: readonly NavItem[] = [
     label: "Estudar",
     icon: PencilRuler,
     // Simulados, flashcards, os modos de treino e o desempenho são um lugar só.
-    alsoMatches: ["/simulados", "/progresso", "/flashcards", "/anatomia", "/provas"],
+    alsoMatches: ["/simulados", "/progresso", "/flashcards", "/anatomia"],
   },
   {
     href: "/disciplinas",
@@ -54,8 +54,8 @@ export const navItems: readonly NavItem[] = [
     href: "/calendario",
     label: "Agenda",
     icon: CalendarDays,
-    // As datas e o que se tirou nelas.
-    alsoMatches: ["/notas"],
+    // As datas, o que estudar para cada prova e o que se tirou nelas.
+    alsoMatches: ["/notas", "/provas"],
   },
 ];
 

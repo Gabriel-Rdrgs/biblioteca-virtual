@@ -2,11 +2,17 @@ import type { Metadata } from "next";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Download, FileText, Users } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ChevronDown,
+  Download,
+  FileText,
+  Users,
+} from "lucide-react";
 import { BookGrid } from "@/components/book/book-grid";
 import { DisciplineGrades } from "@/components/grades/discipline-grades";
 import { bibliographyLabels } from "@/components/book/book-badge";
-import { Breadcrumbs } from "@/components/ui/primitives";
 import { MotifArtwork, motifPalettes, seedOf } from "@/components/book/cover-motifs";
 import { periodLabel, type BibliographyType } from "@/lib/domain/types";
 import {
@@ -25,6 +31,7 @@ import {
 } from "@/lib/repository";
 import { getSummaries } from "@/lib/repository/summaries";
 import { DeckUnits } from "@/components/flashcards/deck-units";
+import { Tabs } from "@/components/ui/tabs";
 import { SummaryTimeline } from "@/components/summaries/summary-timeline";
 import { orderDecks } from "@/lib/data/flashcards/units";
 import { getDeckSummaries } from "@/lib/repository/flashcards";
@@ -172,17 +179,9 @@ export default async function DisciplinePage({ params }: { params: Promise<{ slu
         </div>
       </header>
 
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-        <Breadcrumbs
-          trail={[
-            { label: "Início", href: "/" },
-            { label: "Matérias", href: "/disciplinas" },
-            { label: discipline.shortName },
-          ]}
-        />
-
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         {assessments.length > 0 ? (
-          <ul className="mb-10 flex flex-wrap gap-3">
+          <ul className="mb-8 flex flex-wrap gap-2" aria-label="Datas de prova">
             {assessments.map(({ assessment, daysLeft }) => (
               <li key={assessment.id}>
                 <Link
@@ -206,201 +205,233 @@ export default async function DisciplinePage({ params }: { params: Promise<{ slu
             ))}
           </ul>
         ) : null}
-        {/*
-          As notas desta matéria, antes da ementa: quem abre a página da
-          matéria depois de uma prova vem por causa disto.
-        */}
-        <DisciplineGrades
-          disciplineId={discipline.id}
-          disciplineName={discipline.name}
-          color={discipline.color}
-        />
 
-        {deckUnits.length > 0 ? (
-          <section className="mb-12" aria-labelledby="flashcards-da-materia">
-            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
-              <h2 id="flashcards-da-materia" className="text-xl font-semibold">
-                Flashcards
-              </h2>
-              <Link
-                href={`/flashcards?materia=${discipline.id}`}
-                className="text-primary text-sm font-medium hover:underline"
-              >
-                Abrir em Flashcards
-              </Link>
-            </div>
-            <DeckUnits units={deckUnits} color={discipline.color} />
-          </section>
-        ) : null}
+        <Tabs
+          label={`Seções de ${discipline.shortName}`}
+          initial={deckUnits.length > 0 || summaries.length > 0 ? "estudar" : "plano"}
+          items={[
+            {
+              id: "estudar",
+              label: "Estudar",
+              content: (
+                <div className="space-y-10">
+                  {deckUnits.length > 0 ? (
+                    <section aria-labelledby="flashcards-da-materia">
+                      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
+                        <h2 id="flashcards-da-materia" className="text-xl font-medium">
+                          Flashcards
+                        </h2>
+                        <Link
+                          href={`/flashcards?materia=${discipline.id}#materias`}
+                          className="text-ink-muted hover:text-ink text-sm"
+                        >
+                          Abrir em Flashcards
+                        </Link>
+                      </div>
+                      <DeckUnits units={deckUnits} color={discipline.color} />
+                    </section>
+                  ) : null}
+                  {summaries.length > 0 ? (
+                    <section aria-labelledby="resumos-da-materia">
+                      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
+                        <h2 id="resumos-da-materia" className="text-xl font-medium">
+                          Resumos das aulas
+                        </h2>
+                        <span className="text-ink-faint text-sm">
+                          {summaries.length} {summaries.length === 1 ? "resumo" : "resumos"}
+                        </span>
+                      </div>
+                      <SummaryTimeline
+                        summaries={summaries}
+                        cycles={cycles}
+                        {...(proximaProva
+                          ? { openKey: assessmentLabel(proximaProva.assessment).split(" — ")[0] }
+                          : {})}
+                        color={discipline.color}
+                      />
+                    </section>
+                  ) : null}
+                  {deckUnits.length === 0 && summaries.length === 0 ? (
+                    <p className="text-ink-muted glass rounded-panel p-6 text-sm">
+                      Ainda não há flashcards nem resumos desta matéria.
+                    </p>
+                  ) : null}
+                </div>
+              ),
+            },
+            {
+              id: "notas",
+              label: "Notas",
+              content: (
+                <DisciplineGrades
+                  disciplineId={discipline.id}
+                  disciplineName={discipline.name}
+                  color={discipline.color}
+                />
+              ),
+            },
+            {
+              id: "plano",
+              label: "Plano de ensino",
+              content: (
+                <div className="grid gap-10 lg:grid-cols-[1fr_18rem] lg:gap-14">
+                  <div className="min-w-0">
+                    <section>
+                      <h2 className="text-xl font-medium">Ementa</h2>
+                      <p className="text-ink-muted mt-3 leading-relaxed text-pretty">
+                        {discipline.description}
+                      </p>
+                    </section>
 
-        {summaries.length > 0 ? (
-          <section className="mb-12" aria-labelledby="resumos-da-materia">
-            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
-              <h2 id="resumos-da-materia" className="text-xl font-semibold">
-                Resumos das aulas
-              </h2>
-              <span className="text-ink-faint text-sm">
-                {summaries.length} {summaries.length === 1 ? "resumo" : "resumos"}, na ordem das
-                aulas
-              </span>
-            </div>
-            <SummaryTimeline
-              summaries={summaries}
-              cycles={cycles}
-              {...(proximaProva
-                ? { openKey: assessmentLabel(proximaProva.assessment).split(" — ")[0] }
-                : {})}
-              color={discipline.color}
-            />
-          </section>
-        ) : null}
+                    {discipline.syllabus.length > 0 ? (
+                      <section className="mt-10">
+                        <h2 className="text-xl font-medium">Conteúdos</h2>
+                        <div className="mt-4 space-y-3">
+                          {discipline.syllabus.map((unit) => (
+                            <details
+                              key={unit.title}
+                              className="glass rounded-panel group/conteudo overflow-hidden"
+                            >
+                              <summary className="hover:bg-surface-sunken flex cursor-pointer list-none items-center gap-3 px-4 py-3.5 [&::-webkit-details-marker]:hidden">
+                                <span className="min-w-0 flex-1 font-medium">{unit.title}</span>
+                                <span className="text-ink-faint text-xs">
+                                  {unit.items.length}
+                                </span>
+                                <ChevronDown
+                                  className="text-ink-faint size-4 transition-transform group-open/conteudo:rotate-180"
+                                  aria-hidden="true"
+                                />
+                              </summary>
+                              <ul className="border-line space-y-1.5 border-t px-4 py-3">
+                                {unit.items.map((item) => (
+                                  <li
+                                    key={item}
+                                    className="text-ink-muted flex gap-2.5 text-sm leading-relaxed"
+                                  >
+                                    <span
+                                      className="mt-[0.5rem] size-1 shrink-0 rounded-full"
+                                      style={{ backgroundColor: discipline.color }}
+                                      aria-hidden="true"
+                                    />
+                                    {item}
+                                  </li>
+                                ))}
+                              </ul>
+                            </details>
+                          ))}
+                        </div>
+                      </section>
+                    ) : null}
+                  </div>
 
-        <div className="grid gap-10 lg:grid-cols-[1fr_18rem] lg:gap-14">
-          <div className="min-w-0">
-            <section>
-              <h2 className="text-xl font-semibold">Ementa</h2>
-              <p className="text-ink-muted mt-3 leading-relaxed text-pretty">
-                {discipline.description}
-              </p>
-            </section>
+                  <aside className="space-y-6">
+                    <div className="glass rounded-panel p-5">
+                      <h2 className="text-sm font-semibold">Ficha</h2>
+                      <dl className="mt-3 space-y-2.5 text-sm">
+                        <div className="flex justify-between gap-3">
+                          <dt className="text-ink-faint">Período</dt>
+                          <dd className="text-right">{periodLabel(discipline.period)}</dd>
+                        </div>
+                        <div className="flex justify-between gap-3">
+                          <dt className="text-ink-faint">Semestre</dt>
+                          <dd className="text-right">{discipline.semester}</dd>
+                        </div>
+                        <div className="flex justify-between gap-3">
+                          <dt className="text-ink-faint">Carga horária</dt>
+                          <dd className="text-right">{discipline.workload ?? "Não informada"}</dd>
+                        </div>
+                        {discipline.weeklyWorkload ? (
+                          <div className="flex justify-between gap-3">
+                            <dt className="text-ink-faint">CH semanal</dt>
+                            <dd className="text-right">{discipline.weeklyWorkload}</dd>
+                          </div>
+                        ) : null}
+                        <div className="flex justify-between gap-3">
+                          <dt className="text-ink-faint">Código</dt>
+                          <dd className="text-right">{discipline.code ?? "Não informado"}</dd>
+                        </div>
+                      </dl>
+                    </div>
 
-            {discipline.syllabus.length > 0 ? (
-              <section className="mt-10">
-                <h2 className="text-xl font-semibold">Conteúdos</h2>
-                <div className="mt-4 space-y-5">
-                  {discipline.syllabus.map((unit) => (
-                    <div
-                      key={unit.title}
-                      className="border-line bg-surface rounded-card border p-5"
-                    >
-                      <h3 className="font-semibold">{unit.title}</h3>
-                      <ul className="mt-3 space-y-1.5">
-                        {unit.items.map((item) => (
-                          <li
-                            key={item}
-                            className="text-ink-muted flex gap-2.5 text-sm leading-relaxed"
-                          >
-                            <span
-                              className="mt-[0.5rem] size-1 shrink-0 rounded-full"
-                              style={{ backgroundColor: discipline.color }}
-                              aria-hidden="true"
-                            />
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
+                    {discipline.notes && discipline.notes.length > 0 ? (
+                      <div className="bg-surface-sunken rounded-panel p-5">
+                        <h2 className="text-sm font-semibold">Observações do plano</h2>
+                        <ul className="mt-3 space-y-2.5">
+                          {discipline.notes.map((note) => (
+                            <li
+                              key={note}
+                              className="text-ink-muted text-sm leading-relaxed text-pretty"
+                            >
+                              {note}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : null}
+                  </aside>
+                </div>
+              ),
+            },
+            {
+              id: "bibliografia",
+              label: "Bibliografia",
+              count: books.length,
+              content: (
+                <div className="space-y-12">
+                  <p className="text-ink-muted text-sm">
+                    {books.length} {books.length === 1 ? "título" : "títulos"}, conforme o plano de
+                    ensino de {discipline.semester}.
+                  </p>
+                  {grouped.map((group) => (
+                    <div key={group.type}>
+                      <h3 className="border-line mb-4 flex items-baseline gap-2 border-b pb-2 text-lg font-medium">
+                        {bibliographyLabels[group.type]}
+                        <span className="text-ink-faint text-sm font-normal">
+                          {group.entries.length}
+                        </span>
+                      </h3>
+                      <BookGrid
+                        entries={group.entries}
+                        hideDisciplines
+                        className="sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4"
+                        label={`Bibliografia ${bibliographyLabels[group.type].toLowerCase()}`}
+                      />
                     </div>
                   ))}
                 </div>
-              </section>
-            ) : null}
+              ),
+            },
+          ]}
+        />
 
-            <section className="mt-12">
-              <h2 className="text-xl font-semibold">Bibliografia</h2>
-              <p className="text-ink-muted mt-2 text-sm">
-                {books.length} {books.length === 1 ? "título" : "títulos"}, conforme o plano de
-                ensino de {discipline.semester}.
-              </p>
-
-              <div className="mt-6 space-y-12">
-                {grouped.map((group) => (
-                  <div key={group.type}>
-                    <h3 className="border-line mb-4 flex items-baseline gap-2 border-b pb-2 text-lg font-semibold">
-                      {bibliographyLabels[group.type]}
-                      <span className="text-ink-faint text-sm font-normal">
-                        {group.entries.length}
-                      </span>
-                    </h3>
-                    <BookGrid
-                      entries={group.entries}
-                      hideDisciplines
-                      className="sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4"
-                      label={`Bibliografia ${bibliographyLabels[group.type].toLowerCase()}`}
-                    />
-                  </div>
-                ))}
-              </div>
-            </section>
-          </div>
-
-          <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-            <div className="border-line bg-surface rounded-card border p-5">
-              <h2 className="text-sm font-semibold">Resumo</h2>
-              <dl className="mt-3 space-y-2.5 text-sm">
-                <div className="flex justify-between gap-3">
-                  <dt className="text-ink-faint">Período</dt>
-                  <dd className="text-right">{periodLabel(discipline.period)}</dd>
-                </div>
-                <div className="flex justify-between gap-3">
-                  <dt className="text-ink-faint">Semestre</dt>
-                  <dd className="text-right">{discipline.semester}</dd>
-                </div>
-                <div className="flex justify-between gap-3">
-                  <dt className="text-ink-faint">Carga horária</dt>
-                  <dd className="text-right">{discipline.workload ?? "Não informada"}</dd>
-                </div>
-                {discipline.weeklyWorkload ? (
-                  <div className="flex justify-between gap-3">
-                    <dt className="text-ink-faint">CH semanal</dt>
-                    <dd className="text-right">{discipline.weeklyWorkload}</dd>
-                  </div>
-                ) : null}
-                <div className="flex justify-between gap-3">
-                  <dt className="text-ink-faint">Código</dt>
-                  <dd className="text-right">{discipline.code ?? "Não informado"}</dd>
-                </div>
-                <div className="flex justify-between gap-3">
-                  <dt className="text-ink-faint">Títulos</dt>
-                  <dd className="text-right">{books.length}</dd>
-                </div>
-              </dl>
-            </div>
-
-            {discipline.notes && discipline.notes.length > 0 ? (
-              <div className="border-line bg-surface-sunken rounded-card border p-5">
-                <h2 className="text-sm font-semibold">Observações do plano</h2>
-                <ul className="mt-3 space-y-2.5">
-                  {discipline.notes.map((note) => (
-                    <li key={note} className="text-ink-muted text-sm leading-relaxed text-pretty">
-                      {note}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-
-            <nav aria-label="Outras disciplinas" className="flex flex-col gap-2">
-              {previous ? (
-                <Link
-                  href={`/disciplinas/${previous.slug}`}
-                  className="group border-line bg-surface hover:border-line-strong rounded-card flex items-center gap-2 border p-3 text-sm transition-colors"
-                >
-                  <ArrowLeft className="text-ink-faint size-4 shrink-0" aria-hidden="true" />
-                  <span className="min-w-0">
-                    <span className="text-ink-faint block text-xs">Anterior</span>
-                    <span className="group-hover:text-primary block truncate font-medium">
-                      {previous.shortName}
-                    </span>
-                  </span>
-                </Link>
-              ) : null}
-              {next ? (
-                <Link
-                  href={`/disciplinas/${next.slug}`}
-                  className="group border-line bg-surface hover:border-line-strong rounded-card flex items-center gap-2 border p-3 text-sm transition-colors"
-                >
-                  <span className="min-w-0 flex-1">
-                    <span className="text-ink-faint block text-xs">Próxima</span>
-                    <span className="group-hover:text-primary block truncate font-medium">
-                      {next.shortName}
-                    </span>
-                  </span>
-                  <ArrowRight className="text-ink-faint size-4 shrink-0" aria-hidden="true" />
-                </Link>
-              ) : null}
-            </nav>
-          </aside>
-        </div>
+        <nav aria-label="Outras matérias" className="border-line mt-12 flex justify-between gap-3 border-t pt-6">
+          {previous ? (
+            <Link
+              href={`/disciplinas/${previous.slug}`}
+              className="hover:bg-surface-sunken flex items-center gap-2 rounded-xl px-3 py-2 text-sm"
+            >
+              <ArrowLeft className="text-ink-faint size-4 shrink-0" aria-hidden="true" />
+              <span>
+                <span className="text-ink-faint block text-xs">Anterior</span>
+                <span className="font-medium">{previous.shortName}</span>
+              </span>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next ? (
+            <Link
+              href={`/disciplinas/${next.slug}`}
+              className="hover:bg-surface-sunken flex items-center gap-2 rounded-xl px-3 py-2 text-right text-sm"
+            >
+              <span>
+                <span className="text-ink-faint block text-xs">Próxima</span>
+                <span className="font-medium">{next.shortName}</span>
+              </span>
+              <ArrowRight className="text-ink-faint size-4 shrink-0" aria-hidden="true" />
+            </Link>
+          ) : null}
+        </nav>
       </div>
     </div>
   );

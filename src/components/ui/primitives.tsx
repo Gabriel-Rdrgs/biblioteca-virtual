@@ -101,3 +101,35 @@ export function StatsCard({
     </div>
   );
 }
+
+/**
+ * O topo de uma página: título, uma frase e, à direita, a ação principal.
+ * Uma frase só — a página explica o resto mostrando, não dizendo.
+ */
+export function PageHeader({
+  title,
+  description,
+  actions,
+  kicker,
+}: {
+  title: string;
+  description?: ReactNode;
+  actions?: ReactNode;
+  /** Linha pequena acima do título (a matéria, a seção). */
+  kicker?: string;
+}) {
+  return (
+    <header className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+      <div className="min-w-0 max-w-2xl">
+        {kicker ? <p className="text-ink-faint text-sm">{kicker}</p> : null}
+        <h1 className="text-3xl font-medium tracking-[-0.03em] sm:text-[2.25rem]">{title}</h1>
+        {description ? (
+          <p className="text-ink-muted mt-1.5 text-[0.95rem] leading-relaxed text-pretty">
+            {description}
+          </p>
+        ) : null}
+      </div>
+      {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+    </header>
+  );
+}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Breadcrumbs, SectionHeading } from "@/components/ui/primitives";
+import { Breadcrumbs, PageHeader } from "@/components/ui/primitives";
 import { QuickRunner } from "@/components/exam/quick-runner";
 import { QuickSetup, type QuickArea } from "@/components/exam/quick-setup";
 import { bankQuestions } from "@/lib/data/questions";
@@ -84,11 +84,9 @@ export default async function RapidoPage({
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
-      <Breadcrumbs trail={trail} />
-      <SectionHeading
-        as="h1"
+      <PageHeader
         title="Modo rápido"
-        description="Uma objetiva por vez, corrigida assim que você responde, com o comentário do gabarito. O que você errar vai para a fila de erros. Teclado: 1–4 escolhem, Enter segue."
+        description="Uma objetiva por vez, corrigida na hora, com o comentário do gabarito. Teclas 1–4 escolhem, Enter segue."
       />
       <QuickSetup areas={areas} />
     </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Breadcrumbs, SectionHeading } from "@/components/ui/primitives";
+import { Breadcrumbs, PageHeader } from "@/components/ui/primitives";
 import { MyErrorsDeck } from "@/components/flashcards/my-errors-deck";
 
 export const metadata: Metadata = {
@@ -23,11 +23,7 @@ export default async function MyErrorsPage({
           { label: "Meus erros" },
         ]}
       />
-      <SectionHeading
-        as="h1"
-        title="Meus erros"
-        description="Cada objetiva que você errou vira um cartão: o caso na frente, o gabarito comentado no verso. Diferente da fila de erros, o cartão fica — a revisão espaçada é que o afasta."
-      />
+      <PageHeader title="Meus erros" description="Cada objetiva que você errou vira cartão: o caso na frente, o gabarito comentado no verso." />
       <MyErrorsDeck pendingOnly={pendentes === "1"} />
     </div>
   );

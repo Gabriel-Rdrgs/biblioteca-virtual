@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { DisciplineCard } from "@/components/discipline/discipline-card";
-import { Breadcrumbs, SectionHeading } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/primitives";
 import { periodLabel } from "@/lib/domain/types";
 import { getDisciplineBookCounts, getDisciplinesByPeriod } from "@/lib/repository";
 
@@ -19,12 +19,7 @@ export default async function DisciplinesPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <Breadcrumbs trail={[{ label: "Início", href: "/" }, { label: "Matérias" }]} />
-      <SectionHeading
-        as="h1"
-        title="Matérias"
-        description={`${total} ${total === 1 ? "matéria" : "matérias"} em ${groups.length} ${groups.length === 1 ? "período" : "períodos"}. O período atual vem primeiro; os anteriores continuam aqui embaixo.`}
-      />
+      <PageHeader title="Matérias" description={`${total} ${total === 1 ? "matéria" : "matérias"}, o período atual primeiro.`} />
 
       <div className="space-y-14">
         {groups.map((group) => (

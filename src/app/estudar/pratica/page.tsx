@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ChevronRight, Timer } from "lucide-react";
+import { ArrowRight, ChevronRight, Images, Timer } from "lucide-react";
 import { PracticeHistory, StudiedCount, StudiedMark } from "@/components/pratica/practice-progress";
 import { RichText } from "@/components/flashcards/rich-text";
-import { Breadcrumbs } from "@/components/ui/primitives";
 import { practiceData } from "@/lib/data/pratica";
 import { AREA_LABELS, type PracticeArea } from "@/lib/domain/practice";
 
@@ -24,10 +23,6 @@ export default function PraticaPage() {
   const { topics, stations, bank, chains } = practiceData;
   return (
     <div className="mx-auto max-w-4xl px-4 py-4 sm:px-6 sm:py-6">
-      <div className="hidden sm:block">
-        <Breadcrumbs trail={[{ label: "Estudar", href: "/estudar" }, { label: "Prova prática" }]} />
-      </div>
-
       <header className="space-y-3">
         <p className="text-ink-faint text-micro font-semibold tracking-[0.14em] uppercase">
           MAC I · N2 prática
@@ -49,6 +44,19 @@ export default function PraticaPage() {
             </span>
           </span>
           <ArrowRight className="size-5 shrink-0" aria-hidden="true" />
+        </Link>
+        <Link
+          href="/estudar/imagem"
+          className="glass hover:glass-strong flex items-center gap-3 rounded-2xl px-4 py-3"
+        >
+          <Images className="size-5 shrink-0" aria-hidden="true" />
+          <span className="min-w-0 flex-1">
+            <span className="block font-medium">Simulado de imagem</span>
+            <span className="text-ink-muted block text-sm">
+              Uma figura por vez, sem legenda, como na TV da prova
+            </span>
+          </span>
+          <ArrowRight className="text-ink-faint size-4 shrink-0" aria-hidden="true" />
         </Link>
         <p className="text-ink-faint text-xs">
           {stations.length} estações no banco do simulado · {topics.length} temas · {bank.length}{" "}
