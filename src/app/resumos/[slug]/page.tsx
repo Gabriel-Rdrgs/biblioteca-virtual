@@ -57,7 +57,12 @@ export default async function ResumoPage({ params }: { params: Promise<{ slug: s
           {summary.title}
         </h1>
       </div>
-      <PdfReader src={src} title={summary.title} downloadHref={`${route}?baixar=1`} />
+      <PdfReader
+        src={src}
+        title={summary.title}
+        downloadHref={`${route}?baixar=1`}
+        cardSource={{ title: summary.title, disciplineId: summary.disciplineId }}
+      />
     </div>
   );
 }

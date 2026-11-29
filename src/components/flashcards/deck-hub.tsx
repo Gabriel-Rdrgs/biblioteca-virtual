@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, CalendarDays, Plus, Upload } from "lucide-react";
+import { ArrowRight, BookX, CalendarDays, Plus, Upload } from "lucide-react";
 import { countDeck } from "@/lib/domain/flashcard-review";
 import type { DeckSummary } from "@/lib/domain/flashcard-types";
 import { loadOwnDecks, type OwnDeck } from "@/lib/flashcard-storage";
@@ -91,6 +91,10 @@ export function DeckHub({
           </span>
         </div>
         <div className="ml-auto flex flex-wrap gap-2">
+          <ButtonLink href="/flashcards/erros" variant="secundario" size="sm">
+            <BookX className="size-4" aria-hidden="true" />
+            Meus erros
+          </ButtonLink>
           <ButtonLink href="/flashcards/novo" size="sm">
             <Plus className="size-4" aria-hidden="true" />
             Criar baralho

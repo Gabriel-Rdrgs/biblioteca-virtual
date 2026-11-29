@@ -152,6 +152,25 @@ Tudo o que é do aluno — tentativas, progresso dos cartões, diário de estudo
 fila de erros — fica **no aparelho** (localStorage), porque não há conta
 individual. A exceção são os baralhos publicados para a turma.
 
+- **Estudar agora** (`/estudar/agora`): a pessoa diz quanto tempo tem (15, 30
+  ou 60 min) e a sessão é montada em `src/lib/domain/session-plan.ts` — fila
+  de erros, cartões vencidos, revisões agendadas para hoje e questões da
+  próxima prova, nessa ordem, cada uma com teto. Liga o modo foco; cada passo
+  abre o modo de estudo e o progresso é lido do diário de estudo, sem marcar à
+  mão. Uma pílula no cabeçalho leva de volta à sessão.
+- **Como estou para a prova** (página de cada prova, `src/lib/domain/readiness.ts`):
+  semáforo de 0 a 100 com acerto nas áreas da prova, banco feito, cartões
+  dominados, plano até a prova e horas de foco na matéria, e o próximo passo
+  (o eixo mais fraco, os cartões vencidos…).
+- **Resumo da semana** (`src/lib/domain/weekly.ts`): os últimos 7 dias contra os
+  7 anteriores, em Desempenho e no Estudar agora.
+- **Meus erros** (`/flashcards/erros`): cada objetiva errada vira cartão (caso na
+  frente, gabarito comentado no verso), pela rota `/api/flashcards/erros`.
+- **Digitar a resposta** nos flashcards de resposta curta, com correção que
+  perdoa acento e um erro de digitação (`src/lib/domain/typed-answer.ts`).
+- **Cartão a partir de um trecho**: nos resumos e livros, o leitor de PDF tem a
+  camada de texto do PDF.js; selecionar um trecho oferece criar um cartão
+  num baralho próprio.
 - **Simulados** (`/simulados/<slug>`): a prova inteira, corrigida no fim, com
   autoavaliação das discursivas e mapa por eixo.
 - **Modo rápido** (`/estudar/rapido`): uma objetiva por vez, corrigida na hora,

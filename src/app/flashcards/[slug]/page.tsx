@@ -20,8 +20,15 @@ export async function generateMetadata({
   return { title: `${deck.title} · Flashcards`, description: deck.description };
 }
 
-export default async function DeckPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function DeckPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ pendentes?: string }>;
+}) {
   const { slug } = await params;
+  const { pendentes } = await searchParams;
   const deck = getStaticDeck(slug);
   if (!deck) notFound();
 
@@ -39,7 +46,7 @@ export default async function DeckPage({ params }: { params: Promise<{ slug: str
         ]}
       />
       <DeckHeader deck={deck} disciplineName={discipline?.shortName} />
-      <FlashcardSession deck={deck} groupLabel={groupLabel} />
+      <FlashcardSession deck={deck} groupLabel={groupLabel} pendingOnly={pendentes === "1"} />
     </div>
   );
 }

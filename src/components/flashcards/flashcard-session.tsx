@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, RotateCcw, Shuffle } from "lucide-react";
+import { ArrowLeft, ArrowRight, Keyboard, RotateCcw, Shuffle } from "lucide-react";
 import {
   buildQueue,
   cardStatus,
@@ -12,6 +12,12 @@ import {
   type Grade,
 } from "@/lib/domain/flashcard-review";
 import type { DeckImage, FlashDeck, Flashcard } from "@/lib/domain/flashcard-types";
+import {
+  checkAnswer,
+  shortAnswerOf,
+  suggestedGrade,
+  type Verdict,
+} from "@/lib/domain/typed-answer";
 import { gradeCard, loadReviews, resetDeckProgress } from "@/lib/flashcard-storage";
 import { recordAnswer, recordSession } from "@/lib/study-log";
 import { cn } from "@/lib/utils";
@@ -37,14 +43,36 @@ interface Options {
   shuffle: boolean;
   onlyPending: boolean;
   onlyImages: boolean;
+  /** Escrever a resposta antes de virar (só nos cartões de resposta curta). */
+  typeAnswer: boolean;
 }
+
+const DEFAULT_OPTIONS: Options = {
+  shuffle: false,
+  onlyPending: false,
+  onlyImages: false,
+  typeAnswer: false,
+};
+
+/** A resposta curta que dá para digitar, quando o cartão tem uma. */
+function expectedAnswer(card: Flashcard): string | null {
+  if (card.kind === "oclusao" || card.kind === "foto") return card.answer;
+  if (card.kind === "texto") return shortAnswerOf(card.back);
+  return null;
+}
+
+const VERDICT_LABELS: Record<Verdict, string> = {
+  certo: "Certo",
+  quase: "Quase — um erro de digitação",
+  errado: "Não era isso",
+};
 
 function readOptions(): Options {
   try {
     const raw = window.localStorage.getItem(OPTIONS_KEY);
-    return { shuffle: false, onlyPending: false, onlyImages: false, ...(raw ? JSON.parse(raw) : {}) };
+    return { ...DEFAULT_OPTIONS, ...(raw ? JSON.parse(raw) : {}) };
   } catch {
-    return { shuffle: false, onlyPending: false, onlyImages: false };
+    return DEFAULT_OPTIONS;
   }
 }
 
@@ -134,19 +162,23 @@ export function FlashcardSession({
   deck,
   groupLabel,
   aside,
+  pendingOnly = false,
 }: {
   deck: FlashDeck;
   /** Nome da área ou matéria, para o painel de desempenho. */
   groupLabel: string;
   /** Algo a mais na coluna lateral (copiar o baralho, editar…). */
   aside?: ReactNode;
+  /**
+   * Abre só com os pendentes, sem mudar a preferência guardada — é como o
+   * "Estudar agora" manda a pessoa para um baralho.
+   */
+  pendingOnly?: boolean;
 }) {
   const [states, setStates] = useState<Record<string, CardReview> | null>(null);
-  const [options, setOptions] = useState<Options>({
-    shuffle: false,
-    onlyPending: false,
-    onlyImages: false,
-  });
+  const [options, setOptions] = useState<Options>(DEFAULT_OPTIONS);
+  const [typed, setTyped] = useState("");
+  const [verdict, setVerdict] = useState<Verdict | null>(null);
   const [queue, setQueue] = useState<string[]>([]);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -179,22 +211,36 @@ export function FlashcardSession({
   // O progresso e as preferências moram no aparelho: só no cliente.
   useEffect(() => {
     const loaded = loadReviews(deck.id);
-    const opts = readOptions();
+    const stored = readOptions();
+    const opts = pendingOnly ? { ...stored, onlyPending: true } : stored;
     setStates(loaded);
     setOptions(opts);
     rebuild(opts, loaded);
-  }, [deck.id, rebuild]);
+  }, [deck.id, rebuild, pendingOnly]);
 
   const changeOption = (key: keyof Options) => {
     const next = { ...options, [key]: !options[key] };
     setOptions(next);
     writeOptions(next);
-    rebuild(next, states ?? {});
+    // Digitar ou não muda o cartão, não a fila: a sessão segue de onde está.
+    if (key !== "typeAnswer") rebuild(next, states ?? {});
   };
 
   const currentId = queue[index];
   const current = currentId ? cards.get(currentId) : undefined;
   const finished = states !== null && index >= queue.length;
+  const expected = current && options.typeAnswer ? expectedAnswer(current) : null;
+
+  useEffect(() => {
+    setTyped("");
+    setVerdict(null);
+  }, [index, currentId]);
+
+  const check = () => {
+    if (!expected) return;
+    setVerdict(checkAnswer(typed, expected));
+    setFlipped(true);
+  };
 
   const grade = useCallback(
     (g: Grade) => {
@@ -343,6 +389,60 @@ export function FlashcardSession({
           />
         )}
 
+        {!finished && current && expected ? (
+          verdict && flipped ? (
+            <div
+              role="status"
+              className={cn(
+                "rounded-panel border p-4 text-sm",
+                verdict === "certo"
+                  ? "border-sage/40 bg-sage-soft"
+                  : verdict === "quase"
+                    ? "border-accent/40 bg-accent-soft"
+                    : "border-danger/40 bg-danger-soft",
+              )}
+            >
+              <p className="font-semibold">{VERDICT_LABELS[verdict]}</p>
+              <p className="text-ink-muted mt-0.5">
+                Você escreveu: <span className="text-ink">{typed || "(nada)"}</span>
+                {verdict !== "certo" ? (
+                  <>
+                    {" "}
+                    · resposta: <span className="text-ink font-medium">{expected}</span>
+                  </>
+                ) : null}
+              </p>
+              <p className="text-ink-faint mt-1 text-xs">
+                A nota sugerida está marcada; a decisão continua sua.
+              </p>
+            </div>
+          ) : !flipped ? (
+            <form
+              onSubmit={(event) => {
+                event.preventDefault();
+                check();
+              }}
+              className="flex gap-2"
+            >
+              <label htmlFor="resposta-digitada" className="sr-only">
+                Sua resposta
+              </label>
+              <input
+                id="resposta-digitada"
+                value={typed}
+                onChange={(event) => setTyped(event.target.value)}
+                placeholder="Escreva a resposta e tecle Enter"
+                autoComplete="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                autoFocus
+                className="border-line bg-surface min-h-12 flex-1 rounded-full border px-4 text-base"
+              />
+              <Button type="submit">Conferir</Button>
+            </form>
+          ) : null
+        ) : null}
+
         {!finished && current ? (
           // No celular, as notas ficam presas logo acima da barra de baixo: o polegar
           // não precisa rolar até elas a cada cartão.
@@ -355,13 +455,28 @@ export function FlashcardSession({
             >
               <ArrowLeft className="size-4" aria-hidden="true" />
             </button>
-            <GradeButton tone="errei" onClick={() => grade("errei")} shortcut="1">
+            <GradeButton
+              tone="errei"
+              onClick={() => grade("errei")}
+              shortcut="1"
+              suggested={(verdict && flipped ? suggestedGrade(verdict) : null) === "errei"}
+            >
               Errei
             </GradeButton>
-            <GradeButton tone="quase" onClick={() => grade("quase")} shortcut="2">
+            <GradeButton
+              tone="quase"
+              onClick={() => grade("quase")}
+              shortcut="2"
+              suggested={(verdict && flipped ? suggestedGrade(verdict) : null) === "quase"}
+            >
               Quase
             </GradeButton>
-            <GradeButton tone="sei" onClick={() => grade("sei")} shortcut="3">
+            <GradeButton
+              tone="sei"
+              onClick={() => grade("sei")}
+              shortcut="3"
+              suggested={(verdict && flipped ? suggestedGrade(verdict) : null) === "sei"}
+            >
               Sei
             </GradeButton>
             <button
@@ -413,6 +528,12 @@ export function FlashcardSession({
           </Toggle>
           <Toggle pressed={options.onlyPending} onClick={() => changeOption("onlyPending")}>
             Só pendentes
+          </Toggle>
+          <Toggle pressed={options.typeAnswer} onClick={() => changeOption("typeAnswer")}>
+            <span className="inline-flex items-center gap-2">
+              <Keyboard className="size-3.5" aria-hidden="true" />
+              Digitar a resposta
+            </span>
           </Toggle>
           {hasImages ? (
             <Toggle pressed={options.onlyImages} onClick={() => changeOption("onlyImages")}>
@@ -525,11 +646,14 @@ function GradeButton({
   tone,
   onClick,
   shortcut,
+  suggested = false,
   children,
 }: {
   tone: Grade;
   onClick: () => void;
   shortcut: string;
+  /** A nota que a resposta digitada sugere. */
+  suggested?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -541,6 +665,7 @@ function GradeButton({
         tone === "errei" && "border-danger text-danger hover:bg-danger border hover:text-white",
         tone === "quase" && "glass hover:glass-strong text-ink",
         tone === "sei" && "bg-ink text-canvas hover:bg-primary hover:text-on-primary",
+        suggested && "ring-gold-deep ring-offset-canvas ring-2 ring-offset-2",
       )}
     >
       {children}

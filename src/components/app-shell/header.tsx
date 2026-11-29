@@ -6,6 +6,7 @@ import { LogOut, Search } from "lucide-react";
 import { Brasao } from "@/components/ui/brasao";
 import { isActive, navItems } from "@/lib/navigation";
 import { FocusPill } from "./focus-pill";
+import { SessionPill } from "./session-pill";
 import { ThemeToggle } from "./theme-toggle";
 import { cn } from "@/lib/utils";
 
@@ -21,9 +22,16 @@ export function Header({ gated }: { gated: boolean }) {
   return (
     <header className="glass-bar border-line/70 sticky top-0 z-40 border-b">
       <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto] items-center gap-4 px-4 sm:px-6 md:grid-cols-[1fr_auto_1fr]">
-        <Link href="/" className="text-ink flex w-fit shrink-0 items-center gap-2.5">
+        <Link
+          href="/"
+          aria-label="Atlas, início"
+          className="text-ink flex w-fit shrink-0 items-center gap-2.5"
+        >
           <Brasao size={34} decorative priority />
-          <span className="text-[1.2rem] font-medium tracking-[-0.02em]">Atlas</span>
+          {/* No celular o brasão basta: o espaço vai para o relógio do foco e a sessão. */}
+          <span className="hidden text-[1.2rem] font-medium tracking-[-0.02em] min-[400px]:inline">
+            Atlas
+          </span>
         </Link>
 
         <nav
@@ -51,6 +59,7 @@ export function Header({ gated }: { gated: boolean }) {
         </nav>
 
         <div className="flex items-center justify-end gap-2">
+          <SessionPill />
           <FocusPill />
           <Link
             href="/busca"

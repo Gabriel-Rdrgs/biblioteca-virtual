@@ -66,6 +66,7 @@ export default async function ReadPage({
         src={src}
         title={entry.book.title}
         downloadHref={`${route}?baixar=1`}
+        cardSource={{ title: entry.book.title }}
         {...(Number.isFinite(startPage) && startPage > 0 ? { startPage } : {})}
       />
       {admin && entry.book.file.note ? (

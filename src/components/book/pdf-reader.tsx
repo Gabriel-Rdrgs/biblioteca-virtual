@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Download, Minus, Plus } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, Minus, Plus, WalletCards } from "lucide-react";
 import type { PDFDocumentProxy, PDFPageProxy } from "pdfjs-dist";
+import { CardFromText, type CardSource } from "@/components/flashcards/card-from-text";
 import { cn } from "@/lib/utils";
 
 /**
@@ -12,6 +13,10 @@ import { cn } from "@/lib/utils";
  * downloads them — so pages are drawn to canvases instead. Only pages near
  * the viewport are rendered, and far-away ones are released, which keeps a
  * 1,400-page textbook usable on a phone. The file itself arrives in ranges.
+ *
+ * Over each canvas sits PDF.js's text layer — invisible text in the same
+ * place as the printed one — so a passage can be selected and copied, and
+ * (with `cardSource`) turned into a flashcard.
  */
 
 interface PdfReaderProps {
@@ -20,6 +25,8 @@ interface PdfReaderProps {
   readonly downloadHref: string;
   /** Page to open on, for a link that points at a chapter. */
   readonly startPage?: number;
+  /** When set, a selected passage can become a flashcard. */
+  readonly cardSource?: CardSource;
 }
 
 type Status = "carregando" | "pronto" | "erro";
@@ -28,7 +35,7 @@ type Status = "carregando" | "pronto" | "erro";
 const RENDER_WINDOW = 2;
 const ZOOM_STEPS = [0.6, 0.8, 1, 1.25, 1.5, 2];
 
-export function PdfReader({ src, title, downloadHref, startPage }: PdfReaderProps) {
+export function PdfReader({ src, title, downloadHref, startPage, cardSource }: PdfReaderProps) {
   const [status, setStatus] = useState<Status>("carregando");
   const [error, setError] = useState<string>("");
   const [numPages, setNumPages] = useState(0);
@@ -41,6 +48,22 @@ export function PdfReader({ src, title, downloadHref, startPage }: PdfReaderProp
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const pageRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [visible, setVisible] = useState<Set<number>>(new Set([1]));
+  // The passage selected inside the reader, and the one being turned into a card.
+  const [selection, setSelection] = useState("");
+  const [cardText, setCardText] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!cardSource) return;
+    const onChange = () => {
+      const sel = document.getSelection();
+      const root = scrollRef.current;
+      const text = sel?.toString().trim() ?? "";
+      const inside = Boolean(root && sel?.anchorNode && root.contains(sel.anchorNode));
+      setSelection(inside && text.length >= 3 ? text : "");
+    };
+    document.addEventListener("selectionchange", onChange);
+    return () => document.removeEventListener("selectionchange", onChange);
+  }, [cardSource]);
 
   // ---------------------------------------------------------------- load
   useEffect(() => {
@@ -271,6 +294,19 @@ export function PdfReader({ src, title, downloadHref, startPage }: PdfReaderProp
           </div>
         ) : null}
 
+        {cardSource && selection ? (
+          <button
+            type="button"
+            // Clicar não pode desfazer a seleção antes de lê-la.
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={() => setCardText(selection)}
+            className="btn-gold fixed bottom-[calc(env(safe-area-inset-bottom)+6rem)] left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium md:bottom-8"
+          >
+            <WalletCards className="size-4" aria-hidden="true" />
+            Criar cartão com o trecho
+          </button>
+        ) : null}
+
         {status === "pronto" ? (
           <div className="mx-auto flex max-w-4xl flex-col items-center gap-3 p-2 sm:p-4">
             {Array.from({ length: numPages }, (_, i) => i + 1).map((page) => (
@@ -289,6 +325,15 @@ export function PdfReader({ src, title, downloadHref, startPage }: PdfReaderProp
           </div>
         ) : null}
       </div>
+
+      {cardSource ? (
+        <CardFromText
+          open={cardText !== null}
+          text={cardText ?? ""}
+          source={cardSource}
+          onClose={() => setCardText(null)}
+        />
+      ) : null}
     </div>
   );
 }
@@ -306,6 +351,7 @@ interface PageSlotProps {
 function PageSlot({ page, doc, zoom, aspect, render, ref }: PageSlotProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const holderRef = useRef<HTMLDivElement | null>(null);
+  const textRef = useRef<HTMLDivElement | null>(null);
   const [drawn, setDrawn] = useState(false);
 
   useEffect(() => {
@@ -316,6 +362,7 @@ function PageSlot({ page, doc, zoom, aspect, render, ref }: PageSlotProps) {
 
     let cancelled = false;
     let renderTask: ReturnType<PDFPageProxy["render"]> | null = null;
+    let textLayer: { cancel: () => void } | null = null;
 
     (async () => {
       try {
@@ -343,6 +390,27 @@ function PageSlot({ page, doc, zoom, aspect, render, ref }: PageSlotProps) {
         });
         await renderTask.promise;
         if (!cancelled) setDrawn(true);
+
+        // The text layer: invisible spans over the printed words, sized by
+        // the same viewport. A page without text (a scan) simply has none.
+        const layerEl = textRef.current;
+        if (cancelled || !layerEl) return;
+        const { TextLayer } = await import("pdfjs-dist");
+        const textContent = await pdfPage.getTextContent();
+        if (cancelled) return;
+        layerEl.replaceChildren();
+        for (const [name, value] of [
+          ["--scale-factor", String(viewport.scale)],
+          ["--total-scale-factor", String(viewport.scale)],
+          ["--user-unit", "1"],
+          ["--scale-round-x", "1px"],
+          ["--scale-round-y", "1px"],
+        ] as const) {
+          layerEl.parentElement?.style.setProperty(name, value);
+        }
+        const layer = new TextLayer({ textContentSource: textContent, container: layerEl, viewport });
+        textLayer = layer;
+        await layer.render();
       } catch (err) {
         // A cancelled render throws; anything else is left blank rather than
         // taking the whole reader down.
@@ -355,6 +423,7 @@ function PageSlot({ page, doc, zoom, aspect, render, ref }: PageSlotProps) {
     return () => {
       cancelled = true;
       renderTask?.cancel();
+      textLayer?.cancel();
     };
   }, [render, doc, page, zoom]);
 
@@ -371,14 +440,17 @@ function PageSlot({ page, doc, zoom, aspect, render, ref }: PageSlotProps) {
       {/* The slot is always full width; the canvas may grow past it when
           zoomed and the scroll container takes over horizontally. */}
       {render ? (
-        <canvas
-          ref={canvasRef}
-          className={cn(
-            "bg-surface block shadow-[var(--shadow-raise)] transition-opacity",
-            drawn ? "opacity-100" : "opacity-0",
-          )}
-          style={{ width: `${zoom * 100}%`, aspectRatio: `1 / ${aspect}` }}
-        />
+        <div className="relative" style={{ width: `${zoom * 100}%`, aspectRatio: `1 / ${aspect}` }}>
+          <canvas
+            ref={canvasRef}
+            className={cn(
+              "bg-surface block shadow-[var(--shadow-raise)] transition-opacity",
+              drawn ? "opacity-100" : "opacity-0",
+            )}
+            style={{ width: "100%", aspectRatio: `1 / ${aspect}` }}
+          />
+          <div ref={textRef} className="textLayer" />
+        </div>
       ) : (
         <div
           className="bg-surface shadow-[var(--shadow-raise)]"

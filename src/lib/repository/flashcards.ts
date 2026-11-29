@@ -12,6 +12,7 @@ import {
 } from "@/lib/domain/flashcard-types";
 import type { DisciplineId } from "@/lib/domain/types";
 import { readSharedStore } from "@/lib/flashcard-store";
+import { MY_ERRORS_DECK_ID } from "@/lib/my-errors";
 
 /**
  * O lado de leitura dos flashcards — a mesma fronteira que o resto dos
@@ -88,6 +89,43 @@ function bankDeck(area: QuestionArea): FlashDeck {
     cards: questions.flatMap(cardsFromQuestion),
     images,
     sourceNote: area.sourceNote,
+  };
+}
+
+/**
+ * O baralho "Meus erros", com as questões pedidas (as que o aparelho diz
+ * que a pessoa errou). Ids desconhecidos são ignorados.
+ */
+export function buildMistakesDeck(questionIds: readonly string[]): FlashDeck {
+  const wanted = new Set(questionIds);
+  const questions = bankQuestions.filter((q) => wanted.has(q.id) && q.kind === "objetiva");
+  // Na ordem pedida: a mais recente primeiro.
+  const order = new Map(questionIds.map((id, i) => [id, i]));
+  questions.sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
+  const figureIds = new Set(questions.flatMap((q) => (q.figureId ? [q.figureId] : [])));
+  const images: DeckImage[] = questionAreas.flatMap((area) =>
+    area.figures
+      .filter((figure) => figureIds.has(figure.id))
+      .map((figure) => ({
+        id: `banco-${figure.id}`,
+        file: figure.path,
+        width: figure.width,
+        height: figure.height,
+        caption: `Figura ${figure.number}: ${figure.caption}`,
+        folder: "simulados" as const,
+      })),
+  );
+  return {
+    id: MY_ERRORS_DECK_ID,
+    slug: "erros",
+    origin: "meu",
+    title: "Meus erros",
+    description:
+      "Cada questão que você errou, em forma de cartão: o caso na frente, o gabarito comentado no verso.",
+    disciplineId: "erros",
+    collection: "Seus baralhos",
+    cards: questions.flatMap(cardsFromQuestion),
+    images,
   };
 }
 

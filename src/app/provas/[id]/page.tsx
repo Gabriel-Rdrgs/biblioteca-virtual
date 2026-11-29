@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { BookGrid } from "@/components/book/book-grid";
 import { ExamPlan } from "@/components/exam/exam-plan";
+import { ExamReadiness, type ReadinessScope } from "@/components/exam/exam-readiness";
 import { DeckUnits } from "@/components/flashcards/deck-units";
 import { SummaryTimeline } from "@/components/summaries/summary-timeline";
 import { Badge, Breadcrumbs, ButtonLink } from "@/components/ui/primitives";
@@ -109,6 +110,19 @@ export default async function ExamPrepPage({ params }: { params: Promise<{ id: s
     label: assessmentLabel(a),
     date: a.date,
   }));
+
+  // O que o semáforo da prova precisa saber do servidor; o resto vem do aparelho.
+  const readinessScope: ReadinessScope = {
+    examId: assessment.id,
+    disciplineId: discipline.id,
+    daysLeft,
+    areaIds: prep.areas.map((a) => a.area.id),
+    totalQuestions: objetivas,
+    axisLabels: Object.fromEntries(
+      prep.areas.flatMap((a) => a.area.axes.map((axis) => [axis.id, axis.label])),
+    ),
+    decks: prep.deckUnits.flatMap((u) => u.decks.map((d) => ({ id: d.id, cardIds: d.cardIds }))),
+  };
 
   let step = 0;
   const steps: ReactNode[] = [];
@@ -317,6 +331,8 @@ export default async function ExamPrepPage({ params }: { params: Promise<{ id: s
           <p className="mt-3 text-xs leading-relaxed text-white/75">{assessment.note}</p>
         ) : null}
       </header>
+
+      {daysLeft >= 0 && isExam(assessment) ? <ExamReadiness scope={readinessScope} /> : null}
 
       {daysLeft > 0 && isExam(assessment) && assessment.content.length > 0 ? (
         <ExamPlan

@@ -128,6 +128,13 @@ export default async function EstudarPage() {
 
   const modes: Mode[] = [
     {
+      href: "/estudar/agora",
+      icon: Sparkles,
+      title: "Estudar agora",
+      text: "Diga quanto tempo tem: erros, cartões vencidos, revisões e a próxima prova, numa sessão só.",
+      stat: "15 · 30 · 60 min",
+    },
+    {
       href: "/flashcards",
       icon: WalletCards,
       title: "Flashcards",

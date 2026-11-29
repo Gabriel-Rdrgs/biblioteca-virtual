@@ -3,6 +3,7 @@ import { Breadcrumbs, SectionHeading } from "@/components/ui/primitives";
 import { FocusHistory } from "@/components/exam/focus-history";
 import { ProgressView } from "@/components/exam/progress-view";
 import { StudyDashboard } from "@/components/exam/study-dashboard";
+import { WeeklySummaryCard } from "@/components/exam/weekly-summary";
 import { getDisciplines } from "@/lib/repository";
 
 export const metadata: Metadata = {
@@ -32,6 +33,9 @@ export default async function ProgressoPage() {
         title="Desempenho"
         description="Tudo o que você respondeu — modo rápido, simulado de imagem, flashcards e simulados — e, principalmente, onde ainda está errando."
       />
+      <div className="mb-10">
+        <WeeklySummaryCard />
+      </div>
       <StudyDashboard />
 
       <section className="mt-14">
