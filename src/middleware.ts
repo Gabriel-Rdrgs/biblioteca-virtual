@@ -20,6 +20,8 @@ const OPEN_PREFIXES = [
   "/favicon",
   // O brasão da turma e os ícones da aba: aparecem já na tela de entrada.
   "/brasao/",
+  // A foto do banner da home: o otimizador de imagens a busca sem o cookie.
+  "/home/",
   "/icon",
   "/apple-icon",
 ];

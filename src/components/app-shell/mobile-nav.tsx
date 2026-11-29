@@ -20,7 +20,7 @@ export function MobileNav() {
       aria-label="Navegação principal"
       className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[env(safe-area-inset-bottom)] md:hidden"
     >
-      <ul className="glass glass-bar mx-auto mb-2 flex max-w-lg items-stretch rounded-full px-1">
+      <ul className="glass glass-bar mx-auto mb-2 flex max-w-lg items-stretch gap-0.5 rounded-full p-1">
         {navItems.map((item) => {
           const active = isActive(item, pathname);
           const Icon = item.icon;
@@ -30,8 +30,8 @@ export function MobileNav() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "text-micro flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-2 font-medium transition-colors",
-                  active ? "text-primary" : "text-ink-muted hover:text-ink",
+                  "text-micro flex min-h-13 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5 font-medium transition-colors",
+                  active ? "bg-primary text-on-primary" : "text-ink-muted hover:text-ink",
                 )}
               >
                 <Icon className="size-5" aria-hidden="true" />

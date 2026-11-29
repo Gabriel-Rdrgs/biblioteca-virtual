@@ -1,24 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Geist_Mono, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/app-shell/header";
 import { MobileNav } from "@/components/app-shell/mobile-nav";
 import { Footer } from "@/components/app-shell/footer";
 import { gateConfigured } from "@/lib/auth";
 
-// Os títulos em Cormorant Garamond, como no simulador de prova prática e
-// nas letras do brasão; o texto corrido em Inter.
-const cormorant = Cormorant_Garamond({
+// A tipografia do Córtex: Inter Tight em tudo, dos números grandes e finos
+// do cronômetro ao texto corrido; Geist Mono nas horas e datas alinhadas.
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-inter-tight",
   display: "swap",
 });
 
-const inter = Inter({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500"],
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
@@ -33,14 +34,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#e6e5e2" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c0c0d" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f7f9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0b" },
   ],
 };
 
 /**
  * Applies the stored theme before first paint, so a reader who chose dark
- * never sees a flash of the ivory canvas.
+ * never sees a flash of the light canvas.
  */
 const themeScript = `
 try {
@@ -57,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className={`${cormorant.variable} ${inter.variable}`}>
+      <body className={`${interTight.variable} ${geistMono.variable}`}>
         <a
           href="#conteudo"
           className="focus:bg-primary focus:text-on-primary focus:rounded-control sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2"
@@ -76,7 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </p>
           ) : null}
           <Header gated={gated} />
-          <main id="conteudo" className="flex-1 pt-2 pb-24 md:pb-4">
+          <main id="conteudo" className="flex-1 pb-24 md:pb-4">
             {children}
           </main>
           <Footer />

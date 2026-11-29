@@ -1,15 +1,12 @@
 import Link from "next/link";
-import { Brasao } from "@/components/ui/brasao";
 import {
   ArrowRight,
   BookOpen,
-  CalendarDays,
   ClipboardCheck,
+  GraduationCap,
   Images,
   LineChart,
-  PencilRuler,
   PersonStanding,
-  Search,
   Stethoscope,
   WalletCards,
   Zap,
@@ -17,17 +14,12 @@ import {
 } from "lucide-react";
 import { BookGrid } from "@/components/book/book-grid";
 import { DisciplineCard } from "@/components/discipline/discipline-card";
-import { GradesGlance } from "@/components/home/grades-glance";
-import { TodayPanel } from "@/components/home/today-panel";
-import { Badge, ButtonLink, Card, SectionHeading } from "@/components/ui/primitives";
+import { HomeDashboard, type DeckRef, type HomeEvent } from "@/components/home/home-dashboard";
+import { Badge, SectionHeading } from "@/components/ui/primitives";
 import { bankQuestions } from "@/lib/data/questions";
 import { isAdminRequest } from "@/lib/audience";
-import {
-  assessmentLabel,
-  countdownLabel,
-  formatAssessmentDate,
-  isExam,
-} from "@/lib/domain/assessment-types";
+import { assessmentLabel, isExam } from "@/lib/domain/assessment-types";
+import type { AssessmentKind } from "@/lib/domain/exam-types";
 import { periodLabel } from "@/lib/domain/types";
 import {
   getCurrentPeriod,
@@ -35,31 +27,39 @@ import {
   getDisciplines,
   getMostAccessed,
   getRecentlyAdded,
-  getStats,
   toCatalogEntries,
 } from "@/lib/repository";
-import { getUpcomingAssessments } from "@/lib/repository/assessments";
-import { getExams, getQuestionAreas } from "@/lib/repository/exams";
+import { getAssessments } from "@/lib/repository/assessments";
+import { getExams } from "@/lib/repository/exams";
 import { isImageExamCard } from "@/lib/domain/flashcard-types";
 import { getDeckSummaries, getImageDecks } from "@/lib/repository/flashcards";
 import { getSummaries } from "@/lib/repository/summaries";
-import { cn } from "@/lib/utils";
 
 // O catálogo e as datas mudam pelo painel do admin; renderiza a cada pedido.
 export const dynamic = "force-dynamic";
 
 /**
- * A home: o painel do dia.
+ * A home: o painel do dia, no mosaico do Córtex.
  *
- * O Atlas começou estante de PDFs e virou o lugar onde a turma estuda —
- * prova, simulado, flashcards, resumos, notas. A home acompanha: primeiro o
- * que tem data (a próxima prova, com o atalho para treinar para ela), depois
- * o que é seu e vence hoje, depois tudo o que dá para fazer aqui, e só então
- * as matérias e os livros.
+ * Em cima, o painel (banner com a sua meta e os dias seguidos, o brasão,
+ * o modo foco, os números de hoje, a semana e o mês com as provas). Depois,
+ * tudo o que dá para fazer aqui, as matérias e os livros.
  *
- * O que é do aparelho (cartões vencidos, fila de erros, notas) fica em
- * componentes de cliente; o resto vem pronto do servidor.
+ * O que é do aparelho (cronômetro, cartões vencidos, fila de erros) fica no
+ * painel, que é de cliente; as datas e os baralhos vêm prontos do servidor.
  */
+
+const KIND_LABELS: Record<AssessmentKind, string> = {
+  N1: "Prova",
+  N2: "Prova",
+  N3: "Prova",
+  ARA: "ARA",
+  final: "Prova final",
+  substitutiva: "Substitutiva",
+  devolutiva: "Devolutiva",
+  entrega: "Entrega",
+  treino: "Treino",
+};
 
 interface Tool {
   readonly href: string;
@@ -75,7 +75,7 @@ function ToolTile({ tool }: { tool: Tool }) {
   const body = (
     <>
       <span className="flex items-start justify-between gap-3">
-        <span className="bg-primary-soft text-primary grid size-10 place-items-center rounded-full">
+        <span className="bg-primary-soft text-ink grid size-10 place-items-center rounded-full">
           <Icon className="size-5" aria-hidden="true" />
         </span>
         {tool.soon ? (
@@ -112,33 +112,35 @@ function ToolTile({ tool }: { tool: Tool }) {
 
 export default async function HomePage() {
   const admin = await isAdminRequest();
-  const [stats, counts, core, recent, currentPeriod, allDisciplines, upcoming, summaries, decks] =
+  const [counts, core, recent, currentPeriod, allDisciplines, assessments, summaries, decks] =
     await Promise.all([
-      getStats(),
       getDisciplineBookCounts(),
       getMostAccessed(8),
       getRecentlyAdded(5),
       getCurrentPeriod(),
       getDisciplines(),
-      getUpcomingAssessments(),
+      getAssessments(),
       getSummaries(),
       getDeckSummaries(),
     ]);
 
   const disciplineById = new Map(allDisciplines.map((d) => [d.id, d]));
 
-  // Devolutiva e entrega estão no calendário, mas a home conta os dias para
-  // o que exige estudar.
-  const exams = upcoming.filter((item) => isExam(item.assessment));
-  const next = exams[0] ?? upcoming[0];
-  const nextDiscipline = next ? disciplineById.get(next.assessment.disciplineId) : undefined;
-  const nextSimulado = next
-    ? getExams().find((exam) => next.assessment.examIds.includes(exam.id))
-    : undefined;
-  const nextAreas = next ? getQuestionAreas(next.assessment.disciplineId) : [];
-  const nextSummaries = next
-    ? summaries.filter((s) => s.assessmentIds.includes(next.assessment.id))
-    : [];
+  // As datas do calendário, já com o nome da matéria e a cor dela: o painel
+  // marca o mês, lista as próximas e põe as do dia na semana.
+  const events: HomeEvent[] = assessments.map((a) => {
+    const discipline = disciplineById.get(a.disciplineId);
+    return {
+      id: a.id,
+      date: a.date,
+      ...(a.time ? { time: a.time } : {}),
+      title: `${discipline ? `${discipline.shortName} · ` : ""}${assessmentLabel(a)}`,
+      kindLabel: KIND_LABELS[a.kind],
+      exam: isExam(a),
+      ...(discipline?.color ? { color: discipline.color } : {}),
+      href: `/provas/${a.id}`,
+    };
+  });
 
   const disciplines = allDisciplines.filter((d) => d.period === currentPeriod);
   const otherPeriods = allDisciplines.some((d) => d.period !== currentPeriod);
@@ -149,6 +151,10 @@ export default async function HomePage() {
   const objetivas = bankQuestions.filter((q) => q.kind === "objetiva").length;
   const allDecks = [...decks.oficiais, ...decks.banco, ...decks.turma];
   const totalCards = allDecks.reduce((n, d) => n + d.cardIds.length, 0);
+  // Para a semana dizer de que baralho são os cartões que vencem.
+  const deckRefs: Record<string, DeckRef> = Object.fromEntries(
+    allDecks.map((d) => [d.id, { title: d.title, href: d.href }]),
+  );
   const imageCards = getImageDecks().reduce(
     (n, d) => n + d.cards.filter(isImageExamCard).length,
     0,
@@ -211,155 +217,17 @@ export default async function HomePage() {
       text: "Estações cronometradas de anatomia, embriologia e histologia, com gabarito comentado.",
       stat: "57 estações · 15 temas",
     },
+    {
+      href: "/notas",
+      icon: GraduationCap,
+      title: "Minhas notas",
+      text: "Anote o que tirou em cada prova e veja a média parcial — e quanto falta na próxima.",
+    },
   ];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      {/* ------------------------------------------------------------ topo */}
-      <section className="grid items-start gap-6 lg:grid-cols-[1fr_1.05fr] lg:gap-10">
-        <div className="lg:pt-4">
-          <div className="flex items-center gap-4">
-            <Brasao variant="detalhado" size={88} priority className="sm:w-[104px]" decorative />
-            <p className="text-ink-muted text-sm leading-snug font-medium">
-              Medicina UNIEURO · Turma XVI
-              <br />
-              <span className="text-ink-faint">
-                {periodLabel(currentPeriod)} · formatura em 2032.1
-              </span>
-            </p>
-          </div>
-          <h1 className="mt-4 text-4xl leading-[1.02] font-medium tracking-tight text-balance sm:text-[3.4rem]">
-            O estudo da turma, num lugar só
-          </h1>
-          <p className="text-ink-muted text-body-sm mt-3 max-w-xl leading-relaxed text-pretty">
-            {objetivas + bankQuestions.filter((q) => q.kind === "discursiva").length} questões,{" "}
-            {totalCards} flashcards, {summaries.length} resumos e {stats.withFile} livros da
-            turma — com as datas do semestre e as suas notas.
-          </p>
-
-          <form action="/busca" className="mt-6 flex max-w-lg items-center">
-            <label htmlFor="busca-home" className="sr-only">
-              Buscar no Atlas
-            </label>
-            <div className="glass relative w-full rounded-full">
-              <Search
-                className="text-ink-faint pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2"
-                aria-hidden="true"
-              />
-              <input
-                id="busca-home"
-                name="q"
-                type="search"
-                placeholder="Procurar um livro, autor, resumo ou tema…"
-                className="placeholder:text-ink-faint min-h-12 w-full rounded-full bg-transparent py-3 pr-4 pl-11 text-sm outline-none"
-              />
-            </div>
-          </form>
-        </div>
-
-        {/* -------------------------------------------------- a próxima prova */}
-        {next ? (
-          <section aria-labelledby="proxima-prova">
-            <Card
-              raio="hero"
-              respiro="md"
-              className={cn(
-                "relative overflow-hidden",
-                next.daysLeft <= 7 && "border-danger/30 ring-danger/15 ring-2",
-              )}
-            >
-              {nextDiscipline ? (
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-1"
-                  style={{ background: nextDiscipline.color }}
-                />
-              ) : null}
-              <div className="flex flex-wrap items-start gap-x-4 gap-y-3">
-                <CalendarDays className="text-primary mt-0.5 size-6 shrink-0" aria-hidden="true" />
-                <div className="min-w-0 flex-1">
-                  <p
-                    id="proxima-prova"
-                    className="text-ink-faint text-micro tracking-[0.12em] uppercase"
-                  >
-                    Próxima prova
-                  </p>
-                  <h2 className="mt-1 text-xl font-semibold sm:text-2xl">
-                    {/* O cartão inteiro é o link: a área clicável cobre tudo (after:inset-0). */}
-                    <Link
-                      href={`/provas/${next.assessment.id}`}
-                      className="hover:text-primary after:absolute after:inset-0 after:content-['']"
-                    >
-                      {assessmentLabel(next.assessment)}
-                      {nextDiscipline ? ` de ${nextDiscipline.shortName}` : ""}
-                    </Link>
-                  </h2>
-                  <p className="text-ink-muted mt-1 text-sm">
-                    {formatAssessmentDate(next.assessment.date)}
-                    {next.assessment.time ? `, ${next.assessment.time}` : ""}
-                    {next.assessment.weight ? ` · vale ${next.assessment.weight}` : ""}
-                  </p>
-                </div>
-                <Badge tom={next.daysLeft <= 7 ? "perigo" : "neutro"} className="text-sm">
-                  {countdownLabel(next.daysLeft)}
-                </Badge>
-              </div>
-
-              {next.assessment.content.length > 0 ? (
-                <ul className="text-ink-muted mt-4 space-y-1 text-sm leading-relaxed">
-                  {next.assessment.content.slice(0, 2).map((line) => (
-                    <li key={line} className="line-clamp-2 text-pretty">
-                      {line}
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-
-              <div className="relative z-10 mt-5 flex flex-wrap gap-2">
-                <ButtonLink href={`/provas/${next.assessment.id}`} size="sm">
-                  <PencilRuler className="size-4" aria-hidden="true" />
-                  Estudar para esta prova
-                </ButtonLink>
-                {nextSimulado ? (
-                  <ButtonLink href={`/simulados/${nextSimulado.slug}`} variant="secundario" size="sm">
-                    <ClipboardCheck className="size-4" aria-hidden="true" />
-                    Treinar para ela
-                  </ButtonLink>
-                ) : null}
-                {nextAreas.length > 0 ? (
-                  <ButtonLink
-                    href={`/estudar/rapido?areas=${nextAreas.map((a) => a.id).join(",")}&n=20`}
-                    variant="secundario"
-                    size="sm"
-                  >
-                    <Zap className="size-4" aria-hidden="true" />
-                    Questões rápidas
-                  </ButtonLink>
-                ) : null}
-                {nextSummaries.length > 0 ? (
-                  <ButtonLink
-                    href={`/resumos#resumos-${next.assessment.disciplineId}`}
-                    variant="secundario"
-                    size="sm"
-                  >
-                    <BookOpen className="size-4" aria-hidden="true" />
-                    {nextSummaries.length} {nextSummaries.length === 1 ? "resumo" : "resumos"}
-                  </ButtonLink>
-                ) : null}
-                <ButtonLink href="/calendario" variant="fantasma" size="sm">
-                  Todas as datas
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </ButtonLink>
-              </div>
-            </Card>
-          </section>
-        ) : null}
-      </section>
-
-      {/* ------------------------------------------------------------ hoje */}
-      <section className="mt-8" aria-label="O que vence hoje">
-        <TodayPanel totalCards={totalCards} />
-      </section>
+    <div className="mx-auto max-w-7xl px-4 pt-4 pb-6 sm:px-6 sm:pt-5">
+      <HomeDashboard events={events} decks={deckRefs} />
 
       {/* ----------------------------------------------------- ferramentas */}
       <section className="pt-12" aria-label="Ferramentas de estudo">
@@ -376,59 +244,11 @@ export default async function HomePage() {
             </Link>
           }
         />
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {tools.map((tool) => (
             <ToolTile key={tool.title} tool={tool} />
           ))}
         </ul>
-      </section>
-
-      {/* ------------------------------------------- próximas datas e notas */}
-      <section className="grid gap-4 pt-12 lg:grid-cols-[1.6fr_1fr]">
-        <Card raio="hero" respiro="md">
-          <div className="mb-4 flex items-baseline justify-between gap-3">
-            <h2 className="text-lg font-semibold">Próximas datas</h2>
-            <Link href="/calendario" className="text-primary text-sm font-medium hover:underline">
-              Agenda completa
-            </Link>
-          </div>
-          {upcoming.length === 0 ? (
-            <p className="text-ink-muted text-sm">Nenhuma data pela frente no calendário.</p>
-          ) : (
-            <ol className="divide-line divide-y">
-              {upcoming.slice(0, 5).map(({ assessment, daysLeft }) => {
-                const discipline = disciplineById.get(assessment.disciplineId);
-                return (
-                  <li key={assessment.id}>
-                    <Link
-                      href={`/provas/${assessment.id}`}
-                      className="hover:text-primary flex items-center gap-3 py-2.5"
-                    >
-                    <span
-                      aria-hidden="true"
-                      className="size-2.5 shrink-0 rounded-full"
-                      style={{ background: discipline?.color ?? "var(--ink-faint)" }}
-                    />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-medium">
-                        {discipline ? `${discipline.shortName} · ` : ""}
-                        {assessmentLabel(assessment)}
-                      </span>
-                      <span className="text-ink-faint block text-xs">
-                        {formatAssessmentDate(assessment.date)}
-                      </span>
-                    </span>
-                    <Badge tom={daysLeft <= 7 && isExam(assessment) ? "perigo" : "neutro"}>
-                      {countdownLabel(daysLeft)}
-                    </Badge>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ol>
-          )}
-        </Card>
-        <GradesGlance />
       </section>
 
       {/* ------------------------------------------------------- matérias */}

@@ -2,51 +2,58 @@
 
 /* ---------------------------------------------------------------
    Atlas — Estudo de Medicina · Turma XVI, UNIEURO
-   A estética da bancada de laboratório, a mesma do simulador de prova
-   prática da turma: papel claro e quente, tinta quase preta e o vermelho
-   da eosina como cor de ação. O dourado e o marrom do brasão da turma
-   entram como acento. Escuro = a mesma bancada à noite.
+   A estética do Córtex, a home que a turma desenhou: preto da noite e o
+   dourado do brasão (#e2b552). Cartões claros e lisos sobre um cinza
+   quase branco; o botão principal é tinta preta, e o dourado marca o que
+   conta — a meta, o dia de hoje, a próxima prova. No escuro, a mesma coisa
+   à noite. Tipografia: Inter Tight, com os números em Geist Mono.
    --------------------------------------------------------------- */
 
 :root {
-  --canvas: #e6e5e2;
-  --canvas-deep: #dcdad5;
-  --surface: #fcfcfb;
-  --surface-sunken: #f3f2ef;
+  --canvas: #f6f7f9;
+  --canvas-deep: #eceef2;
+  --surface: #ffffff;
+  --surface-sunken: #f2f3f5;
+  --surface-sunken-2: #e7e9ee;
 
-  --ink: #151515;
-  --ink-muted: #6f6d67;
-  --ink-faint: #97948c;
+  --ink: #111113;
+  --ink-muted: #4e5768;
+  --ink-faint: #7c8596;
 
-  --line: #d6d4cf;
-  --line-strong: #bfbcb5;
+  --line: #e6e8ec;
+  --line-strong: #d3d6dd;
 
-  --primary: #d9262b;
-  --primary-hover: #b81e23;
-  --primary-soft: #f9e3e2;
+  /* A ação é tinta preta, como as pílulas do Córtex. */
+  --primary: #111113;
+  --primary-hover: #2a2a2e;
+  --primary-soft: #fbf5e6;
   --on-primary: #ffffff;
 
-  /* O dourado do brasão. */
-  --accent: #8f6420;
-  --accent-soft: #f3e8d4;
+  /* O dourado do brasão: --gold para preencher, --accent para texto. */
+  --gold: #e2b552;
+  --gold-deep: #b8862a;
+  --accent: #8a6114;
+  --accent-soft: #fbf5e6;
 
-  --sage: #22764f;
-  --sage-soft: #e1f0e7;
+  /* Os cartões que ficam escuros nos dois temas (o cronômetro). */
+  --night: #0b0b0c;
+
+  --sage: #1f7a4f;
+  --sage-soft: #e3f1e9;
 
   --danger: #b3261e;
   --danger-soft: #fbe5e2;
 
-  --ring: #d9262b;
-  --shadow-color: 40 30 20;
+  --ring: #b8862a;
+  --shadow-color: 0 0 0;
 
-  /* As superfícies agora são cartões chapados; os nomes "glass" ficaram
-     porque estão em toda a interface. */
-  --glass: #fcfcfb;
-  --glass-strong: #f3f2ef;
-  --glass-border: #d6d4cf;
+  /* "glass" ficou como nome: é a classe usada em toda a interface. */
+  --glass: #ffffff;
+  --glass-strong: #f2f3f5;
+  --glass-border: #e6e8ec;
   --glass-edge: transparent;
   --glass-highlight: transparent;
-  --glass-bar: rgb(230 229 226 / 0.9);
+  --glass-bar: rgb(246 247 249 / 0.88);
   --glow-a: transparent;
   --glow-b: transparent;
   --glow-c: transparent;
@@ -54,25 +61,30 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --canvas: #0c0c0d;
-    --canvas-deep: #070708;
-    --surface: #171717;
-    --surface-sunken: #1e1e1e;
+    --canvas: #0a0a0b;
+    --canvas-deep: #050506;
+    --surface: #141416;
+    --surface-sunken: #1e1e21;
+    --surface-sunken-2: #2a2a2e;
 
-    --ink: #f4f2ee;
-    --ink-muted: #a29f97;
-    --ink-faint: #75726b;
+    --ink: #f1f1f3;
+    --ink-muted: #b6b6bd;
+    --ink-faint: #8e8e96;
 
-    --line: #2b2a28;
-    --line-strong: #3d3b38;
+    --line: #26262a;
+    --line-strong: #36363b;
 
-    --primary: #ef3b40;
-    --primary-hover: #ff5a5e;
-    --primary-soft: #3a1416;
-    --on-primary: #ffffff;
+    --primary: #f1f1f3;
+    --primary-hover: #ffffff;
+    --primary-soft: rgb(226 181 82 / 0.12);
+    --on-primary: #111113;
 
-    --accent: #d9b16b;
-    --accent-soft: #2d2414;
+    --gold: #e2b552;
+    --gold-deep: #c99a3c;
+    --accent: #e2b552;
+    --accent-soft: rgb(226 181 82 / 0.12);
+
+    --night: #000000;
 
     --sage: #5fd39b;
     --sage-soft: #14271d;
@@ -80,15 +92,15 @@
     --danger: #ff6b62;
     --danger-soft: #331512;
 
-    --ring: #ef3b40;
+    --ring: #e2b552;
     --shadow-color: 0 0 0;
 
-    --glass: #171717;
-    --glass-strong: #1e1e1e;
-    --glass-border: #2b2a28;
+    --glass: #141416;
+    --glass-strong: #1e1e21;
+    --glass-border: #26262a;
     --glass-edge: transparent;
     --glass-highlight: transparent;
-    --glass-bar: rgb(12 12 13 / 0.9);
+    --glass-bar: rgb(10 10 11 / 0.88);
     --glow-a: transparent;
     --glow-b: transparent;
     --glow-c: transparent;
@@ -96,25 +108,30 @@
 }
 
 :root[data-theme="dark"] {
-  --canvas: #0c0c0d;
-  --canvas-deep: #070708;
-  --surface: #171717;
-  --surface-sunken: #1e1e1e;
+  --canvas: #0a0a0b;
+  --canvas-deep: #050506;
+  --surface: #141416;
+  --surface-sunken: #1e1e21;
+  --surface-sunken-2: #2a2a2e;
 
-  --ink: #f4f2ee;
-  --ink-muted: #a29f97;
-  --ink-faint: #75726b;
+  --ink: #f1f1f3;
+  --ink-muted: #b6b6bd;
+  --ink-faint: #8e8e96;
 
-  --line: #2b2a28;
-  --line-strong: #3d3b38;
+  --line: #26262a;
+  --line-strong: #36363b;
 
-  --primary: #ef3b40;
-  --primary-hover: #ff5a5e;
-  --primary-soft: #3a1416;
-  --on-primary: #ffffff;
+  --primary: #f1f1f3;
+  --primary-hover: #ffffff;
+  --primary-soft: rgb(226 181 82 / 0.12);
+  --on-primary: #111113;
 
-  --accent: #d9b16b;
-  --accent-soft: #2d2414;
+  --gold: #e2b552;
+  --gold-deep: #c99a3c;
+  --accent: #e2b552;
+  --accent-soft: rgb(226 181 82 / 0.12);
+
+  --night: #000000;
 
   --sage: #5fd39b;
   --sage-soft: #14271d;
@@ -122,23 +139,23 @@
   --danger: #ff6b62;
   --danger-soft: #331512;
 
-  --ring: #ef3b40;
+  --ring: #e2b552;
   --shadow-color: 0 0 0;
 
-  --glass: #171717;
-  --glass-strong: #1e1e1e;
-  --glass-border: #2b2a28;
+  --glass: #141416;
+  --glass-strong: #1e1e21;
+  --glass-border: #26262a;
   --glass-edge: transparent;
   --glass-highlight: transparent;
-  --glass-bar: rgb(12 12 13 / 0.9);
+  --glass-bar: rgb(10 10 11 / 0.88);
   --glow-a: transparent;
   --glow-b: transparent;
   --glow-c: transparent;
 }
 
-/* Cartão: superfície chapada, borda fina e uma sombra quase nenhuma — a
-   ficha de papel sobre a bancada. Continua com o nome "glass" porque é a
-   classe usada em toda a interface; @utility deixa hover:glass funcionar. */
+/* Cartão: superfície lisa, borda fina e uma sombra quase nenhuma, como os
+   cartões do Córtex. Continua com o nome "glass" porque é a classe usada
+   em toda a interface; @utility deixa hover:glass funcionar. */
 @utility glass {
   background: var(--glass);
   border: 1px solid var(--glass-border);
@@ -178,22 +195,28 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
 
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-night: var(--night);
+  --color-surface-sunken-2: var(--surface-sunken-2);
+
   --color-sage: var(--sage);
   --color-sage-soft: var(--sage-soft);
 
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
 
-  --font-display: var(--font-cormorant), "Cormorant", Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter-tight), "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
 
   /* Raios: quatro degraus nomeados, no lugar dos oito valores soltos que
      havia. Os números são os que já estavam na tela, para a escala nascer
      sem mexer na aparência. */
-  --radius-control: 0.375rem;
+  --radius-control: 0.625rem;
   --radius-card: 0.875rem;
-  --radius-panel: 1.25rem;
-  --radius-hero: 1.625rem;
+  --radius-panel: 1.125rem;
+  --radius-hero: 1.5rem;
 
   /* Dois degraus de texto que faltavam: o miúdo das legendas e etiquetas,
      e o corpo logo abaixo de 1rem. Antes eram seis tamanhos arbitrários
@@ -205,6 +228,8 @@
     0 1px 2px rgb(var(--shadow-color) / 0.06), 0 4px 12px rgb(var(--shadow-color) / 0.05);
   --shadow-lift:
     0 2px 4px rgb(var(--shadow-color) / 0.08), 0 12px 28px rgb(var(--shadow-color) / 0.1);
+  /* Os cartões que sobem sobre o banner, no Córtex. */
+  --shadow-float: 0 14px 34px rgb(var(--shadow-color) / 0.12);
   --shadow-book:
     0 1px 1px rgb(var(--shadow-color) / 0.1), 0 8px 20px rgb(var(--shadow-color) / 0.16);
 }
@@ -244,8 +269,8 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-optical-sizing: auto;
-    letter-spacing: -0.015em;
+    font-weight: 500;
+    letter-spacing: -0.025em;
     line-height: 1.15;
     text-wrap: balance;
   }
@@ -258,7 +283,7 @@
   }
 
   ::selection {
-    background-color: var(--primary-soft);
+    background-color: rgb(226 181 82 / 0.35);
     color: var(--ink);
   }
 }
@@ -305,6 +330,31 @@
 
   .text-pretty {
     text-wrap: pretty;
+  }
+
+  /* O botão dourado do Córtex: degradê do brasão e um degrau embaixo, que
+     afunda quando se aperta. Para a ação que importa na tela. */
+  .btn-gold {
+    background: linear-gradient(#f5d47d, #d29b30);
+    color: #241703;
+    box-shadow: 0 4px 0 #9c6f1c;
+  }
+  .btn-gold:hover {
+    background: linear-gradient(#f8dc8f, #dca53a);
+  }
+  .btn-gold:active {
+    translate: 0 2px;
+    box-shadow: 0 2px 0 #9c6f1c;
+  }
+
+  /* Barra de progresso em segmentos: os acesos em dourado. */
+  .seg-on {
+    background: linear-gradient(90deg, #e8bf5f, #c8902a);
+  }
+
+  /* Texto sobre foto: uma sombra que o segura sem aparecer. */
+  .text-on-photo {
+    text-shadow: 0 2px 8px rgb(0 0 0 / 0.55);
   }
 }
 
@@ -460,4 +510,95 @@
   .type-done {
     animation: none;
   }
+}
+
+/* ---------- home: o brasão do banner ----------
+   O brasão flutua devagar, inclina na direção do ponteiro e um brilho passa
+   por cima. A arte não muda: o brilho é luz por cima dela, recortada no
+   próprio contorno do brasão, e some quando o ponteiro sai. */
+
+.crest-tilt {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--sc, 1));
+  transition: transform 0.2s ease-out;
+}
+
+.crest-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask: url("/brasao/brasao-detalhado-480.png") center / contain no-repeat;
+  mask: url("/brasao/brasao-detalhado-480.png") center / contain no-repeat;
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.crest-glare {
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 30%),
+    rgb(255 244 214 / 0.65),
+    rgb(255 244 214 / 0) 42%
+  );
+}
+
+.crest-sweep {
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgb(255 248 225 / 0.85) 50%,
+    transparent 62%
+  );
+  background-size: 260% 100%;
+  background-position: 160% 0;
+}
+
+.crest-btn:hover .crest-tilt {
+  --sc: 1.06;
+}
+.crest-btn:hover .crest-glare {
+  opacity: 1;
+}
+
+@keyframes crest-float {
+  50% {
+    translate: 0 -7px;
+  }
+}
+@keyframes crest-sweep {
+  from {
+    background-position: 160% 0;
+  }
+  to {
+    background-position: -60% 0;
+  }
+}
+@keyframes crest-spin {
+  from {
+    transform: rotateY(0);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .crest-tilt {
+    animation: crest-float 5s ease-in-out infinite;
+  }
+  .crest-btn:hover .crest-sweep {
+    opacity: 1;
+    animation: crest-sweep 1.5s ease-in-out infinite;
+  }
+  .crest-tilt.is-spinning {
+    animation: crest-spin 1s cubic-bezier(0.3, 0.7, 0.3, 1);
+  }
+}
+
+.crest-img {
+  filter: drop-shadow(0 0 18px rgb(226 181 82 / 0.25)) drop-shadow(0 12px 18px rgb(0 0 0 / 0.6));
+  transition: filter 0.3s;
+}
+.crest-btn:hover .crest-img {
+  filter: drop-shadow(0 0 34px rgb(240 195 90 / 0.6)) drop-shadow(0 12px 18px rgb(0 0 0 / 0.6));
 }

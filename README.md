@@ -101,13 +101,24 @@ todos.
 
 ## Visual
 
-A estética é a do simulador de prova prática da turma: papel claro, tinta
-quase preta, o vermelho da eosina (`#d9262b`) como cor de ação, cartões
-chapados de borda fina e títulos em Cormorant Garamond. Os tokens moram em
-`src/app/globals.css` (claro e escuro). O **brasão da Turma XVI** entra no
-cabeçalho, no rodapé, no início e na entrada (`src/components/ui/brasao.tsx`,
-renderizado do vetor oficial em `public/brasao/`) — sempre inteiro, sem
-recorte nem recoloração, como pede o contrato da arte.
+A estética é a do **Córtex**, a home que a turma desenhou: o preto da noite e
+o dourado do brasão (`#e2b552`), cartões claros e lisos de borda fina, a ação
+principal em tinta preta e o botão dourado com degrau para o que importa (o
+cronômetro). Tipografia Inter Tight, com horas e datas em Geist Mono. Os
+tokens moram em `src/app/globals.css` (claro e escuro).
+
+A home é o mosaico do Córtex (`src/components/home/home-dashboard.tsx`): o
+banner com a foto de `public/home/`, o seu nome, o anel da meta de horas e os
+dias seguidos; o brasão; o modo foco; os números do dia (tempo, questões,
+flashcards, caderno de erros); a semana com o que vence em cada dia e as
+revisões que você agenda; e o mês com as datas de prova. Cronômetro, metas,
+nome, foto e revisões agendadas ficam no aparelho (`src/lib/home-storage.ts`).
+
+O **brasão da Turma XVI** entra no cabeçalho, no rodapé, no início e na entrada
+(`src/components/ui/brasao.tsx`, renderizado do vetor oficial em
+`public/brasao/`) — sempre inteiro, sem recorte nem recoloração, como pede o
+contrato da arte. Na home ele flutua e um brilho passa por cima ao apontar:
+luz sobre a arte, recortada no contorno dela, que não muda o desenho.
 
 ## Estudar
 

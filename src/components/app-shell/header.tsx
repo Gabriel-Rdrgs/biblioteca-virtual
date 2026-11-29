@@ -8,46 +8,51 @@ import { isActive, navItems } from "@/lib/navigation";
 import { ThemeToggle } from "./theme-toggle";
 import { cn } from "@/lib/utils";
 
-/** A floating glass bar rather than a full-width strip. */
+/**
+ * A barra de cima, como a do Córtex: o brasão e o nome à esquerda, os
+ * destinos numa pílula no meio (o ativo em tinta cheia) e as ferramentas em
+ * botões redondos à direita. Gruda no topo ao rolar, com o fundo quase
+ * opaco para o conteúdo não atravessar.
+ */
 export function Header({ gated }: { gated: boolean }) {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-3 z-40 px-3 sm:top-4 sm:px-6">
-      <div className="glass mx-auto flex h-14 max-w-6xl items-center gap-2 rounded-full pr-2 pl-4">
-        <Link
-          href="/"
-          className="text-ink hover:text-primary flex shrink-0 items-center gap-2 transition-colors"
-        >
+    <header className="glass-bar border-line/70 sticky top-0 z-40 border-b">
+      <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto] items-center gap-4 px-4 sm:px-6 md:grid-cols-[1fr_auto_1fr]">
+        <Link href="/" className="text-ink flex w-fit shrink-0 items-center gap-2.5">
           <Brasao size={34} decorative priority />
-          <span className="font-display text-xl font-semibold tracking-tight">Atlas</span>
+          <span className="text-[1.2rem] font-medium tracking-[-0.02em]">Atlas</span>
         </Link>
 
-        <nav aria-label="Navegação principal" className="ml-3 hidden items-center gap-0.5 md:flex">
-          {navItems
-            .filter((item) => !item.exact)
-            .map((item) => {
-              const active = isActive(item, pathname);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
-                    active ? "bg-primary text-on-primary" : "text-ink-muted hover:text-ink",
-                  )}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
+        <nav
+          aria-label="Navegação principal"
+          className="bg-surface-sunken border-line hidden items-center gap-0.5 rounded-full border p-1 md:flex"
+        >
+          {navItems.map((item) => {
+            const active = isActive(item, pathname);
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[0.8125rem] whitespace-nowrap transition-colors",
+                  active ? "bg-primary text-on-primary" : "text-ink-muted hover:text-ink",
+                )}
+              >
+                <Icon className="hidden size-3.5 lg:block" aria-hidden="true" />
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
-        <div className="ml-auto flex items-center gap-1">
+        <div className="flex items-center justify-end gap-2">
           <Link
             href="/busca"
-            className="text-ink-muted hover:glass-strong hover:text-ink inline-flex h-9 items-center gap-2 rounded-full px-3 text-sm transition-colors"
+            className="bg-surface-sunken border-line text-ink hover:bg-surface-sunken-2 inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-[0.8125rem] transition-colors"
           >
             <Search className="size-4" aria-hidden="true" />
             <span className="hidden lg:inline">Buscar</span>
@@ -58,7 +63,7 @@ export function Header({ gated }: { gated: boolean }) {
             <form method="post" action="/api/sair">
               <button
                 type="submit"
-                className="text-ink-muted hover:glass-strong hover:text-ink inline-flex size-9 items-center justify-center rounded-full transition-colors"
+                className="bg-surface-sunken border-line text-ink hover:bg-surface-sunken-2 inline-flex size-9 items-center justify-center rounded-full border transition-colors"
                 aria-label="Sair da biblioteca"
                 title="Sair"
               >
