@@ -1,10 +1,10 @@
-import { AtlasMark } from "@/components/ui/atlas-mark";
+import { Brasao } from "@/components/ui/brasao";
 import { ButtonLink } from "@/components/ui/primitives";
 
 export default function NotFound() {
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-lg flex-col items-center justify-center px-4 py-16 text-center">
-      <AtlasMark className="text-ink-faint size-10" />
+      <Brasao size={88} className="opacity-80" decorative />
       <p className="text-ink-faint mt-6 text-xs font-medium tracking-[0.2em] uppercase">
         Página não encontrada
       </p>

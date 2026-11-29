@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Brasao } from "@/components/ui/brasao";
 import {
   ArrowRight,
   BookOpen,
@@ -39,6 +40,7 @@ import {
 } from "@/lib/repository";
 import { getUpcomingAssessments } from "@/lib/repository/assessments";
 import { getExams, getQuestionAreas } from "@/lib/repository/exams";
+import { isImageExamCard } from "@/lib/domain/flashcard-types";
 import { getDeckSummaries, getImageDecks } from "@/lib/repository/flashcards";
 import { getSummaries } from "@/lib/repository/summaries";
 import { cn } from "@/lib/utils";
@@ -148,7 +150,7 @@ export default async function HomePage() {
   const allDecks = [...decks.oficiais, ...decks.banco, ...decks.turma];
   const totalCards = allDecks.reduce((n, d) => n + d.cardIds.length, 0);
   const imageCards = getImageDecks().reduce(
-    (n, d) => n + d.cards.filter((c) => c.kind !== "texto").length,
+    (n, d) => n + d.cards.filter(isImageExamCard).length,
     0,
   );
   const simulados = getExams().length;
@@ -216,10 +218,17 @@ export default async function HomePage() {
       {/* ------------------------------------------------------------ topo */}
       <section className="grid items-start gap-6 lg:grid-cols-[1fr_1.05fr] lg:gap-10">
         <div className="lg:pt-4">
-          <p className="text-ink-muted text-sm font-medium">
-            Medicina · {periodLabel(currentPeriod)} · UNIEURO
-          </p>
-          <h1 className="mt-2 text-3xl font-semibold text-balance sm:text-[2.6rem] sm:leading-tight">
+          <div className="flex items-center gap-4">
+            <Brasao variant="detalhado" size={88} priority className="sm:w-[104px]" decorative />
+            <p className="text-ink-muted text-sm leading-snug font-medium">
+              Medicina UNIEURO · Turma XVI
+              <br />
+              <span className="text-ink-faint">
+                {periodLabel(currentPeriod)} · formatura em 2032.1
+              </span>
+            </p>
+          </div>
+          <h1 className="mt-4 text-4xl leading-[1.02] font-medium tracking-tight text-balance sm:text-[3.4rem]">
             O estudo da turma, num lugar só
           </h1>
           <p className="text-ink-muted text-body-sm mt-3 max-w-xl leading-relaxed text-pretty">

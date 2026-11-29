@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs, SectionHeading } from "@/components/ui/primitives";
 import { ImageExam, type ImageDeck } from "@/components/exam/image-exam";
-import type { OcclusionCard, PhotoCard } from "@/lib/domain/flashcard-types";
+import { isImageExamCard } from "@/lib/domain/flashcard-types";
 import { getImageDecks } from "@/lib/repository/flashcards";
 
 export const metadata: Metadata = {
@@ -17,9 +17,7 @@ export default async function ImagemPage({
 }) {
   const { materia } = await searchParams;
   const decks: ImageDeck[] = getImageDecks().map((deck) => {
-    const cards = deck.cards.filter(
-      (card): card is OcclusionCard | PhotoCard => card.kind !== "texto",
-    );
+    const cards = deck.cards.filter(isImageExamCard);
     const used = new Set(cards.map((card) => card.imageId));
     return {
       id: deck.id,

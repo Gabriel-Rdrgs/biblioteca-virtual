@@ -38,8 +38,63 @@ export const deckUnits: Readonly<Record<string, readonly DeckUnit[]>> = {
   ],
   "mac-1": [
     {
-      title: "Membros superiores",
-      note: "Moore, capítulo 6 — do osso à articulação.",
+      title: "Netter · Cabeça e pescoço",
+      note: "Fichas 1-1 a 1-84 do Netter Flash Cards — crânio, músculos, nervos, vasos e órgãos.",
+      slugs: [
+        "netter-cabeca-pescoco-cranio",
+        "netter-cabeca-pescoco-face-mastigacao",
+        "netter-cabeca-pescoco-cavidade-oral",
+        "netter-cabeca-pescoco-faringe-laringe-pescoco",
+        "netter-cabeca-pescoco-nervos",
+        "netter-cabeca-pescoco-vasos-meninges",
+        "netter-cabeca-pescoco-sentidos-glandulas",
+      ],
+    },
+    {
+      title: "Netter · Dorso e medula espinal",
+      note: "Fichas 2-1 a 2-24.",
+      slugs: ["netter-dorso-coluna", "netter-dorso-musculos", "netter-dorso-medula"],
+    },
+    {
+      title: "Netter · Tórax",
+      note: "Fichas 3-1 a 3-27.",
+      slugs: ["netter-torax-paredes", "netter-torax-nervos-vasos", "netter-torax-coracao-pulmoes"],
+    },
+    {
+      title: "Netter · Abdome",
+      note: "Fichas 4-1 a 4-31.",
+      slugs: ["netter-abdome-paredes", "netter-abdome-nervos-vasos", "netter-abdome-visceras"],
+    },
+    {
+      title: "Netter · Pelve e períneo",
+      note: "Fichas 5-1 a 5-22.",
+      slugs: ["netter-pelve-ossos-perineo", "netter-pelve-nervos-vasos", "netter-pelve-visceras"],
+    },
+    {
+      title: "Netter · Membro superior",
+      note: "Fichas 6-1 a 6-65 — do osso à mão, depois nervos e vasos.",
+      slugs: [
+        "netter-membro-superior-ossos",
+        "netter-membro-superior-ombro-braco",
+        "netter-membro-superior-antebraco",
+        "netter-membro-superior-mao",
+        "netter-membro-superior-nervos-vasos",
+      ],
+    },
+    {
+      title: "Netter · Membro inferior",
+      note: "Fichas 7-1 a 7-71.",
+      slugs: [
+        "netter-membro-inferior-ossos",
+        "netter-membro-inferior-quadril-coxa",
+        "netter-membro-inferior-perna",
+        "netter-membro-inferior-pe",
+        "netter-membro-inferior-nervos-vasos",
+      ],
+    },
+    {
+      title: "Membros superiores · roteiro da turma",
+      note: "Moore, capítulo 6 — estruturas marcadas nas figuras do livro.",
       slugs: [
         "mmss-ossos",
         "mmss-veias-e-nervos-cutaneos",

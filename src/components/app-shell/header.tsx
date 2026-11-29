@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LogOut, Search } from "lucide-react";
-import { AtlasMark } from "@/components/ui/atlas-mark";
+import { Brasao } from "@/components/ui/brasao";
 import { isActive, navItems } from "@/lib/navigation";
 import { ThemeToggle } from "./theme-toggle";
 import { cn } from "@/lib/utils";
@@ -19,8 +19,8 @@ export function Header({ gated }: { gated: boolean }) {
           href="/"
           className="text-ink hover:text-primary flex shrink-0 items-center gap-2 transition-colors"
         >
-          <AtlasMark className="text-primary size-6" />
-          <span className="font-display text-lg font-semibold tracking-tight">Atlas</span>
+          <Brasao size={34} decorative priority />
+          <span className="font-display text-xl font-semibold tracking-tight">Atlas</span>
         </Link>
 
         <nav aria-label="Navegação principal" className="ml-3 hidden items-center gap-0.5 md:flex">
@@ -35,7 +35,7 @@ export function Header({ gated }: { gated: boolean }) {
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
-                    active ? "glass-strong text-primary" : "text-ink-muted hover:text-ink",
+                    active ? "bg-primary text-on-primary" : "text-ink-muted hover:text-ink",
                   )}
                 >
                   {item.label}

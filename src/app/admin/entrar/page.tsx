@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AtlasMark } from "@/components/ui/atlas-mark";
+import { Brasao } from "@/components/ui/brasao";
 
 export const metadata: Metadata = {
   title: "Administração — entrar",
@@ -16,7 +16,7 @@ export default async function AdminLoginPage({
 
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-sm flex-col justify-center px-4 py-16">
-      <AtlasMark className="text-accent size-9" />
+      <Brasao size={72} decorative />
       <h1 className="mt-5 text-3xl font-semibold">Administração</h1>
       <p className="text-ink-muted mt-2 leading-relaxed text-pretty">
         Área para publicar PDFs, cadastrar livros e controlar o que a turma vê. A senha é diferente

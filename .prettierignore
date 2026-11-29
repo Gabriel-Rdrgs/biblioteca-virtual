@@ -7,3 +7,4 @@ package-lock.json
 src/lib/data/flashcards/*.json
 src/lib/data/anatomia/*.json
 src/lib/data/pratica/*.json
+scripts/netter/*.json

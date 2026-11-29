@@ -80,8 +80,40 @@ export interface PhotoCard {
   readonly confuseWith?: readonly string[];
 }
 
-export type Flashcard = TextCard | OcclusionCard | PhotoCard;
+/**
+ * Uma ficha do Netter Flash Cards, como o cartão de papel: na frente, a
+ * figura com as estruturas numeradas; no verso, os nomes na ordem dos
+ * números, os campos do músculo (origem, inserção, ação, inervação), o
+ * comentário e a correlação clínica — e a página original do verso, para
+ * conferir o texto transcrito.
+ */
+export interface PlateCard {
+  readonly id: string;
+  readonly kind: "prancha";
+  /** A frente: a figura numerada. */
+  readonly imageId: string;
+  /** A página do verso como está no livro. */
+  readonly backImageId?: string;
+  /** O número da ficha no livro ("6-1"). */
+  readonly code: string;
+  /** O título da ficha. */
+  readonly answer: string;
+  /** O nome de cada número, na ordem: `items[0]` é o 1. */
+  readonly items: readonly string[];
+  readonly details?: readonly CardTip[];
+  readonly tip?: CardTip;
+}
+
+export type Flashcard = TextCard | OcclusionCard | PhotoCard | PlateCard;
 export type CardKind = Flashcard["kind"];
+
+/**
+ * O que entra no simulado de imagem: uma figura, um nome. A ficha do Netter
+ * pede vários nomes de uma vez e fica nos flashcards.
+ */
+export function isImageExamCard(card: Flashcard): card is OcclusionCard | PhotoCard {
+  return card.kind === "oclusao" || card.kind === "foto";
+}
 
 /**
  * Uma figura de baralho. As dos baralhos oficiais ficam em

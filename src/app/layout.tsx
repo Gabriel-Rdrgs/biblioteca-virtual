@@ -1,17 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/app-shell/header";
 import { MobileNav } from "@/components/app-shell/mobile-nav";
 import { Footer } from "@/components/app-shell/footer";
 import { gateConfigured } from "@/lib/auth";
 
-// Variable weight, so headings can use the full range; SOFT and WONK give
-// Fraunces its editorial warmth.
-const fraunces = Fraunces({
+// Os títulos em Cormorant Garamond, como no simulador de prova prática e
+// nas letras do brasão; o texto corrido em Inter.
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  axes: ["SOFT", "WONK"],
-  variable: "--font-fraunces",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
   display: "swap",
 });
 
@@ -32,8 +33,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf7f1" },
-    { media: "(prefers-color-scheme: dark)", color: "#081720" },
+    { media: "(prefers-color-scheme: light)", color: "#e6e5e2" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0c0d" },
   ],
 };
 
@@ -56,7 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className={`${fraunces.variable} ${inter.variable}`}>
+      <body className={`${cormorant.variable} ${inter.variable}`}>
         <a
           href="#conteudo"
           className="focus:bg-primary focus:text-on-primary focus:rounded-control sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2"

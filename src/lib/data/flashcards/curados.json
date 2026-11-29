@@ -9,7 +9,7 @@
   "areaId": "anatomia",
   "collection": "Anatomia clínica",
   "color": "#0f766e",
-  "sourceNote": "Escrito a partir do banco de questões de anatomia da turma (Moore, Anatomia Orientada para a Clínica). Figuras: pranchas do Gray's Anatomy (domínio público) e ilustrações livres do Wikimedia Commons.",
+  "sourceNote": "Escrito a partir do banco de questões de anatomia da turma (Moore, Anatomia Orientada para a Clínica). Figuras: fichas do Netter Flash Cards de Anatomia (Hansen, 3ª ed.) — a ficha inteira está nos baralhos Netter.",
   "cards": [
    {
     "id": "anat-referenciais-01",
@@ -78,7 +78,7 @@
   "areaId": "anatomia",
   "collection": "Anatomia clínica",
   "color": "#0f766e",
-  "sourceNote": "Escrito a partir do banco de questões de anatomia da turma (Moore, Anatomia Orientada para a Clínica). Figuras: pranchas do Gray's Anatomy (domínio público) e ilustrações livres do Wikimedia Commons.",
+  "sourceNote": "Escrito a partir do banco de questões de anatomia da turma (Moore, Anatomia Orientada para a Clínica). Figuras: fichas do Netter Flash Cards de Anatomia (Hansen, 3ª ed.) — a ficha inteira está nos baralhos Netter.",
   "cards": [
    {
     "id": "anat-osteologia-geral-01",
@@ -103,10 +103,7 @@
     "kind": "texto",
     "front": "**Osteoclasto**, **osteoblasto** e **osteócito**: o que cada um faz?",
     "back": "**Osteoclasto** reabsorve (multinucleado, ácido e enzimas). **Osteoblasto** forma matriz. **Osteócito** mantém a matriz e percebe a carga.",
-    "axisId": "osteologia-geral",
-    "backImageIds": [
-     "cc-bone-regeneration-bone-remodeling-cycle-ii-pre-osteoblast-os"
-    ]
+    "axisId": "osteologia-geral"
    },
    {
     "id": "anat-osteologia-geral-04",
@@ -127,10 +124,7 @@
     "kind": "texto",
     "front": "**Endocondral** × **intramembranosa**: o que cada uma forma?",
     "back": "**Endocondral** (sobre molde de cartilagem): **crescimento em comprimento** dos ossos longos, na lâmina epifisial. **Intramembranosa**: ossos planos da **calvária**.",
-    "axisId": "osteologia-geral",
-    "backImageIds": [
-     "cc-intramembranous-ossification-and-endochondral-ossification"
-    ]
+    "axisId": "osteologia-geral"
    },
    {
     "id": "anat-osteologia-geral-07",
@@ -139,31 +133,17 @@
     "back": "**Diáfise** (corpo), **metáfises**, **epífises** (extremidades) e **lâmina epifisial** (de crescimento); cavidade medular revestida por endósteo; periósteo por fora.",
     "axisId": "osteologia-geral",
     "backImageIds": [
-     "cc-anatomy-bone"
+     "netter-7-5-frente--anat-osteologia-geral-07"
     ]
    }
   ],
   "images": [
    {
-    "id": "cc-bone-regeneration-bone-remodeling-cycle-ii-pre-osteoblast-os",
-    "file": "cc-bone-regeneration-bone-remodeling-cycle-ii-pre-osteoblast-os.jpg",
-    "width": 960,
-    "height": 663,
-    "caption": "Bone regeneration-Bone remodeling cycle II-Pre-Osteoblast Osteoblast Bone-lining cell etc --Smart-Servie cropped — Laboratoires Servier · CC BY-SA 3.0 · Wikimedia Commons"
-   },
-   {
-    "id": "cc-intramembranous-ossification-and-endochondral-ossification",
-    "file": "cc-intramembranous-ossification-and-endochondral-ossification.png",
-    "width": 960,
-    "height": 419,
-    "caption": "Intramembranous ossification and endochondral ossification — Ge, R.; Liu, C.; Zhao, Y.; Wang, K.; Wang, X. · CC BY 4.0 · Wikimedia Commons"
-   },
-   {
-    "id": "cc-anatomy-bone",
-    "file": "cc-anatomy-bone.jpg",
-    "width": 960,
-    "height": 733,
-    "caption": "Anatomy- bone — Unknown authorUnknown author Illustrator · Public domain · Wikimedia Commons"
+    "id": "netter-7-5-frente--anat-osteologia-geral-07",
+    "file": "netter-7-5-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 7-5 · Fêmur — nº 2: Diáfise do fêmur"
    }
   ]
  },
@@ -177,7 +157,7 @@
   "areaId": "anatomia",
   "collection": "Anatomia clínica",
   "color": "#0f766e",
-  "sourceNote": "Escrito a partir do banco de questões de anatomia da turma (Moore, Anatomia Orientada para a Clínica). Figuras: pranchas do Gray's Anatomy (domínio público) e ilustrações livres do Wikimedia Commons.",
+  "sourceNote": "Escrito a partir do banco de questões de anatomia da turma (Moore, Anatomia Orientada para a Clínica). Figuras: fichas do Netter Flash Cards de Anatomia (Hansen, 3ª ed.) — a ficha inteira está nos baralhos Netter.",
   "cards": [
    {
     "id": "anat-cranio-01",
@@ -190,7 +170,7 @@
      "text": "V1 fissura orbital superior · V2 forame **redondo** · V3 forame **oval**."
     },
     "backImageIds": [
-     "cc-posterior-fossa"
+     "netter-1-6-frente--anat-cranio-01"
     ]
    },
    {
@@ -198,7 +178,10 @@
     "kind": "texto",
     "front": "Pelo **forame redondo** e pelo **espinhoso** passam…",
     "back": "**Redondo**: nervo **maxilar (V2)**. **Espinhoso**: **artéria meníngea média**.",
-    "axisId": "cranio"
+    "axisId": "cranio",
+    "backImageIds": [
+     "netter-1-6-frente--anat-cranio-02"
+    ]
    },
    {
     "id": "anat-cranio-03",
@@ -209,14 +192,20 @@
     "tip": {
      "label": "Atenção",
      "text": "VII e VIII: meato acústico interno. XII: canal do hipoglosso. III, IV, VI: fissura orbital superior."
-    }
+    },
+    "backImageIds": [
+     "netter-1-6-frente--anat-cranio-03"
+    ]
    },
    {
     "id": "anat-cranio-04",
     "kind": "texto",
     "front": "O **nervo alveolar inferior** entra e sai da mandíbula por onde?",
     "back": "Entra pelo **forame da mandíbula**, percorre o canal e sai como **nervo mentual** pelo **forame mentual**.",
-    "axisId": "cranio"
+    "axisId": "cranio",
+    "backImageIds": [
+     "netter-1-8-frente--anat-cranio-04"
+    ]
    },
    {
     "id": "anat-cranio-05",
@@ -234,23 +223,64 @@
     "kind": "texto",
     "front": "**Lâmina cribriforme**: de que osso, e o que sua fratura causa?",
     "back": "Do **etmoide**. Fratura: **rinoliquorreia** (LCR pelo nariz) e lesão dos filamentos do **nervo olfatório**.",
-    "axisId": "cranio"
+    "axisId": "cranio",
+    "backImageIds": [
+     "netter-1-6-frente--anat-cranio-06"
+    ]
    },
    {
     "id": "anat-cranio-07",
     "kind": "texto",
     "front": "Ossos da face na vista anterior: frontal, zigomático e…",
     "back": "**Maxila** (centro da face), **zigomático** (maçã do rosto), **nasais**, **mandíbula**.",
-    "axisId": "cranio"
+    "axisId": "cranio",
+    "backImageIds": [
+     "netter-1-1-frente--anat-cranio-07"
+    ]
    }
   ],
   "images": [
    {
-    "id": "cc-posterior-fossa",
-    "file": "cc-posterior-fossa.png",
-    "width": 712,
-    "height": 1057,
-    "caption": "Posterior fossa — Mikael Häggström. When using this image in external works, it may be cited as: H · Public domain · Wikimedia Commons"
+    "id": "netter-1-6-frente--anat-cranio-01",
+    "file": "netter-1-6-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 1-6 · Forames da Base do Crânio: Vista Superior — nº 5: Forame oval"
+   },
+   {
+    "id": "netter-1-6-frente--anat-cranio-02",
+    "file": "netter-1-6-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 1-6 · Forames da Base do Crânio: Vista Superior — nº 4: Forame redondo"
+   },
+   {
+    "id": "netter-1-6-frente--anat-cranio-03",
+    "file": "netter-1-6-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 1-6 · Forames da Base do Crânio: Vista Superior — nº 10: Forame jugular"
+   },
+   {
+    "id": "netter-1-8-frente--anat-cranio-04",
+    "file": "netter-1-8-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 1-8 · Mandíbula: Vista Posterior Esquerda — nº 3: Forame da mandíbula"
+   },
+   {
+    "id": "netter-1-6-frente--anat-cranio-06",
+    "file": "netter-1-6-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 1-6 · Forames da Base do Crânio: Vista Superior — nº 1: Forames da lâmina cribriforme"
+   },
+   {
+    "id": "netter-1-1-frente--anat-cranio-07",
+    "file": "netter-1-1-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 1-1 · Crânio: Vista Anterior — nº 7: Maxila"
    }
   ]
  },
@@ -264,7 +294,7 @@
   "areaId": "anatomia",
   "collection": "Anatomia clínica",
   "color": "#0f766e",
-  "sourceNote": "Escrito a partir do banco de questões de anatomia da turma (Moore, Anatomia Orientada para a Clínica). Figuras: pranchas do Gray's Anatomy (domínio público) e ilustrações livres do Wikimedia Commons.",
+  "sourceNote": "Escrito a partir do banco de questões de anatomia da turma (Moore, Anatomia Orientada para a Clínica). Figuras: fichas do Netter Flash Cards de Anatomia (Hansen, 3ª ed.) — a ficha inteira está nos baralhos Netter.",
   "cards": [
    {
     "id": "anat-contracao-01",
@@ -275,10 +305,7 @@
     "tip": {
      "label": "Para memorizar",
      "text": "Os filamentos **deslizam**, não encurtam."
-    },
-    "backImageIds": [
-     "cc-sarcomere-diagram"
-    ]
+    }
    },
    {
     "id": "anat-contracao-02",
@@ -296,10 +323,7 @@
     "tip": {
      "label": "Atenção",
      "text": "Curare bloqueia o **receptor**; anticolinesterásico tem efeito **oposto**."
-    },
-    "backImageIds": [
-     "cc-neuromuscular-junction"
-    ]
+    }
    },
    {
     "id": "anat-contracao-04",
@@ -323,22 +347,7 @@
     "axisId": "contracao"
    }
   ],
-  "images": [
-   {
-    "id": "cc-sarcomere-diagram",
-    "file": "cc-sarcomere-diagram.png",
-    "width": 960,
-    "height": 427,
-    "caption": "Sarcomere diagram — SlothMcCarty · CC BY-SA 3.0 · Wikimedia Commons"
-   },
-   {
-    "id": "cc-neuromuscular-junction",
-    "file": "cc-neuromuscular-junction.png",
-    "width": 960,
-    "height": 857,
-    "caption": "Neuromuscular junction — Paul Hege · CC BY-SA 4.0 · Wikimedia Commons"
-   }
-  ]
+  "images": []
  },
  {
   "id": "oficial:anat-miologia",
@@ -350,7 +359,7 @@
   "areaId": "anatomia",
   "collection": "Anatomia clínica",
   "color": "#0f766e",
-  "sourceNote": "Escrito a partir do banco de questões de anatomia da turma (Moore, Anatomia Orientada para a Clínica). Figuras: pranchas do Gray's Anatomy (domínio público) e ilustrações livres do Wikimedia Commons.",
+  "sourceNote": "Escrito a partir do banco de questões de anatomia da turma (Moore, Anatomia Orientada para a Clínica). Figuras: fichas do Netter Flash Cards de Anatomia (Hansen, 3ª ed.) — a ficha inteira está nos baralhos Netter.",
   "cards": [
    {
     "id": "anat-miologia-01",
@@ -368,52 +377,123 @@
     "kind": "texto",
     "front": "Quais são os músculos da **mastigação**?",
     "back": "**Masseter**, **temporal**, **pterigóideo medial** e **pterigóideo lateral**.",
-    "axisId": "miologia"
+    "axisId": "miologia",
+    "backImageIds": [
+     "netter-1-29-frente--anat-miologia-02"
+    ]
    },
    {
     "id": "anat-miologia-03",
     "kind": "texto",
     "front": "Qual músculo da mastigação **abre** a boca?",
     "back": "O **pterigóideo lateral** (protrai a mandíbula). Masseter, temporal e pterigóideo medial **fecham**.",
-    "axisId": "miologia"
+    "axisId": "miologia",
+    "backImageIds": [
+     "netter-1-31-frente--anat-miologia-03"
+    ]
    },
    {
     "id": "anat-miologia-04",
     "kind": "texto",
     "front": "**Bucinador**: o que faz e quem o inerva?",
     "back": "Comprime a **bochecha contra os dentes**, mantendo o alimento entre eles. Inervado pelo **VII**.",
-    "axisId": "miologia"
+    "axisId": "miologia",
+    "backImageIds": [
+     "netter-1-23-frente--anat-miologia-04"
+    ]
    },
    {
     "id": "anat-miologia-05",
     "kind": "texto",
     "front": "Fechar × abrir o olho: músculos e nervos.",
     "back": "**Fecha**: **orbicular do olho** (VII). **Abre**: **levantador da pálpebra superior** (III) — sua paralisia causa **ptose**.",
-    "axisId": "miologia"
+    "axisId": "miologia",
+    "backImageIds": [
+     "netter-1-19-frente--anat-miologia-05"
+    ]
    },
    {
     "id": "anat-miologia-06",
     "kind": "texto",
     "front": "**Platisma**: onde fica e quem inerva?",
     "back": "Na **tela subcutânea do pescoço**; ramo **cervical do VII**.",
-    "axisId": "miologia"
+    "axisId": "miologia",
+    "backImageIds": [
+     "netter-1-24-frente--anat-miologia-06"
+    ]
    },
    {
     "id": "anat-miologia-07",
     "kind": "texto",
     "front": "Lesão do **nervo acessório (XI)** no trígono cervical lateral paralisa…",
     "back": "O **trapézio** (o ECM é inervado antes).",
-    "axisId": "miologia"
+    "axisId": "miologia",
+    "backImageIds": [
+     "netter-6-14-frente--anat-miologia-07"
+    ]
    },
    {
     "id": "anat-miologia-08",
     "kind": "texto",
     "front": "**Infra-hióideos**: função e inervação.",
     "back": "**Abaixam** o hioide e a laringe; **alça cervical (C1–C3)**, exceto o tíreo-hióideo (C1 via XII).",
-    "axisId": "miologia"
+    "axisId": "miologia",
+    "backImageIds": [
+     "netter-1-47-frente--anat-miologia-08"
+    ]
    }
   ],
-  "images": []
+  "images": [
+   {
+    "id": "netter-1-29-frente--anat-miologia-02",
+    "file": "netter-1-29-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 1-29 · Músculos da Mastigação — nº 1: Masseter"
+   },
+   {
+    "id": "netter-1-31-frente--anat-miologia-03",
+    "file": "netter-1-31-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 1-31 · Músculos da Mastigação — nº 1: Pterigóideo lateral"
+   },
+   {
+    "id": "netter-1-23-frente--anat-miologia-04",
+    "file": "netter-1-23-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 1-23 · Músculos da Expressão Facial: Vista Lateral — nº 1: Bucinador"
+   },
+   {
+    "id": "netter-1-19-frente--anat-miologia-05",
+    "file": "netter-1-19-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 1-19 · Músculos da Expressão Facial: Vista Lateral — nº 1: Orbicular do olho"
+   },
+   {
+    "id": "netter-1-24-frente--anat-miologia-06",
+    "file": "netter-1-24-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 1-24 · Músculos da Expressão Facial: Vista Lateral — nº 1: Platisma"
+   },
+   {
+    "id": "netter-6-14-frente--anat-miologia-07",
+    "file": "netter-6-14-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 6-14 · Músculos do Ombro — nº 1: Músculo trapézio"
+   },
+   {
+    "id": "netter-1-47-frente--anat-miologia-08",
+    "file": "netter-1-47-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 1-47 · Músculos Infra-hióideos e Supra-hióideos — nº 1: Omo-hióideo"
+   }
+  ]
  },
  {
   "id": "oficial:anat-coluna",
@@ -425,7 +505,7 @@
   "areaId": "anatomia",
   "collection": "Anatomia clínica",
   "color": "#0f766e",
-  "sourceNote": "Escrito a partir do banco de questões de anatomia da turma (Moore, Anatomia Orientada para a Clínica). Figuras: pranchas do Gray's Anatomy (domínio público) e ilustrações livres do Wikimedia Commons.",
+  "sourceNote": "Escrito a partir do banco de questões de anatomia da turma (Moore, Anatomia Orientada para a Clínica). Figuras: fichas do Netter Flash Cards de Anatomia (Hansen, 3ª ed.) — a ficha inteira está nos baralhos Netter.",
   "cards": [
    {
     "id": "anat-coluna-01",
@@ -434,7 +514,7 @@
     "back": "**Primárias** (fetais): **torácica** e **sacral**. **Secundárias**: **cervical** e **lombar**.",
     "axisId": "coluna",
     "backImageIds": [
-     "cc-gray-111-vertebral-column-coloured-zh"
+     "netter-2-1-frente--anat-coluna-01"
     ]
    },
    {
@@ -442,14 +522,20 @@
     "kind": "texto",
     "front": "O que passa pelo **forame transversário**?",
     "back": "Os **vasos vertebrais** (só nas cervicais).",
-    "axisId": "coluna"
+    "axisId": "coluna",
+    "backImageIds": [
+     "netter-2-2-frente--anat-coluna-02"
+    ]
    },
    {
     "id": "anat-coluna-03",
     "kind": "texto",
     "front": "Há disco entre **C I** e **C II**?",
     "back": "**Não.** O atlas não tem corpo; o **dente do áxis** articula-se com ele.",
-    "axisId": "coluna"
+    "axisId": "coluna",
+    "backImageIds": [
+     "netter-1-12-frente--anat-coluna-03"
+    ]
    },
    {
     "id": "anat-coluna-04",
@@ -465,7 +551,7 @@
     "back": "**Posterolateral**: o **anel fibroso é mais fino** ali e o **ligamento longitudinal posterior** não reforça lateralmente → comprime a **raiz nervosa**.",
     "axisId": "coluna",
     "backImageIds": [
-     "cc-render-of-a-3d-depiction-of-a-herniated-disc"
+     "netter-2-5-frente--anat-coluna-05"
     ]
    },
    {
@@ -480,23 +566,47 @@
     "kind": "texto",
     "front": "Fóveas costais das vértebras torácicas.",
     "back": "Do **processo transverso**: **tubérculo** da costela. Do **corpo**: **cabeça** da costela.",
-    "axisId": "coluna"
+    "axisId": "coluna",
+    "backImageIds": [
+     "netter-2-3-frente--anat-coluna-07"
+    ]
    }
   ],
   "images": [
    {
-    "id": "cc-gray-111-vertebral-column-coloured-zh",
-    "file": "cc-gray-111-vertebral-column-coloured-zh.png",
-    "width": 233,
-    "height": 800,
-    "caption": "Gray 111 - Vertebral column-coloured-zh — Henry Vandyke Carter · Public domain · Wikimedia Commons"
+    "id": "netter-2-1-frente--anat-coluna-01",
+    "file": "netter-2-1-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 2-1 · Coluna Vertebral"
    },
    {
-    "id": "cc-render-of-a-3d-depiction-of-a-herniated-disc",
-    "file": "cc-render-of-a-3d-depiction-of-a-herniated-disc.png",
-    "width": 960,
-    "height": 614,
-    "caption": "Render of a 3D depiction of a herniated disc — https://www.myupchar.com/en · CC BY-SA 4.0 · Wikimedia Commons"
+    "id": "netter-2-2-frente--anat-coluna-02",
+    "file": "netter-2-2-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 2-2 · Vértebras Cervicais — nº 3: Forame transversário"
+   },
+   {
+    "id": "netter-1-12-frente--anat-coluna-03",
+    "file": "netter-1-12-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 1-12 · Vértebras Cervicais: Atlas e Áxis — nº 8: Dente do áxis"
+   },
+   {
+    "id": "netter-2-5-frente--anat-coluna-05",
+    "file": "netter-2-5-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 2-5 · Vértebras Lombares — nº 2: Núcleo pulposo"
+   },
+   {
+    "id": "netter-2-3-frente--anat-coluna-07",
+    "file": "netter-2-3-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 2-3 · Vértebras Torácicas — nº 8: Fóvea costal inferior"
    }
   ]
  },
@@ -510,7 +620,7 @@
   "areaId": "anatomia",
   "collection": "Anatomia clínica",
   "color": "#0f766e",
-  "sourceNote": "Escrito a partir do banco de questões de anatomia da turma (Moore, Anatomia Orientada para a Clínica). Figuras: pranchas do Gray's Anatomy (domínio público) e ilustrações livres do Wikimedia Commons.",
+  "sourceNote": "Escrito a partir do banco de questões de anatomia da turma (Moore, Anatomia Orientada para a Clínica). Figuras: fichas do Netter Flash Cards de Anatomia (Hansen, 3ª ed.) — a ficha inteira está nos baralhos Netter.",
   "cards": [
    {
     "id": "anat-dorso-01",
@@ -519,7 +629,7 @@
     "back": "**Extrínsecos**: movem o **membro superior**, ramos **anteriores**. **Próprios (intrínsecos)**: movem a **coluna**, ramos **posteriores**.",
     "axisId": "dorso",
     "backImageIds": [
-     "cc-back-muscles"
+     "netter-2-8-frente--anat-dorso-01"
     ]
    },
    {
@@ -527,7 +637,10 @@
     "kind": "texto",
     "front": "**Romboides**: ação e nervo.",
     "back": "**Retraem e fixam a escápula** à parede torácica; nervo **dorsal da escápula**.",
-    "axisId": "dorso"
+    "axisId": "dorso",
+    "backImageIds": [
+     "netter-2-8-frente--anat-dorso-02"
+    ]
    },
    {
     "id": "anat-dorso-03",
@@ -538,7 +651,10 @@
     "tip": {
      "label": "Para memorizar",
      "text": "O músculo de **remar, nadar e escalar**."
-    }
+    },
+    "backImageIds": [
+     "netter-6-15-frente--anat-dorso-03"
+    ]
    },
    {
     "id": "anat-dorso-04",
@@ -552,16 +668,40 @@
     "kind": "texto",
     "front": "Qual transversoespinal é mais desenvolvido na **região lombar**?",
     "back": "O **multífido**, que estabiliza as vértebras.",
-    "axisId": "dorso"
+    "axisId": "dorso",
+    "backImageIds": [
+     "netter-2-12-frente--anat-dorso-05"
+    ]
    }
   ],
   "images": [
    {
-    "id": "cc-back-muscles",
-    "file": "cc-back-muscles.jpg",
-    "width": 700,
-    "height": 700,
-    "caption": "Back Muscles — henry Vandyke CarterLumbar_triangle: derivative work: Rafael Di Marcon Barros · Public domain · Wikimedia Commons"
+    "id": "netter-2-8-frente--anat-dorso-01",
+    "file": "netter-2-8-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 2-8 · Músculos do Dorso"
+   },
+   {
+    "id": "netter-2-8-frente--anat-dorso-02",
+    "file": "netter-2-8-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 2-8 · Músculos do Dorso — nº 1: Romboide menor"
+   },
+   {
+    "id": "netter-6-15-frente--anat-dorso-03",
+    "file": "netter-6-15-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 6-15 · Músculos do Ombro — nº 1: Músculo latíssimo do dorso"
+   },
+   {
+    "id": "netter-2-12-frente--anat-dorso-05",
+    "file": "netter-2-12-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 2-12 · Músculos do Dorso: Camada Profunda — nº 4: Multífidos"
    }
   ]
  },
@@ -575,28 +715,37 @@
   "areaId": "anatomia",
   "collection": "Anatomia clínica",
   "color": "#0f766e",
-  "sourceNote": "Escrito a partir do banco de questões de anatomia da turma (Moore, Anatomia Orientada para a Clínica). Figuras: pranchas do Gray's Anatomy (domínio público) e ilustrações livres do Wikimedia Commons.",
+  "sourceNote": "Escrito a partir do banco de questões de anatomia da turma (Moore, Anatomia Orientada para a Clínica). Figuras: fichas do Netter Flash Cards de Anatomia (Hansen, 3ª ed.) — a ficha inteira está nos baralhos Netter.",
   "cards": [
    {
     "id": "anat-parede-abdominal-01",
     "kind": "texto",
     "front": "Camadas musculares da parede anterolateral, de fora para dentro.",
     "back": "**Oblíquo externo → oblíquo interno → transverso do abdome** → fáscia transversal → gordura extraperitoneal → peritônio.",
-    "axisId": "parede-abdominal"
+    "axisId": "parede-abdominal",
+    "backImageIds": [
+     "netter-4-6-frente--anat-parede-abdominal-01"
+    ]
    },
    {
     "id": "anat-parede-abdominal-02",
     "kind": "texto",
     "front": "O **anel inguinal superficial** é uma abertura em quê? E o **profundo**?",
     "back": "**Superficial**: na aponeurose do **oblíquo externo**. **Profundo**: na **fáscia transversal**, lateral aos vasos epigástricos inferiores.",
-    "axisId": "parede-abdominal"
+    "axisId": "parede-abdominal",
+    "backImageIds": [
+     "netter-4-14-frente--anat-parede-abdominal-02"
+    ]
    },
    {
     "id": "anat-parede-abdominal-03",
     "kind": "texto",
     "front": "O **ligamento inguinal** é formado por…",
     "back": "A **margem inferior** da aponeurose do **oblíquo externo**, da EIAS ao tubérculo púbico.",
-    "axisId": "parede-abdominal"
+    "axisId": "parede-abdominal",
+    "backImageIds": [
+     "netter-4-6-frente--anat-parede-abdominal-03"
+    ]
    },
    {
     "id": "anat-parede-abdominal-04",
@@ -614,10 +763,42 @@
     "kind": "texto",
     "front": "**Cremaster**: de onde deriva e quem inerva?",
     "back": "Continuação do **oblíquo interno**; ramo **genital do genitofemoral** (L1–L2).",
-    "axisId": "parede-abdominal"
+    "axisId": "parede-abdominal",
+    "backImageIds": [
+     "netter-4-14-frente--anat-parede-abdominal-05"
+    ]
    }
   ],
-  "images": []
+  "images": [
+   {
+    "id": "netter-4-6-frente--anat-parede-abdominal-01",
+    "file": "netter-4-6-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 4-6 · Parede Anterior do Abdome: Dissecação Profunda — nº 3: Músculo transverso do abdome"
+   },
+   {
+    "id": "netter-4-14-frente--anat-parede-abdominal-02",
+    "file": "netter-4-14-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 4-14 · Canal Inguinal e Funículo Espermático — nº 6: Anéis inguinais superficiais"
+   },
+   {
+    "id": "netter-4-6-frente--anat-parede-abdominal-03",
+    "file": "netter-4-6-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 4-6 · Parede Anterior do Abdome: Dissecação Profunda — nº 6: Ligamento inguinal"
+   },
+   {
+    "id": "netter-4-14-frente--anat-parede-abdominal-05",
+    "file": "netter-4-14-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 4-14 · Canal Inguinal e Funículo Espermático — nº 9: Músculo cremaster"
+   }
+  ]
  },
  {
   "id": "oficial:anat-assoalho-pelvico",
@@ -629,7 +810,7 @@
   "areaId": "anatomia",
   "collection": "Anatomia clínica",
   "color": "#0f766e",
-  "sourceNote": "Escrito a partir do banco de questões de anatomia da turma (Moore, Anatomia Orientada para a Clínica). Figuras: pranchas do Gray's Anatomy (domínio público) e ilustrações livres do Wikimedia Commons.",
+  "sourceNote": "Escrito a partir do banco de questões de anatomia da turma (Moore, Anatomia Orientada para a Clínica). Figuras: fichas do Netter Flash Cards de Anatomia (Hansen, 3ª ed.) — a ficha inteira está nos baralhos Netter.",
   "cards": [
    {
     "id": "anat-assoalho-pelvico-01",
@@ -638,7 +819,7 @@
     "back": "**Levantador do ânus** (puborretal, pubococcígeo, iliococcígeo) + **isquiococcígeo**.",
     "axisId": "assoalho-pelvico",
     "backImageIds": [
-     "cc-levator-ani"
+     "netter-5-2-frente--anat-assoalho-pelvico-01"
     ]
    },
    {
@@ -646,23 +827,43 @@
     "kind": "texto",
     "front": "Função do **puborretal**.",
     "back": "Forma uma **alça** atrás da junção anorretal e mantém o **ângulo anorretal** (continência). Relaxa para evacuar.",
-    "axisId": "assoalho-pelvico"
+    "axisId": "assoalho-pelvico",
+    "backImageIds": [
+     "netter-5-2-frente--anat-assoalho-pelvico-02"
+    ]
    },
    {
     "id": "anat-assoalho-pelvico-03",
     "kind": "texto",
     "front": "O que é o **corpo do períneo**?",
     "back": "Ponto de **convergência dos músculos do períneo**, entre a vagina (ou bulbo) e o canal anal. Sua lesão **enfraquece o suporte** pélvico.",
-    "axisId": "assoalho-pelvico"
+    "axisId": "assoalho-pelvico",
+    "backImageIds": [
+     "netter-5-4-frente--anat-assoalho-pelvico-03"
+    ]
    }
   ],
   "images": [
    {
-    "id": "cc-levator-ani",
-    "file": "cc-levator-ani.png",
-    "width": 455,
-    "height": 470,
-    "caption": "Levator ani — modified by Uwe Gille · Public domain · Wikimedia Commons"
+    "id": "netter-5-2-frente--anat-assoalho-pelvico-01",
+    "file": "netter-5-2-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 5-2 · Diafragma da Pelve Masculina — nº 1: Músculo levantador do ânus"
+   },
+   {
+    "id": "netter-5-2-frente--anat-assoalho-pelvico-02",
+    "file": "netter-5-2-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 5-2 · Diafragma da Pelve Masculina — nº 1: Músculo levantador do ânus (Puborretal; Pubococcígeo; iliococcígeo)"
+   },
+   {
+    "id": "netter-5-4-frente--anat-assoalho-pelvico-03",
+    "file": "netter-5-4-frente.jpg",
+    "width": 942,
+    "height": 1210,
+    "caption": "Netter 5-4 · Períneo Feminino — nº 5: Corpo do períneo"
    }
   ]
  },

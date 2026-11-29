@@ -36,6 +36,7 @@ import {
 import { getDisciplines } from "@/lib/repository";
 import { getUpcomingAssessments } from "@/lib/repository/assessments";
 import { countAreaQuestions, getExams, getQuestionAreas, loadExam } from "@/lib/repository/exams";
+import { isImageExamCard } from "@/lib/domain/flashcard-types";
 import { getDeckSummaries, getImageDecks } from "@/lib/repository/flashcards";
 import { getSummaries } from "@/lib/repository/summaries";
 import { cn } from "@/lib/utils";
@@ -119,7 +120,7 @@ export default async function EstudarPage() {
   const objetivas = bankQuestions.filter((q) => q.kind === "objetiva").length;
   const cards = allDecks.reduce((n, d) => n + d.cardIds.length, 0);
   const figures = getImageDecks().reduce(
-    (n, d) => n + d.cards.filter((c) => c.kind !== "texto").length,
+    (n, d) => n + d.cards.filter(isImageExamCard).length,
     0,
   );
   const disciplineById = new Map(disciplines.map((d) => [d.id, d]));

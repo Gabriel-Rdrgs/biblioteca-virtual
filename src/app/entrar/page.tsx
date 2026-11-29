@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AtlasMark } from "@/components/ui/atlas-mark";
+import { Brasao } from "@/components/ui/brasao";
 import { gateConfigured } from "@/lib/auth";
 import { Button } from "@/components/ui/primitives";
 
@@ -19,8 +19,13 @@ export default async function LoginPage({
   return (
     <div className="mx-auto flex min-h-[72vh] max-w-md flex-col justify-center px-4 py-12">
       <div className="glass rounded-hero p-7 sm:p-9">
-        <AtlasMark className="text-primary size-9" />
-        <h1 className="mt-5 text-3xl font-semibold">Oi, turma.</h1>
+        <div className="flex flex-col items-center text-center">
+          <Brasao variant="detalhado" size={168} priority />
+          <p className="text-ink-faint text-micro mt-4 font-semibold tracking-[0.2em] uppercase">
+            Medicina · UNIEURO · Turma XVI
+          </p>
+        </div>
+        <h1 className="mt-5 text-4xl font-medium">Oi, turma.</h1>
         <p className="text-ink-muted mt-2 leading-relaxed text-pretty">
           Aqui ficam os livros do semestre. Entra com a senha que combinamos em sala.
         </p>

@@ -608,6 +608,80 @@ function CardView({
         </div>
       </div>
     );
+  } else if (card.kind === "prancha" && image) {
+    const page = card.backImageId ? images.get(card.backImageId) : undefined;
+    const single = card.items.length === 1;
+    front = (
+      <div className="bg-surface border-line flex min-h-[21rem] flex-col gap-3 rounded-hero border p-4 sm:min-h-[28rem] sm:p-6">
+        {meta(deck.title, `Netter ${card.code}`)}
+        <p className="text-ink-muted text-sm">
+          {single
+            ? "Qual é a estrutura numerada? Diga o nome antes de virar."
+            : `Nomeie as ${card.items.length} estruturas numeradas antes de virar.`}
+        </p>
+        <div className="flex flex-1 items-center justify-center">
+          <CardFigure image={image} onZoom={onZoom} maxHeight="max-h-[64vh]" className="p-1.5" />
+        </div>
+      </div>
+    );
+    back = (
+      <div className="bg-surface border-line flex min-h-[21rem] flex-col gap-4 rounded-hero border p-4 sm:min-h-[28rem] sm:p-6">
+        {meta(`→ ${String(position).padStart(2, "0")}`, `Netter ${card.code}`)}
+        <p className="font-display text-2xl leading-tight font-semibold sm:text-3xl">{card.answer}</p>
+        <div className="flex flex-col gap-5 md:flex-row md:items-start">
+          {/* A figura de novo, pequena: é com ela que se confere cada número. */}
+          <div className="flex justify-center md:w-2/5 md:shrink-0">
+            <CardFigure image={image} onZoom={onZoom} maxHeight="max-h-[38vh]" className="p-1" />
+          </div>
+          <div className="min-w-0 flex-1 space-y-4">
+            <ol className="space-y-1.5 text-[0.95rem] leading-snug">
+              {card.items.map((item, i) => (
+                <li key={`${i}-${item}`} className="flex gap-2.5">
+                  <span className="text-primary w-6 shrink-0 text-right font-semibold tabular-nums">
+                    {i + 1}.
+                  </span>
+                  <span className={cn(single && "font-display text-2xl leading-tight")}>{item}</span>
+                </li>
+              ))}
+            </ol>
+            {card.details?.length ? (
+              <dl className="space-y-2.5 text-sm leading-relaxed">
+                {card.details.map((d, i) => (
+                  <div key={`${i}-${d.label}`}>
+                    <dt className="text-accent text-[0.62rem] font-semibold tracking-[0.16em] uppercase">
+                      {d.label}
+                    </dt>
+                    <dd className="text-ink-muted">
+                      <RichText text={d.text} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+          </div>
+        </div>
+        {card.tip ? (
+          <div className="bg-surface-sunken border-ink rounded-card border-l-2 px-4 py-3 text-sm">
+            <strong className="text-danger block text-[0.62rem] tracking-[0.18em] uppercase">
+              {card.tip.label}
+            </strong>
+            <RichText text={card.tip.text} />
+          </div>
+        ) : null}
+        {page ? (
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              onZoom(page);
+            }}
+            className="border-line text-ink-muted hover:text-ink hover:border-line-strong mt-auto self-start rounded-full border px-3.5 py-1.5 text-xs font-medium"
+          >
+            Ver o verso do livro
+          </button>
+        ) : null}
+      </div>
+    );
   } else if (card.kind === "foto" && image) {
     front = (
       <div className="bg-surface border-line flex min-h-[21rem] sm:min-h-[28rem] flex-col gap-3 rounded-hero border p-5 sm:p-6">
@@ -640,7 +714,7 @@ function CardView({
       <div
         className="relative flex min-h-[21rem] sm:min-h-[28rem] flex-col gap-4 overflow-hidden rounded-hero p-6 text-white sm:p-8"
         style={{
-          background: `linear-gradient(135deg, ${color}, color-mix(in oklab, ${color} 70%, #1e1b4b))`,
+          background: `linear-gradient(135deg, ${color}, color-mix(in oklab, ${color} 72%, #151515))`,
         }}
       >
         {meta(deck.title, String(position).padStart(2, "0"))}

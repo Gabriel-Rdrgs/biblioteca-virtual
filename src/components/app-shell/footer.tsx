@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AtlasMark } from "@/components/ui/atlas-mark";
+import { Brasao } from "@/components/ui/brasao";
 
 export function Footer() {
   return (
@@ -8,8 +8,11 @@ export function Footer() {
         <div className="flex flex-col gap-10 md:flex-row md:justify-between">
           <div className="max-w-sm">
             <div className="flex items-center gap-2.5">
-              <AtlasMark className="text-primary size-6" />
-              <span className="font-display text-base font-semibold">Atlas</span>
+              <Brasao size={44} decorative />
+              <span className="leading-tight">
+                <span className="font-display block text-xl font-semibold">Atlas</span>
+                <span className="text-ink-faint block text-xs">Medicina UNIEURO · Turma XVI · 2026.2–2032.1</span>
+              </span>
             </div>
             <p className="text-ink-muted mt-3 text-sm leading-relaxed">
               O lugar onde a turma de Medicina do UNIEURO estuda: provas, simulados, flashcards,

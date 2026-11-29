@@ -2,6 +2,7 @@ import { seedDecks } from "@/lib/data/flashcards";
 import { bankQuestions, questionAreas } from "@/lib/data/questions";
 import type { BankQuestion, QuestionArea } from "@/lib/domain/exam-types";
 import {
+  isImageExamCard,
   sharedRecordToDeck,
   summariseDeck,
   type DeckImage,
@@ -149,5 +150,5 @@ export async function getDeckSummaries(): Promise<{
  * estrutura; em ambos a pessoa escreve o nome antes de ver.
  */
 export function getImageDecks(): readonly FlashDeck[] {
-  return seedDecks.filter((deck) => deck.cards.some((card) => card.kind !== "texto"));
+  return seedDecks.filter((deck) => deck.cards.some(isImageExamCard));
 }

@@ -2,7 +2,12 @@ import { bankQuestions } from "@/lib/data/questions";
 import { orderDecks, type OrderedUnit } from "@/lib/data/flashcards/units";
 import { daysUntil, type Assessment } from "@/lib/domain/assessment-types";
 import type { Exam, QuestionArea } from "@/lib/domain/exam-types";
-import { summariseDeck, type DeckSummary, type FlashDeck } from "@/lib/domain/flashcard-types";
+import {
+  isImageExamCard,
+  summariseDeck,
+  type DeckSummary,
+  type FlashDeck,
+} from "@/lib/domain/flashcard-types";
 import type { Summary } from "@/lib/domain/summary-types";
 import type { CatalogEntry, Discipline } from "@/lib/domain/types";
 import { getBooksForDiscipline, getDisciplines, toCatalogEntries } from "@/lib/repository";
@@ -69,7 +74,7 @@ export async function getExamPrep(assessmentId: string): Promise<ExamPrep | unde
 
   const imageFigures = getImageDecks()
     .filter((d) => d.disciplineId === id)
-    .reduce((n, d) => n + d.cards.filter((c) => c.kind !== "texto").length, 0);
+    .reduce((n, d) => n + d.cards.filter(isImageExamCard).length, 0);
 
   const allSummaries = await getSummaries(id);
   const summaries = allSummaries.filter((s) => s.assessmentIds.includes(assessment.id));

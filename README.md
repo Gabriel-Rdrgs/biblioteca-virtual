@@ -99,6 +99,16 @@ imagem, flashcards, anatomia 3D, fila de erros e desempenho), **Matérias**, **B
 (livros e resumos) e **Agenda** (datas e notas). Os endereços antigos valem
 todos.
 
+## Visual
+
+A estética é a do simulador de prova prática da turma: papel claro, tinta
+quase preta, o vermelho da eosina (`#d9262b`) como cor de ação, cartões
+chapados de borda fina e títulos em Cormorant Garamond. Os tokens moram em
+`src/app/globals.css` (claro e escuro). O **brasão da Turma XVI** entra no
+cabeçalho, no rodapé, no início e na entrada (`src/components/ui/brasao.tsx`,
+renderizado do vetor oficial em `public/brasao/`) — sempre inteiro, sem
+recorte nem recoloração, como pede o contrato da arte.
+
 ## Estudar
 
 Tudo o que é do aluno — tentativas, progresso dos cartões, diário de estudo,
@@ -146,6 +156,16 @@ Quatro origens:
   figuras do livro no verso). As
   figuras ficam em `storage/flashcards/` (fora do Git, como as dos simulados) e
   são servidas por `/api/flashcards/figuras/<arquivo>`, atrás da senha.
+- **Netter** — a anatomia é a do **Netter Flash Cards de Anatomia** (Hansen,
+  3ª ed.): as 324 fichas, em 29 baralhos por região (`netter.json`), no
+  cartão `prancha` — a figura numerada na frente; no verso, o nome de cada
+  número, origem/inserção/ação/inervação, comentário, correlação clínica e a
+  página original do verso para ampliar. O texto do verso vem do OCR do PDF,
+  corrigido por `scripts/netter/` (`textos.py` → `indice.py` → `versos.py` →
+  `baralhos.py`; o que a regra não pega fica em `versos-correcoes.json`).
+  Os cartões conceituais de anatomia (`anat-*` em `curados.json`) mostram no
+  verso a ficha do Netter com o número da estrutura; as figuras do Wikimedia
+  Commons ficaram só nas outras matérias.
 - **Do banco** — gerados na hora a partir do banco de questões: cada objetiva
   vira um cartão, cada item discursivo outro. Corrigir a questão corrige o cartão.
 - **Meus** — escritos pelo aluno, guardados no navegador. Exportam e importam

@@ -60,6 +60,13 @@ describe("os baralhos oficiais", () => {
           expect(images.has(card.imageId), `${card.id} -> ${card.imageId}`).toBe(true);
           expect(card.answer.trim(), card.id).not.toBe("");
         }
+        if (card.kind === "prancha") {
+          expect(card.items.length, card.id).toBeGreaterThan(0);
+          for (const item of card.items) expect(item.trim(), card.id).not.toBe("");
+          if (card.backImageId) {
+            expect(images.has(card.backImageId), `${card.id} -> ${card.backImageId}`).toBe(true);
+          }
+        }
         if (card.kind === "oclusao") {
           const [x, y, w, h] = card.box;
           expect(card.box, card.id).toHaveLength(4);
@@ -70,6 +77,34 @@ describe("os baralhos oficiais", () => {
       for (const image of deck.images) {
         expect(image.width > 0 && image.height > 0, image.id).toBe(true);
         expect(image.file, image.id).toMatch(/^[a-z0-9][a-z0-9.-]{2,120}$/i);
+      }
+    }
+  });
+
+  it("trazem as 324 fichas do Netter, uma vez cada, na contagem do sumário do livro", () => {
+    const codes = seedDecks.flatMap((d) =>
+      d.cards.flatMap((c) => (c.kind === "prancha" ? [c.code] : [])),
+    );
+    expect(codes).toHaveLength(324);
+    expect(new Set(codes).size).toBe(324);
+    // Fichas por capítulo, como no sumário: cabeça e pescoço, dorso, tórax,
+    // abdome, pelve, membro superior, membro inferior.
+    [84, 24, 27, 31, 22, 65, 71].forEach((n, i) => {
+      expect(
+        codes.filter((code) => code.startsWith(`${i + 1}-`)),
+        `capítulo ${i + 1}`,
+      ).toHaveLength(n);
+    });
+  });
+
+  it("na anatomia, só figura do Netter", () => {
+    const anatomy = seedDecks.filter(
+      (d) => d.slug.startsWith("anat-") || d.slug.startsWith("netter-"),
+    );
+    expect(anatomy.length).toBeGreaterThan(29);
+    for (const deck of anatomy) {
+      for (const image of deck.images) {
+        expect(image.file, `${deck.slug} ${image.id}`).toMatch(/^netter-/);
       }
     }
   });
