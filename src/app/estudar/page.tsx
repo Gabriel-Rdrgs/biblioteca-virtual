@@ -7,6 +7,7 @@ import {
   Images,
   LineChart,
   PersonStanding,
+  Route,
   Shuffle,
   Sparkles,
   Stethoscope,
@@ -181,6 +182,7 @@ export default async function EstudarPage() {
           title="Revisar"
           hint="Lembrar o que já viu, no dia certo"
           modes={[
+            { href: "/topicos", icon: Route, title: "Tópicos de estudo", stat: "Resumo, cartões e questões numa trilha" },
             { href: "/flashcards", icon: WalletCards, title: "Flashcards", stat: `${cards.toLocaleString("pt-BR")} cartões` },
             { href: "/flashcards/erros", icon: BookX, title: "Meus erros", stat: "As questões que você errou, em cartão" },
             { href: "/progresso", icon: LineChart, title: "Desempenho", stat: "Semana, acerto por assunto, foco" },

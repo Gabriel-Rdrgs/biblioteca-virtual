@@ -1,0 +1,84 @@
+/**
+ * Tópicos de estudo: a unidade que amarra o Atlas.
+ *
+ * Um tópico é um assunto do jeito que a prova o cobra ("Osteologia do
+ * crânio", "Gastrulação") e junta tudo o que existe sobre ele: o resumo
+ * nativo (blocos, não PDF — dá para ler aqui, buscar, imprimir), os
+ * baralhos, as questões do banco, a região no corpo 3D, o tema da prova
+ * prática e, no futuro, as ferramentas de histologia, embriologia e HA.
+ *
+ * A trilha de estudo de um tópico segue sempre a mesma ordem — resumo,
+ * cartões, questões no estilo da prova — e termina agendando as revisões.
+ */
+
+import type { DisciplineId } from "./types";
+
+/** Texto com **negrito** (a única marcação aceita, como nos cartões). */
+export type Rich = string;
+
+/**
+ * Os blocos de um resumo. Os de conteúdo são texto; os de ligação
+ * ("cartoes", "questoes", "corpo3d", "pratica", "ferramenta") apontam para
+ * outra parte do Atlas e aparecem como um atalho no meio da leitura.
+ */
+export type SummaryBlock =
+  | { readonly type: "secao"; readonly title: string }
+  | { readonly type: "texto"; readonly text: Rich }
+  | { readonly type: "lista"; readonly items: readonly Rich[]; readonly ordered?: boolean }
+  | {
+      readonly type: "ficha";
+      /** Pares rótulo → texto: "Identificação", "Localização"… */
+      readonly rows: readonly { readonly label: string; readonly text: Rich }[];
+    }
+  | {
+      readonly type: "destaque";
+      readonly tone: "memorize" | "atencao" | "clinica" | "prova";
+      readonly title: string;
+      readonly text: Rich;
+    }
+  | {
+      readonly type: "perguntas";
+      readonly items: readonly { readonly q: Rich; readonly a: Rich }[];
+    }
+  | { readonly type: "fluxo"; readonly steps: readonly Rich[] }
+  | { readonly type: "ligacao"; readonly link: TopicLink };
+
+/** Para onde um tópico leva. */
+export type TopicLink =
+  | { readonly kind: "baralho"; readonly deckId: string }
+  | { readonly kind: "questoes"; readonly areaId: string; readonly axisId: string }
+  | { readonly kind: "corpo3d"; readonly regionId: string }
+  | { readonly kind: "pratica"; readonly topicId: string }
+  /**
+   * Ferramentas que vêm aí (lâminas de histologia, linha do tempo da
+   * embriologia, roteiros de HA). O tópico já diz qual peça usa; a tela
+   * mostra o atalho quando a ferramenta existir (lib/topic-tools).
+   */
+  | { readonly kind: "ferramenta"; readonly tool: string; readonly ref: string };
+
+export interface StudyTopic {
+  /** "anatomia-cranio", "pratica-gastr" — também é o endereço. */
+  readonly slug: string;
+  readonly disciplineId: DisciplineId;
+  /** "Anatomia", "Embriologia", "Parasitologia"… */
+  readonly area: string;
+  readonly title: string;
+  /** Uma frase: do que trata. */
+  readonly lead: string;
+  readonly summary: readonly SummaryBlock[];
+  /** Baralhos para o passo 2 (o primeiro é o principal). */
+  readonly decks: readonly string[];
+  /** Eixos do banco para o passo 3. */
+  readonly questionAxes: readonly { readonly areaId: string; readonly axisId: string }[];
+  /** Tema da prova prática, quando o passo 3 é por estação. */
+  readonly practiceTopic?: string;
+  /** Tudo o que mais se liga ao tópico (3D, ferramentas…), para a lateral. */
+  readonly links: readonly TopicLink[];
+  /** De onde veio o conteúdo. */
+  readonly sources: readonly string[];
+  /**
+   * O resumo ainda é só o esqueleto (pontos-chave tirados dos cartões):
+   * a página avisa e convida a completar.
+   */
+  readonly draft?: boolean;
+}

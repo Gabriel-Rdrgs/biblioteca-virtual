@@ -11,6 +11,7 @@ import { periodLabel } from "@/lib/domain/types";
 import { getCurrentPeriod, getDisciplines } from "@/lib/repository";
 import { getAssessments } from "@/lib/repository/assessments";
 import { getDeckSummaries } from "@/lib/repository/flashcards";
+import { topicSummaries } from "@/lib/repository/topics";
 
 // As datas mudam pelo painel do admin; renderiza a cada pedido.
 export const dynamic = "force-dynamic";
@@ -94,6 +95,7 @@ export default async function HomePage() {
         decks={deckRefs}
         disciplines={disciplines.map((d) => ({ id: d.id, shortName: d.shortName }))}
         journey={homeJourney}
+        topics={topicSummaries().map((t) => ({ slug: t.slug, title: t.title, area: t.area }))}
       />
     </div>
   );

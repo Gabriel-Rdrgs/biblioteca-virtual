@@ -93,34 +93,6 @@ export const deckUnits: Readonly<Record<string, readonly DeckUnit[]>> = {
       ],
     },
     {
-      title: "Membros superiores · roteiro da turma",
-      note: "Moore, capítulo 6 — estruturas marcadas nas figuras do livro.",
-      slugs: [
-        "mmss-ossos",
-        "mmss-veias-e-nervos-cutaneos",
-        "mmss-ombro-e-plexo-braquial",
-        "mmss-braco-e-antebraco",
-        "mmss-mao",
-        "mmss-articulacoes",
-      ],
-    },
-    {
-      title: "Anatomia · orientação e ossos",
-      note: "Referenciais, osteologia, crânio e coluna.",
-      slugs: ["anat-referenciais", "anat-osteologia-geral", "anat-cranio", "anat-coluna"],
-    },
-    {
-      title: "Anatomia · músculos",
-      note: "Da contração aos músculos da cabeça, do dorso, do abdome e da pelve.",
-      slugs: [
-        "anat-contracao",
-        "anat-miologia",
-        "anat-dorso",
-        "anat-parede-abdominal",
-        "anat-assoalho-pelvico",
-      ],
-    },
-    {
       title: "Parasitologia · protozoários",
       note: "Da introdução às espécies que caem em prova.",
       slugs: [

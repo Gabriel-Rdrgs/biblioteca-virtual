@@ -119,6 +119,13 @@ export interface DeckRef {
   readonly href: string;
 }
 
+/** Um tópico de estudo, para agendar e abrir revisões. */
+export interface HomeTopic {
+  readonly slug: string;
+  readonly title: string;
+  readonly area: string;
+}
+
 export interface HomeDiscipline {
   readonly id: string;
   readonly shortName: string;
@@ -940,6 +947,7 @@ function PlanCard({
   study,
   plan,
   onPlan,
+  topics,
 }: {
   today: string;
   selected: string;
@@ -949,12 +957,15 @@ function PlanCard({
   study: Study;
   plan: readonly PlanItem[];
   onPlan: (items: PlanItem[]) => void;
+  topics: readonly HomeTopic[];
 }) {
   const [adding, setAdding] = useState(false);
   const [title, setTitle] = useState("");
+  const [topic, setTopic] = useState("");
   const [time, setTime] = useState("09:00");
   const [kind, setKind] = useState<PlanKind>("roteiro");
 
+  const topicBySlug = new Map(topics.map((t) => [t.slug, t]));
   const base = parseKey(selected);
   const start = addDays(selected, -base.getDay());
   const week = Array.from({ length: 7 }, (_, i) => addDays(start, i));
@@ -1018,9 +1029,12 @@ function PlanCard({
         key: p.id,
         time: p.time,
         title: p.title,
-        sub: PLAN_KINDS[p.kind],
+        sub: p.topic
+          ? `Trilha do tópico · ${topicBySlug.get(p.topic)?.area ?? "abrir"}`
+          : PLAN_KINDS[p.kind],
         icon: PLAN_ICONS[p.kind],
         plan: p,
+        ...(p.topic ? { href: `/topicos/${p.topic}?revisao=${p.id}` } : {}),
       })),
   ].sort((a, b) => a.time.localeCompare(b.time));
   const items = [...derived, ...timed];
@@ -1030,7 +1044,8 @@ function PlanCard({
 
   function add(e: FormEvent) {
     e.preventDefault();
-    const text = title.trim();
+    const chosen = topicBySlug.get(topic);
+    const text = title.trim() || (chosen ? `Revisar: ${chosen.title}` : "");
     if (!text) return;
     onPlan([
       ...plan,
@@ -1039,11 +1054,13 @@ function PlanCard({
         date: selected,
         time: time || "09:00",
         title: text.slice(0, 120),
-        kind,
+        kind: chosen ? "revisao" : kind,
         done: false,
+        ...(chosen ? { topic: chosen.slug } : {}),
       },
     ]);
     setTitle("");
+    setTopic("");
     setAdding(false);
   }
 
@@ -1153,16 +1170,37 @@ function PlanCard({
               </span>
               {item.plan ? (
                 <div className={cn("flex items-center gap-1", item.plan.done && "opacity-55")}>
-                  <button
-                    type="button"
-                    aria-pressed={item.plan.done}
-                    onClick={() =>
-                      onPlan(plan.map((p) => (p.id === item.plan?.id ? { ...p, done: !p.done } : p)))
-                    }
-                    className={row}
-                  >
-                    {body}
-                  </button>
+                  {item.plan.topic && item.href ? (
+                    // Revisão de tópico: abre a trilha (resumo, cartões, questões).
+                    <Link href={item.href} className={row}>
+                      {body}
+                      <ArrowRight className="text-ink-faint size-4 shrink-0" aria-hidden="true" />
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      aria-pressed={item.plan.done}
+                      onClick={() =>
+                        onPlan(plan.map((p) => (p.id === item.plan?.id ? { ...p, done: !p.done } : p)))
+                      }
+                      className={row}
+                    >
+                      {body}
+                    </button>
+                  )}
+                  {item.plan.topic ? (
+                    <button
+                      type="button"
+                      aria-pressed={item.plan.done}
+                      onClick={() =>
+                        onPlan(plan.map((p) => (p.id === item.plan?.id ? { ...p, done: !p.done } : p)))
+                      }
+                      aria-label={item.plan.done ? "Desmarcar a revisão" : "Marcar a revisão como feita"}
+                      className="text-ink-faint hover:text-ink hover:bg-surface-sunken grid size-9 shrink-0 place-items-center rounded-lg"
+                    >
+                      <Check className="size-4" aria-hidden="true" />
+                    </button>
+                  ) : null}
                   <button
                     type="button"
                     onClick={() => onPlan(plan.filter((p) => p.id !== item.plan?.id))}
@@ -1196,14 +1234,44 @@ function PlanCard({
               <label className="sr-only" htmlFor="rev-titulo">
                 O que revisar
               </label>
+              {topics.length > 0 ? (
+                <>
+                  <label className="sr-only" htmlFor="rev-topico">
+                    Tópico
+                  </label>
+                  <select
+                    id="rev-topico"
+                    value={topic}
+                    onChange={(e) => setTopic(e.target.value)}
+                    className={cn(inputClass, "bg-surface-sunken w-full text-base")}
+                  >
+                    <option value="">Sem tópico (texto livre)</option>
+                    {[...new Set(topics.map((t) => t.area))].map((area) => (
+                      <optgroup key={area} label={area}>
+                        {topics
+                          .filter((t) => t.area === area)
+                          .map((t) => (
+                            <option key={t.slug} value={t.slug}>
+                              {t.title}
+                            </option>
+                          ))}
+                      </optgroup>
+                    ))}
+                  </select>
+                </>
+              ) : null}
               <input
                 id="rev-titulo"
-                required
+                required={!topic}
                 autoFocus
                 maxLength={120}
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="O que revisar? Ex.: Roteiro P2 — D+3"
+                placeholder={
+                  topic
+                    ? `Revisar: ${topicBySlug.get(topic)?.title ?? ""}`
+                    : "O que revisar? Ex.: Roteiro P2 — D+3"
+                }
                 className={cn(inputClass, "bg-surface-sunken min-w-40 flex-1 text-base")}
               />
               <label className="sr-only" htmlFor="rev-hora">
@@ -1536,11 +1604,14 @@ export function HomeDashboard({
   decks,
   disciplines,
   journey,
+  topics = [],
 }: {
   events: readonly HomeEvent[];
   decks: Readonly<Record<string, DeckRef>>;
   disciplines: readonly HomeDiscipline[];
   journey: HomeJourney;
+  /** Os tópicos de estudo, para agendar revisões que abrem a trilha. */
+  topics?: readonly HomeTopic[];
 }) {
   const focus = useFocus();
   const now = useFocusClock(focus);
@@ -1708,6 +1779,7 @@ export function HomeDashboard({
             study={study}
             plan={plan}
             onPlan={updatePlan}
+            topics={topics}
           />
           <CalendarCard
             today={today}

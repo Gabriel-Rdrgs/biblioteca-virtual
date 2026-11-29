@@ -666,3 +666,33 @@
 .textLayer.selecting .endOfContent {
   top: 0;
 }
+
+/* ---------- impressão (o "Baixar em PDF" dos resumos) ----------
+   No papel, só o conteúdo: a moldura do app some (print:hidden nos
+   componentes), o fundo fica branco e os blocos não se partem ao meio. */
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #111113 !important;
+  }
+  .glass {
+    box-shadow: none !important;
+    background: #fff !important;
+  }
+  .summary-print h2 {
+    break-after: avoid;
+  }
+  .summary-print aside,
+  .summary-print dl,
+  .summary-print li {
+    break-inside: avoid;
+  }
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}

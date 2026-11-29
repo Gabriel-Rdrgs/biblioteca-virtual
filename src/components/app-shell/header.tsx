@@ -20,7 +20,7 @@ export function Header({ gated }: { gated: boolean }) {
   const pathname = usePathname();
 
   return (
-    <header className="glass-bar border-line/70 sticky top-0 z-40 border-b">
+    <header className="glass-bar border-line/70 sticky top-0 z-40 border-b print:hidden">
       <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto] items-center gap-4 px-4 sm:px-6 md:grid-cols-[1fr_auto_1fr]">
         <Link
           href="/"

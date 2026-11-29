@@ -18,7 +18,7 @@ export function MobileNav() {
   return (
     <nav
       aria-label="Navegação principal"
-      className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[env(safe-area-inset-bottom)] md:hidden print:hidden"
     >
       <ul className="glass glass-bar mx-auto mb-2 flex max-w-lg items-stretch gap-0.5 rounded-full p-1">
         {navItems.map((item) => {

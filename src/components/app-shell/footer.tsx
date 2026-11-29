@@ -3,7 +3,7 @@ import { Brasao } from "@/components/ui/brasao";
 
 export function Footer() {
   return (
-    <footer className="mt-16">
+    <footer className="mt-16 print:hidden">
       <div className="glass rounded-hero mx-auto max-w-7xl px-6 py-10 sm:px-8">
         <div className="flex flex-col gap-10 md:flex-row md:justify-between">
           <div className="max-w-sm">

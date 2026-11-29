@@ -159,6 +159,22 @@ O **brasão da Turma XVI** entra no cabeçalho, no rodapé, no início e na entr
 contrato da arte. Na home ele flutua e um brilho passa por cima ao apontar:
 luz sobre a arte, recortada no contorno dela, que não muda o desenho.
 
+## Tópicos de estudo
+
+Um tópico (`/topicos/<tema>`) é um assunto do jeito que a prova cobra, com
+tudo junto: o **resumo nativo** (blocos — esquema, ficha, destaques, perguntas
+de revisão —, lido no app e exportado em PDF pela impressão), os baralhos, as
+questões do banco, a região do corpo 3D, o tema da prova prática e, quando
+existirem, as ferramentas de histologia, embriologia e HA
+(`src/lib/topic-links.ts`, registro `TOOLS`). Cada tópico tem uma **trilha**:
+resumo → cartões → questões no estilo da prova → concluir, que agenda as
+revisões D+1, D+7 e D+30 na home; cada revisão abre a trilha de novo. O
+progresso dos passos é lido do diário de estudo (`src/lib/domain/topic-trail.ts`).
+
+Os tópicos nascem do que já existe (`src/lib/data/topicos/`): os 15 temas da
+prova prática de MAC I (resumos completos) e os eixos do banco com pontos-chave
+escritos pela turma (resumo marcado como rascunho até ganhar o texto corrido).
+
 ## Estudar
 
 Tudo o que é do aluno — tentativas, progresso dos cartões, diário de estudo,
@@ -219,24 +235,25 @@ cartões; **Quase** fica na caixa e volta amanhã; **Sei** sobe e demora mais
 Quatro origens:
 
 - **Oficiais** — `src/lib/data/flashcards/*.json`, importados dos roteiros
-  interativos de membros superiores (Moore, cap. 6, com image occlusion),
-  semiologia de cabeça e pescoço (fotos de crânio e fácies, linfonodos),
+  interativos de semiologia de cabeça e pescoço (fotos de crânio e fácies, linfonodos),
   lesões elementares de pele (fotos) e vírus (Tortora, cap. 13, com as
   figuras do livro no verso). As
   figuras ficam em `storage/flashcards/` (fora do Git, como as dos simulados) e
   são servidas por `/api/flashcards/figuras/<arquivo>`, atrás da senha.
-- **Netter** — a anatomia é a do **Netter Flash Cards de Anatomia** (Hansen,
+- **Netter** — a anatomia é **só** a do **Netter Flash Cards de Anatomia** (Hansen,
   3ª ed.): as 324 fichas, em 29 baralhos por região (`netter.json`), no
   cartão `prancha` — a figura numerada na frente; no verso, o nome de cada
   número, origem/inserção/ação/inervação, comentário, correlação clínica e a
   página original do verso para ampliar. O texto do verso vem do OCR do PDF,
   corrigido por `scripts/netter/` (`textos.py` → `indice.py` → `versos.py` →
   `baralhos.py`; o que a regra não pega fica em `versos-correcoes.json`).
-  Os cartões conceituais de anatomia (`anat-*` em `curados.json`) mostram no
-  verso a ficha do Netter com o número da estrutura; as figuras do Wikimedia
-  Commons ficaram só nas outras matérias.
-- **Do banco** — gerados na hora a partir do banco de questões: cada objetiva
-  vira um cartão, cada item discursivo outro. Corrigir a questão corrige o cartão.
+  Nenhum outro baralho de anatomia existe: os antigos cartões conceituais
+  (`anat-*`) viraram os pontos-chave dos tópicos de anatomia
+  (`src/lib/data/topicos/anatomia-pontos.json`), os de membros superiores do
+  Moore saíram, e o banco não gera baralho de anatomia (`NETTER_ONLY_AREAS`).
+  As figuras do Wikimedia Commons ficaram só nas outras matérias.
+- **Do banco** — gerados na hora a partir do banco de questões, fora da
+  anatomia: cada objetiva vira um cartão, cada item discursivo outro.
 - **Meus** — escritos pelo aluno, guardados no navegador. Exportam e importam
   em `.atlas.json`, e importam também texto com TAB do Anki e do Quizlet.
 - **Da turma** — um baralho próprio publicado. Mora em

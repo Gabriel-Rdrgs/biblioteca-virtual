@@ -1,0 +1,105 @@
+import { seedDecks } from "@/lib/data/flashcards";
+import { getRegion } from "@/lib/data/anatomia";
+import { practiceData } from "@/lib/data/pratica";
+import { bankQuestions, questionAreas } from "@/lib/data/questions";
+import type { TopicLink } from "@/lib/domain/topic-types";
+import { deckHref } from "@/lib/repository/flashcards";
+
+/**
+ * De uma ligação de tópico para o que a tela mostra: nome, endereço, uma
+ * linha de contexto e o tipo (para o ícone). Fica no servidor: é ele que
+ * conhece os baralhos, as regiões do corpo e os temas.
+ *
+ * As ferramentas que vêm aí entram em TOOLS: quando a de histologia ficar
+ * pronta, basta dizer aqui o endereço dela, e todo tópico que já aponta
+ * para uma lâmina ganha o atalho.
+ */
+
+export type LinkKind = "baralho" | "questoes" | "corpo3d" | "pratica" | "ferramenta";
+
+export interface ResolvedLink {
+  readonly kind: LinkKind;
+  readonly title: string;
+  readonly hint: string;
+  /** null: a ferramenta ainda está em construção. */
+  readonly href: string | null;
+}
+
+interface Tool {
+  readonly title: string;
+  readonly hint: string;
+  /** O endereço da peça, quando a ferramenta existir; null enquanto não. */
+  readonly href: (ref: string) => string | null;
+}
+
+export const TOOLS: Record<string, Tool> = {
+  histologia: {
+    title: "Lâmina virtual",
+    hint: "Histologia interativa — em construção",
+    href: () => null,
+  },
+  embriologia: {
+    title: "Linha do tempo do desenvolvimento",
+    hint: "Embriologia interativa — em construção",
+    href: () => null,
+  },
+  ha: {
+    title: "Roteiro de habilidades",
+    hint: "Habilidades e atitudes — em construção",
+    href: () => null,
+  },
+};
+
+export function resolveLink(link: TopicLink): ResolvedLink | null {
+  switch (link.kind) {
+    case "baralho": {
+      const deck = seedDecks.find((d) => d.id === link.deckId);
+      if (!deck) return null;
+      return {
+        kind: "baralho",
+        title: deck.title,
+        hint: `${deck.cards.length} cartões${deck.collection ? ` · ${deck.collection}` : ""}`,
+        href: deckHref(deck),
+      };
+    }
+    case "questoes": {
+      const area = questionAreas.find((a) => a.id === link.areaId);
+      const axis = area?.axes.find((x) => x.id === link.axisId);
+      if (!area || !axis) return null;
+      const n = bankQuestions.filter(
+        (q) => q.areaId === area.id && q.axisId === axis.id && q.kind === "objetiva",
+      ).length;
+      return {
+        kind: "questoes",
+        title: `Questões: ${axis.label}`,
+        hint: `${n} objetivas no estilo da prova`,
+        href: `/estudar/rapido?eixos=${axis.id}&n=${Math.min(n, 10)}`,
+      };
+    }
+    case "corpo3d": {
+      const region = getRegion(link.regionId);
+      if (!region) return null;
+      return {
+        kind: "corpo3d",
+        title: `Corpo 3D: ${region.name}`,
+        hint: "Gire, escreva o nome e treine na peça",
+        href: `/anatomia/regiao/${region.id}`,
+      };
+    }
+    case "pratica": {
+      const topic = practiceData.topics.find((t) => t.id === link.topicId);
+      if (!topic) return null;
+      return {
+        kind: "pratica",
+        title: `Prova prática: ${topic.title}`,
+        hint: "Estação, perguntas e pegadinhas do tema",
+        href: `/estudar/pratica/tema/${topic.id}`,
+      };
+    }
+    case "ferramenta": {
+      const tool = TOOLS[link.tool];
+      if (!tool) return null;
+      return { kind: "ferramenta", title: tool.title, hint: tool.hint, href: tool.href(link.ref) };
+    }
+  }
+}

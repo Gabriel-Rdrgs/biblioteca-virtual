@@ -1,0 +1,338 @@
+[
+ {
+  "areaId": "anatomia",
+  "axisId": "referenciais",
+  "title": "Referenciais anatômicos",
+  "source": "Escrito pela turma a partir do banco de questões de anatomia (Moore, Anatomia Orientada para a Clínica).",
+  "points": [
+   {
+    "q": "Descreva a **posição anatômica**.",
+    "a": "Ereto, olhando para a frente, **membros superiores ao lado do tronco com as palmas para a frente**, membros inferiores juntos com os pés para a frente.",
+    "tip": {
+     "label": "Atenção",
+     "text": "Todo termo de relação vale como se o corpo estivesse nessa posição — mesmo com o paciente deitado."
+    }
+   },
+   {
+    "q": "Que plano separa **superior** de **inferior**?",
+    "a": "O **transverso (axial)**, horizontal."
+   },
+   {
+    "q": "Que plano separa **direita** de **esquerda**? E **anterior** de **posterior**?",
+    "a": "**Mediano** (sagital mediano) separa direita e esquerda. **Frontal (coronal)** separa anterior e posterior."
+   },
+   {
+    "q": "Abdução e adução acontecem em que **plano** e em torno de que **eixo**?",
+    "a": "No **plano frontal**, em torno de um **eixo anteroposterior (sagital)**.",
+    "tip": {
+     "label": "Para memorizar",
+     "text": "Flexão/extensão: plano sagital. Rotação: plano transverso."
+    }
+   },
+   {
+    "q": "**Lateral** × **medial**; **proximal** × **distal**.",
+    "a": "**Lateral**: mais longe do plano mediano. **Proximal**: mais perto da **raiz do membro**; distal, mais longe.",
+    "tip": {
+     "label": "Como identificar",
+     "text": "Polegar é lateral ao dedo mínimo; punho é distal ao cotovelo."
+    }
+   },
+   {
+    "q": "**Ipsilateral** × **contralateral**.",
+    "a": "**Ipsilateral**: do **mesmo lado**. **Contralateral**: do **lado oposto**."
+   }
+  ]
+ },
+ {
+  "areaId": "anatomia",
+  "axisId": "osteologia-geral",
+  "title": "Osteologia e remodelação óssea",
+  "source": "Escrito pela turma a partir do banco de questões de anatomia (Moore, Anatomia Orientada para a Clínica).",
+  "points": [
+   {
+    "q": "O que é um osso **sesamoide**? Qual o maior?",
+    "a": "Osso que se forma **dentro de um tendão**; protege o tendão e melhora a alavanca. O maior é a **patela**."
+   },
+   {
+    "q": "Onde persiste a **medula óssea vermelha** no adulto?",
+    "a": "No **osso esponjoso** de ossos **planos e irregulares** (ílio, esterno, vértebras) e nas epífises proximais do fêmur e do úmero.",
+    "tip": {
+     "label": "Atenção",
+     "text": "A cavidade medular dos ossos longos do adulto tem medula **amarela**."
+    }
+   },
+   {
+    "q": "**Osteoclasto**, **osteoblasto** e **osteócito**: o que cada um faz?",
+    "a": "**Osteoclasto** reabsorve (multinucleado, ácido e enzimas). **Osteoblasto** forma matriz. **Osteócito** mantém a matriz e percebe a carga."
+   },
+   {
+    "q": "Como o **PTH** aumenta a reabsorção óssea?",
+    "a": "**Indiretamente**: age nos **osteoblastos**, que estimulam os osteoclastos."
+   },
+   {
+    "q": "O osso para de ser remodelado no adulto?",
+    "a": "**Não.** É remodelado a vida toda e responde à carga: o **desuso reduz a massa óssea**."
+   },
+   {
+    "q": "**Endocondral** × **intramembranosa**: o que cada uma forma?",
+    "a": "**Endocondral** (sobre molde de cartilagem): **crescimento em comprimento** dos ossos longos, na lâmina epifisial. **Intramembranosa**: ossos planos da **calvária**."
+   },
+   {
+    "q": "Partes de um **osso longo**.",
+    "a": "**Diáfise** (corpo), **metáfises**, **epífises** (extremidades) e **lâmina epifisial** (de crescimento); cavidade medular revestida por endósteo; periósteo por fora."
+   }
+  ]
+ },
+ {
+  "areaId": "anatomia",
+  "axisId": "cranio",
+  "title": "Osteologia do crânio",
+  "source": "Escrito pela turma a partir do banco de questões de anatomia (Moore, Anatomia Orientada para a Clínica).",
+  "points": [
+   {
+    "q": "Pelo **forame oval** passa…",
+    "a": "O **nervo mandibular (V3)**.",
+    "tip": {
+     "label": "Para memorizar",
+     "text": "V1 fissura orbital superior · V2 forame **redondo** · V3 forame **oval**."
+    }
+   },
+   {
+    "q": "Pelo **forame redondo** e pelo **espinhoso** passam…",
+    "a": "**Redondo**: nervo **maxilar (V2)**. **Espinhoso**: **artéria meníngea média**."
+   },
+   {
+    "q": "Pelo **forame jugular** passam…",
+    "a": "Os nervos **IX, X e XI** e a drenagem para a **veia jugular interna**.",
+    "tip": {
+     "label": "Atenção",
+     "text": "VII e VIII: meato acústico interno. XII: canal do hipoglosso. III, IV, VI: fissura orbital superior."
+    }
+   },
+   {
+    "q": "O **nervo alveolar inferior** entra e sai da mandíbula por onde?",
+    "a": "Entra pelo **forame da mandíbula**, percorre o canal e sai como **nervo mentual** pelo **forame mentual**."
+   },
+   {
+    "q": "A **sutura sagital** une quais ossos?",
+    "a": "Os **dois parietais**, do bregma ao lambda.",
+    "tip": {
+     "label": "Correlação clínica",
+     "text": "Fechamento precoce = **escafocefalia** (crânio longo e estreito)."
+    }
+   },
+   {
+    "q": "**Lâmina cribriforme**: de que osso, e o que sua fratura causa?",
+    "a": "Do **etmoide**. Fratura: **rinoliquorreia** (LCR pelo nariz) e lesão dos filamentos do **nervo olfatório**."
+   },
+   {
+    "q": "Ossos da face na vista anterior: frontal, zigomático e…",
+    "a": "**Maxila** (centro da face), **zigomático** (maçã do rosto), **nasais**, **mandíbula**."
+   }
+  ]
+ },
+ {
+  "areaId": "anatomia",
+  "axisId": "contracao",
+  "title": "Contração muscular",
+  "source": "Escrito pela turma a partir do banco de questões de anatomia (Moore, Anatomia Orientada para a Clínica).",
+  "points": [
+   {
+    "q": "Na contração, o que **encurta** e o que fica **constante** no sarcômero?",
+    "a": "Encurtam a **banda I** e a **zona H**; a **banda A** fica **constante**; as linhas Z se aproximam.",
+    "tip": {
+     "label": "Para memorizar",
+     "text": "Os filamentos **deslizam**, não encurtam."
+    }
+   },
+   {
+    "q": "Qual o papel do **Ca²⁺** no músculo esquelético?",
+    "a": "Liga-se à **troponina C**, que desloca a **tropomiosina** e **expõe os sítios** da actina para a miosina."
+   },
+   {
+    "q": "Como age a **toxina botulínica**?",
+    "a": "Impede a **exocitose das vesículas de acetilcolina** no terminal motor → paralisia flácida.",
+    "tip": {
+     "label": "Atenção",
+     "text": "Curare bloqueia o **receptor**; anticolinesterásico tem efeito **oposto**."
+    }
+   },
+   {
+    "q": "O que é uma **unidade motora**?",
+    "a": "Um **neurônio motor + todas as fibras que ele inerva**. Menos fibras por unidade = movimento **mais preciso** (músculos do olho)."
+   },
+   {
+    "q": "**Concêntrica**, **excêntrica** e **isométrica**.",
+    "a": "**Concêntrica**: encurta. **Excêntrica**: gera tensão **alongando** (freia o movimento). **Isométrica**: comprimento não muda."
+   },
+   {
+    "q": "Qual a ordem dos eventos na contração?",
+    "a": "Potencial de ação → **ACh** na placa → despolarização → túbulos T → **Ca²⁺** do retículo → troponina → **pontes cruzadas** (ATP)."
+   }
+  ]
+ },
+ {
+  "areaId": "anatomia",
+  "axisId": "miologia",
+  "title": "Miologia da face e do pescoço",
+  "source": "Escrito pela turma a partir do banco de questões de anatomia (Moore, Anatomia Orientada para a Clínica).",
+  "points": [
+   {
+    "q": "Quem inerva os **músculos da mastigação**? E os da **expressão facial**?",
+    "a": "Mastigação: **nervo mandibular (V3)**. Expressão facial: **nervo facial (VII)**.",
+    "tip": {
+     "label": "Para memorizar",
+     "text": "Quase toda questão do eixo vive nessa fronteira."
+    }
+   },
+   {
+    "q": "Quais são os músculos da **mastigação**?",
+    "a": "**Masseter**, **temporal**, **pterigóideo medial** e **pterigóideo lateral**."
+   },
+   {
+    "q": "Qual músculo da mastigação **abre** a boca?",
+    "a": "O **pterigóideo lateral** (protrai a mandíbula). Masseter, temporal e pterigóideo medial **fecham**."
+   },
+   {
+    "q": "**Bucinador**: o que faz e quem o inerva?",
+    "a": "Comprime a **bochecha contra os dentes**, mantendo o alimento entre eles. Inervado pelo **VII**."
+   },
+   {
+    "q": "Fechar × abrir o olho: músculos e nervos.",
+    "a": "**Fecha**: **orbicular do olho** (VII). **Abre**: **levantador da pálpebra superior** (III) — sua paralisia causa **ptose**."
+   },
+   {
+    "q": "**Platisma**: onde fica e quem inerva?",
+    "a": "Na **tela subcutânea do pescoço**; ramo **cervical do VII**."
+   },
+   {
+    "q": "Lesão do **nervo acessório (XI)** no trígono cervical lateral paralisa…",
+    "a": "O **trapézio** (o ECM é inervado antes)."
+   },
+   {
+    "q": "**Infra-hióideos**: função e inervação.",
+    "a": "**Abaixam** o hioide e a laringe; **alça cervical (C1–C3)**, exceto o tíreo-hióideo (C1 via XII)."
+   }
+  ]
+ },
+ {
+  "areaId": "anatomia",
+  "axisId": "coluna",
+  "title": "Coluna vertebral",
+  "source": "Escrito pela turma a partir do banco de questões de anatomia (Moore, Anatomia Orientada para a Clínica).",
+  "points": [
+   {
+    "q": "Curvaturas **primárias** × **secundárias**.",
+    "a": "**Primárias** (fetais): **torácica** e **sacral**. **Secundárias**: **cervical** e **lombar**."
+   },
+   {
+    "q": "O que passa pelo **forame transversário**?",
+    "a": "Os **vasos vertebrais** (só nas cervicais)."
+   },
+   {
+    "q": "Há disco entre **C I** e **C II**?",
+    "a": "**Não.** O atlas não tem corpo; o **dente do áxis** articula-se com ele."
+   },
+   {
+    "q": "Qual é a **vértebra proeminente**?",
+    "a": "**C VII**: processo espinhoso **longo, não bífido**, palpável. C III–C VI têm espinhosos curtos e **bífidos**."
+   },
+   {
+    "q": "Para onde **hernia** o disco, e por quê?",
+    "a": "**Posterolateral**: o **anel fibroso é mais fino** ali e o **ligamento longitudinal posterior** não reforça lateralmente → comprime a **raiz nervosa**."
+   },
+   {
+    "q": "**Espondilólise** × **espondilolistese**.",
+    "a": "**Espondilólise**: fratura da **parte interarticular**. **Espondilolistese**: **deslizamento anterior** do corpo (ex.: L V sobre o sacro)."
+   },
+   {
+    "q": "Fóveas costais das vértebras torácicas.",
+    "a": "Do **processo transverso**: **tubérculo** da costela. Do **corpo**: **cabeça** da costela."
+   }
+  ]
+ },
+ {
+  "areaId": "anatomia",
+  "axisId": "dorso",
+  "title": "Músculos do dorso",
+  "source": "Escrito pela turma a partir do banco de questões de anatomia (Moore, Anatomia Orientada para a Clínica).",
+  "points": [
+   {
+    "q": "Músculos **extrínsecos** × **próprios** do dorso.",
+    "a": "**Extrínsecos**: movem o **membro superior**, ramos **anteriores**. **Próprios (intrínsecos)**: movem a **coluna**, ramos **posteriores**."
+   },
+   {
+    "q": "**Romboides**: ação e nervo.",
+    "a": "**Retraem e fixam a escápula** à parede torácica; nervo **dorsal da escápula**."
+   },
+   {
+    "q": "**Latíssimo do dorso**: ação e nervo.",
+    "a": "**Estende, aduz e roda medialmente** o úmero; nervo **toracodorsal**.",
+    "tip": {
+     "label": "Para memorizar",
+     "text": "O músculo de **remar, nadar e escalar**."
+    }
+   },
+   {
+    "q": "Trapézio e latíssimo são inervados por ramos posteriores?",
+    "a": "**Não.** São **extrínsecos superficiais**: trapézio pelo **XI**, latíssimo pelo **toracodorsal**."
+   },
+   {
+    "q": "Qual transversoespinal é mais desenvolvido na **região lombar**?",
+    "a": "O **multífido**, que estabiliza as vértebras."
+   }
+  ]
+ },
+ {
+  "areaId": "anatomia",
+  "axisId": "parede-abdominal",
+  "title": "Parede abdominal",
+  "source": "Escrito pela turma a partir do banco de questões de anatomia (Moore, Anatomia Orientada para a Clínica).",
+  "points": [
+   {
+    "q": "Camadas musculares da parede anterolateral, de fora para dentro.",
+    "a": "**Oblíquo externo → oblíquo interno → transverso do abdome** → fáscia transversal → gordura extraperitoneal → peritônio."
+   },
+   {
+    "q": "O **anel inguinal superficial** é uma abertura em quê? E o **profundo**?",
+    "a": "**Superficial**: na aponeurose do **oblíquo externo**. **Profundo**: na **fáscia transversal**, lateral aos vasos epigástricos inferiores."
+   },
+   {
+    "q": "O **ligamento inguinal** é formado por…",
+    "a": "A **margem inferior** da aponeurose do **oblíquo externo**, da EIAS ao tubérculo púbico."
+   },
+   {
+    "q": "O **umbigo** está em que dermátomo?",
+    "a": "**T10**.",
+    "tip": {
+     "label": "Para memorizar",
+     "text": "Parede anterolateral: toracoabdominais (T7–T11) e subcostal (T12)."
+    }
+   },
+   {
+    "q": "**Cremaster**: de onde deriva e quem inerva?",
+    "a": "Continuação do **oblíquo interno**; ramo **genital do genitofemoral** (L1–L2)."
+   }
+  ]
+ },
+ {
+  "areaId": "anatomia",
+  "axisId": "assoalho-pelvico",
+  "title": "Assoalho pélvico",
+  "source": "Escrito pela turma a partir do banco de questões de anatomia (Moore, Anatomia Orientada para a Clínica).",
+  "points": [
+   {
+    "q": "O que forma o **diafragma da pelve**?",
+    "a": "**Levantador do ânus** (puborretal, pubococcígeo, iliococcígeo) + **isquiococcígeo**."
+   },
+   {
+    "q": "Função do **puborretal**.",
+    "a": "Forma uma **alça** atrás da junção anorretal e mantém o **ângulo anorretal** (continência). Relaxa para evacuar."
+   },
+   {
+    "q": "O que é o **corpo do períneo**?",
+    "a": "Ponto de **convergência dos músculos do períneo**, entre a vagina (ou bulbo) e o canal anal. Sua lesão **enfraquece o suporte** pélvico."
+   }
+  ]
+ }
+]

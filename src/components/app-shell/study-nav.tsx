@@ -30,9 +30,10 @@ export interface Section {
 const SECTIONS: readonly Section[] = [
   {
     label: "Seções de estudo",
-    roots: ["/estudar", "/flashcards", "/simulados", "/anatomia", "/progresso"],
+    roots: ["/estudar", "/topicos", "/flashcards", "/simulados", "/anatomia", "/progresso"],
     tabs: [
       { href: "/estudar", label: "Visão geral", match: ["/estudar/agora"] },
+      { href: "/topicos", label: "Tópicos" },
       { href: "/flashcards", label: "Flashcards" },
       { href: "/simulados", label: "Questões", match: ["/estudar/rapido", "/estudar/erros"] },
       { href: "/estudar/pratica", label: "Prova prática", match: ["/estudar/imagem"] },
@@ -104,7 +105,7 @@ export function StudyNav() {
   const { section, active } = nav;
 
   return (
-    <nav aria-label={section.label} className="border-line/70 bg-canvas border-b">
+    <nav aria-label={section.label} className="border-line/70 bg-canvas border-b print:hidden">
       <ul className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 [scrollbar-width:none] sm:px-6">
         {section.tabs.map((tab) => {
           const on = tab.href === active;

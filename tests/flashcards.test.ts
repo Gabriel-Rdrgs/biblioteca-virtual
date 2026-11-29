@@ -16,7 +16,12 @@ import {
 import { dayKey, summariseStudy, type StatEvent } from "@/lib/domain/study-stats";
 import { deckFromText, deckToFile } from "@/lib/flashcard-storage";
 import { readSharedStore, resetSharedStoreCache } from "@/lib/flashcard-store";
-import { cardsFromQuestion, getBankDecks, getSharedDeck } from "@/lib/repository/flashcards";
+import {
+  NETTER_ONLY_AREAS,
+  cardsFromQuestion,
+  getBankDecks,
+  getSharedDeck,
+} from "@/lib/repository/flashcards";
 import { pickQuickQuestions } from "@/lib/repository/exams";
 import {
   publishSharedDeck,
@@ -97,21 +102,23 @@ describe("os baralhos oficiais", () => {
     });
   });
 
-  it("na anatomia, só figura do Netter", () => {
+  it("na anatomia, só o Netter: nenhum outro baralho, nenhuma outra figura", () => {
     const anatomy = seedDecks.filter(
-      (d) => d.slug.startsWith("anat-") || d.slug.startsWith("netter-"),
+      (d) => d.areaId === "anatomia" || /^(anat|mmss|netter)-/.test(d.slug),
     );
-    expect(anatomy.length).toBeGreaterThan(29);
+    expect(anatomy.map((d) => d.slug).filter((s) => !s.startsWith("netter-"))).toEqual([]);
+    expect(anatomy).toHaveLength(29);
     for (const deck of anatomy) {
       for (const image of deck.images) {
         expect(image.file, `${deck.slug} ${image.id}`).toMatch(/^netter-/);
       }
     }
+    // Nem o banco de questões vira baralho de anatomia.
+    expect(getBankDecks().some((d) => d.areaId === "anatomia")).toBe(false);
   });
 
-  it("trazem as duas coleções importadas", () => {
+  it("trazem as coleções importadas", () => {
     const collections = new Set(seedDecks.map((d) => d.collection));
-    expect(collections.has("Membros superiores")).toBe(true);
     expect(collections.has("Semiologia de cabeça e pescoço")).toBe(true);
     expect(collections.has("Lesões elementares de pele")).toBe(true);
     expect(collections.has("Vírus")).toBe(true);
@@ -130,7 +137,9 @@ describe("os baralhos gerados do banco", () => {
       expect(deck.cards, deck.id).toHaveLength(expected);
     }
     expect(getBankDecks().length).toBe(
-      questionAreas.filter((a) => bankQuestions.some((q) => q.areaId === a.id)).length,
+      questionAreas.filter(
+        (a) => !NETTER_ONLY_AREAS.has(a.id) && bankQuestions.some((q) => q.areaId === a.id),
+      ).length,
     );
   });
 

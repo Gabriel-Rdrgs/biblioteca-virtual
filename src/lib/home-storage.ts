@@ -120,6 +120,8 @@ export interface PlanItem {
   readonly title: string;
   readonly kind: PlanKind;
   readonly done: boolean;
+  /** O tópico de estudo que a revisão percorre (abre a trilha dele). */
+  readonly topic?: string;
 }
 
 export function loadPlan(): PlanItem[] {
@@ -154,8 +156,13 @@ export const SPACED_DAYS = [1, 7, 30] as const;
  * As três revisões espaçadas de um assunto estudado hoje. O id sai do
  * assunto e do dia, para o mesmo bloco não agendar duas vezes.
  */
-export function spacedReviews(topic: string, studiedOn: string, time = "19:00"): PlanItem[] {
-  const slug = topic
+export function spacedReviews(
+  topic: string,
+  studiedOn: string,
+  time = "19:00",
+  topicSlug?: string,
+): PlanItem[] {
+  const slug = (topicSlug ?? topic)
     .normalize("NFD")
     .split("")
     // Tira os acentos que o NFD separou (U+0300 a U+036F).
@@ -171,5 +178,6 @@ export function spacedReviews(topic: string, studiedOn: string, time = "19:00"):
     title: `Revisar: ${topic} (D+${n})`.slice(0, 120),
     kind: "revisao" as const,
     done: false,
+    ...(topicSlug ? { topic: topicSlug } : {}),
   }));
 }

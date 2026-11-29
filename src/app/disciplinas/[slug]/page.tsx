@@ -32,6 +32,8 @@ import {
 import { getSummaries } from "@/lib/repository/summaries";
 import { DeckUnits } from "@/components/flashcards/deck-units";
 import { Tabs } from "@/components/ui/tabs";
+import { TopicList } from "@/components/topics/topic-list";
+import { topicSummaries } from "@/lib/repository/topics";
 import { SummaryTimeline } from "@/components/summaries/summary-timeline";
 import { orderDecks } from "@/lib/data/flashcards/units";
 import { getDeckSummaries } from "@/lib/repository/flashcards";
@@ -215,6 +217,21 @@ export default async function DisciplinePage({ params }: { params: Promise<{ slu
               label: "Estudar",
               content: (
                 <div className="space-y-10">
+                  {topicSummaries(discipline.id).length > 0 ? (
+                    <section aria-labelledby="topicos-da-materia">
+                      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
+                        <h2 id="topicos-da-materia" className="text-xl font-medium">
+                          Tópicos de estudo
+                        </h2>
+                        <span className="text-ink-faint text-sm">
+                          Resumo, cartões e questões numa trilha
+                        </span>
+                      </div>
+                      <div className="glass rounded-panel p-2">
+                        <TopicList topics={topicSummaries(discipline.id)} />
+                      </div>
+                    </section>
+                  ) : null}
                   {deckUnits.length > 0 ? (
                     <section aria-labelledby="flashcards-da-materia">
                       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
@@ -251,7 +268,9 @@ export default async function DisciplinePage({ params }: { params: Promise<{ slu
                       />
                     </section>
                   ) : null}
-                  {deckUnits.length === 0 && summaries.length === 0 ? (
+                  {deckUnits.length === 0 &&
+                  summaries.length === 0 &&
+                  topicSummaries(discipline.id).length === 0 ? (
                     <p className="text-ink-muted glass rounded-panel p-6 text-sm">
                       Ainda não há flashcards nem resumos desta matéria.
                     </p>

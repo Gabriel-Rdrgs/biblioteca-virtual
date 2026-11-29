@@ -131,8 +131,17 @@ export function buildMistakesDeck(questionIds: readonly string[]): FlashDeck {
 
 let bankCache: readonly FlashDeck[] | null = null;
 
+/**
+ * Áreas cujos cartões são só do Netter: o banco não vira baralho nelas. A
+ * questão errada continua virando cartão em "Meus erros" — esse é da pessoa.
+ */
+export const NETTER_ONLY_AREAS: ReadonlySet<string> = new Set(["anatomia"]);
+
 export function getBankDecks(): readonly FlashDeck[] {
-  bankCache ??= questionAreas.map(bankDeck).filter((deck) => deck.cards.length > 0);
+  bankCache ??= questionAreas
+    .filter((area) => !NETTER_ONLY_AREAS.has(area.id))
+    .map(bankDeck)
+    .filter((deck) => deck.cards.length > 0);
   return bankCache;
 }
 
