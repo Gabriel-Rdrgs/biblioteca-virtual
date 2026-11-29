@@ -121,6 +121,11 @@ o histórico (horas por dia e por matéria) fica em Desempenho. Enquanto corre,
 uma pílula no cabeçalho mostra o relógio em qualquer página. Um bloco de
 10 min ou mais oferece agendar as revisões D+1, D+7 e D+30 do assunto.
 
+**Som para focar** (`src/lib/ambient.ts`): ruído marrom, rosa e branco, chuva,
+mar, cabine de avião e lareira, gerados na hora pelo navegador (Web Audio) —
+nenhum arquivo de áudio. Pode tocar só durante os blocos de foco; continua
+tocando ao navegar pelo app e para pela pílula do cabeçalho.
+
 **Plano até a prova** (`src/lib/domain/study-plan.ts`): na página de cada prova,
 o que cai distribuído pelos dias que faltam — cada assunto estudado uma vez e
 revisto no meio do caminho, a véspera só de revisão — e um botão que põe tudo

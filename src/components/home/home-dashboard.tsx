@@ -38,10 +38,12 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
+import { AmbientControls } from "@/components/home/ambient-controls";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { inputClass } from "@/components/ui/field";
 import { dayKey } from "@/lib/domain/study-stats";
+import { unlockAmbient } from "@/lib/ambient";
 import { loadAllReviews } from "@/lib/flashcard-storage";
 import {
   FOCUS_MODES,
@@ -676,6 +678,8 @@ function FocusTimer({
               const at = Date.now();
               if (running) setFocus(stopFocus(state, at));
               else {
+                // O clique destrava o áudio: o som que acompanha o foco pode começar.
+                unlockAmbient();
                 if (state.mode !== "livre") askToNotify();
                 setFocus(startFocus(state, at));
               }
@@ -747,6 +751,8 @@ function FocusTimer({
           className="w-full rounded-xl border border-white/[0.12] bg-black/25 px-3.5 py-3 text-base text-white placeholder:text-[#8a8a90]"
         />
       </div>
+
+      <AmbientControls />
 
       {last && !running ? (
         <div role="status" className="mt-3 rounded-xl border border-[#e2b552]/30 bg-[#e2b552]/10 p-3.5">
