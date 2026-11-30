@@ -1,5 +1,6 @@
 import type { BankQuestion, QuestionArea } from "@/lib/domain/exam-types";
 import { anatomiaDiscursivas } from "./anatomia-discursivas";
+import { anatomiaN2Discursivas, anatomiaN2Objetivas } from "./anatomia-n2";
 import { anatomiaObjetivas } from "./anatomia-objetivas";
 
 /**
@@ -76,6 +77,76 @@ export const anatomiaArea: QuestionArea = {
       label: "Assoalho pélvico",
       group: "músculos",
       remedy: "Diafragma da pelve: quem o forma, o que sustenta e o papel do puborretal.",
+    },
+    // ------------------------------------------------ N2: artrologia e membros
+    {
+      id: "artrologia-geral",
+      label: "Artrologia geral",
+      group: "articulações",
+      remedy:
+        "As três classes de articulação, os componentes da sinovial e os seis tipos sinoviais com eixo e exemplo.",
+    },
+    {
+      id: "esqueleto-ms",
+      label: "Esqueleto do membro superior",
+      group: "ossos",
+      remedy:
+        "Ossos do membro superior e as fraturas que levam um nervo junto: colo cirúrgico, sulco do radial, epicôndilo medial, escafoide.",
+    },
+    {
+      id: "articulacoes-ms",
+      label: "Articulações do membro superior",
+      group: "articulações",
+      remedy:
+        "Ombro, cotovelo, radiulnares e punho: tipo, faces, ligamentos e a lesão típica de cada um.",
+    },
+    {
+      id: "miologia-ms",
+      label: "Miologia do membro superior",
+      group: "músculos",
+      remedy:
+        "Compartimentos do braço e do antebraço, manguito rotador e mão: músculo, ação e nervo.",
+    },
+    {
+      id: "plexo-braquial-nervos-ms",
+      label: "Plexo braquial e nervos do membro superior",
+      group: "nervos",
+      remedy:
+        "Do plexo ao sinal clínico: Erb-Duchenne, Klumpke, escápula alada, punho caído, mão em garra, túnel do carpo.",
+    },
+    {
+      id: "esqueleto-mi",
+      label: "Esqueleto do membro inferior",
+      group: "ossos",
+      remedy:
+        "Osso do quadril, fêmur, patela, tíbia, fíbula e tarso: o que sustenta peso e onde fratura.",
+    },
+    {
+      id: "articulacoes-mi",
+      label: "Articulações do membro inferior",
+      group: "articulações",
+      remedy:
+        "Quadril, joelho e tornozelo: tipo, ligamentos (iliofemoral, cruzados, talofibular anterior) e lesões típicas.",
+    },
+    {
+      id: "miologia-mi",
+      label: "Miologia do membro inferior",
+      group: "músculos",
+      remedy: "Compartimentos da coxa e da perna, glúteos e tríceps sural: músculo, ação e nervo.",
+    },
+    {
+      id: "nervos-mi-plexo-lombossacral",
+      label: "Plexo lombossacral e nervos do membro inferior",
+      group: "nervos",
+      remedy:
+        "Femoral, obturatório, glúteos, isquiático e seus ramos: território, lesão e sinal (Trendelenburg, pé em gota).",
+    },
+    {
+      id: "pratica-articular",
+      label: "Prática articular",
+      group: "articulações",
+      remedy:
+        "Plano e eixo de cada movimento, graus de liberdade, amplitude das grandes articulações e os termos de lesão.",
     },
   ],
   figures: [
@@ -211,4 +282,7 @@ export const anatomiaArea: QuestionArea = {
 export const anatomiaQuestions: readonly BankQuestion[] = [
   ...anatomiaDiscursivas,
   ...anatomiaObjetivas,
+  // N2: rascunhos escritos da bibliografia, "pendente" até a turma revisar.
+  ...anatomiaN2Discursivas,
+  ...anatomiaN2Objetivas,
 ];
