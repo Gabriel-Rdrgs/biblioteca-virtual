@@ -1,0 +1,610 @@
+{
+  "nerves": [
+    {
+      "id": "facial",
+      "name": "Nervo facial (VII)",
+      "group": "craniano",
+      "aliases": ["nervo facial"]
+    },
+    {
+      "id": "mandibular",
+      "name": "Nervo mandibular (V3)",
+      "group": "craniano",
+      "aliases": ["nervo mandibular"]
+    },
+    {
+      "id": "acessorio",
+      "name": "Nervo acessório (XI)",
+      "group": "craniano",
+      "aliases": ["nervo acessorio"]
+    },
+    {
+      "id": "alca-cervical",
+      "name": "Alça cervical",
+      "group": "plexo-cervical",
+      "aliases": ["alca cervical"]
+    },
+    {
+      "id": "c1-hipoglosso",
+      "name": "Fibras de C1 pelo nervo hipoglosso",
+      "group": "plexo-cervical",
+      "aliases": ["fibras de c1 que acompanham o nervo hipoglosso"]
+    },
+    {
+      "id": "suboccipital",
+      "name": "Nervo suboccipital",
+      "group": "espinal",
+      "aliases": ["nervo suboccipital"]
+    },
+    {
+      "id": "ramos-anteriores-cervicais",
+      "name": "Ramos anteriores dos nervos espinais cervicais",
+      "group": "espinal",
+      "aliases": ["ramos anteriores dos nervos espinais cervicais"]
+    },
+    {
+      "id": "ramos-posteriores-espinais",
+      "name": "Ramos posteriores dos nervos espinais",
+      "group": "espinal",
+      "aliases": ["ramos posteriores dos nervos espinais"]
+    },
+    {
+      "id": "intercostais",
+      "name": "Nervos intercostais",
+      "group": "espinal",
+      "aliases": ["nervos intercostais"]
+    },
+    {
+      "id": "toracoabdominais",
+      "name": "Nervos toracoabdominais",
+      "group": "espinal",
+      "aliases": ["nervos toracoabdominais"]
+    },
+    {
+      "id": "subcostal",
+      "name": "Nervo subcostal",
+      "group": "espinal",
+      "aliases": ["nervo subcostal"]
+    },
+    {
+      "id": "dorsal-da-escapula",
+      "name": "Nervo dorsal da escápula",
+      "group": "plexo-braquial",
+      "roots": "C5 (frequentemente com C4)",
+      "aliases": ["nervo dorsal da escapula"],
+      "origin": "Face posterior do ramo anterior de C5, com contribuição frequente de C4.",
+      "course": "Perfura o escaleno médio e desce profundamente aos músculos levantador da escápula e romboides.",
+      "motor": "Romboides; às vezes o levantador da escápula.",
+      "provenance": [
+        { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 294 }
+      ],
+      "reviewStatus": "pendente"
+    },
+    {
+      "id": "toracico-longo",
+      "name": "Nervo torácico longo",
+      "group": "plexo-braquial",
+      "roots": "C5–C7",
+      "aliases": ["nervo toracico longo"],
+      "origin": "Face posterior dos ramos anteriores de C5, C6 e C7.",
+      "course": "Atravessa o canal cervicoaxilar, desce posteriormente às raízes C8 e T1 do plexo e segue na face superficial do serrátil anterior.",
+      "motor": "Serrátil anterior.",
+      "injuries": [
+        {
+          "cause": "Lesão do nervo torácico longo, com paralisia do serrátil anterior",
+          "deficit": "A margem medial da escápula desloca-se lateral e posteriormente em relação à parede torácica, sobretudo ao apoiar a mão numa parede ou levantar o braço.",
+          "sign": "Escápula alada",
+          "provenance": [
+            { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Anatomia clínica: Regiões peitoral e escapular — Lesão do nervo torácico longo", "locator": "Figura B3.6", "page": 279 }
+          ]
+        }
+      ],
+      "provenance": [
+        { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 294 }
+      ],
+      "reviewStatus": "pendente"
+    },
+    {
+      "id": "supraescapular",
+      "name": "Nervo supraescapular",
+      "group": "plexo-braquial",
+      "roots": "C5, C6 (muitas vezes C4)",
+      "aliases": ["nervo supraescapular"],
+      "origin": "Tronco superior do plexo braquial (C5, C6 e muitas vezes C4).",
+      "course": "Segue lateralmente pela região cervical lateral, acima do plexo braquial, e passa pela incisura da escápula.",
+      "motor": "Supraespinal e infraespinal; articulação do ombro.",
+      "provenance": [
+        { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 294 }
+      ],
+      "reviewStatus": "pendente"
+    },
+    {
+      "id": "subclavio",
+      "name": "Nervo subclávio",
+      "group": "plexo-braquial",
+      "roots": "C5, C6 (muitas vezes C4)",
+      "aliases": ["nervo subclavio"],
+      "origin": "Tronco superior do plexo braquial (C5, C6 e muitas vezes C4).",
+      "course": "Desce posteriormente à clavícula e anteriormente ao plexo braquial e à artéria subclávia; frequentemente emite uma raiz acessória para o nervo frênico.",
+      "motor": "Subclávio e articulação esternoclavicular.",
+      "provenance": [
+        { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 294 }
+      ],
+      "reviewStatus": "pendente"
+    },
+    {
+      "id": "peitoral-lateral",
+      "name": "Nervo peitoral lateral",
+      "group": "plexo-braquial",
+      "roots": "C5–C7",
+      "aliases": ["nervos peitorais lateral e medial"],
+      "aliasTargets": { "nervos peitorais lateral e medial": ["peitoral-lateral", "peitoral-medial"] },
+      "origin": "Ramo lateral do fascículo lateral (C5, C6 e C7).",
+      "course": "Perfura a membrana costocoracoide para chegar à face profunda dos peitorais.",
+      "motor": "Basicamente o peitoral maior; algumas fibras chegam ao peitoral menor por um ramo para o nervo peitoral medial.",
+      "provenance": [
+        { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 294 }
+      ],
+      "reviewStatus": "pendente"
+    },
+    {
+      "id": "peitoral-medial",
+      "name": "Nervo peitoral medial",
+      "group": "plexo-braquial",
+      "roots": "C8, T1",
+      "aliases": ["nervo peitoral medial"],
+      "origin": "Ramos laterais do fascículo medial (C8 e T1).",
+      "course": "Passa entre a artéria e a veia axilares, perfura o peitoral menor e entra na face profunda do peitoral maior. Apesar do nome (vem do fascículo medial), fica lateral ao nervo peitoral lateral.",
+      "motor": "Peitoral menor e parte esternocostal do peitoral maior.",
+      "provenance": [
+        { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 294 }
+      ],
+      "reviewStatus": "pendente"
+    },
+    {
+      "id": "musculocutaneo",
+      "name": "Nervo musculocutâneo",
+      "group": "plexo-braquial",
+      "roots": "C5–C7",
+      "aliases": ["nervo musculocutaneo"],
+      "origin": "Ramo terminal do fascículo lateral (C5–C7).",
+      "course": "Sai da axila perfurando o coracobraquial, desce entre o bíceps braquial e o braquial, suprindo os dois, e continua como nervo cutâneo lateral do antebraço.",
+      "motor": "Compartimento anterior do braço: coracobraquial, bíceps braquial e braquial.",
+      "sensory": "Pele da face lateral do antebraço.",
+      "provenance": [
+        { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 294 }
+      ],
+      "reviewStatus": "pendente"
+    },
+    {
+      "id": "mediano",
+      "name": "Nervo mediano",
+      "group": "plexo-braquial",
+      "roots": "C6–T1",
+      "aliases": ["nervo mediano", "ramo recorrente do nervo mediano"],
+      "origin": "Raiz lateral do fascículo lateral (C6, C7) e raiz medial do fascículo medial (C8, T1), que se fundem lateralmente à artéria axilar.",
+      "course": "Desce no braço junto à artéria braquial, cruzando-a gradualmente pela frente, e fica medial a ela na fossa cubital.",
+      "motor": "Compartimento anterior do antebraço, exceto o flexor ulnar do carpo e a metade ulnar do flexor profundo dos dedos; cinco músculos intrínsecos da metade tenar da palma.",
+      "sensory": "Pele da palma.",
+      "injuries": [
+        {
+          "cause": "Fratura da extremidade distal do úmero",
+          "deficit": "A extremidade distal do úmero está em contato direto com o nervo mediano.",
+          "provenance": [
+            { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Anatomia clínica: Ossos do membro superior — Fraturas do úmero", "locator": "Figura B3.2", "page": 245 }
+          ]
+        },
+        {
+          "cause": "Compressão no túnel do carpo",
+          "deficit": "Parestesia nos três dedos e meio laterais (a palma central é poupada: o ramo cutâneo palmar não passa pelo túnel); perda progressiva da coordenação e da força do polegar, pela fraqueza dos tenares (ramo recorrente).",
+          "sign": "Dificuldade de opor o polegar",
+          "provenance": [
+            { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Anatomia clínica: Mão — Síndrome do túnel do carpo", "locator": "Figura B3.32", "page": 377 }
+          ]
+        }
+      ],
+      "provenance": [
+        { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 294 }
+      ],
+      "reviewStatus": "pendente"
+    },
+    {
+      "id": "interosseo-anterior",
+      "name": "Nervo interósseo anterior",
+      "group": "plexo-braquial",
+      "parent": "mediano",
+      "aliases": ["nervo interosseo anterior, ramo do nervo mediano", "nervo interosseo anterior"]
+    },
+    {
+      "id": "ulnar",
+      "name": "Nervo ulnar",
+      "group": "plexo-braquial",
+      "roots": "C8, T1 (muitas vezes C7)",
+      "aliases": ["nervo ulnar", "ramo profundo do nervo ulnar"],
+      "origin": "Maior ramo terminal do fascículo medial (C8, T1 e muitas vezes C7).",
+      "course": "Desce na face medial do braço, passa posteriormente ao epicôndilo medial do úmero e desce pela face ulnar do antebraço até a mão.",
+      "motor": "Flexor ulnar do carpo e metade ulnar do flexor profundo dos dedos, no antebraço; a maioria dos músculos intrínsecos da mão.",
+      "sensory": "Pele da mão medial à linha axial do 4º dedo.",
+      "injuries": [
+        {
+          "cause": "Fratura do epicôndilo medial do úmero",
+          "deficit": "O epicôndilo medial está em contato direto com o nervo ulnar.",
+          "provenance": [
+            { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Anatomia clínica: Ossos do membro superior — Fraturas do úmero", "locator": "Figura B3.2", "page": 245 }
+          ]
+        },
+        {
+          "cause": "Lesão na parte distal do antebraço",
+          "deficit": "Desnervação da maioria dos músculos intrínsecos da mão, com atrofia dos interósseos; a adução do punho enfraquece.",
+          "sign": "Mão em garra",
+          "provenance": [
+            { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Anatomia clínica: Antebraço — Lesão do nervo ulnar", "locator": "Figura B3.28", "page": 354 }
+          ]
+        }
+      ],
+      "provenance": [
+        { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 295 }
+      ],
+      "reviewStatus": "pendente"
+    },
+    {
+      "id": "subescapular-superior",
+      "name": "Nervo subescapular superior",
+      "group": "plexo-braquial",
+      "roots": "C5",
+      "aliases": ["nervos subescapulares superior e inferior"],
+      "aliasTargets": { "nervos subescapulares superior e inferior": ["subescapular-superior", "subescapular-inferior"] },
+      "origin": "Ramo lateral do fascículo posterior (C5).",
+      "course": "Segue posteriormente e entra diretamente no subescapular.",
+      "motor": "Parte superior do subescapular.",
+      "provenance": [
+        { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 295 }
+      ],
+      "reviewStatus": "pendente"
+    },
+    {
+      "id": "subescapular-inferior",
+      "name": "Nervo subescapular inferior",
+      "group": "plexo-braquial",
+      "roots": "C6",
+      "aliases": ["nervo subescapular inferior"],
+      "origin": "Ramo lateral do fascículo posterior (C6).",
+      "course": "Segue inferolateralmente, profundamente à artéria e à veia subescapulares.",
+      "motor": "Parte inferior do subescapular e redondo maior.",
+      "provenance": [
+        { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 295 }
+      ],
+      "reviewStatus": "pendente"
+    },
+    {
+      "id": "toracodorsal",
+      "name": "Nervo toracodorsal",
+      "group": "plexo-braquial",
+      "roots": "C6–C8",
+      "aliases": ["nervo toracodorsal"],
+      "origin": "Ramo lateral do fascículo posterior (C6, C7 e C8).",
+      "course": "Origina-se entre os nervos subescapulares superior e inferior e segue pela parede axilar posterior até o latíssimo do dorso.",
+      "motor": "Latíssimo do dorso.",
+      "injuries": [
+        {
+          "cause": "Secção do nervo toracodorsal",
+          "deficit": "Enfraquecimento da rotação medial e da adução do braço, sem deformidade.",
+          "provenance": [
+            { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Anatomia clínica: Axila", "locator": "Figura B3.7", "page": 300 }
+          ]
+        }
+      ],
+      "provenance": [
+        { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 295 }
+      ],
+      "reviewStatus": "pendente"
+    },
+    {
+      "id": "axilar",
+      "name": "Nervo axilar",
+      "group": "plexo-braquial",
+      "roots": "C5, C6",
+      "aliases": ["nervo axilar"],
+      "origin": "Ramo terminal do fascículo posterior (C5 e C6).",
+      "course": "Sai da axila pelo espaço quadrangular com a artéria circunflexa posterior do úmero, dá o nervo cutâneo lateral superior do braço e espirala-se ao redor do colo cirúrgico do úmero, profundamente ao deltoide.",
+      "motor": "Deltoide e redondo menor; articulações acromioclavicular e do ombro.",
+      "sensory": "Pele da parte superolateral do braço, sobre a parte inferior do deltoide.",
+      "injuries": [
+        {
+          "cause": "Fratura do colo cirúrgico do úmero",
+          "deficit": "O colo cirúrgico está em contato direto com o nervo axilar.",
+          "provenance": [
+            { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Anatomia clínica: Ossos do membro superior — Fraturas do úmero", "locator": "Figura B3.2", "page": 245 }
+          ]
+        },
+        {
+          "cause": "Luxação da articulação do ombro",
+          "deficit": "O nervo pode ser lesado pela relação íntima com a parte inferior da cápsula articular.",
+          "provenance": [
+            { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Anatomia clínica: Articulações — Lesão do nervo axilar", "locator": "Figura B3.36", "page": 409 }
+          ]
+        }
+      ],
+      "provenance": [
+        { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 295 }
+      ],
+      "reviewStatus": "pendente"
+    },
+    {
+      "id": "radial",
+      "name": "Nervo radial",
+      "group": "plexo-braquial",
+      "roots": "C5–T1",
+      "aliases": ["nervo radial", "ramo profundo do nervo radial"],
+      "origin": "Maior ramo terminal do fascículo posterior e maior ramo do plexo (C5–T1).",
+      "course": "Sai da axila posteriormente à artéria axilar; segue posteriormente ao úmero no sulco do nervo radial, com a artéria braquial profunda, entre as cabeças lateral e medial do tríceps; perfura o septo intermuscular lateral e, na fossa cubital, divide-se em ramo superficial (cutâneo) e profundo (motor).",
+      "motor": "Todos os músculos dos compartimentos posteriores do braço e do antebraço.",
+      "sensory": "Pele da região braquial posterior e inferolateral, da região antebraquial posterior e do dorso da mão lateral à linha axial do 4º dedo.",
+      "injuries": [
+        {
+          "cause": "Fratura da diáfise do úmero no sulco do nervo radial",
+          "deficit": "O sulco do nervo radial está em contato direto com o nervo radial.",
+          "provenance": [
+            { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Anatomia clínica: Ossos do membro superior — Fraturas do úmero", "locator": "Figura B3.2", "page": 245 }
+          ]
+        },
+        {
+          "cause": "Lesão do nervo radial no braço",
+          "deficit": "Paralisia do compartimento posterior do antebraço: não estende o punho nem os dedos nas metacarpofalângicas. Na lesão no sulco, o tríceps só enfraquece (apenas a cabeça medial é afetada).",
+          "sign": "Queda do punho",
+          "provenance": [
+            { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Anatomia clínica: Braço — Lesão do nervo radial", "locator": "Figura B3.18", "page": 316 }
+          ]
+        }
+      ],
+      "provenance": [
+        { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 295 }
+      ],
+      "reviewStatus": "pendente"
+    },
+    {
+      "id": "interosseo-posterior",
+      "name": "Nervo interósseo posterior",
+      "group": "plexo-braquial",
+      "parent": "radial",
+      "aliases": [
+        "nervo interosseo posterior, continuacao do ramo profundo do nervo radial",
+        "nervo interosseo posterior"
+      ]
+    },
+    {
+      "id": "ilio-hipogastrico",
+      "name": "Nervo ílio-hipogástrico",
+      "group": "plexo-lombar",
+      "aliases": ["ilio-hipogastrico"]
+    },
+    {
+      "id": "ilioinguinal",
+      "name": "Nervo ilioinguinal",
+      "group": "plexo-lombar",
+      "aliases": ["ilioinguinal"]
+    },
+    {
+      "id": "ramos-anteriores-lombares",
+      "name": "Ramos anteriores dos nervos lombares",
+      "group": "plexo-lombar",
+      "aliases": ["ramos anteriores dos nervos lombares", "ramos anteriores de t12 (nervo subcostal) e l1–l4"],
+      "aliasTargets": {
+        "ramos anteriores de t12 (nervo subcostal) e l1–l4": ["subcostal", "ramos-anteriores-lombares"]
+      }
+    },
+    {
+      "id": "femoral",
+      "name": "Nervo femoral",
+      "group": "plexo-lombar",
+      "roots": "L2–L4",
+      "aliases": ["nervo femoral"],
+      "origin": "Plexo lombar (L2–L4).",
+      "course": "Pode ser bloqueado cerca de 2 cm abaixo do ligamento inguinal, um dedo lateral à artéria femoral.",
+      "motor": "Flexores da articulação do quadril e extensores da articulação do joelho, sobretudo no compartimento anterior da coxa.",
+      "sensory": "Nervos cutâneos anteriores da coxa; o safeno, seu ramo mais longo, supre a pele da parte anteromedial da perna e a face medial da região talocrural e do pé.",
+      "provenance": [
+        { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos periféricos do membro inferior", "page": 954 },
+        { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Anatomia clínica: Visão geral dos vasos e nervos — bloqueio do nervo femoral", "page": 961 }
+      ],
+      "reviewStatus": "pendente"
+    },
+    {
+      "id": "obturatorio",
+      "name": "Nervo obturatório",
+      "group": "plexo-lombar",
+      "roots": "L2–L4",
+      "aliases": ["nervo obturatorio"],
+      "origin": "Plexo lombar (L2–L4).",
+      "motor": "Adutores da articulação do quadril, no compartimento medial da coxa — exceto a parte isquiática do adutor magno (divisão tibial do isquiático) e parte do pectíneo.",
+      "sensory": "Uma área variável de pele na parte medial da coxa, acima do joelho.",
+      "provenance": [
+        { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos periféricos do membro inferior", "page": 954 },
+        { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Músculos mediais da coxa", "locator": "Quadro 7.4", "page": 967 }
+      ],
+      "reviewStatus": "pendente"
+    },
+    {
+      "id": "gluteo-superior",
+      "name": "Nervo glúteo superior",
+      "group": "plexo-sacral",
+      "roots": "L4–S1",
+      "aliases": ["nervo gluteo superior"],
+      "origin": "Plexo sacral (divisões posteriores dos ramos anteriores de L4–S1).",
+      "course": "Entra na região glútea pelo forame isquiático maior, acima do piriforme, e segue lateralmente entre os glúteos médio e mínimo até o tensor da fáscia lata.",
+      "motor": "Glúteo médio, glúteo mínimo e tensor da fáscia lata.",
+      "injuries": [
+        {
+          "cause": "Lesão do nervo glúteo superior",
+          "deficit": "Fraqueza da abdução da coxa pelos glúteos médio e mínimo; claudicação, com inclinação do corpo para o lado enfraquecido (marcha glútea); comprometimento da rotação medial da coxa.",
+          "sign": "Trendelenburg positivo: em apoio sobre o lado lesado, a pelve cai para o lado sem apoio",
+          "provenance": [
+            { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Anatomia clínica: Regiões glútea e femoral posterior — Lesão do nervo glúteo superior", "locator": "Figura B7.19", "page": 1007 }
+          ]
+        }
+      ],
+      "provenance": [
+        { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos das regiões glútea e femoral posterior", "locator": "Quadro 7.8", "page": 998 }
+      ],
+      "reviewStatus": "pendente"
+    },
+    {
+      "id": "gluteo-inferior",
+      "name": "Nervo glúteo inferior",
+      "group": "plexo-sacral",
+      "roots": "L5–S2",
+      "aliases": ["nervo gluteo inferior"],
+      "origin": "Plexo sacral (divisões posteriores dos ramos anteriores de L5–S2).",
+      "course": "Entra na região glútea pelo forame isquiático maior, abaixo do piriforme e profundamente à parte inferior do glúteo máximo, dividindo-se em vários ramos.",
+      "motor": "Glúteo máximo.",
+      "provenance": [
+        { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos das regiões glútea e femoral posterior", "locator": "Quadro 7.8", "page": 998 }
+      ],
+      "reviewStatus": "pendente"
+    },
+    {
+      "id": "nervo-piriforme",
+      "name": "Nervo para o músculo piriforme",
+      "group": "plexo-sacral",
+      "aliases": ["nervo para o musculo piriforme"]
+    },
+    {
+      "id": "nervo-obturador-interno",
+      "name": "Nervo para o músculo obturador interno",
+      "group": "plexo-sacral",
+      "aliases": ["nervo para o musculo obturador interno"]
+    },
+    {
+      "id": "nervo-quadrado-femoral",
+      "name": "Nervo para o músculo quadrado femoral",
+      "group": "plexo-sacral",
+      "roots": "L4–S1",
+      "aliases": ["nervo para o musculo quadrado femoral"],
+      "origin": "Plexo sacral (divisões anteriores dos ramos anteriores de L4–S1).",
+      "course": "Entra na região glútea pelo forame isquiático maior, abaixo do piriforme, profundamente (anterior) ao nervo isquiático.",
+      "motor": "Articulação do quadril, gêmeo inferior e quadrado femoral.",
+      "provenance": [
+        { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos das regiões glútea e femoral posterior", "locator": "Quadro 7.8", "page": 998 }
+      ],
+      "reviewStatus": "pendente"
+    },
+    {
+      "id": "isquiatico",
+      "name": "Nervo isquiático",
+      "group": "plexo-sacral",
+      "roots": "L4–S3",
+      "aliases": [
+        "nervo isquiatico",
+        "divisao tibial do nervo isquiatico",
+        "divisao fibular comum do nervo isquiatico"
+      ],
+      "origin": "Plexo sacral (divisões anteriores e posteriores dos ramos anteriores de L4–S3). É o maior nervo do corpo.",
+      "course": "Entra na região glútea pelo forame isquiático maior, abaixo do piriforme e profundamente ao glúteo máximo; desce na parte posterior da coxa profundamente ao bíceps femoral e bifurca-se nos nervos tibial e fibular comum no ápice da fossa poplítea.",
+      "motor": "Não supre músculos da região glútea. Supre todos os músculos do compartimento femoral posterior: a divisão tibial, todos menos a cabeça curta do bíceps femoral, que é da divisão fibular comum.",
+      "injuries": [
+        {
+          "cause": "Injeção intramuscular fora do quadrante superolateral da nádega",
+          "deficit": "O nervo isquiático passa profundamente à parte mais proeminente das nádegas: a injeção só é segura no quadrante superolateral (ou na região anterolateral).",
+          "provenance": [
+            { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Anatomia clínica: Regiões glútea e femoral posterior — Injeções intraglúteas", "page": 1008 },
+            { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Área segura para a injeção intraglútea", "locator": "Figura B7.20", "page": 1009 }
+          ]
+        }
+      ],
+      "provenance": [
+        { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos das regiões glútea e femoral posterior", "locator": "Quadro 7.8", "page": 998 }
+      ],
+      "reviewStatus": "pendente"
+    },
+    {
+      "id": "tibial",
+      "name": "Nervo tibial",
+      "group": "plexo-sacral",
+      "parent": "isquiatico",
+      "roots": "L4, L5, S1–S3",
+      "aliases": ["nervo tibial"],
+      "origin": "Nervo isquiático, na bifurcação no ápice da fossa poplítea; é o maior dos dois ramos terminais.",
+      "course": "Desce pela fossa poplítea sobre o poplíteo, segue sobre o tibial posterior com os vasos tibiais posteriores e termina sob o retináculo dos flexores, dividindo-se nos nervos plantares medial e lateral.",
+      "motor": "Músculos posteriores da perna (flexores plantares) e articulação do joelho; pelos plantares, os músculos da planta do pé.",
+      "sensory": "Pele da parte posterior da perna (pelo nervo sural medial) e, pelos plantares, pele da planta do pé.",
+      "provenance": [
+        { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos da perna", "locator": "Quadro 7.11", "page": 1020 },
+        { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Compartimento posterior da perna — nervos", "page": 1029 },
+        { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos periféricos do membro inferior", "page": 954 },
+        { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos periféricos do membro inferior — nervo sural", "page": 955 }
+      ],
+      "reviewStatus": "pendente"
+    },
+    {
+      "id": "plantar-medial",
+      "name": "Nervo plantar medial",
+      "group": "plexo-sacral",
+      "parent": "tibial",
+      "aliases": ["nervo plantar medial"]
+    },
+    {
+      "id": "plantar-lateral",
+      "name": "Nervo plantar lateral",
+      "group": "plexo-sacral",
+      "parent": "tibial",
+      "aliases": ["nervo plantar lateral"]
+    },
+    {
+      "id": "fibular-comum",
+      "name": "Nervo fibular comum",
+      "group": "plexo-sacral",
+      "parent": "isquiatico",
+      "aliases": ["nervo fibular comum"],
+      "origin": "Nervo isquiático, na bifurcação no ápice da fossa poplítea.",
+      "course": "Segue a margem medial do bíceps femoral e seu tendão, passa sobre a face posterior da cabeça da fíbula e espirala-se ao redor do colo da fíbula, profundamente ao fibular longo, onde se divide nos nervos fibulares profundo e superficial.",
+      "motor": "Como componente do isquiático, a cabeça curta do bíceps femoral; na perna, pelos ramos fibulares profundo e superficial.",
+      "sensory": "Pele da parte lateral da face posterior da perna, pelo nervo cutâneo sural lateral; articulação do joelho, pelo ramo articular.",
+      "injuries": [
+        {
+          "cause": "Trauma direto ou fratura do colo da fíbula; lesão ou luxação do joelho",
+          "deficit": "É o nervo mais lesionado do membro inferior. Paralisia dos compartimentos anterior e lateral da perna (dorsiflexores e eversores), com inversão do pé sem oposição; os dedos não saem do solo no balanço da marcha.",
+          "sign": "Pé em gota",
+          "provenance": [
+            { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Anatomia clínica: Fossa poplítea e perna — Lesão do nervo fibular comum e pé em gota", "locator": "Figura B7.21", "page": 1035 }
+          ]
+        }
+      ],
+      "provenance": [
+        { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos da perna", "locator": "Quadro 7.11", "page": 1020 },
+        { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos periféricos do membro inferior", "page": 954 }
+      ],
+      "reviewStatus": "pendente"
+    },
+    {
+      "id": "fibular-superficial",
+      "name": "Nervo fibular superficial",
+      "group": "plexo-sacral",
+      "parent": "fibular-comum",
+      "aliases": ["nervo fibular superficial"],
+      "origin": "Nervo fibular comum, entre o fibular longo e o colo da fíbula.",
+      "course": "Desce no compartimento lateral da perna e perfura a fáscia muscular no terço distal, tornando-se subcutâneo.",
+      "motor": "Fibulares longo e curto — os eversores do pé.",
+      "sensory": "Pele do terço distal da face anterior da perna e do dorso do pé.",
+      "provenance": [
+        { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos da perna", "locator": "Quadro 7.11", "page": 1020 }
+      ],
+      "reviewStatus": "pendente"
+    },
+    {
+      "id": "fibular-profundo",
+      "name": "Nervo fibular profundo",
+      "group": "plexo-sacral",
+      "parent": "fibular-comum",
+      "aliases": ["nervo fibular profundo"],
+      "origin": "Nervo fibular comum, entre o fibular longo e o colo da fíbula.",
+      "course": "Atravessa o extensor longo dos dedos, desce sobre a membrana interóssea, cruza a extremidade distal da tíbia e entra no dorso do pé.",
+      "motor": "Músculos anteriores da perna (dorsiflexores) e músculos do dorso do pé.",
+      "sensory": "Pele da primeira fenda interdigital, entre o hálux e o segundo dedo.",
+      "provenance": [
+        { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos da perna", "locator": "Quadro 7.11", "page": 1020 },
+        { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos periféricos do membro inferior", "page": 955 }
+      ],
+      "reviewStatus": "pendente"
+    }
+  ]
+}

@@ -7,13 +7,16 @@ import {
 } from "@/lib/domain/anatomy-lessons";
 import type {
   AnatomyData,
+  AnatomyRegion,
   AnatomyStructure,
   Landmark,
   LandmarkIndex,
 } from "@/lib/domain/anatomy-types";
+import { buildNerveIndex, musclesOfNerve, type NerveIndex } from "@/lib/domain/nerves";
 import acidentes from "./acidentes.json";
 import miolab from "./miolab.json";
 import musculosAtlas from "./musculos-atlas.json";
+import { nerves } from "./nervos";
 import ossos from "./ossos.json";
 
 /**
@@ -167,4 +170,25 @@ export function regionIndex(): RegionIndex[] {
 
 export function getRegion(id: string): RegionIndex | undefined {
   return regionIndex().find((r) => r.id === id);
+}
+
+/* ------------------------------------------------ os nervos */
+
+/**
+ * Nervo ↔ músculos, derivado do campo `innervation` das fichas: a ficha do
+ * músculo e a do nervo nunca se contradizem, e um músculo novo entra no seu
+ * nervo sozinho. scripts/anatomia/auditar-nervos.ts lista o que não casou.
+ */
+export const nerveIndex: NerveIndex = buildNerveIndex(anatomyData.structures, nerves);
+
+/** Os músculos de um nervo, contando os dos ramos, na ordem do atlas. */
+export function musclesOfNerveId(id: string): AnatomyStructure[] {
+  const ids = new Set(musclesOfNerve(nerveIndex, id));
+  return anatomyData.structures.filter((s) => ids.has(s.id));
+}
+
+/** As regiões do corpo em que o nervo inerva algum músculo. */
+export function regionsOfNerve(id: string): AnatomyRegion[] {
+  const regions = new Set(musclesOfNerveId(id).map((m) => m.region));
+  return anatomyData.regions.filter((r) => regions.has(r.id));
 }
