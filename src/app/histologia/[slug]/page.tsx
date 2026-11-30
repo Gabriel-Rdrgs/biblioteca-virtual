@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, PersonStanding, Route, TriangleAlert } from "lucide-react";
 import { RichText } from "@/components/flashcards/rich-text";
-import { Microscope } from "@/components/histologia/microscope";
+import { SlideExplorer } from "@/components/histologia/slide-explorer";
 import { Breadcrumbs } from "@/components/ui/primitives";
 import { CATEGORY_LABELS, GTEX_CREDIT, getSlide } from "@/lib/data/histologia";
 import { getTopic } from "@/lib/repository/topics";
@@ -45,22 +45,22 @@ export default async function SlidePage({ params }: { params: Promise<{ slug: st
         <p className="text-ink-muted mt-1 max-w-3xl leading-relaxed text-pretty">{slide.lead}</p>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div>
-          <Microscope
-            slug={slide.slug}
-            width={slide.width}
-            height={slide.height}
-            mpp={slide.mpp}
-            className="h-[62vh] min-h-[420px] lg:h-[74vh]"
-          />
+      <SlideExplorer
+        slide={{
+          slug: slide.slug,
+          title: slide.title,
+          width: slide.width,
+          height: slide.height,
+          mpp: slide.mpp,
+        }}
+        structures={slide.structures}
+        caption={
           <p className="text-ink-faint mt-2 text-xs">
             Arraste para mover · role ou pince para o zoom · duplo clique aproxima. Lâmina:{" "}
             {GTEX_CREDIT}.
           </p>
-        </div>
-
-        <aside className="space-y-4">
+        }
+      >
           <section className="glass rounded-panel p-5" aria-labelledby="procurar">
             <h2 id="procurar" className="text-lg font-medium">
               O que procurar
@@ -125,12 +125,11 @@ export default async function SlidePage({ params }: { params: Promise<{ slug: st
 
           <Link
             href="/histologia/quiz"
-            className="btn-gold flex min-h-12 items-center justify-center gap-2 rounded-xl text-sm font-medium"
+            className="hover:bg-surface-sunken border-line flex min-h-12 items-center justify-center gap-2 rounded-xl border text-sm font-medium"
           >
             Treinar: que tecido é esse?
           </Link>
-        </aside>
-      </div>
+      </SlideExplorer>
     </div>
   );
 }

@@ -1,13 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { getSlide, histologySlides } from "@/lib/data/histologia";
+import { SLIDE_STRUCTURES } from "@/lib/data/histologia/estruturas";
 import generated from "@/lib/data/histologia/laminas.json";
 import {
   imageZoomFor,
   magnificationOf,
   randomField,
   scaleBar,
+  structureAnswer,
+  structureField,
   tilesUrl,
 } from "@/lib/domain/histology";
+import { checkAnswer } from "@/lib/domain/typed-answer";
 import { resolveLink } from "@/lib/topic-links";
 
 describe("o microscópio", () => {
@@ -67,5 +71,43 @@ describe("as lâminas", () => {
       "/histologia/nervo-periferico",
     );
     expect(resolveLink({ kind: "ferramenta", tool: "histologia", ref: "compacto" })?.href).toBeNull();
+  });
+});
+
+describe("as estruturas marcadas", () => {
+  it("toda lâmina tem estruturas, com ids únicos, dentro da peça e numa objetiva do revólver", () => {
+    for (const slide of histologySlides) {
+      expect(slide.structures.length, slide.slug).toBeGreaterThanOrEqual(3);
+      const ids = slide.structures.map((s) => s.id);
+      expect(new Set(ids).size, slide.slug).toBe(ids.length);
+      for (const s of slide.structures) {
+        expect(s.x, `${slide.slug}/${s.id}`).toBeGreaterThan(0);
+        expect(s.x, `${slide.slug}/${s.id}`).toBeLessThan(slide.width);
+        expect(s.y, `${slide.slug}/${s.id}`).toBeGreaterThan(0);
+        expect(s.y, `${slide.slug}/${s.id}`).toBeLessThan(slide.height);
+        expect([4, 10, 20, 40], `${slide.slug}/${s.id}`).toContain(s.magnification);
+        expect(s.hint.length, `${slide.slug}/${s.id}`).toBeGreaterThan(10);
+      }
+    }
+  });
+
+  it("toda estrutura marcada é de uma lâmina que existe", () => {
+    const slugs = new Set(histologySlides.map((s) => s.slug));
+    for (const slug of Object.keys(SLIDE_STRUCTURES)) expect(slugs.has(slug), slug).toBe(true);
+  });
+
+  it("o campo da estrutura centra a seta, em frações da peça", () => {
+    const field = structureField({ width: 1000, height: 500 }, { x: 250, y: 100, magnification: 40 });
+    expect(field).toEqual({ x: 0.25, y: 0.2, magnification: 40 });
+  });
+
+  it("o treino aceita o nome, os sinônimos, sem acento e com um erro de digitação", () => {
+    const perimisio = getSlide("musculo-esqueletico")!.structures.find((s) => s.id === "perimisio")!;
+    const sinete = getSlide("tecido-adiposo")!.structures.find((s) => s.id === "sinete")!;
+    expect(checkAnswer("Perimísio", structureAnswer(perimisio))).toBe("certo");
+    expect(checkAnswer("perimisio", structureAnswer(perimisio))).toBe("certo");
+    expect(checkAnswer("perimizio", structureAnswer(perimisio))).toBe("quase");
+    expect(checkAnswer("endomísio", structureAnswer(perimisio))).toBe("errado");
+    expect(checkAnswer("núcleo periférico", structureAnswer(sinete))).toBe("certo");
   });
 });

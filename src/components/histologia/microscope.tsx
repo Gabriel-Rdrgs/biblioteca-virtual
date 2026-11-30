@@ -35,6 +35,8 @@ interface Viewport {
   imageToViewportZoom(imageZoom: number): number;
   viewportToImageZoom(viewportZoom: number): number;
   imageToViewportCoordinates(x: number, y: number): Point;
+  /** Ponto do viewport → pixel do elemento do visualizador. */
+  pixelFromPoint(point: Point, current?: boolean): Point;
   goHome(immediately?: boolean): void;
 }
 
@@ -56,6 +58,61 @@ export interface MicroscopeField {
   readonly magnification: number;
 }
 
+/** Uma seta sobre a lâmina, apontando um ponto em pixels da resolução cheia. */
+export interface MicroscopeMarker {
+  readonly id: string;
+  readonly x: number;
+  readonly y: number;
+  /** O nome ao lado da seta; sem nome, só a seta (o treino). */
+  readonly label?: string | null;
+  /** A seta em destaque (dourada e maior); as outras ficam discretas. */
+  readonly active?: boolean;
+}
+
+/** A seta: a ponta fica exatamente no ponto; o corpo vem de cima, à esquerda. */
+function MarkerArrow({
+  marker,
+  at,
+  onSelect,
+}: {
+  marker: MicroscopeMarker;
+  at: Point;
+  onSelect?: (id: string) => void;
+}) {
+  const size = marker.active ? 56 : 38;
+  const color = marker.active ? "var(--gold)" : "rgb(255 255 255 / 0.92)";
+  return (
+    <div
+      className="absolute"
+      style={{ left: at.x, top: at.y, transform: `translate(-${size}px, -${size}px)` }}
+    >
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 40 40"
+        aria-hidden="true"
+        className="block overflow-visible drop-shadow-[0_1px_2px_rgb(0_0_0/0.8)]"
+      >
+        <line x1="4" y1="4" x2="36" y2="36" stroke="rgb(0 0 0 / 0.55)" strokeWidth="6" strokeLinecap="round" />
+        <line x1="4" y1="4" x2="36" y2="36" stroke={color} strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M40 40 L24 35 L35 24 Z" fill={color} stroke="rgb(0 0 0 / 0.55)" strokeWidth="1.2" />
+      </svg>
+      {marker.label ? (
+        <button
+          type="button"
+          onClick={() => onSelect?.(marker.id)}
+          className={cn(
+            "pointer-events-auto absolute right-full bottom-full translate-x-3 translate-y-2 rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap shadow-lg",
+            marker.active ? "bg-gold text-[#241703]" : "bg-black/75 text-white hover:bg-black/90",
+          )}
+        >
+          {marker.label}
+        </button>
+      ) : null}
+    </div>
+  );
+}
+
 export function Microscope({
   slug,
   width,
@@ -63,6 +120,8 @@ export function Microscope({
   mpp,
   field,
   locked = false,
+  markers,
+  onMarkerSelect,
   className,
 }: {
   slug: string;
@@ -73,6 +132,10 @@ export function Microscope({
   field?: MicroscopeField | null;
   /** Sem arrastar nem dar zoom (o campo do quiz antes da resposta). */
   locked?: boolean;
+  /** Setas sobre a lâmina, que acompanham o zoom e o arraste. */
+  markers?: readonly MicroscopeMarker[];
+  /** Tocar no nome de uma seta. */
+  onMarkerSelect?: (id: string) => void;
   className?: string;
 }) {
   const host = useRef<HTMLDivElement>(null);
@@ -82,6 +145,29 @@ export function Microscope({
   const [ready, setReady] = useState(false);
   const [ocular, setOcular] = useState(false);
   const [full, setFull] = useState(false);
+  // Onde cada seta cai na tela, recalculado a cada quadro do visualizador.
+  const markersRef = useRef<readonly MicroscopeMarker[]>(markers ?? []);
+  const [positions, setPositions] = useState<Record<string, Point>>({});
+
+  const project = useCallback(() => {
+    const v = viewer.current;
+    const list = markersRef.current;
+    if (!v || list.length === 0) {
+      setPositions((p) => (Object.keys(p).length ? {} : p));
+      return;
+    }
+    const next: Record<string, Point> = {};
+    for (const m of list) {
+      const p = v.viewport.pixelFromPoint(v.viewport.imageToViewportCoordinates(m.x, m.y), true);
+      next[m.id] = { x: p.x, y: p.y };
+    }
+    setPositions(next);
+  }, []);
+
+  useEffect(() => {
+    markersRef.current = markers ?? [];
+    project();
+  }, [markers, project]);
 
   const goTo = useCallback(
     (f: MicroscopeField, immediately = false) => {
@@ -141,9 +227,12 @@ export function Microscope({
       instance.addHandler("open", () => {
         setReady(true);
         update();
+        project();
       });
       instance.addHandler("animation", update);
       instance.addHandler("zoom", update);
+      instance.addHandler("update-viewport", project);
+      instance.addHandler("resize", project);
       instance.addHandler("full-page", () => setFull(Boolean(viewer.current?.isFullPage())));
     })();
     return () => {
@@ -152,11 +241,14 @@ export function Microscope({
       viewer.current = null;
       setReady(false);
     };
-  }, [slug, width, height]);
+  }, [slug, width, height, project]);
 
-  // O campo pedido (quiz, waypoint), assim que a lâmina abre ou quando muda.
+  // O campo pedido (quiz, estrutura), assim que a lâmina abre ou quando muda.
+  // Travado (o quiz), salta; solto, voa até lá — dá para ver de onde veio.
   useEffect(() => {
-    if (ready && field) goTo(field, true);
+    if (ready && field) goTo(field, locked);
+    // `locked` muda depois da resposta do quiz; isso não deve mover a lâmina.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, field, goTo]);
 
   useEffect(() => {
@@ -172,6 +264,18 @@ export function Microscope({
       className={cn("bg-night relative overflow-hidden rounded-panel select-none", className)}
     >
       <div ref={host} className="absolute inset-0 bg-white" aria-label="Lâmina no microscópio" />
+
+      {ready && markers?.length ? (
+        <div aria-hidden={!onMarkerSelect} className="pointer-events-none absolute inset-0 overflow-hidden">
+          {/* A ativa por último, para ficar por cima das outras. */}
+          {[...markers]
+            .sort((a, b) => Number(Boolean(a.active)) - Number(Boolean(b.active)))
+            .map((m) => {
+              const at = positions[m.id];
+              return at ? <MarkerArrow key={m.id} marker={m} at={at} onSelect={onMarkerSelect} /> : null;
+            })}
+        </div>
+      ) : null}
 
       {ocular ? (
         <div

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Microscope as MicroscopeIcon } from "lucide-react";
+import { ArrowRight, Microscope as MicroscopeIcon, PenLine } from "lucide-react";
 import { PageHeader } from "@/components/ui/primitives";
 import { CATEGORY_LABELS, GTEX_CREDIT, histologySlides } from "@/lib/data/histologia";
 import { thumbnailUrl, type SlideCategory } from "@/lib/domain/histology";
@@ -29,13 +29,22 @@ export default function HistologyPage() {
         title="Histologia"
         description="Lâminas inteiras de tecidos humanos: do aumento panorâmico à célula, com objetivas, escala e o que procurar em cada uma."
         actions={
-          <Link
-            href="/histologia/quiz"
-            className="btn-gold inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-sm font-medium"
-          >
-            <MicroscopeIcon className="size-4" aria-hidden="true" />
-            Que tecido é esse?
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/histologia/nomear"
+              className="btn-gold inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-sm font-medium"
+            >
+              <PenLine className="size-4" aria-hidden="true" />
+              Nomeie a estrutura
+            </Link>
+            <Link
+              href="/histologia/quiz"
+              className="border-line hover:bg-surface-sunken inline-flex min-h-11 items-center gap-2 rounded-xl border px-5 text-sm font-medium"
+            >
+              <MicroscopeIcon className="size-4" aria-hidden="true" />
+              Que tecido é esse?
+            </Link>
+          </div>
         }
       />
 
@@ -65,7 +74,12 @@ export default function HistologyPage() {
                     <span className="flex flex-1 items-start gap-3 p-4">
                       <span className="min-w-0 flex-1">
                         <span className="block font-medium">{slide.title}</span>
-                        <span className="text-ink-faint block text-xs">{slide.organ}</span>
+                        <span className="text-ink-faint block text-xs">
+                          {slide.organ}
+                          {slide.structures.length
+                            ? ` · ${slide.structures.length} estruturas marcadas`
+                            : ""}
+                        </span>
                       </span>
                       <ArrowRight className="text-ink-faint mt-1 size-4 shrink-0" aria-hidden="true" />
                     </span>

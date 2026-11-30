@@ -6,6 +6,21 @@
 
 export type SlideCategory = "epitelio" | "conjuntivo" | "muscular" | "nervoso" | "orgao";
 
+/** Uma estrutura marcada na lâmina: para onde a seta aponta. */
+export interface SlideStructure {
+  readonly id: string;
+  readonly name: string;
+  /** Outras formas aceitas quando a pessoa digita o nome. */
+  readonly aliases?: readonly string[];
+  /** Uma linha: o que é e como se vê. */
+  readonly hint: string;
+  /** Pixels da resolução cheia. */
+  readonly x: number;
+  readonly y: number;
+  /** A objetiva em que a estrutura se vê bem. */
+  readonly magnification: number;
+}
+
 export interface HistologySlide {
   readonly slug: string;
   /** O que a lâmina ensina: "Músculo estriado esquelético". */
@@ -31,6 +46,25 @@ export interface HistologySlide {
   readonly tissuePoints: readonly (readonly [number, number])[];
   /** Série DICOM de origem, para o crédito e para refazer. */
   readonly series: string;
+  /** As estruturas marcadas (data/histologia/estruturas.ts). */
+  readonly structures: readonly SlideStructure[];
+}
+
+/** O campo do microscópio que mostra uma estrutura: centro e objetiva. */
+export function structureField(
+  slide: Pick<HistologySlide, "width" | "height">,
+  structure: Pick<SlideStructure, "x" | "y" | "magnification">,
+): { readonly x: number; readonly y: number; readonly magnification: number } {
+  return {
+    x: structure.x / slide.width,
+    y: structure.y / slide.height,
+    magnification: structure.magnification,
+  };
+}
+
+/** O gabarito do treino: o nome e os sinônimos, no formato do checkAnswer. */
+export function structureAnswer(structure: Pick<SlideStructure, "name" | "aliases">): string {
+  return [structure.name, ...(structure.aliases ?? [])].join(" / ");
 }
 
 /** O endereço dos blocos Deep Zoom de uma lâmina. */

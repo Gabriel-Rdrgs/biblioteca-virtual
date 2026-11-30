@@ -1,4 +1,5 @@
 import type { HistologySlide, SlideCategory } from "@/lib/domain/histology";
+import { SLIDE_STRUCTURES } from "./estruturas";
 import generated from "./laminas.json";
 
 /**
@@ -22,7 +23,10 @@ interface Generated {
   readonly source: { readonly series: string; readonly tissue: string };
 }
 
-type Authored = Omit<HistologySlide, "width" | "height" | "mpp" | "tissuePoints" | "series">;
+type Authored = Omit<
+  HistologySlide,
+  "width" | "height" | "mpp" | "tissuePoints" | "series" | "structures"
+>;
 
 const CONTENT: readonly Authored[] = [
   {
@@ -234,6 +238,7 @@ export const histologySlides: readonly HistologySlide[] = CONTENT.flatMap((c) =>
           mpp: g.mpp,
           tissuePoints: g.tissuePoints,
           series: g.source.series,
+          structures: SLIDE_STRUCTURES[c.slug] ?? [],
         },
       ]
     : [];
