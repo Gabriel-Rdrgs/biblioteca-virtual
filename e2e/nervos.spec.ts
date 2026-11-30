@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 /**
  * PR 2 — os nervos: a lista por plexo, a ficha com fonte e lesões, o caminho
@@ -64,12 +64,61 @@ test("o tópico de plexo braquial leva às fichas dos nervos", async ({ page }) 
   await expect(page).toHaveURL(/\/anatomia\/nervo\/axilar$/);
 });
 
-test("a ficha do músculo, no atlas, leva ao nervo que o inerva", async ({ page }) => {
-  await page.goto("/anatomia/atlas?estrutura=deltoide");
-  // No celular a ficha fica num painel recolhido: um toque abre.
+/** No celular a ficha fica num painel recolhido: um toque abre. */
+async function abrirFicha(page: Page) {
   const abrir = page.getByRole("button", { name: /Toque para ver a ficha/ });
   if (await abrir.isVisible().catch(() => false)) await abrir.click();
-  const nervo = page.getByRole("link", { name: "Nervo axilar" }).first();
+}
+
+test("no atlas, o nervo do músculo abre a ficha do nervo no mesmo painel", async ({ page }) => {
+  await page.goto("/anatomia/atlas?estrutura=deltoide");
+  await abrirFicha(page);
+  const nervo = page.getByRole("button", { name: "Nervo axilar" }).filter({ visible: true }).first();
   await expect(nervo).toBeVisible({ timeout: 30_000 });
-  await expect(nervo).toHaveAttribute("href", "/anatomia/nervo/axilar");
+  await nervo.click();
+  // Sem trocar de página: a ficha do nervo, com o trajeto e os músculos.
+  await expect(page).toHaveURL(/\/anatomia\/atlas\?estrutura=deltoide$/);
+  await abrirFicha(page);
+  const ficha = page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Nervo axilar" }) }).filter({ visible: true });
+  await expect(ficha).toBeVisible();
+  await expect(ficha.getByText(/Trajeto esquemático/)).toBeVisible();
+  await expect(ficha.getByRole("link", { name: /Ficha completa do nervo/ })).toHaveAttribute(
+    "href",
+    "/anatomia/nervo/axilar",
+  );
+
+  // Um músculo do território volta para a ficha do músculo.
+  await ficha.getByRole("button", { name: "Redondo menor" }).click();
+  await abrirFicha(page);
+  await expect(
+    page.getByRole("heading", { name: "Redondo menor" }).filter({ visible: true }),
+  ).toBeVisible();
+});
+
+test("o atlas abre direto num nervo, e a ficha do nervo leva ao trajeto no 3D", async ({ page }) => {
+  await page.goto("/anatomia/nervo/radial");
+  await page.getByRole("link", { name: /Ver o trajeto no atlas 3D/ }).click();
+  await expect(page).toHaveURL(/\/anatomia\/atlas\?nervo=radial$/);
+  await abrirFicha(page);
+  const ficha = page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Nervo radial" }) }).filter({ visible: true });
+  await expect(ficha).toBeVisible();
+  // O ramo profundo aparece como ramo, e um toque troca de nervo.
+  await ficha.getByRole("button", { name: "interósseo posterior" }).click();
+  await abrirFicha(page);
+  await expect(
+    page.getByRole("heading", { name: "Nervo interósseo posterior" }).filter({ visible: true }),
+  ).toBeVisible();
+});
+
+test("o índice do atlas tem a aba dos nervos, por plexo", async ({ page, isMobile }) => {
+  await page.goto("/anatomia/atlas");
+  if (isMobile) await page.getByRole("button", { name: "Índice" }).click();
+  const indice = page.getByRole("tab", { name: "Nervos" }).filter({ visible: true });
+  await indice.click();
+  await expect(page.getByText("Plexo sacral").filter({ visible: true })).toBeVisible();
+  await page.getByRole("button", { name: /^Nervo isquiático/ }).filter({ visible: true }).click();
+  await abrirFicha(page);
+  await expect(
+    page.getByRole("heading", { name: "Nervo isquiático" }).filter({ visible: true }),
+  ).toBeVisible();
 });

@@ -45,13 +45,33 @@ function Sources({ ids, refs }: { ids: readonly string[]; refs: Readonly<Record<
   );
 }
 
-/** Atalhos para a ficha de cada nervo citado na inervação. */
-function NerveLinks({ innervation }: { innervation: string }) {
+/**
+ * Atalhos para cada nervo citado na inervação. Dentro do atlas 3D (com
+ * `onNerve`), o nervo acende no próprio corpo; fora dele, abre a ficha.
+ */
+function NerveLinks({
+  innervation,
+  onNerve,
+}: {
+  innervation: string;
+  onNerve?: (id: string) => void;
+}) {
   const list = nervesOfInnervation(innervation);
   if (!list.length) return null;
   return (
     <span className="mt-2 flex flex-wrap gap-1.5">
-      {list.map((n) => (
+      {list.map((n) =>
+        onNerve ? (
+          <button
+            key={n.id}
+            type="button"
+            onClick={() => onNerve(n.id)}
+            className="bg-surface-sunken hover:bg-surface-sunken-2 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium"
+          >
+            <Cable className="size-3" aria-hidden="true" />
+            {n.name}
+          </button>
+        ) : (
         <Link
           key={n.id}
           href={`/anatomia/nervo/${n.id}`}
@@ -60,7 +80,8 @@ function NerveLinks({ innervation }: { innervation: string }) {
           <Cable className="size-3" aria-hidden="true" />
           {n.name}
         </Link>
-      ))}
+        ),
+      )}
     </span>
   );
 }
@@ -72,6 +93,7 @@ export function StructureCardView({
   landmarks = [],
   activeLandmark = null,
   onLandmark,
+  onNerve,
 }: {
   structure: AnatomyStructure;
   region?: AnatomyRegion;
@@ -80,6 +102,8 @@ export function StructureCardView({
   landmarks?: readonly Landmark[];
   activeLandmark?: string | null;
   onLandmark?: (id: string) => void;
+  /** No atlas: o nervo da inervação acende no corpo em vez de abrir outra página. */
+  onNerve?: (id: string) => void;
 }) {
   const f = structure.ficha;
   const b = structure.bone;
@@ -133,7 +157,7 @@ export function StructureCardView({
             <Row label="Ação">{f.action}</Row>
             <Row label="Inervação">
               {f.innervation}
-              <NerveLinks innervation={f.innervation} />
+              <NerveLinks innervation={f.innervation} {...(onNerve ? { onNerve } : {})} />
             </Row>
           </dl>
 

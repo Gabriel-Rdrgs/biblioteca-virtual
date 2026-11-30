@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { ArrowRight, GitBranch, PenLine, Route, TriangleAlert } from "lucide-react";
+import { ArrowRight, Cable, GitBranch, PenLine, Route, TriangleAlert } from "lucide-react";
 import { ReviewBadge } from "@/components/book/book-badge";
 import { Topic3D } from "@/components/topics/topic-3d";
 import { Breadcrumbs } from "@/components/ui/primitives";
 import { SourceList } from "@/components/ui/source-list";
 import { anatomyData, musclesOfNerveId, nerveIndex, regionsOfNerve } from "@/lib/data/anatomia";
 import { getNerve, nerves } from "@/lib/data/anatomia/nervos";
+import { nervePath } from "@/lib/data/anatomia/nervos-atlas";
 import { lessonsMentioning } from "@/lib/data/topicos/aulas";
 import { getTopic } from "@/lib/repository/topics";
 import { NERVE_GROUP_LABELS, hasClinicalCard } from "@/lib/domain/nerves";
@@ -237,6 +238,23 @@ export default async function NervePage({ params }: { params: Promise<{ id: stri
                 ))}
               </ul>
             </section>
+          ) : null}
+          {nervePath(nerve.id) ? (
+            <Link
+              href={`/anatomia/atlas?nervo=${nerve.id}`}
+              className="bg-night flex items-center gap-3 rounded-panel p-4 text-white"
+            >
+              <span className="bg-gold grid size-10 shrink-0 place-items-center rounded-full text-[#241703]">
+                <Cable className="size-4" aria-hidden="true" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-medium">Ver o trajeto no atlas 3D</span>
+                <span className="block text-xs text-white/65">
+                  O nervo desenhado no corpo, com os músculos que inerva acesos
+                </span>
+              </span>
+              <ArrowRight className="size-4 text-white/60" aria-hidden="true" />
+            </Link>
           ) : null}
           {muscles.length ? (
             <section aria-label="Território motor no corpo 3D">

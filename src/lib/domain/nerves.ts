@@ -182,3 +182,26 @@ export function musclesOfNerve(index: NerveIndex, id: string): string[] {
   }
   return [...out];
 }
+
+/**
+ * Um nervo como o atlas 3D o recebe: o resumo da ficha, os músculos que
+ * inerva (ids das estruturas, para acender no modelo) e o trajeto
+ * esquemático, quando já foi desenhado.
+ */
+export interface AtlasNerve {
+  readonly id: string;
+  readonly name: string;
+  readonly group: NerveGroup;
+  readonly roots?: string;
+  readonly course?: string;
+  readonly motor?: string;
+  readonly sensory?: string;
+  readonly injuries: readonly { readonly cause: string; readonly sign?: string }[];
+  readonly parent?: string;
+  readonly branches: readonly string[];
+  readonly muscles: readonly string[];
+  /** Âncoras do trajeto no lado esquerdo (+X); sem isso, o nervo ainda não foi desenhado. */
+  readonly path?: readonly (readonly number[])[];
+  readonly sources: readonly { readonly label: string; readonly href: string }[];
+  readonly review?: ContentReview;
+}

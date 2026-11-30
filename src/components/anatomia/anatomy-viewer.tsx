@@ -61,6 +61,8 @@ export interface FocusRequest {
   readonly keys: readonly string[];
   /** Enquadrar só um lado do corpo (os dois continuam acesos). */
   readonly side?: "left" | "right";
+  /** Pontos que também entram no enquadramento (o trajeto de um nervo). */
+  readonly extra?: readonly (readonly number[])[];
   /** Quanto de folga em volta: 2,3 é justo; 3 mostra a vizinhança. */
   readonly padding?: number;
   /** Muda para pedir de novo o mesmo enquadramento. */
@@ -110,6 +112,18 @@ export interface Spot {
   readonly path?: readonly (readonly number[])[];
 }
 
+/**
+ * Um nervo desenhado sobre o modelo: um tubo que passa pelas âncoras do
+ * trajeto (lado esquerdo; o direito é o espelho). O modelo não tem nervos —
+ * o trajeto é esquemático (scripts/anatomia/trajetos-nervos.py).
+ */
+export interface NerveTrace {
+  readonly id: string;
+  readonly points: readonly (readonly number[])[];
+  /** "ativo": o escolhido, aceso e visto através dos músculos; "apagado": contexto. */
+  readonly tone: "ativo" | "apagado";
+}
+
 export interface AnatomyViewerProps {
   /** Chaves (inglês, sem lado) a destacar como selecionadas. */
   readonly selectedKeys?: readonly string[];
@@ -138,6 +152,10 @@ export interface AnatomyViewerProps {
   readonly markerLabels?: boolean;
   /** Um acidente aceso na superfície do osso. */
   readonly spot?: Spot | null;
+  /** Nervos desenhados sobre o corpo. */
+  readonly nerves?: readonly NerveTrace[];
+  /** Tocar num nervo desenhado. */
+  readonly onNerve?: (id: string) => void;
   /** As duas vistas pequenas que giram em volta do foco. */
   readonly insets?: boolean;
   /** A câmera balança de leve em volta do foco até a pessoa girar. */
@@ -197,6 +215,7 @@ interface Controller {
   setPin: (pin: { keys: readonly string[]; text: string } | null) => void;
   setMarkers: (markers: readonly Marker[], active: string | null, labels: boolean) => void;
   setSpot: (spot: Spot | null) => void;
+  setNerves: (nerves: readonly NerveTrace[]) => void;
   invalidate: () => void;
 }
 
@@ -231,6 +250,8 @@ export function AnatomyViewer({
   activeMarker = null,
   markerLabels = true,
   spot = null,
+  nerves,
+  onNerve,
   onMarker,
   insets = false,
   sway = false,
@@ -255,6 +276,8 @@ export function AnatomyViewer({
   const hoverRef = useRef<AnatomyViewerProps["onHover"]>(undefined);
   const markerRef = useRef(onMarker);
   markerRef.current = onMarker;
+  const nerveRef = useRef(onNerve);
+  nerveRef.current = onNerve;
   const readyRef = useRef(onReady);
   readyRef.current = onReady;
   const stateRef = useRef({ interactive, pickable: [] as Mesh[], priority: [] as Mesh[] });
@@ -926,6 +949,10 @@ export function AnatomyViewer({
         if (chosen.length === 0) return;
         const box = new THREE.Box3();
         chosen.forEach((e) => box.union(e.box));
+        for (const q of req.extra ?? []) {
+          const x = (q[0] ?? 0) * (req.side === "right" ? -1 : 1);
+          box.expandByPoint(new THREE.Vector3(x, q[1] ?? 0, q[2] ?? 0));
+        }
         const center = box.getCenter(new THREE.Vector3());
         const size = box.getSize(new THREE.Vector3());
         const hFov =
@@ -989,6 +1016,23 @@ export function AnatomyViewer({
         if (!start || event.button !== 0 || !stateRef.current.interactive) return;
         const moved = Math.hypot(event.clientX - start.x, event.clientY - start.y);
         if (moved > 6 || performance.now() - start.t > 600) return; // foi um giro, não um toque
+        // Um nervo desenhado ganha do músculo que está na frente: é o que a pessoa vê aceso.
+        if (nerveRef.current && nervePick.length) {
+          const rect = canvas.getBoundingClientRect();
+          raycaster.setFromCamera(
+            new THREE.Vector2(
+              ((event.clientX - rect.left) / rect.width) * 2 - 1,
+              -((event.clientY - rect.top) / rect.height) * 2 + 1,
+            ),
+            camera,
+          );
+          const nerveHit = raycaster.intersectObjects(nervePick, false)[0];
+          const id = nerveHit ? nerveIds.get(nerveHit.object as Mesh) : undefined;
+          if (id) {
+            nerveRef.current(id);
+            return;
+          }
+        }
         const entry = pickAt(event.clientX, event.clientY);
         const point = lastHit;
         pickRef.current?.(entry ? { ...toPick(entry), ...(point ? { point } : {}) } : null);
@@ -1006,6 +1050,74 @@ export function AnatomyViewer({
       canvas.addEventListener("pointerup", onUp);
       canvas.addEventListener("pointermove", onMove);
       canvas.addEventListener("pointerleave", onLeave);
+
+      /* ----------------------------------------------------- nervos */
+      const nerveGroup: Group = new THREE.Group();
+      scene.add(nerveGroup);
+      const nerveIds = new Map<Mesh, string>();
+      let nervePick: Mesh[] = [];
+      const nerveMats = {
+        ativo: new THREE.MeshStandardMaterial({
+          color: 0xffd23f,
+          emissive: 0x8a6400,
+          emissiveIntensity: 0.7,
+          roughness: 0.35,
+          metalness: 0,
+        }),
+        apagado: new THREE.MeshStandardMaterial({
+          color: 0xe8d48c,
+          emissive: 0x4d3d00,
+          emissiveIntensity: 0.3,
+          roughness: 0.55,
+          metalness: 0,
+          transparent: true,
+          opacity: 0.85,
+        }),
+        // Visto através dos músculos: sem teste de profundidade, desenhado por cima.
+        atraves: new THREE.MeshBasicMaterial({
+          color: 0xffe04a,
+          transparent: true,
+          opacity: 0.6,
+          depthTest: false,
+          depthWrite: false,
+        }),
+        alvo: new THREE.MeshBasicMaterial({ visible: false }),
+      };
+      const setNerves = (list: readonly NerveTrace[]) => {
+        nerveGroup.children.forEach((child) => (child as Mesh).geometry?.dispose());
+        nerveGroup.clear();
+        nerveIds.clear();
+        nervePick = [];
+        for (const nerve of list) {
+          if (nerve.points.length < 2) continue;
+          const on = nerve.tone === "ativo";
+          for (const sx of [1, -1]) {
+            const curve = new THREE.CatmullRomCurve3(
+              nerve.points.map((q) => new THREE.Vector3((q[0] ?? 0) * sx, q[1] ?? 0, q[2] ?? 0)),
+              false,
+              "centripetal",
+            );
+            const segments = Math.max(48, nerve.points.length * 24);
+            const tube = new THREE.TubeGeometry(curve, segments, on ? 0.0038 : 0.0024, 10, false);
+            const solid = new THREE.Mesh(tube, on ? nerveMats.ativo : nerveMats.apagado);
+            nerveGroup.add(solid);
+            if (on) {
+              const through = new THREE.Mesh(tube, nerveMats.atraves);
+              through.renderOrder = 20;
+              nerveGroup.add(through);
+            }
+            // Um tubo invisível mais grosso: um nervo de 2 mm é difícil de acertar com o dedo.
+            const target = new THREE.Mesh(
+              new THREE.TubeGeometry(curve, Math.round(segments / 2), 0.008, 6, false),
+              nerveMats.alvo,
+            );
+            nerveGroup.add(target);
+            nerveIds.set(target, nerve.id);
+            nervePick.push(target);
+          }
+        }
+        invalidate();
+      };
 
       loop();
 
@@ -1053,6 +1165,7 @@ export function AnatomyViewer({
           }
           invalidate();
         },
+        setNerves,
         setMarkers: (list, active, labels) => {
           labelsOn = labels;
           markerList = list;
@@ -1075,6 +1188,8 @@ export function AnatomyViewer({
         canvas.removeEventListener("pointermove", onMove);
         canvas.removeEventListener("pointerleave", onLeave);
         controls.dispose();
+        nerveGroup.children.forEach((child) => (child as Mesh).geometry?.dispose());
+        Object.values(nerveMats).forEach((m) => m.dispose());
         gltf.scene.traverse((object) => {
           const mesh = object as Mesh;
           if (mesh.isMesh) mesh.geometry.dispose();
@@ -1236,6 +1351,12 @@ export function AnatomyViewer({
     if (ready) ctl.current?.setSpot(spot);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [spotSig, ready]);
+
+  const nerveSig = nerves ? nerves.map((n) => `${n.id}:${n.tone}`).join("|") : "";
+  useEffect(() => {
+    if (ready) ctl.current?.setNerves(nerves ?? []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [nerveSig, ready]);
 
   /* ------------------------------------------------- câmera e vistas */
   // Só um pedido novo (outro nome ou outro nonce) move a câmera — não um objeto recriado.
