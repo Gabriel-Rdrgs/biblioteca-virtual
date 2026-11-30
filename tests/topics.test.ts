@@ -134,12 +134,24 @@ describe("do texto da agenda para a trilha", () => {
     expect(
       matchTopics("Estudar: Anatomia: artrologia, membro superior e membro inferior.", all),
     ).toEqual([
+      // Os temas da prova prática…
       "anatomia-umero",
       "anatomia-radial",
       "anatomia-biceps",
       "anatomia-cotovelo",
       "anatomia-femur",
       "anatomia-joelho",
+      // …e os eixos da N2, na ordem do banco.
+      "anatomia-artrologia-geral",
+      "anatomia-esqueleto-ms",
+      "anatomia-articulacoes-ms",
+      "anatomia-miologia-ms",
+      "anatomia-plexo-braquial-nervos-ms",
+      "anatomia-esqueleto-mi",
+      "anatomia-articulacoes-mi",
+      "anatomia-miologia-mi",
+      "anatomia-nervos-mi-plexo-lombossacral",
+      "anatomia-pratica-articular",
     ]);
   });
 
