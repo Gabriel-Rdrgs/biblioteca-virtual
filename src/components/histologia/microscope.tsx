@@ -120,15 +120,17 @@ export function Microscope({
         visibilityRatio: 0.5,
         gestureSettingsMouse: { clickToZoom: false, dblClickToZoom: true },
         gestureSettingsTouch: { pinchRotate: false },
+        // Fonte de blocos com o endereço montado aqui, no padrão Deep Zoom
+        // (nível máximo = ceil(log2(maior lado)), igual ao do script). Não
+        // usar a descrição DZI embutida: no build de produção o OpenSeadragon
+        // emenda um `queryParams` indefinido e pede "0_0.jpgundefined".
         tileSources: {
-          Image: {
-            xmlns: "http://schemas.microsoft.com/deepzoom/2008",
-            Url: tilesUrl(slug),
-            Format: "jpg",
-            Overlap: "0",
-            TileSize: "512",
-            Size: { Width: String(width), Height: String(height) },
-          },
+          width,
+          height,
+          tileSize: 512,
+          tileOverlap: 0,
+          getTileUrl: (level: number, x: number, y: number) =>
+            `${tilesUrl(slug)}${level}/${x}_${y}.jpg`,
         },
       });
       viewer.current = instance;
