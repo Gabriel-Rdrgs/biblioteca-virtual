@@ -171,7 +171,7 @@ export function StudyDashboard() {
           <Kpi
             icon={<TriangleAlert className="size-3.5" aria-hidden="true" />}
             value={String(queued)}
-            label="Fila de erros"
+            label="Meus erros"
             hint={queued ? "revisar agora →" : "vazia"}
           />
         </Link>

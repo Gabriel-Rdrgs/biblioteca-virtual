@@ -114,7 +114,7 @@ export function TodayCard() {
           <Row
             href="/estudar/erros"
             icon={BookX}
-            title="Fila de erros"
+            title="Meus erros"
             hint={pending.errors ? "Saem com dois acertos seguidos" : "Fila vazia"}
             value={pending.errors}
             alert={pending.errors > 0}

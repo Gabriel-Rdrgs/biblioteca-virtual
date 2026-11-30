@@ -1,6 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookX, ChevronDown, ChevronRight, ClipboardCheck, FileText, Shuffle, Zap } from "lucide-react";
+import {
+  BookX,
+  ChevronDown,
+  ChevronRight,
+  ClipboardCheck,
+  FileText,
+  ImageIcon,
+  Shuffle,
+  Stethoscope,
+  WalletCards,
+  Zap,
+} from "lucide-react";
 import { DrillBuilder } from "@/components/exam/drill-builder";
 import { PageHeader } from "@/components/ui/primitives";
 import { isExam } from "@/lib/domain/assessment-types";
@@ -9,18 +20,50 @@ import { getUpcomingAssessments } from "@/lib/repository/assessments";
 import { countAreaQuestions, getExams, getQuestionAreas, loadExam } from "@/lib/repository/exams";
 
 export const metadata: Metadata = {
-  title: "Questões",
-  description: "Modo rápido, fila de erros, simulados completos e treinos montados do banco da turma.",
+  title: "Praticar",
+  description:
+    "Modo rápido, cartões, meus erros, prova prática, simulados completos e treinos montados do banco da turma.",
 };
 export const dynamic = "force-dynamic";
 
+/** Os outros jeitos de praticar, além do modo rápido. */
+const MODES = [
+  {
+    href: "/flashcards",
+    icon: WalletCards,
+    title: "Flashcards",
+    hint: "Cada cartão volta no dia certo",
+    tone: "bg-accent-soft text-accent",
+  },
+  {
+    href: "/estudar/erros",
+    icon: BookX,
+    title: "Meus erros",
+    hint: "O que você errou, até acertar duas vezes",
+    tone: "bg-danger-soft text-danger",
+  },
+  {
+    href: "/estudar/pratica",
+    icon: Stethoscope,
+    title: "Prova prática",
+    hint: "Estações cronometradas, como no dia",
+    tone: "bg-surface-sunken-2 text-ink",
+  },
+  {
+    href: "/estudar/imagem",
+    icon: ImageIcon,
+    title: "Simulado de imagem",
+    hint: "Nomeie a estrutura na figura",
+    tone: "bg-surface-sunken-2 text-ink",
+  },
+] as const;
+
 /**
- * Questões: tudo o que é resolver.
+ * Praticar: tudo o que é resolver, num lugar só.
  *
- * Em cima, os dois jeitos rápidos (uma objetiva por vez; o que você errou).
- * Embaixo, por matéria e recolhidos, os simulados completos e o montador
- * de treino — a matéria da próxima prova vem aberta. Antes isto ocupava
- * metade da página Estudar.
+ * Em cima, os modos (uma objetiva por vez, cartões, os erros, as estações,
+ * as figuras). Embaixo, por matéria e recolhidos, os simulados completos e
+ * o montador de treino — a matéria da próxima prova vem aberta.
  */
 export default async function QuestoesPage() {
   const [disciplines, upcoming] = await Promise.all([getDisciplines(), getUpcomingAssessments()]);
@@ -53,14 +96,14 @@ export default async function QuestoesPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <PageHeader
-        title="Questões"
-        description={`${total} questões no banco da turma, com gabarito comentado.`}
+        title="Praticar"
+        description={`${total} questões no banco da turma, com gabarito comentado, e os outros jeitos de treinar.`}
       />
 
       <div className="grid gap-3 sm:grid-cols-2">
         <Link
           href="/estudar/rapido"
-          className="bg-night group flex items-center gap-4 rounded-panel p-5 text-white"
+          className="bg-night group flex items-center gap-4 rounded-panel p-5 text-white sm:col-span-2"
         >
           <span className="bg-gold grid size-11 shrink-0 place-items-center rounded-full text-[#241703]">
             <Zap className="size-5" aria-hidden="true" />
@@ -73,21 +116,24 @@ export default async function QuestoesPage() {
           </span>
           <ChevronRight className="size-4 text-white/50" aria-hidden="true" />
         </Link>
-        <Link
-          href="/estudar/erros"
-          className="glass hover:glass-strong group flex items-center gap-4 rounded-panel p-5"
-        >
-          <span className="bg-danger-soft text-danger grid size-11 shrink-0 place-items-center rounded-full">
-            <BookX className="size-5" aria-hidden="true" />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block font-medium">Fila de erros</span>
-            <span className="text-ink-muted block text-sm">
-              O que você errou, até acertar duas vezes
+        {MODES.map((mode) => (
+          <Link
+            key={mode.href}
+            href={mode.href}
+            className="glass hover:glass-strong group flex items-center gap-4 rounded-panel p-5"
+          >
+            <span
+              className={`grid size-11 shrink-0 place-items-center rounded-full ${mode.tone}`}
+            >
+              <mode.icon className="size-5" aria-hidden="true" />
             </span>
-          </span>
-          <ChevronRight className="text-ink-faint size-4" aria-hidden="true" />
-        </Link>
+            <span className="min-w-0 flex-1">
+              <span className="block font-medium">{mode.title}</span>
+              <span className="text-ink-muted block text-sm">{mode.hint}</span>
+            </span>
+            <ChevronRight className="text-ink-faint size-4" aria-hidden="true" />
+          </Link>
+        ))}
       </div>
 
       <h2 className="mt-10 mb-4 text-xl font-medium">Simulados e treinos por matéria</h2>

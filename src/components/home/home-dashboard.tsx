@@ -308,6 +308,7 @@ function Hero({
   streak,
   week,
   onEdit,
+  next,
 }: {
   ready: boolean;
   profile: Profile | null;
@@ -316,6 +317,7 @@ function Hero({
   streak: number;
   week: readonly { key: string; label: string; studied: boolean; today: boolean }[];
   onEdit: () => void;
+  next: ContinueInfo | null;
 }) {
   const goal = goalHours * 3600;
   const progress = ready && goal ? Math.min(1, seconds / goal) : 0;
@@ -358,13 +360,6 @@ function Hero({
 
       <div className="relative mb-auto flex flex-wrap items-start justify-between gap-4">
         <div className="flex flex-wrap items-center gap-2">
-          <Link
-            href="/estudar/agora"
-            className="btn-gold inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium"
-          >
-            <Sparkles className="size-4" aria-hidden="true" />
-            Estudar agora
-          </Link>
           <button
             type="button"
             onClick={onEdit}
@@ -486,7 +481,69 @@ function Hero({
           </p>
         </div>
       </div>
+
+      <ContinuePanel ready={ready} next={next} />
     </section>
+  );
+}
+
+/** O que o "Continuar" sabe: a próxima prova e o que está pendente hoje. */
+interface ContinueInfo {
+  readonly exam: { readonly title: string; readonly days: number; readonly href: string } | null;
+  readonly cards: number;
+  readonly errors: number;
+  readonly reviews: number;
+}
+
+/**
+ * A primeira coisa da home: o próximo passo. Diz para qual prova se está
+ * estudando e o que espera hoje, e um botão só monta a sessão (cartões
+ * vencidos, erros, revisões e questões da prova, nessa ordem).
+ */
+function ContinuePanel({ ready, next }: { ready: boolean; next: ContinueInfo | null }) {
+  const pending = next
+    ? [
+        next.cards ? plural(next.cards, "cartão", "cartões") : null,
+        next.errors ? plural(next.errors, "erro", "erros") : null,
+        next.reviews ? plural(next.reviews, "revisão", "revisões") : null,
+      ].filter((x): x is string => Boolean(x))
+    : [];
+  const when = (days: number) => (days === 0 ? "hoje" : days === 1 ? "amanhã" : `em ${days} dias`);
+  return (
+    <div className="relative mt-6 flex flex-col gap-3 rounded-[20px] border border-white/12 bg-black/55 p-4 backdrop-blur-md sm:flex-row sm:items-center sm:gap-5">
+      <div className="min-w-0 flex-1">
+        <p className="text-gold text-xs font-semibold tracking-[0.08em] uppercase">Seu próximo passo</p>
+        <p className="mt-1 text-[0.95rem] leading-snug text-white">
+          {!ready || !next ? (
+            " "
+          ) : next.exam ? (
+            <>
+              Estudando para{" "}
+              <Link href={next.exam.href} className="font-medium underline-offset-2 hover:underline">
+                {next.exam.title}
+              </Link>
+              , {when(next.exam.days)}.
+            </>
+          ) : (
+            "Nenhuma prova à vista: bom momento para revisar."
+          )}
+        </p>
+        <p className="mt-0.5 text-sm text-white/70">
+          {ready && next
+            ? pending.length
+              ? `Hoje: ${pending.join(" · ")}.`
+              : "Nada vencido hoje: a sessão segue pelas questões da prova."
+            : " "}
+        </p>
+      </div>
+      <Link
+        href="/estudar/agora"
+        className="btn-gold inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-2xl px-6 text-base font-medium"
+      >
+        <Sparkles className="size-5" aria-hidden="true" />
+        Continuar
+      </Link>
+    </div>
   );
 }
 
@@ -521,7 +578,7 @@ function CrestCard({ journey }: { journey: HomeJourney }) {
   return (
     <section
       aria-label="Turma XVI"
-      className="rounded-hero col-span-12 flex min-h-[330px] flex-col items-center justify-center border border-[#26262a] p-6 text-white lg:col-span-4"
+      className="rounded-hero col-span-12 flex min-h-[330px] flex-col items-center justify-center border border-[#26262a] p-6 text-white max-lg:order-last lg:col-span-4"
       style={{
         background:
           "radial-gradient(circle at 50% 42%, rgb(226 181 82 / 0.25), rgb(226 181 82 / 0) 62%), #0b0b0c",
@@ -1734,6 +1791,21 @@ export function HomeDashboard({
     setMonth({ y: d.getFullYear(), m: d.getMonth() });
   }
 
+  // O "Continuar": a próxima prova de verdade e o que vence hoje.
+  const nextExam = ready
+    ? [...events].filter((e) => e.exam && e.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0]
+    : undefined;
+  const continueInfo: ContinueInfo | null = ready
+    ? {
+        exam: nextExam
+          ? { title: nextExam.title, days: daysBetween(today, nextExam.date), href: nextExam.href }
+          : null,
+        cards: study?.dueToday ?? 0,
+        errors: study?.queue ?? 0,
+        reviews: plan.filter((p) => p.date <= today && !p.done).length,
+      }
+    : null;
+
   const q = study?.questions ?? { answered: 0, correct: 0 };
   const cards = study?.cardsToday ?? 0;
   const dash = ready ? undefined : "–";
@@ -1748,6 +1820,7 @@ export function HomeDashboard({
         streak={streak}
         week={week}
         onEdit={() => setEditing(true)}
+        next={continueInfo}
       />
       <CrestCard journey={journey} />
 

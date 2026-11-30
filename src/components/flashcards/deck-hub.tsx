@@ -266,7 +266,7 @@ export function DeckHub({
         <ul>
           <li>
             <Link
-              href="/flashcards/erros"
+              href="/estudar/erros?modo=cartoes"
               className="hover:bg-surface-sunken group flex items-center gap-3 rounded-xl px-3 py-2.5"
             >
               <BookX className="text-danger size-4 shrink-0" aria-hidden="true" />

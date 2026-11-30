@@ -73,7 +73,19 @@ test("a wrong answer in quick mode lands in the error queue", async ({ page }) =
   await expect(page.getByText("0/1").first()).toBeVisible();
 
   await page.goto("/estudar/erros");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Meus erros");
   await expect(page.getByText("questão esperando")).toBeVisible();
+  // O mesmo erro, em cartão, na outra aba.
+  await page.getByRole("tab", { name: "Revisar em cartões" }).click();
+  await expect(page.getByRole("button", { name: "Mostrar a resposta" })).toBeVisible();
+
+  // O endereço antigo do baralho cai na aba dos cartões.
+  await page.goto("/flashcards/erros");
+  await expect(page).toHaveURL(/\/estudar\/erros\?modo=cartoes/);
+  await expect(page.getByRole("tab", { name: "Revisar em cartões" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
 
   await page.goto("/progresso");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Desempenho");

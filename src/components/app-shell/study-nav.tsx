@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Baby, Microscope, PersonStanding, HeartPulse, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -31,14 +32,16 @@ const SECTIONS: readonly Section[] = [
   {
     label: "Seções de estudo",
     roots: ["/estudar", "/topicos", "/flashcards", "/simulados", "/anatomia", "/histologia", "/progresso"],
+    // Quatro abas (eram oito, e no celular metade ficava fora da tela):
+    // o caminho, o treino, as ferramentas e como você está.
     tabs: [
-      { href: "/estudar", label: "Visão geral", match: ["/estudar/agora"] },
-      { href: "/topicos", label: "Tópicos" },
-      { href: "/flashcards", label: "Flashcards" },
-      { href: "/simulados", label: "Questões", match: ["/estudar/rapido", "/estudar/erros"] },
-      { href: "/estudar/pratica", label: "Prova prática", match: ["/estudar/imagem"] },
-      { href: "/anatomia", label: "Anatomia 3D" },
-      { href: "/histologia", label: "Histologia" },
+      { href: "/estudar", label: "Visão geral", match: ["/estudar/agora", "/topicos"] },
+      {
+        href: "/simulados",
+        label: "Praticar",
+        match: ["/flashcards", "/estudar/rapido", "/estudar/erros", "/estudar/pratica", "/estudar/imagem"],
+      },
+      { href: "/anatomia", label: "Atlas", match: ["/histologia"] },
       { href: "/progresso", label: "Desempenho" },
     ],
   },
@@ -128,6 +131,67 @@ export function StudyNav() {
           );
         })}
       </ul>
+      {active === "/anatomia" ? <AtlasTools pathname={pathname} /> : null}
     </nav>
+  );
+}
+
+/**
+ * As ferramentas do Atlas, numa segunda linha que só aparece dentro dele.
+ * As que ainda não existem já têm o lugar: quem procura sabe que vêm aí.
+ */
+export const ATLAS_TOOLS: readonly {
+  readonly label: string;
+  readonly href: string | null;
+  readonly root: string | null;
+  readonly icon: LucideIcon;
+}[] = [
+  { label: "Anatomia 3D", href: "/anatomia", root: "/anatomia", icon: PersonStanding },
+  { label: "Microscópio", href: "/histologia", root: "/histologia", icon: Microscope },
+  { label: "Embriologia", href: null, root: null, icon: Baby },
+  { label: "HA · ausculta", href: null, root: null, icon: HeartPulse },
+];
+
+function AtlasTools({ pathname }: { pathname: string }) {
+  return (
+    <ul
+      aria-label="Ferramentas do Atlas"
+      className="mx-auto flex max-w-7xl gap-1.5 overflow-x-auto px-4 pb-2.5 [scrollbar-width:none] sm:px-6"
+    >
+      {ATLAS_TOOLS.map((tool) => {
+        const Icon = tool.icon;
+        const on = tool.root ? under(pathname, tool.root) : false;
+        const body = (
+          <>
+            <Icon className="size-3.5" aria-hidden="true" />
+            {tool.label}
+            {tool.href ? null : <span className="text-ink-faint text-[0.7rem]">em breve</span>}
+          </>
+        );
+        return (
+          <li key={tool.label} className="shrink-0">
+            {tool.href ? (
+              <Link
+                href={tool.href}
+                aria-current={on ? "page" : undefined}
+                className={cn(
+                  "inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-sm whitespace-nowrap transition-colors",
+                  on ? "bg-night text-white" : "bg-surface-sunken text-ink-muted hover:text-ink",
+                )}
+              >
+                {body}
+              </Link>
+            ) : (
+              <span
+                aria-disabled="true"
+                className="border-line text-ink-faint inline-flex min-h-9 items-center gap-1.5 rounded-full border border-dashed px-3 text-sm whitespace-nowrap"
+              >
+                {body}
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 }

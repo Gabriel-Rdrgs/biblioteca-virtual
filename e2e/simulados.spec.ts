@@ -30,9 +30,9 @@ async function goToQuestion(page: Page, number: string) {
 }
 
 test("the simulado is listed with its bank and opens its cover", async ({ page }) => {
-  // /simulados é a aba "Questões" da seção Estudar.
+  // /simulados é a aba "Praticar" da seção Estudar.
   await page.goto("/simulados");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Questões");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Praticar");
   // Both áreas of MAC I appear with the size of their bank.
   await expect(page.getByText("Anatomia clínica").first()).toBeVisible();
   await expect(page.getByText("Parasitologia").first()).toBeVisible();

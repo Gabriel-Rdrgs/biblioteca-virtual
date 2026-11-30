@@ -39,6 +39,16 @@ describe("Estudar agora: a sessão", () => {
     expect(minutesOf(steps)).toBeLessThanOrEqual(30);
   });
 
+  it("o baralho de erros abre na aba dos cartões, só com os pendentes", () => {
+    const steps = buildSessionPlan({
+      ...base,
+      dueDecks: [
+        { deckId: "meus-erros", title: "Meus erros", href: "/estudar/erros?modo=cartoes", count: 3 },
+      ],
+    });
+    expect(steps[0]?.href).toBe("/estudar/erros?modo=cartoes&pendentes=1");
+  });
+
   it("preenche com questões da próxima prova quando sobra tempo", () => {
     const steps = buildSessionPlan({
       ...base,

@@ -5,19 +5,28 @@ import { isActive, navItems } from "@/lib/navigation";
 const active = (path: string) => sectionNavFor(path)?.active ?? null;
 
 describe("a barra de abas de cada seção", () => {
+  it("Estudar tem quatro abas, que cabem no celular", () => {
+    const tabs = sectionNavFor("/estudar")!.section.tabs.map((t) => t.label);
+    expect(tabs).toEqual(["Visão geral", "Praticar", "Atlas", "Desempenho"]);
+  });
+
   it("acende a aba mais específica em Estudar", () => {
     expect(active("/estudar")).toBe("/estudar");
     expect(active("/estudar/agora")).toBe("/estudar");
+    expect(active("/topicos/anatomia-cranio")).toBe("/estudar");
+    // Praticar: questões, simulados, cartões, prova prática e os erros.
     expect(active("/estudar/rapido")).toBe("/simulados");
     expect(active("/estudar/erros")).toBe("/simulados");
     expect(active("/simulados/n2-mac")).toBe("/simulados");
-    expect(active("/estudar/pratica")).toBe("/estudar/pratica");
-    expect(active("/estudar/imagem")).toBe("/estudar/pratica");
-    expect(active("/flashcards/erros")).toBe("/flashcards");
+    expect(active("/estudar/pratica")).toBe("/simulados");
+    expect(active("/estudar/imagem")).toBe("/simulados");
+    expect(active("/flashcards")).toBe("/simulados");
+    expect(active("/flashcards/erros")).toBe("/simulados");
+    // Atlas: as ferramentas — anatomia 3D e microscópio.
     expect(active("/anatomia/atlas")).toBe("/anatomia");
+    expect(active("/anatomia/nervo/radial")).toBe("/anatomia");
+    expect(active("/histologia/pele")).toBe("/anatomia");
     expect(active("/progresso")).toBe("/progresso");
-    expect(active("/histologia/pele")).toBe("/histologia");
-    expect(active("/topicos/anatomia-cranio")).toBe("/topicos");
   });
 
   it("as outras seções têm a própria barra", () => {

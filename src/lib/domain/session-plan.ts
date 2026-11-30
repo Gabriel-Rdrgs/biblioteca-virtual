@@ -172,7 +172,7 @@ export function buildSessionPlan(input: SessionInput): SessionStep[] {
         n < deck.count
           ? `${n} de ${plural(deck.count, "cartão vencido", "cartões vencidos")}`
           : plural(n, "cartão vencido", "cartões vencidos"),
-      href: `${deck.href}?pendentes=1`,
+      href: `${deck.href}${deck.href.includes("?") ? "&" : "?"}pendentes=1`,
       count: n,
       seconds: n * COST.card,
       match: { mode: "flashcards", refPrefix: `${deck.deckId}#` },

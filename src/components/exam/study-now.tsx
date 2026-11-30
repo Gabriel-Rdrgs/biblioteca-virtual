@@ -78,7 +78,7 @@ function gather(
     const ref =
       decks[deckId] ??
       own.get(deckId) ??
-      (deckId === MY_ERRORS_DECK_ID ? { title: "Meus erros", href: "/flashcards/erros" } : undefined);
+      (deckId === MY_ERRORS_DECK_ID ? { title: "Meus erros", href: "/estudar/erros?modo=cartoes" } : undefined);
     if (!ref) continue;
     let count = 0;
     let oldest = iso;

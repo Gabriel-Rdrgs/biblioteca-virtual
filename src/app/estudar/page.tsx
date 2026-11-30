@@ -3,8 +3,11 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import {
   ArrowRight,
+  Baby,
+  BookX,
   ChevronRight,
   ClipboardCheck,
+  HeartPulse,
   LineChart,
   Microscope,
   PersonStanding,
@@ -155,6 +158,37 @@ function Tile({
           dark ? "text-white/50" : "text-ink-faint",
         )}
       />
+    </section>
+  );
+}
+
+/** Uma ferramenta que ainda não existe: o lugar dela, sem link. */
+function ComingTile({
+  icon: Icon,
+  eyebrow,
+  title,
+  children,
+}: {
+  icon: LucideIcon;
+  eyebrow: string;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section
+      aria-label={`${eyebrow}: em breve`}
+      className="border-line relative flex flex-col rounded-panel border border-dashed p-5 sm:p-6"
+    >
+      <span className="text-ink-faint inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.08em] uppercase">
+        <Icon className="size-3.5" aria-hidden="true" />
+        {eyebrow}
+      </span>
+      <h3 className="text-ink-muted mt-2 text-xl font-medium tracking-[-0.02em]">{title}</h3>
+      <p className="text-ink-faint mt-1 text-sm leading-relaxed">{children}</p>
+      <span className="flex-1" />
+      <span className="bg-surface-sunken text-ink-muted mt-4 w-fit rounded-full px-3 py-1 text-xs font-medium">
+        Em breve
+      </span>
     </section>
   );
 }
@@ -312,30 +346,20 @@ export default async function EstudarPage() {
           Lâminas inteiras com zoom contínuo e cada estrutura acesa no lugar.
         </Tile>
 
-        <Tile
-          href="/flashcards"
-          icon={WalletCards}
-          eyebrow="Flashcards"
-          title="Repetição espaçada"
-          stat={{ value: fmt(cards), label: "cartões" }}
-          shortcuts={[{ href: "/flashcards/erros", label: "Meus erros" }]}
+        <ComingTile
+          icon={Baby}
+          eyebrow="Embriologia"
+          title="Linha do tempo do desenvolvimento"
         >
-          Cada cartão volta no dia certo, antes de você esquecer.
-        </Tile>
+          Da fecundação às primeiras semanas, com os folhetos e o que cada um forma.
+        </ComingTile>
+        <ComingTile icon={HeartPulse} eyebrow="HA" title="Sons de ausculta">
+          Ausculta cardíaca e pulmonar, com o treino de reconhecer cada som.
+        </ComingTile>
+      </div>
 
-        <Tile
-          href="/simulados"
-          icon={ClipboardCheck}
-          eyebrow="Questões"
-          title="Como na prova"
-          stat={{ value: fmt(objetivas), label: "objetivas" }}
-          shortcuts={[
-            { href: "/estudar/rapido", label: "Modo rápido" },
-            { href: "/simulados", label: `${simulados} simulados` },
-            { href: "/simulados#treino", label: "Montar treino" },
-          ]}
-        />
-
+      <h2 className="mt-12 mb-4 text-xl font-medium">Estudar e praticar</h2>
+      <div className="grid gap-4 md:grid-cols-2 lg:auto-rows-[minmax(13.5rem,auto)] lg:grid-cols-4">
         <Tile
           href="/topicos"
           icon={Route}
@@ -370,6 +394,29 @@ export default async function EstudarPage() {
         </Tile>
 
         <Tile
+          href="/flashcards"
+          icon={WalletCards}
+          eyebrow="Flashcards"
+          title="Repetição espaçada"
+          stat={{ value: fmt(cards), label: "cartões" }}
+        >
+          Cada cartão volta no dia certo, antes de você esquecer.
+        </Tile>
+
+        <Tile
+          href="/simulados"
+          icon={ClipboardCheck}
+          eyebrow="Questões"
+          title="Como na prova"
+          stat={{ value: fmt(objetivas), label: "objetivas" }}
+          shortcuts={[
+            { href: "/estudar/rapido", label: "Modo rápido" },
+            { href: "/simulados", label: `${simulados} simulados` },
+            { href: "/simulados#treino", label: "Montar treino" },
+          ]}
+        />
+
+        <Tile
           href="/estudar/pratica"
           icon={Stethoscope}
           eyebrow="Prova prática"
@@ -379,10 +426,20 @@ export default async function EstudarPage() {
         />
 
         <Tile
+          href="/estudar/erros"
+          icon={BookX}
+          eyebrow="Meus erros"
+          title="O que você errou"
+        >
+          Cada questão errada volta até você acertar duas vezes seguidas.
+        </Tile>
+
+        <Tile
           href="/progresso"
           icon={LineChart}
           eyebrow="Desempenho"
           title="Como você está"
+          className="md:col-span-2"
         >
           A semana, o acerto por assunto e o tempo de foco.
         </Tile>
