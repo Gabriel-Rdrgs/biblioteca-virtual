@@ -21,7 +21,9 @@ test.beforeEach(async ({ page }) => {
 test("a official deck flips, grades and remembers on the device", async ({ page }) => {
   await page.goto("/flashcards");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Flashcards");
-  await expect(page.getByRole("heading", { name: "Membros superiores" })).toBeVisible();
+  // Os baralhos oficiais ficam na aba "Por matéria"; na anatomia, só o Netter.
+  await page.getByRole("tab", { name: /Por matéria/ }).click();
+  await expect(page.getByText(/^Netter · Membro superior/).first()).toBeVisible();
 
   await page.goto("/flashcards/semio-linfonodos");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Linfonodos");
@@ -58,14 +60,14 @@ test("a student writes a deck, studies it and exports it", async ({ page }) => {
   await expect(page.locator("strong", { hasText: "Ulnar" })).toBeVisible();
 
   await page.goto("/flashcards");
-  await expect(page.getByRole("heading", { name: "Meus baralhos" })).toBeVisible();
-  await expect(page.getByText("Meu baralho de teste")).toBeVisible();
+  await page.getByRole("tab", { name: /^Meus/ }).click();
+  await expect(page.getByRole("tabpanel").getByText("Meu baralho de teste")).toBeVisible();
 });
 
 test("a wrong answer in quick mode lands in the error queue", async ({ page }) => {
-  // paras-o16 tem a alternativa A como certa; B é errada.
+  // paras-o16 tem a alternativa B como certa; A é errada.
   await page.goto("/estudar/rapido?questoes=paras-o16");
-  await page.getByRole("button", { name: /Alternativa B/ }).click();
+  await page.getByRole("button", { name: /Alternativa A/ }).click();
   await expect(page.getByText(/Foi para a fila de erros/)).toBeVisible();
   await page.getByRole("button", { name: "Ver resultado" }).click();
   await expect(page.getByText("0/1").first()).toBeVisible();
@@ -75,7 +77,14 @@ test("a wrong answer in quick mode lands in the error queue", async ({ page }) =
 
   await page.goto("/progresso");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Desempenho");
-  await expect(page.getByText("Fila de erros").first()).toBeVisible();
+  // O Desempenho é em abas; a fila de erros está nas respostas.
+  await page.getByRole("tab", { name: "Respostas" }).click();
+  await expect(
+    page
+      .getByRole("tabpanel")
+      .getByText(/fila de erros/i)
+      .first(),
+  ).toBeVisible();
 });
 
 test("the image simulado reveals and scores", async ({ page }) => {

@@ -14,7 +14,10 @@ test.beforeEach(async ({ page }) => {
 
 test("home leads to the catalogue and back to a discipline", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("O estudo da turma");
+  // A home do Córtex abre com a saudação do dia.
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    /Bom dia|Boa tarde|Boa noite/,
+  );
 
   // A home deixou de ter um botão só para isso: a estante está na navegação.
   await page
@@ -22,7 +25,7 @@ test("home leads to the catalogue and back to a discipline", async ({ page }) =>
     .getByRole("link", { name: "Biblioteca" })
     .click();
   await expect(page).toHaveURL(/\/livros$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Todos os livros");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Livros");
 
   await page
     .getByRole("link", { name: /tratado de histologia/i })
@@ -83,7 +86,7 @@ test("the class password gates every page and the plans", async ({ page }) => {
   await page.getByLabel("Senha da turma").fill(process.env.ATLAS_SENHA_TURMA ?? "");
   await page.getByRole("button", { name: "Entrar" }).click();
   await expect(page).toHaveURL(/\/livros$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Todos os livros");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Livros");
 });
 
 test("teaching plans are downloadable", async ({ page }) => {
@@ -140,34 +143,40 @@ test("os cinco destinos são os mesmos no celular e no desktop", async ({ page }
   await page.goto("/calendario");
   // :visible porque as duas navegações coexistem no DOM — no celular quem
   // está escondido é o cabeçalho, no desktop é a barra de baixo.
-  const atual = page.locator('[aria-current="page"]:visible');
+  // A barra da seção também marca a aba atual ("Datas"); o que importa aqui
+  // é a navegação principal acender "Agenda".
+  const atual = page.locator('[aria-current="page"]:visible').filter({ hasText: "Agenda" });
   await expect(atual.first()).toBeVisible();
-  await expect(atual.first()).toContainText("Agenda");
 });
 
 test("o plano de ensino se apresenta como parte da matéria", async ({ page }) => {
   await page.goto("/planos-de-ensino");
-  const trilha = page.getByRole("navigation", { name: "Trilha de navegação" });
-  await expect(trilha.getByRole("link", { name: "Matérias" })).toBeVisible();
+  // A barra da seção Matérias mostra os planos como uma aba dela.
+  const secao = page.getByRole("navigation", { name: "Matérias" });
+  await expect(secao.getByRole("link", { name: "Planos de ensino" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
 
   const atual = page.locator('[aria-current="page"]:visible').filter({ hasText: "Matérias" });
   await expect(atual.first()).toBeVisible();
 });
 
-test("a próxima prova abre o painel, com o calendário a um toque", async ({ page }) => {
+test("as datas da home abrem o painel da prova, com o calendário a um toque", async ({ page }) => {
   await page.goto("/");
-  const cartao = page.locator("section").filter({ hasText: "PRÓXIMA PROVA" }).first();
-  await expect(cartao).toBeVisible();
-  await expect(cartao.getByRole("link", { name: /todas as datas/i })).toBeVisible();
-
-  /*
-    O "Treinar para ela" depende da prova que vier: nem toda matéria tem
-    simulado. Este teste já passou por engano porque a próxima prova era
-    uma data errada de MAC I; agora cobra só o que a faixa sempre tem, e
-    confere o treino apenas quando ele existe.
-  */
-  const treino = cartao.getByRole("link", { name: /treinar para ela/i });
-  if ((await treino.count()) > 0) {
-    await expect(treino).toHaveAttribute("href", /\/simulados\//);
-  }
+  // No bento da home, o calendário do mês e as datas importantes ficam juntos.
+  const datas = page
+    .locator("section")
+    .filter({ has: page.getByRole("heading", { name: "Datas importantes" }) })
+    .first();
+  await expect(datas).toBeVisible();
+  await expect(datas.getByRole("link", { name: "Agenda completa" })).toHaveAttribute(
+    "href",
+    "/calendario",
+  );
+  // Cada data leva ao painel da sua prova.
+  const prova = datas.locator('a[href^="/provas/"]').first();
+  await expect(prova).toBeVisible();
+  await prova.click();
+  await expect(page).toHaveURL(/\/provas\/[a-z0-9-]+$/);
 });

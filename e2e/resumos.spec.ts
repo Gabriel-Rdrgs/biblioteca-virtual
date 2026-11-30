@@ -45,16 +45,25 @@ test("o resumo abre no leitor, com as duas páginas", async ({ page }) => {
   await n1.getByRole("link", { name: /Microscopia \+ Referenciais/ }).first().click();
   await expect(page).toHaveURL(/\/resumos\/mac-1-aula-01/);
 
-  // O leitor é o mesmo dos livros: espera ele desenhar antes de conferir.
-  await expect(page.getByText("/ 5")).toBeVisible({ timeout: 20000 });
+  // O leitor é o mesmo dos livros: espera ele desenhar antes de conferir —
+  // quando o PDF está no disco. storage/resumos/ não vai para o git, então
+  // um clone novo não tem os arquivos (404), como os livros no smoke.
+  const arquivo = await page.request.get("/api/resumos/mac-1-aula-01.pdf", {
+    headers: { Range: "bytes=0-0" },
+  });
+  if (arquivo.ok()) await expect(page.getByText("/ 5")).toBeVisible({ timeout: 20000 });
   // O primeiro é o "voltar" do cabeçalho; o outro é o do rodapé.
   await expect(page.getByRole("link", { name: "Resumos" }).first()).toBeVisible();
 });
 
 test("o arquivo fica atrás da senha da turma, como os livros", async ({ page }) => {
-  const resposta = await page.request.get("/api/resumos/mac-1-aula-01.pdf");
-  expect(resposta.status()).toBe(200);
-  expect(resposta.headers()["content-type"]).toContain("application/pdf");
+  const resposta = await page.request.get("/api/resumos/mac-1-aula-01.pdf", { maxRedirects: 0 });
+  // 200 do disco; 404 num clone sem storage/resumos (fora do git). Nunca um
+  // redirecionamento nem outra coisa que não PDF.
+  expect([200, 404]).toContain(resposta.status());
+  if (resposta.status() === 200) {
+    expect(resposta.headers()["content-type"]).toContain("application/pdf");
+  }
 });
 
 test("a prova do calendário leva ao resumo do que cai nela", async ({ page }) => {
@@ -78,9 +87,10 @@ test("a matéria lista os resumos por prova, com o apanhado da véspera primeiro
 
   // Cada prova é um grupo; o apanhado dela abre o grupo.
   const n1 = await abrirGrupo(page, "section:has(#resumos-da-materia)", /^N1/);
-  await expect(n1.getByRole("link", { name: /Resumo para a N1/ })).toBeVisible();
+  // ^: o botão de baixar ("Baixar N1: Resumo para a N1…") também tem o nome.
+  await expect(n1.getByRole("link", { name: /^Resumo para a N1/ })).toBeVisible();
   const n2 = await abrirGrupo(page, "section:has(#resumos-da-materia)", /^N2/);
-  await expect(n2.getByRole("link", { name: /Resumo para a N2/ })).toBeVisible();
+  await expect(n2.getByRole("link", { name: /^Resumo para a N2/ }).first()).toBeVisible();
 
   // As aulas vêm numeradas, na ordem em que aconteceram.
   await expect(secao.getByText("Aula 01").first()).toBeVisible();

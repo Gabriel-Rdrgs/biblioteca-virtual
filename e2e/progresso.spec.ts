@@ -15,6 +15,16 @@ test.beforeEach(async ({ page }) => {
   expect(response.status()).toBe(303);
 });
 
+/**
+ * O Desempenho é em abas (semana, respostas, simulados): os simulados
+ * corrigidos e o histórico ficam na aba "Simulados".
+ */
+async function openSimulados(page: Page) {
+  await page.goto("/progresso");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Desempenho");
+  await page.getByRole("tab", { name: "Simulados" }).click();
+}
+
 /** The card of one statistic, found by its label. */
 function stat(page: Page, label: string) {
   return page.locator("section div").filter({ hasText: label }).last();
@@ -38,18 +48,17 @@ async function takeDrill(page: Page, questions: string[]) {
 }
 
 test("progress starts empty and explains what to do", async ({ page }) => {
-  await page.goto("/progresso");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Desempenho");
+  await openSimulados(page);
   await expect(page.getByText("Nada aqui ainda")).toBeVisible();
   await expect(page.getByRole("link", { name: "Ver os simulados" })).toBeVisible();
 });
 
 test("a corrected simulado shows up, and a second attempt shows the trend", async ({ page }) => {
-  // paras-o16 is the only one of these three whose first option is right.
+  // Three questions answered with the first option every time; the counts are what matter.
   const questions = ["paras-o16", "paras-o41", "paras-o58"];
   await takeDrill(page, questions);
 
-  await page.goto("/progresso");
+  await openSimulados(page);
   await expect(stat(page, "simulado feito")).toContainText("1");
   await expect(stat(page, "questões respondidas")).toContainText("3");
   // One attempt cannot show a trend, and the page says so.
@@ -59,7 +68,7 @@ test("a corrected simulado shows up, and a second attempt shows the trend", asyn
   await expect(page.getByRole("heading", { name: "O que ainda está fraco" })).toBeVisible();
 
   await takeDrill(page, questions);
-  await page.goto("/progresso");
+  await openSimulados(page);
   await expect(stat(page, "simulados feitos")).toContainText("2");
   await expect(page.getByText(/o traço, onde estava na primeira vez/i)).toBeVisible();
   await expect(page.getByText("2 tentativas")).toBeVisible();
@@ -67,7 +76,7 @@ test("a corrected simulado shows up, and a second attempt shows the trend", asyn
 
 test("the history is on the device and can be erased", async ({ page }) => {
   await takeDrill(page, ["paras-o16", "paras-o17"]);
-  await page.goto("/progresso");
+  await openSimulados(page);
   await expect(stat(page, "simulado feito")).toContainText("1");
   await expect(page.getByText(/Só neste aparelho/)).toBeVisible();
 
@@ -77,12 +86,13 @@ test("the history is on the device and can be erased", async ({ page }) => {
 
   // And it really is gone after a reload, not just from the view.
   await page.reload();
+  await page.getByRole("tab", { name: "Simulados" }).click();
   await expect(page.getByText("Nada aqui ainda")).toBeVisible();
 });
 
 test("progress is not shared between devices", async ({ page, browser }) => {
   await takeDrill(page, ["paras-o16", "paras-o17"]);
-  await page.goto("/progresso");
+  await openSimulados(page);
   await expect(stat(page, "simulado feito")).toContainText("1");
 
   // A second browser context stands in for another phone.
@@ -92,7 +102,7 @@ test("progress is not shared between devices", async ({ page, browser }) => {
   if (senha) {
     await otherPage.request.post("/api/entrar", { form: { senha, proximo: "/" } });
   }
-  await otherPage.goto("/progresso");
+  await openSimulados(otherPage);
   await expect(otherPage.getByText("Nada aqui ainda")).toBeVisible();
   await other.close();
 });
