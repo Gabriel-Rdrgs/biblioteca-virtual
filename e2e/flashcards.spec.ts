@@ -89,12 +89,12 @@ test("a wrong answer in quick mode lands in the error queue", async ({ page }) =
 
   await page.goto("/progresso");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Desempenho");
-  // O Desempenho é em abas; a fila de erros está nas respostas.
+  // O Desempenho é em abas; os erros estão nas respostas.
   await page.getByRole("tab", { name: "Respostas" }).click();
   await expect(
     page
       .getByRole("tabpanel")
-      .getByText(/fila de erros/i)
+      .getByText(/meus erros/i)
       .first(),
   ).toBeVisible();
 });
