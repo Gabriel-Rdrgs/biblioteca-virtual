@@ -2,6 +2,7 @@ import Link from "next/link";
 import {
   TriangleAlert,
   ArrowRight,
+  Cable,
   Brain,
   ClipboardCheck,
   Layers,
@@ -31,6 +32,7 @@ export const LINK_ICONS: Record<LinkKind, LucideIcon> = {
   questoes: ListChecks,
   corpo3d: PersonStanding,
   pratica: Stethoscope,
+  nervo: Cable,
   ferramenta: Wrench,
 };
 

@@ -77,6 +77,8 @@ export type TopicLink =
   | { readonly kind: "questoes"; readonly areaId: string; readonly axisId: string }
   | { readonly kind: "corpo3d"; readonly regionId: string }
   | { readonly kind: "pratica"; readonly topicId: string }
+  /** A ficha de um nervo (/anatomia/nervo/<id>). */
+  | { readonly kind: "nervo"; readonly nerveId: string }
   /**
    * Ferramentas que vêm aí (lâminas de histologia, linha do tempo da
    * embriologia, roteiros de HA). O tópico já diz qual peça usa; a tela

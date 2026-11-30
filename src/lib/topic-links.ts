@@ -1,5 +1,6 @@
 import { seedDecks } from "@/lib/data/flashcards";
 import { getRegion } from "@/lib/data/anatomia";
+import { getNerve } from "@/lib/data/anatomia/nervos";
 import { practiceData } from "@/lib/data/pratica";
 import { bankQuestions, questionAreas } from "@/lib/data/questions";
 import type { TopicLink } from "@/lib/domain/topic-types";
@@ -15,7 +16,7 @@ import { deckHref } from "@/lib/repository/flashcards";
  * para uma lâmina ganha o atalho.
  */
 
-export type LinkKind = "baralho" | "questoes" | "corpo3d" | "pratica" | "ferramenta";
+export type LinkKind = "baralho" | "questoes" | "corpo3d" | "pratica" | "nervo" | "ferramenta";
 
 export interface ResolvedLink {
   readonly kind: LinkKind;
@@ -101,6 +102,18 @@ export function resolveLink(link: TopicLink): ResolvedLink | null {
         title: `Prova prática: ${topic.title}`,
         hint: "Estação, perguntas e pegadinhas do tema",
         href: `/estudar/pratica/tema/${topic.id}`,
+      };
+    }
+    case "nervo": {
+      const nerve = getNerve(link.nerveId);
+      if (!nerve) return null;
+      return {
+        kind: "nervo",
+        title: nerve.name,
+        hint:
+          [nerve.roots, nerve.injuries?.find((i) => i.sign)?.sign].filter(Boolean).join(" · ") ||
+          "Músculos que inerva",
+        href: `/anatomia/nervo/${nerve.id}`,
       };
     }
     case "ferramenta": {

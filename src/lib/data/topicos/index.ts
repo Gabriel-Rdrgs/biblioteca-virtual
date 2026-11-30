@@ -78,6 +78,28 @@ const ANATOMY_AXES: Record<string, { region?: string; netter: readonly string[] 
   },
 };
 
+/** Eixo de anatomia → fichas de nervos (/anatomia/nervo/…) na lateral do tópico. */
+const ANATOMY_NERVES: Record<string, readonly string[]> = {
+  "plexo-braquial-nervos-ms": ["axilar", "musculocutaneo", "radial", "mediano", "ulnar", "toracico-longo"],
+  "miologia-ms": ["musculocutaneo", "radial", "mediano", "ulnar"],
+  "nervos-mi-plexo-lombossacral": [
+    "femoral",
+    "obturatorio",
+    "gluteo-superior",
+    "isquiatico",
+    "tibial",
+    "fibular-comum",
+  ],
+  "miologia-mi": ["femoral", "obturatorio", "gluteo-superior", "fibular-comum"],
+};
+
+/** Tema da prova prática → fichas de nervos. */
+const PRACTICE_NERVES: Record<string, readonly string[]> = {
+  radial: ["radial"],
+  // Moore, Fraturas do úmero: colo cirúrgico, sulco, extremidade distal, epicôndilo medial.
+  umero: ["axilar", "radial", "mediano", "ulnar"],
+};
+
 /**
  * Como os eixos da N2 aparecem no conteúdo da prova ("Anatomia: artrologia,
  * membro superior e membro inferior"): é por essas palavras que o plano até
@@ -389,6 +411,7 @@ function fromPractice(t: PracticeTopic): StudyTopic {
     ...(t.area === "histologia" || t.area === "embriologia"
       ? [{ kind: "ferramenta" as const, tool: t.area, ref: t.id }]
       : []),
+    ...(PRACTICE_NERVES[t.id] ?? []).map((nerveId) => ({ kind: "nervo" as const, nerveId })),
   ];
 
   return {
@@ -497,6 +520,10 @@ function fromAxes(): StudyTopic[] {
             ? [{ kind: "questoes" as const, areaId: area.id, axisId: axis.id }]
             : []),
           ...(extra?.region ? [{ kind: "corpo3d" as const, regionId: extra.region }] : []),
+          ...(area.id === "anatomia" ? (ANATOMY_NERVES[axis.id] ?? []) : []).map((nerveId) => ({
+            kind: "nervo" as const,
+            nerveId,
+          })),
         ],
         sources: [written?.source ?? deck?.sourceNote ?? area.sourceNote].filter(
           (x): x is string => Boolean(x),
