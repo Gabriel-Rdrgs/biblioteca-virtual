@@ -19,6 +19,8 @@ export interface SearchEntry {
   readonly hint: string;
   /** Todos os nomes, já sem acento, separados por "|". */
   readonly names: string;
+  /** Para onde levar; sem ele, a estrutura no atlas (os nervos têm ficha própria). */
+  readonly href?: string;
 }
 
 export function AtlasSearch({ entries }: { entries: readonly SearchEntry[] }) {
@@ -33,7 +35,7 @@ export function AtlasSearch({ entries }: { entries: readonly SearchEntry[] }) {
     return [...starts, ...contains].slice(0, 8);
   }, [entries, query]);
 
-  const href = (id: string) => `/anatomia/atlas?estrutura=${id}`;
+  const href = (entry: SearchEntry) => entry.href ?? `/anatomia/atlas?estrutura=${entry.id}`;
 
   return (
     <div className="relative">
@@ -48,9 +50,9 @@ export function AtlasSearch({ entries }: { entries: readonly SearchEntry[] }) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === "Enter" && results[0]) router.push(href(results[0].id));
+            if (e.key === "Enter" && results[0]) router.push(href(results[0]));
           }}
-          placeholder="Buscar músculo ou osso — português, inglês ou latim"
+          placeholder="Buscar músculo, osso ou nervo — português, inglês ou latim"
           className="glass-strong focus:border-primary border-line min-h-13 w-full rounded-full border py-3 pr-4 pl-12 text-base outline-none"
         />
       </label>
@@ -59,7 +61,7 @@ export function AtlasSearch({ entries }: { entries: readonly SearchEntry[] }) {
           {results.map((r, i) => (
             <li key={r.id}>
               <Link
-                href={href(r.id)}
+                href={href(r)}
                 className={cn(
                   "hover:bg-primary-soft flex min-h-11 items-center justify-between gap-3 rounded-xl px-3 py-2",
                   i === 0 && "bg-primary-soft/60",

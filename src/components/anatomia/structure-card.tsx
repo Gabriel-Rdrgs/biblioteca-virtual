@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Microscope } from "lucide-react";
+import { Cable, Microscope } from "lucide-react";
+import { nervesOfInnervation } from "@/lib/data/anatomia/nervos";
 import type { AnatomyRegion, AnatomyStructure, Landmark } from "@/lib/domain/anatomy-types";
 import { cn } from "@/lib/utils";
 
@@ -41,6 +42,26 @@ function Sources({ ids, refs }: { ids: readonly string[]; refs: Readonly<Record<
         </span>
       ))}
     </p>
+  );
+}
+
+/** Atalhos para a ficha de cada nervo citado na inervação. */
+function NerveLinks({ innervation }: { innervation: string }) {
+  const list = nervesOfInnervation(innervation);
+  if (!list.length) return null;
+  return (
+    <span className="mt-2 flex flex-wrap gap-1.5">
+      {list.map((n) => (
+        <Link
+          key={n.id}
+          href={`/anatomia/nervo/${n.id}`}
+          className="bg-surface-sunken hover:bg-surface-sunken-2 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium"
+        >
+          <Cable className="size-3" aria-hidden="true" />
+          {n.name}
+        </Link>
+      ))}
+    </span>
   );
 }
 
@@ -110,7 +131,10 @@ export function StructureCardView({
             <Row label="Origem">{f.origin}</Row>
             <Row label="Inserção">{f.insertion}</Row>
             <Row label="Ação">{f.action}</Row>
-            <Row label="Inervação">{f.innervation}</Row>
+            <Row label="Inervação">
+              {f.innervation}
+              <NerveLinks innervation={f.innervation} />
+            </Row>
           </dl>
 
           {f.examTip ? (

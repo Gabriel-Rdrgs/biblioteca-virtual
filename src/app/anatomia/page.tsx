@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight, Bone, GraduationCap, PersonStanding, RotateCcw, Target } from "lucide-react";
+import { ArrowRight, Bone, Cable, GraduationCap, PersonStanding, RotateCcw, Target } from "lucide-react";
 import { AtlasSearch, type SearchEntry } from "@/components/anatomia/atlas-search";
 import { StudyToday } from "@/components/anatomia/study-today";
 import {
@@ -11,7 +11,9 @@ import {
   landmarkCount,
   regionIndex,
 } from "@/lib/data/anatomia";
+import { nerves } from "@/lib/data/anatomia/nervos";
 import { fold, MODEL_CREDIT, structureNames } from "@/lib/domain/anatomy-types";
+import { NERVE_GROUP_LABELS } from "@/lib/domain/nerves";
 
 export const metadata: Metadata = {
   title: "Atlas de anatomia",
@@ -44,12 +46,22 @@ export default async function AnatomiaPage({
   const bones = anatomyData.structures.filter((s) => s.kind === "bone").length;
   const landmarks = landmarkCount();
 
-  const entries: SearchEntry[] = anatomyData.structures.map((s) => ({
-    id: s.id,
-    namePt: s.namePt,
-    hint: `${s.kind === "bone" ? "Osso" : s.kind === "muscle" ? "Músculo" : "Estrutura"} · ${regionName.get(s.region) ?? ""}`,
-    names: structureNames(s).map(fold).join("|"),
-  }));
+  const entries: SearchEntry[] = [
+    ...anatomyData.structures.map((s) => ({
+      id: s.id,
+      namePt: s.namePt,
+      hint: `${s.kind === "bone" ? "Osso" : s.kind === "muscle" ? "Músculo" : "Estrutura"} · ${regionName.get(s.region) ?? ""}`,
+      names: structureNames(s).map(fold).join("|"),
+    })),
+    // Os nervos abrem a própria ficha, não o atlas.
+    ...nerves.map((n) => ({
+      id: `nervo-${n.id}`,
+      namePt: n.name,
+      hint: `Nervo · ${NERVE_GROUP_LABELS[n.group]}`,
+      names: [n.name, n.name.replace(/^Nervos? /, "")].map(fold).join("|"),
+      href: `/anatomia/nervo/${n.id}`,
+    })),
+  ];
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-4 sm:px-6 sm:py-6">
@@ -76,7 +88,7 @@ export default async function AnatomiaPage({
         <h2 id="sistemas" className="mb-3 text-xl font-semibold">
           Sistemas
         </h2>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Link
             href="/anatomia/atlas?sistema=ossos"
             className="glass group flex items-center gap-4 rounded-2xl p-4 transition-colors"
@@ -103,6 +115,21 @@ export default async function AnatomiaPage({
               <span className="block font-semibold">Sistema muscular</span>
               <span className="text-ink-muted block text-sm">
                 {muscles} músculos, superficiais e profundos
+              </span>
+            </span>
+            <ArrowRight className="text-ink-faint size-5 shrink-0 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+          <Link
+            href="/anatomia/nervos"
+            className="glass group flex items-center gap-4 rounded-2xl p-4 transition-colors"
+          >
+            <span className="bg-gold/15 text-gold-deep grid size-12 shrink-0 place-items-center rounded-xl">
+              <Cable className="size-6" aria-hidden="true" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold">Nervos</span>
+              <span className="text-ink-muted block text-sm">
+                {nerves.length} nervos, por plexo, com os músculos e as lesões
               </span>
             </span>
             <ArrowRight className="text-ink-faint size-5 shrink-0 transition-transform group-hover:translate-x-0.5" />
