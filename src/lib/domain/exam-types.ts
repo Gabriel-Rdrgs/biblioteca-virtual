@@ -12,6 +12,7 @@
  * got wrong — without the questions being copied anywhere.
  */
 
+import type { ContentReview, Provenance } from "./provenance";
 import type { DisciplineId } from "./types";
 
 export type QuestionId = string;
@@ -83,6 +84,14 @@ interface QuestionBase {
   /** The clinical case or context. */
   readonly stem: string;
   readonly figureId?: string;
+  /**
+   * Questões novas escritas a partir da bibliografia: "pendente" até a turma
+   * revisar — a correção mostra o selo "Revisar". As do caderno impresso não
+   * têm o campo.
+   */
+  readonly reviewStatus?: ContentReview;
+  /** De onde vem o gabarito (livro, capítulo, página). */
+  readonly provenance?: readonly Provenance[];
 }
 
 /**

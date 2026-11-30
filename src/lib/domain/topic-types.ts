@@ -11,6 +11,7 @@
  * cartões, questões no estilo da prova — e termina agendando as revisões.
  */
 
+import type { ContentReview, SourceRef } from "./provenance";
 import type { DisciplineId } from "./types";
 
 /** Texto com **negrito** (a única marcação aceita, como nos cartões). */
@@ -38,7 +39,12 @@ export type SummaryBlock =
     }
   | {
       readonly type: "perguntas";
-      readonly items: readonly { readonly q: Rich; readonly a: Rich }[];
+      readonly items: readonly {
+        readonly q: Rich;
+        readonly a: Rich;
+        /** De onde veio a resposta (livro, capítulo, página), com link para o leitor. */
+        readonly sources?: readonly SourceRef[];
+      }[];
     }
   | { readonly type: "fluxo"; readonly steps: readonly Rich[] }
   /** Figuras que ilustram o texto (Netter, esquemas e lâminas da prova prática). */
@@ -105,4 +111,9 @@ export interface StudyTopic {
    * a página avisa e convida a completar.
    */
   readonly draft?: boolean;
+  /**
+   * O conteúdo ainda não foi revisado pela turma ("pendente"): a página
+   * mostra o selo "Revisar" e diz como conferir.
+   */
+  readonly review?: ContentReview;
 }
