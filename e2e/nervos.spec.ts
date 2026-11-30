@@ -66,6 +66,9 @@ test("o tópico de plexo braquial leva às fichas dos nervos", async ({ page }) 
 
 test("a ficha do músculo, no atlas, leva ao nervo que o inerva", async ({ page }) => {
   await page.goto("/anatomia/atlas?estrutura=deltoide");
+  // No celular a ficha fica num painel recolhido: um toque abre.
+  const abrir = page.getByRole("button", { name: /Toque para ver a ficha/ });
+  if (await abrir.isVisible().catch(() => false)) await abrir.click();
   const nervo = page.getByRole("link", { name: "Nervo axilar" }).first();
   await expect(nervo).toBeVisible({ timeout: 30_000 });
   await expect(nervo).toHaveAttribute("href", "/anatomia/nervo/axilar");
