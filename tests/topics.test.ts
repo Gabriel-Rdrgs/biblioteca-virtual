@@ -9,6 +9,7 @@ import {
   type TrailEvent,
   type TrailScope,
 } from "@/lib/domain/topic-trail";
+import { matchTopics } from "@/lib/domain/topic-match";
 import { spacedReviews } from "@/lib/home-storage";
 import { resolveLink } from "@/lib/topic-links";
 
@@ -112,5 +113,38 @@ describe("a trilha de um tópico", () => {
     const items = spacedReviews("Coluna vertebral", "2026-11-29", "19:00", "anatomia-coluna");
     expect(items.map((i) => i.topic)).toEqual(["anatomia-coluna", "anatomia-coluna", "anatomia-coluna"]);
     expect(items[0]?.id).toBe("esp-2026-11-29-anatomia-coluna-d1");
+  });
+});
+
+describe("do texto da agenda para a trilha", () => {
+  const all = studyTopics.map((t) => ({
+    slug: t.slug,
+    title: t.title,
+    area: t.area,
+    keywords: t.keywords ?? [],
+  }));
+
+  it("uma linha ampla do plano vira a sequência dos tópicos dela", () => {
+    expect(
+      matchTopics("Estudar: Histologia: epitelial, conjuntivo, ósseo e cartilaginoso, muscular e nervoso.", all),
+    ).toEqual(["histologia-compacto", "histologia-esponjoso", "histologia-denso", "histologia-nervo"]);
+    expect(
+      matchTopics("Estudar: Embriologia: gametogênese e as quatro primeiras semanas do desenvolvimento.", all),
+    ).toHaveLength(5);
+    expect(
+      matchTopics("Estudar: Anatomia: artrologia, membro superior e membro inferior.", all),
+    ).toEqual([
+      "anatomia-umero",
+      "anatomia-radial",
+      "anatomia-biceps",
+      "anatomia-cotovelo",
+      "anatomia-femur",
+      "anatomia-joelho",
+    ]);
+  });
+
+  it("um título de tópico também acha o tópico; texto sem assunto não acha nada", () => {
+    expect(matchTopics("Revisar: Coluna vertebral (D+7)", all)).toContain("anatomia-coluna");
+    expect(matchTopics("Estudar: E também o conteúdo da N1", all)).toEqual([]);
   });
 });

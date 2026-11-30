@@ -166,10 +166,24 @@ tudo junto: o **resumo nativo** (blocos — esquema, ficha, destaques, perguntas
 de revisão —, lido no app e exportado em PDF pela impressão), os baralhos, as
 questões do banco, a região do corpo 3D, o tema da prova prática e, quando
 existirem, as ferramentas de histologia, embriologia e HA
-(`src/lib/topic-links.ts`, registro `TOOLS`). Cada tópico tem uma **trilha**:
-resumo → cartões → questões no estilo da prova → concluir, que agenda as
-revisões D+1, D+7 e D+30 na home; cada revisão abre a trilha de novo. O
-progresso dos passos é lido do diário de estudo (`src/lib/domain/topic-trail.ts`).
+(`src/lib/topic-links.ts`, registro `TOOLS`). Nos de anatomia, o resumo traz o
+**corpo 3D embutido** com as estruturas do tópico acesas (carrega só quando
+chega à tela) e as **pranchas do Netter** que mostram o assunto; nos temas da
+prova prática, também os esquemas e lâminas das estações; nas outras matérias,
+as figuras dos cartões curados.
+
+Cada tópico é uma **trilha conduzida na própria página**, um passo por vez:
+o resumo; os cartões jogáveis ali mesmo (o Netter na anatomia; sem baralho,
+um quiz com as perguntas do resumo); as questões do banco ali mesmo, no modo
+rápido; e concluir, que agenda as revisões D+1, D+7 e D+30. O progresso é lido
+do diário de estudo, que avisa a página a cada resposta
+(`src/lib/domain/topic-trail.ts`).
+
+Toda tarefa das **revisões programadas** da home abre a sua trilha: a
+revisão de um tópico abre o tópico; uma linha ampla do plano até a prova
+("Histologia: epitelial, conjuntivo…") vira uma **sequência** de tópicos
+(`src/lib/domain/topic-match.ts`), com "próximo tópico" ao concluir cada um, e
+a tarefa só se fecha no último. Na linha, só um círculo de concluído.
 
 Os tópicos nascem do que já existe (`src/lib/data/topicos/`): os 15 temas da
 prova prática de MAC I (resumos completos) e os eixos do banco com pontos-chave

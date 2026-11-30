@@ -95,7 +95,12 @@ export default async function HomePage() {
         decks={deckRefs}
         disciplines={disciplines.map((d) => ({ id: d.id, shortName: d.shortName }))}
         journey={homeJourney}
-        topics={topicSummaries().map((t) => ({ slug: t.slug, title: t.title, area: t.area }))}
+        topics={topicSummaries().map((t) => ({
+          slug: t.slug,
+          title: t.title,
+          area: t.area,
+          keywords: t.keywords,
+        }))}
       />
     </div>
   );

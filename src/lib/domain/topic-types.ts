@@ -41,7 +41,29 @@ export type SummaryBlock =
       readonly items: readonly { readonly q: Rich; readonly a: Rich }[];
     }
   | { readonly type: "fluxo"; readonly steps: readonly Rich[] }
+  /** Figuras que ilustram o texto (Netter, esquemas e lâminas da prova prática). */
+  | { readonly type: "figuras"; readonly items: readonly TopicFigure[] }
+  /**
+   * O corpo 3D dentro do resumo, com as estruturas do tópico acesas — uma de
+   * cada vez, escolhida num chip. `keys` são as peças do modelo.
+   */
+  | {
+      readonly type: "corpo3d";
+      readonly structures: readonly {
+        readonly id: string;
+        readonly label: string;
+        readonly keys: readonly string[];
+      }[];
+    }
   | { readonly type: "ligacao"; readonly link: TopicLink };
+
+export interface TopicFigure {
+  /** Endereço servido atrás da senha (/api/flashcards/figuras/…). */
+  readonly src: string;
+  readonly width: number;
+  readonly height: number;
+  readonly caption: string;
+}
 
 /** Para onde um tópico leva. */
 export type TopicLink =
@@ -65,6 +87,8 @@ export interface StudyTopic {
   readonly title: string;
   /** Uma frase: do que trata. */
   readonly lead: string;
+  /** Palavras que o identificam num texto livre (domain/topic-match). */
+  readonly keywords?: readonly string[];
   readonly summary: readonly SummaryBlock[];
   /** Baralhos para o passo 2 (o primeiro é o principal). */
   readonly decks: readonly string[];

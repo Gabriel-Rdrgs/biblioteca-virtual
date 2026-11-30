@@ -81,6 +81,8 @@ import {
   type Profile,
 } from "@/lib/home-storage";
 import { loadErrorQueue, loadStudyLog } from "@/lib/study-log";
+import { matchTopics } from "@/lib/domain/topic-match";
+import { sequenceDone } from "@/lib/topic-progress";
 import { cn } from "@/lib/utils";
 
 /**
@@ -124,6 +126,7 @@ export interface HomeTopic {
   readonly slug: string;
   readonly title: string;
   readonly area: string;
+  readonly keywords?: readonly string[];
 }
 
 export interface HomeDiscipline {
@@ -966,6 +969,28 @@ function PlanCard({
   const [kind, setKind] = useState<PlanKind>("roteiro");
 
   const topicBySlug = new Map(topics.map((t) => [t.slug, t]));
+
+  /**
+   * Os tópicos de uma tarefa: os que ela guarda, ou os que o texto dela cita
+   * (as tarefas antigas do plano até a prova não guardavam nenhum).
+   */
+  const topicsOf = (p: PlanItem): readonly string[] =>
+    p.topics?.length ? p.topics : p.topic ? [p.topic] : matchTopics(p.title, topics);
+
+  /** A trilha da tarefa, a partir do primeiro tópico que ainda falta. */
+  const trailOf = (p: PlanItem): string | null => {
+    const slugs = topicsOf(p).filter((slug) => topicBySlug.has(slug));
+    const param = `${p.kind === "revisao" ? "revisao" : "tarefa"}=${encodeURIComponent(p.id)}`;
+    if (slugs.length) {
+      const done = new Set(sequenceDone(p.id));
+      const first = slugs.find((slug) => !done.has(slug)) ?? slugs[0];
+      const seq = slugs.length > 1 ? `seq=${slugs.join(",")}&` : "";
+      return `/topicos/${first}?${seq}${param}`;
+    }
+    // Sem tópico (a véspera, um texto livre): a página da prova, quando é do plano dela.
+    const exam = /^prova-(.+?)-(?:\d+-(?:estudo|revisao)|vespera)$/.exec(p.id)?.[1];
+    return exam ? `/provas/${exam}` : null;
+  };
   const base = parseKey(selected);
   const start = addDays(selected, -base.getDay());
   const week = Array.from({ length: 7 }, (_, i) => addDays(start, i));
@@ -1029,12 +1054,18 @@ function PlanCard({
         key: p.id,
         time: p.time,
         title: p.title,
-        sub: p.topic
-          ? `Trilha do tópico · ${topicBySlug.get(p.topic)?.area ?? "abrir"}`
-          : PLAN_KINDS[p.kind],
+        sub: (() => {
+          const slugs = topicsOf(p).filter((slug) => topicBySlug.has(slug));
+          if (slugs.length > 1) {
+            const done = sequenceDone(p.id).filter((slug) => slugs.includes(slug)).length;
+            return `Trilha · ${done} de ${slugs.length} tópicos`;
+          }
+          if (slugs[0]) return `Trilha · ${topicBySlug.get(slugs[0])?.area ?? ""}`;
+          return PLAN_KINDS[p.kind];
+        })(),
         icon: PLAN_ICONS[p.kind],
         plan: p,
-        ...(p.topic ? { href: `/topicos/${p.topic}?revisao=${p.id}` } : {}),
+        ...(trailOf(p) ? { href: trailOf(p) ?? undefined } : {}),
       })),
   ].sort((a, b) => a.time.localeCompare(b.time));
   const items = [...derived, ...timed];
@@ -1169,43 +1200,76 @@ function PlanCard({
                 {item.time}
               </span>
               {item.plan ? (
-                <div className={cn("flex items-center gap-1", item.plan.done && "opacity-55")}>
-                  {item.plan.topic && item.href ? (
-                    // Revisão de tópico: abre a trilha (resumo, cartões, questões).
-                    <Link href={item.href} className={row}>
-                      {body}
+                <div
+                  className={cn(
+                    "group/item bg-surface-sunken flex min-w-0 items-center rounded-xl pl-1.5 transition-colors",
+                    item.href && "hover:bg-surface-sunken-2",
+                    item.plan.done && "opacity-60",
+                  )}
+                >
+                  <button
+                    type="button"
+                    aria-pressed={item.plan.done}
+                    onClick={() =>
+                      onPlan(plan.map((p) => (p.id === item.plan?.id ? { ...p, done: !p.done } : p)))
+                    }
+                    aria-label={item.plan.done ? "Desmarcar: ainda não fiz" : "Marcar como feita"}
+                    title={item.plan.done ? "Feita" : "Marcar como feita"}
+                    className="grid size-10 shrink-0 place-items-center rounded-full"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "grid size-[26px] place-items-center rounded-full border-2 transition-colors",
+                        item.plan.done
+                          ? "bg-sage border-sage text-white"
+                          : "border-line-strong group-hover/item:border-ink-faint",
+                      )}
+                    >
+                      {item.plan.done ? <Check className="size-3.5" strokeWidth={3} /> : null}
+                    </span>
+                  </button>
+                  {item.href ? (
+                    <Link
+                      href={item.href}
+                      className="flex min-w-0 flex-1 items-center gap-3 py-2.5 pr-3"
+                    >
+                      <span className="min-w-0 flex-1">
+                        <span
+                          className={cn(
+                            "block truncate text-sm font-medium",
+                            item.plan.done && "line-through",
+                          )}
+                        >
+                          {item.title}
+                        </span>
+                        <span className="text-ink-faint block truncate text-[0.8125rem]">
+                          {item.sub}
+                        </span>
+                      </span>
                       <ArrowRight className="text-ink-faint size-4 shrink-0" aria-hidden="true" />
                     </Link>
                   ) : (
-                    <button
-                      type="button"
-                      aria-pressed={item.plan.done}
-                      onClick={() =>
-                        onPlan(plan.map((p) => (p.id === item.plan?.id ? { ...p, done: !p.done } : p)))
-                      }
-                      className={row}
-                    >
-                      {body}
-                    </button>
+                    <span className="min-w-0 flex-1 py-2.5 pr-3">
+                      <span
+                        className={cn(
+                          "block truncate text-sm font-medium",
+                          item.plan.done && "line-through",
+                        )}
+                      >
+                        {item.title}
+                      </span>
+                      <span className="text-ink-faint block truncate text-[0.8125rem]">
+                        {item.sub}
+                      </span>
+                    </span>
                   )}
-                  {item.plan.topic ? (
-                    <button
-                      type="button"
-                      aria-pressed={item.plan.done}
-                      onClick={() =>
-                        onPlan(plan.map((p) => (p.id === item.plan?.id ? { ...p, done: !p.done } : p)))
-                      }
-                      aria-label={item.plan.done ? "Desmarcar a revisão" : "Marcar a revisão como feita"}
-                      className="text-ink-faint hover:text-ink hover:bg-surface-sunken grid size-9 shrink-0 place-items-center rounded-lg"
-                    >
-                      <Check className="size-4" aria-hidden="true" />
-                    </button>
-                  ) : null}
                   <button
                     type="button"
                     onClick={() => onPlan(plan.filter((p) => p.id !== item.plan?.id))}
                     aria-label={`Remover “${item.title}”`}
-                    className="text-ink-faint hover:text-ink hover:bg-surface-sunken grid size-9 shrink-0 place-items-center rounded-lg"
+                    title="Remover"
+                    className="text-ink-faint hover:text-ink mr-1 hidden size-8 shrink-0 place-items-center rounded-lg opacity-0 group-hover/item:opacity-100 focus-visible:opacity-100 sm:grid"
                   >
                     <Trash2 className="size-4" aria-hidden="true" />
                   </button>

@@ -1,10 +1,11 @@
+import { getStructure } from "@/lib/data/anatomia";
 import { seedDecks } from "@/lib/data/flashcards";
-import { practiceData } from "@/lib/data/pratica";
+import { figureUrl, practiceData, TOPIC_ATLAS } from "@/lib/data/pratica";
 import { bankQuestions, questionAreas } from "@/lib/data/questions";
 import type { PracticeTopic } from "@/lib/domain/practice";
-import type { CardTip } from "@/lib/domain/flashcard-types";
+import { deckImageSrc, type CardTip, type FlashDeck } from "@/lib/domain/flashcard-types";
 import anatomyPoints from "./anatomia-pontos.json";
-import type { SummaryBlock, StudyTopic, TopicLink } from "@/lib/domain/topic-types";
+import type { SummaryBlock, StudyTopic, TopicFigure, TopicLink } from "@/lib/domain/topic-types";
 
 /**
  * Os tópicos de estudo, montados do que o Atlas já tem.
@@ -39,6 +40,36 @@ const ANATOMY_AXES: Record<string, { region?: string; netter: readonly string[] 
   dorso: { region: "dorso", netter: ["netter-dorso-musculos"] },
   "parede-abdominal": { region: "tronco", netter: ["netter-abdome-paredes"] },
   "assoalho-pelvico": { region: "quadril-pelve", netter: ["netter-pelve-ossos-perineo"] },
+};
+
+/** Eixo de anatomia → estruturas acesas no corpo 3D dentro do resumo. */
+const ANATOMY_3D: Record<string, readonly string[]> = {
+  cranio: ["frontal", "parietal", "occipital", "temporal-osso", "esfenoide", "etmoide", "maxila", "mandibula"],
+  miologia: [
+    "masseter",
+    "temporal",
+    "orbicular-do-olho",
+    "orbicular-da-boca",
+    "occipitofrontal-ventre-frontal",
+    "esternocleidomastoideo",
+  ],
+  coluna: [
+    "vertebras-cervicais",
+    "atlas",
+    "axis",
+    "vertebras-toracicas",
+    "vertebras-lombares",
+    "sacro",
+    "discos-intervertebrais",
+  ],
+  dorso: ["trapezio", "latissimo-do-dorso", "romboide-maior", "romboide-menor", "levantador-da-escapula"],
+  "parede-abdominal": [
+    "reto-do-abdome",
+    "obliquo-externo-do-abdome",
+    "obliquo-interno-do-abdome",
+    "transverso-do-abdome",
+  ],
+  "osteologia-geral": ["femur", "umero"],
 };
 
 /** Tema da prova prática → regiões do 3D e baralhos do Netter. */
@@ -81,6 +112,25 @@ const POINTS = new Map(
   ).map((p) => [`${p.areaId}/${p.axisId}`, p]),
 );
 
+/** Como cada tema da prova prática aparece num texto ("membro superior"). */
+const PRACTICE_KEYWORDS: Record<string, readonly string[]> = {
+  umero: ["membro superior", "braço", "artrologia"],
+  radial: ["membro superior", "plexo braquial"],
+  biceps: ["membro superior", "braço", "antebraço"],
+  cotovelo: ["membro superior", "antebraço", "artrologia"],
+  femur: ["membro inferior", "coxa", "artrologia"],
+  joelho: ["membro inferior", "coxa", "artrologia"],
+  compacto: ["ósseo"],
+  esponjoso: ["ósseo"],
+  denso: ["conjuntivo", "tendão"],
+  nervo: ["nervoso"],
+  gastr: ["gastrulação", "folhetos", "terceira semana", "primeiras semanas"],
+  neuro: ["neurulação", "notocorda", "primeiras semanas"],
+  extra: ["extraembrionárias", "anexos", "primeiras semanas"],
+  ovario: ["gametogênese", "folículos", "ovogênese"],
+  luteo: ["corpo lúteo", "implantação", "hcg", "primeiras semanas"],
+};
+
 const AREA_LABEL: Record<string, string> = {
   anatomia: "Anatomia",
   embriologia: "Embriologia",
@@ -95,14 +145,101 @@ function plain(text: string): string {
   return text.replace(/\*\*/g, "").trim();
 }
 
+/* ---------- as figuras e o corpo 3D de cada resumo ---------- */
+
+function fold(text: string): string {
+  return text
+    .normalize("NFD")
+    .split("")
+    .filter((c) => c.charCodeAt(0) < 0x300 || c.charCodeAt(0) > 0x36f)
+    .join("")
+    .toLowerCase();
+}
+
+/** As estruturas do corpo 3D, com as peças do modelo; as que não existem caem. */
+function body3d(ids: readonly string[]): SummaryBlock | null {
+  const structures = ids.flatMap((id) => {
+    const s = getStructure(id);
+    return s && s.parts.length
+      ? [{ id, label: s.namePt, keys: s.parts.map((k) => k.toLowerCase()) }]
+      : [];
+  });
+  return structures.length ? { type: "corpo3d", structures } : null;
+}
+
+/**
+ * Pranchas do Netter que mostram o assunto: as que citam no título uma das
+ * palavras (o nome da estrutura); sem nenhuma, as primeiras do baralho.
+ */
+function netterFigures(deckIds: readonly string[], words: readonly string[], max = 3): TopicFigure[] {
+  const decks = deckIds.flatMap((id) => seedDecks.filter((d) => d.id === id && d.slug.startsWith("netter-")));
+  const plates = decks.flatMap((deck) =>
+    deck.cards.flatMap((card) => (card.kind === "prancha" ? [{ deck, card }] : [])),
+  );
+  const wanted = words.map(fold).filter((w) => w.length >= 4);
+  const hits = plates.filter(({ card }) => wanted.some((w) => fold(card.answer).includes(w)));
+  const chosen = (hits.length ? hits : plates).slice(0, max);
+  return chosen.flatMap(({ deck, card }) => {
+    const image = deck.images.find((i) => i.id === card.imageId);
+    return image
+      ? [
+          {
+            src: deckImageSrc(image),
+            width: image.width,
+            height: image.height,
+            caption: `Netter ${card.code} · ${card.answer}`,
+          },
+        ]
+      : [];
+  });
+}
+
+/** As figuras dos cartões de um baralho curado (Wikimedia Commons, com crédito). */
+function deckFigures(deck: FlashDeck | undefined, max = 3): TopicFigure[] {
+  if (!deck) return [];
+  return deck.images.slice(0, max).map((image) => ({
+    src: deckImageSrc(image),
+    width: image.width,
+    height: image.height,
+    caption: image.caption ?? deck.title,
+  }));
+}
+
+/** Esquemas, lâminas e fotos do modelo usados nas estações do tema. */
+function practiceFigures(topicId: string, max = 3): TopicFigure[] {
+  const ids = [
+    ...practiceData.stations.filter((st) => st.topic === topicId).map((st) => st.figure),
+    ...Object.entries(practiceData.figures)
+      .filter(([, f]) => f.topics.includes(topicId))
+      .map(([id]) => id),
+  ];
+  return [...new Set(ids)].slice(0, max).flatMap((id) => {
+    const f = practiceData.figures[id];
+    return f
+      ? [{ src: figureUrl(f.file), width: f.width, height: f.height, caption: `${f.caption} · ${f.source}` }]
+      : [];
+  });
+}
+
 /* ---------- 1. os temas da prova prática ---------- */
 
 function fromPractice(t: PracticeTopic): StudyTopic {
   const links = PRACTICE_LINKS[t.id];
   const decks = existing((links?.netter ?? []).map(official));
-  const summary: SummaryBlock[] = [
+  const summary: SummaryBlock[] = [];
+  summary.push(
     { type: "secao", title: "O esquema" },
     { type: "fluxo", steps: t.schema.split("\n").map((s) => s.trim()).filter(Boolean) },
+  );
+  const atlas = TOPIC_ATLAS[t.id] ?? [];
+  const figures = [
+    ...practiceFigures(t.id, 2),
+    ...netterFigures(decks, [...atlas.map((a) => a.label), t.title], 2),
+  ];
+  if (figures.length) summary.push({ type: "figuras", items: figures });
+  const model3d = body3d(atlas.map((a) => a.id));
+  if (model3d) summary.push({ type: "secao", title: "No corpo 3D" }, model3d);
+  summary.push(
     { type: "secao", title: "Os cinco pontos" },
     {
       type: "ficha",
@@ -118,7 +255,7 @@ function fromPractice(t: PracticeTopic): StudyTopic {
     { type: "secao", title: "O que a prova pede" },
     { type: "lista", items: t.asks },
     { type: "destaque", tone: "prova", title: "Resposta modelo", text: t.model },
-  ];
+  );
   if (t.traps.length) {
     summary.push({ type: "secao", title: "Pegadinhas" }, { type: "lista", items: t.traps });
   }
@@ -140,6 +277,7 @@ function fromPractice(t: PracticeTopic): StudyTopic {
     area: AREA_LABEL[t.area] ?? t.area,
     title: t.title,
     lead: plain(t.five.identification),
+    keywords: PRACTICE_KEYWORDS[t.id] ?? [],
     summary,
     decks,
     questionAxes: [],
@@ -184,6 +322,16 @@ function fromAxes(): StudyTopic[] {
       if (axis.remedy) {
         summary.push({ type: "destaque", tone: "prova", title: "Como a prova cobra", text: axis.remedy });
       }
+      const model3d = area.id === "anatomia" ? body3d(ANATOMY_3D[axis.id] ?? []) : null;
+      if (model3d) summary.push({ type: "secao", title: "No corpo 3D" }, model3d);
+      const figures =
+        area.id === "anatomia"
+          ? netterFigures(decks, [
+              ...(ANATOMY_3D[axis.id] ?? []).map((id) => getStructure(id)?.namePt ?? id),
+              axis.label,
+            ])
+          : deckFigures(deck);
+      if (figures.length) summary.push({ type: "figuras", items: figures });
       summary.push(
         { type: "secao", title: "Pontos-chave" },
         { type: "perguntas", items: keyPoints.map((p) => ({ q: p.q, a: p.a })) },

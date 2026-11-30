@@ -40,11 +40,14 @@ export function ExamPlan({
   examLabel,
   examDate,
   topics,
+  lineTopics = [],
 }: {
   examId: string;
   examLabel: string;
   examDate: string;
   topics: readonly string[];
+  /** Os tópicos de estudo de cada linha do que cai, na mesma ordem. */
+  lineTopics?: readonly (readonly string[])[];
 }) {
   const [today, setToday] = useState<string | null>(null);
   const [added, setAdded] = useState(false);
@@ -69,14 +72,20 @@ export function ExamPlan({
 
   function schedule() {
     const items: PlanItem[] = days.flatMap((day) =>
-      day.tasks.map((task) => ({
-        id: task.id,
-        date: day.date,
-        time: "19:00",
-        title: task.title.slice(0, 120),
-        kind: KINDS[task.kind],
-        done: false,
-      })),
+      day.tasks.map((task) => {
+        // "prova-<id>-<linha>-estudo": a linha diz que tópicos a tarefa percorre.
+        const line = Number(/-(\d+)-(?:estudo|revisao)$/.exec(task.id)?.[1]);
+        const slugs = Number.isFinite(line) ? (lineTopics[line] ?? []) : [];
+        return {
+          id: task.id,
+          date: day.date,
+          time: "19:00",
+          title: task.title.slice(0, 120),
+          kind: KINDS[task.kind],
+          done: false,
+          ...(slugs.length ? { topics: slugs } : {}),
+        };
+      }),
     );
     addToPlan(items);
     setAdded(true);

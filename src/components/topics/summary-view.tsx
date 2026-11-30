@@ -12,6 +12,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { RichText } from "@/components/flashcards/rich-text";
+import { Topic3D } from "./topic-3d";
 import type { SummaryBlock } from "@/lib/domain/topic-types";
 import { resolveLink, type LinkKind, type ResolvedLink } from "@/lib/topic-links";
 import { cn } from "@/lib/utils";
@@ -159,6 +160,37 @@ function Block({ block }: { block: SummaryBlock }) {
           ))}
         </ul>
       );
+    case "figuras":
+      return (
+        <div
+          className={cn(
+            "grid gap-3",
+            block.items.length === 1 ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2",
+          )}
+        >
+          {block.items.map((figure) => (
+            <figure key={figure.src} className="glass rounded-panel overflow-hidden break-inside-avoid">
+              <a href={figure.src} target="_blank" rel="noopener noreferrer" className="block bg-white">
+                {/* Figura atrás da senha, servida pela rota da turma: o otimizador não a alcança. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={figure.src}
+                  alt={figure.caption}
+                  width={figure.width}
+                  height={figure.height}
+                  loading="lazy"
+                  className="mx-auto h-auto max-h-80 w-auto object-contain"
+                />
+              </a>
+              <figcaption className="text-ink-muted px-3 py-2 text-xs leading-snug">
+                {figure.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      );
+    case "corpo3d":
+      return <Topic3D structures={block.structures} />;
     case "ligacao": {
       const link = resolveLink(block.link);
       if (!link) return null;

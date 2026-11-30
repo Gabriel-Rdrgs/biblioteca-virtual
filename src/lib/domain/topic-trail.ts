@@ -21,6 +21,8 @@ export interface TrailRun {
   readonly manual: readonly TrailStepId[];
   /** Revisão agendada que esta volta cumpre, quando é revisão. */
   readonly reviewOf?: string;
+  /** Tarefa de estudo da agenda (do plano até a prova) que esta volta cumpre. */
+  readonly taskOf?: string;
 }
 
 export interface TrailScope {

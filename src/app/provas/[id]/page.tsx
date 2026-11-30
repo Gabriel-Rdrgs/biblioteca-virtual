@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import { BookGrid } from "@/components/book/book-grid";
 import { ExamPlan } from "@/components/exam/exam-plan";
+import { matchTopics } from "@/lib/domain/topic-match";
+import { topicSummaries } from "@/lib/repository/topics";
 import { ExamReadiness, type ReadinessScope } from "@/components/exam/exam-readiness";
 import { Tabs } from "@/components/ui/tabs";
 import { DeckUnits } from "@/components/flashcards/deck-units";
@@ -365,6 +367,9 @@ export default async function ExamPrepPage({ params }: { params: Promise<{ id: s
                       examLabel={`${label} de ${discipline.shortName}`}
                       examDate={assessment.date}
                       topics={assessment.content}
+                      lineTopics={assessment.content.map((line) =>
+                        matchTopics(line, topicSummaries(discipline.id)),
+                      )}
                     />
                   ),
                 },

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { FileDown } from "lucide-react";
 import { markRead } from "@/lib/topic-progress";
-import { TOPIC_READ_EVENT } from "./topic-trail";
+import { PRINT_EVENT, TRAIL_EVENT } from "./topic-trail";
 
 /**
  * Peças pequenas da página do tópico que precisam do navegador.
@@ -19,7 +19,7 @@ export function ReadSentinel({ slug }: { slug: string }) {
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
         markRead(slug);
-        window.dispatchEvent(new Event(TOPIC_READ_EVENT));
+        window.dispatchEvent(new Event(TRAIL_EVENT));
       },
       { threshold: 1 },
     );
@@ -31,19 +31,14 @@ export function ReadSentinel({ slug }: { slug: string }) {
 
 /**
  * Baixar em PDF: a impressão do navegador ("Salvar como PDF"), com uma folha
- * de estilo só para o papel. Antes, abre as perguntas recolhidas, para as
- * respostas saírem no PDF.
+ * de estilo só para o papel. A trilha mostra o resumo, abre as perguntas
+ * recolhidas (para as respostas saírem no PDF) e só então imprime.
  */
 export function PrintButton() {
   return (
     <button
       type="button"
-      onClick={() => {
-        document.querySelectorAll<HTMLDetailsElement>(".summary-print details").forEach((d) => {
-          d.open = true;
-        });
-        window.print();
-      }}
+      onClick={() => window.dispatchEvent(new Event(PRINT_EVENT))}
       className="bg-surface-sunken hover:bg-surface-sunken-2 inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-sm font-medium print:hidden"
     >
       <FileDown className="size-4" aria-hidden="true" />

@@ -51,12 +51,20 @@ function save(slug: string, progress: TopicProgress): TopicProgress {
   return progress;
 }
 
-/** Começa (ou recomeça) uma volta — de estudo ou de revisão. */
-export function startRun(slug: string, reviewOf?: string): TopicProgress {
+/** Começa (ou recomeça) uma volta — de estudo, de uma tarefa ou de uma revisão. */
+export function startRun(
+  slug: string,
+  context: { readonly reviewOf?: string; readonly taskOf?: string } = {},
+): TopicProgress {
   const current = loadTopicProgress(slug);
   return save(slug, {
     ...current,
-    run: { startedAt: Date.now(), manual: [], ...(reviewOf ? { reviewOf } : {}) },
+    run: {
+      startedAt: Date.now(),
+      manual: [],
+      ...(context.reviewOf ? { reviewOf: context.reviewOf } : {}),
+      ...(context.taskOf ? { taskOf: context.taskOf } : {}),
+    },
   });
 }
 
@@ -76,4 +84,35 @@ export function markStep(slug: string, step: TrailStepId): TopicProgress {
 export function completeRun(slug: string): TopicProgress {
   const current = loadTopicProgress(slug);
   return save(slug, { completions: current.completions + 1, completedAt: Date.now() });
+}
+
+/* ---------- sequências: uma tarefa da agenda com vários tópicos ---------- */
+
+const SEQ_KEY = "atlas:sequencias:v1";
+
+function readSeq(): Record<string, string[]> {
+  if (typeof window === "undefined") return {};
+  try {
+    const raw = window.localStorage.getItem(SEQ_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, string[]>) : {};
+  } catch {
+    return {};
+  }
+}
+
+/** Os tópicos já concluídos dentro de uma tarefa da agenda. */
+export function sequenceDone(planId: string): string[] {
+  return readSeq()[planId] ?? [];
+}
+
+export function markSequenceDone(planId: string, slug: string): string[] {
+  const all = readSeq();
+  const done = [...new Set([...(all[planId] ?? []), slug])];
+  all[planId] = done;
+  try {
+    window.localStorage.setItem(SEQ_KEY, JSON.stringify(all));
+  } catch {
+    // Sem armazenamento, a sequência recomeça do primeiro tópico.
+  }
+  return done;
 }

@@ -23,6 +23,7 @@ export interface TopicSummary {
   readonly area: string;
   readonly disciplineId: string;
   readonly draft: boolean;
+  readonly keywords: readonly string[];
 }
 
 export function topicSummaries(disciplineId?: DisciplineId): TopicSummary[] {
@@ -32,5 +33,6 @@ export function topicSummaries(disciplineId?: DisciplineId): TopicSummary[] {
     area: t.area,
     disciplineId: t.disciplineId,
     draft: Boolean(t.draft),
+    keywords: t.keywords ?? [],
   }));
 }

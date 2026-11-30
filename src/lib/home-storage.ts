@@ -122,6 +122,8 @@ export interface PlanItem {
   readonly done: boolean;
   /** O tópico de estudo que a revisão percorre (abre a trilha dele). */
   readonly topic?: string;
+  /** Vários tópicos, em sequência (uma linha ampla do plano até a prova). */
+  readonly topics?: readonly string[];
 }
 
 export function loadPlan(): PlanItem[] {

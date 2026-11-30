@@ -72,11 +72,19 @@ export function loadStudyLog(): Log {
   return { events: log.events ?? [], sessions: log.sessions ?? [] };
 }
 
+/** Disparado a cada resposta: quem acompanha ao vivo (a trilha) relê o diário. */
+export const STUDY_EVENT = "atlas:estudo";
+
 export function recordAnswer(event: Omit<StudyEvent, "t"> & { readonly t?: number }): void {
   const log = loadStudyLog();
   log.events.push({ ...event, t: event.t ?? Date.now() });
   if (log.events.length > MAX_EVENTS) log.events = log.events.slice(-MAX_EVENTS);
   writeJson(LOG_KEY, log);
+  try {
+    window.dispatchEvent(new Event(STUDY_EVENT));
+  } catch {
+    // Fora do navegador (teste), ninguém escuta.
+  }
 }
 
 export function recordSession(session: Omit<StudySession, "t">): void {
