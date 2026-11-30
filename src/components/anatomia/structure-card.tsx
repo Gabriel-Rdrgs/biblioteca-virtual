@@ -1,4 +1,6 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
+import { Microscope } from "lucide-react";
 import type { AnatomyRegion, AnatomyStructure, Landmark } from "@/lib/domain/anatomy-types";
 import { cn } from "@/lib/utils";
 
@@ -82,6 +84,24 @@ export function StructureCardView({
 
       {structure.summary ? (
         <p className="text-sm leading-relaxed text-pretty">{structure.summary}</p>
+      ) : null}
+
+      {structure.kind === "muscle" ? (
+        // Do corpo à lâmina: todo músculo do atlas é estriado esquelético.
+        <Link
+          href="/histologia/musculo-esqueletico"
+          className="bg-night hover:bg-night/90 flex items-center gap-3 rounded-panel px-4 py-3 text-white"
+        >
+          <Microscope className="text-gold size-5 shrink-0" aria-hidden="true" />
+          <span className="min-w-0 flex-1 text-sm">
+            <span className="block font-medium">Ver ao microscópio</span>
+            <span className="block text-white/65">
+              {structure.id === "gastrocnemio"
+                ? "A lâmina do atlas é deste músculo: estriado esquelético"
+                : "Músculo estriado esquelético, em lâmina inteira"}
+            </span>
+          </span>
+        </Link>
       ) : null}
 
       {f ? (

@@ -30,7 +30,7 @@ export interface Section {
 const SECTIONS: readonly Section[] = [
   {
     label: "Seções de estudo",
-    roots: ["/estudar", "/topicos", "/flashcards", "/simulados", "/anatomia", "/progresso"],
+    roots: ["/estudar", "/topicos", "/flashcards", "/simulados", "/anatomia", "/histologia", "/progresso"],
     tabs: [
       { href: "/estudar", label: "Visão geral", match: ["/estudar/agora"] },
       { href: "/topicos", label: "Tópicos" },
@@ -38,6 +38,7 @@ const SECTIONS: readonly Section[] = [
       { href: "/simulados", label: "Questões", match: ["/estudar/rapido", "/estudar/erros"] },
       { href: "/estudar/pratica", label: "Prova prática", match: ["/estudar/imagem"] },
       { href: "/anatomia", label: "Anatomia 3D" },
+      { href: "/histologia", label: "Histologia" },
       { href: "/progresso", label: "Desempenho" },
     ],
   },

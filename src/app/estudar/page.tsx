@@ -6,6 +6,7 @@ import {
   ClipboardCheck,
   Images,
   LineChart,
+  Microscope,
   PersonStanding,
   Route,
   Shuffle,
@@ -204,6 +205,7 @@ export default async function EstudarPage() {
             { href: "/estudar/pratica", icon: Stethoscope, title: "Prova prática", stat: "Estações cronometradas" },
             { href: "/estudar/imagem", icon: Images, title: "Simulado de imagem", stat: `${figures} figuras sem legenda` },
             { href: "/anatomia", icon: PersonStanding, title: "Anatomia 3D", stat: "Músculos, ossos e acidentes" },
+            { href: "/histologia", icon: Microscope, title: "Histologia", stat: "Lâminas inteiras com zoom e o treino de reconhecer" },
           ]}
         />
       </div>

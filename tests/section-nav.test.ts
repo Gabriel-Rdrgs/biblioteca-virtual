@@ -16,6 +16,8 @@ describe("a barra de abas de cada seção", () => {
     expect(active("/flashcards/erros")).toBe("/flashcards");
     expect(active("/anatomia/atlas")).toBe("/anatomia");
     expect(active("/progresso")).toBe("/progresso");
+    expect(active("/histologia/pele")).toBe("/histologia");
+    expect(active("/topicos/anatomia-cranio")).toBe("/topicos");
   });
 
   it("as outras seções têm a própria barra", () => {

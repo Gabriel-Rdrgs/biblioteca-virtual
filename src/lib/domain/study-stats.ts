@@ -54,6 +54,7 @@ const MODE_LABELS: Record<string, string> = {
   simulado: "Simulado completo",
   anatomia: "Anatomia 3D",
   pratica: "Prova prática",
+  histologia: "Microscópio",
 };
 
 export function modeLabel(mode: string): string {

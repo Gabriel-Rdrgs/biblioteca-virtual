@@ -189,6 +189,28 @@ Os tópicos nascem do que já existe (`src/lib/data/topicos/`): os 15 temas da
 prova prática de MAC I (resumos completos) e os eixos do banco com pontos-chave
 escritos pela turma (resumo marcado como rascunho até ganhar o texto corrido).
 
+## Histologia: o microscópio
+
+`/histologia` é um microscópio virtual com **lâminas inteiras** e zoom contínuo
+(OpenSeadragon, blocos Deep Zoom): revólver de objetivas (4×, 10×, 20×, 40×),
+barra de escala que acompanha o zoom, mapa da lâmina e ocular redonda. Ao
+lado de cada lâmina, o que procurar, como reconhecer e com o que não
+confundir. "Que tecido é esse?" sorteia um campo de uma lâmina num aumento
+sorteado; as respostas entram no diário de estudo (modo `histologia`).
+
+As lâminas são do **GTEx Consortium**, distribuídas pelo NCI Imaging Data
+Commons sob **CC BY 4.0** (tecidos humanos normais, HE, 0,49 µm/px): nervo
+periférico, músculos esquelético, cardíaco e liso, esôfago, pele, bexiga, aorta,
+tecido adiposo e pulmão. `scripts/histologia/laminas.py` recorta a maior peça
+de cada lâmina DICOM e monta a pirâmide (pulando o fundo) em
+`storage/histologia/`; `scripts/histologia/enviar.py` envia ao R2; a rota
+`/api/histologia/...` serve os blocos atrás da senha. O texto de cada lâmina
+fica em `src/lib/data/histologia/index.ts`.
+
+Ligações: os músculos do atlas 3D têm "Ver ao microscópio"; a lâmina do
+músculo esquelético (gastrocnêmio) e a de nervo e pele levam ao corpo 3D; o
+tópico de nervo da prova prática abre a lâmina.
+
 ## Estudar
 
 Tudo o que é do aluno — tentativas, progresso dos cartões, diário de estudo,

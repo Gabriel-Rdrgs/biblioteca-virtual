@@ -32,11 +32,18 @@ interface Tool {
   readonly href: (ref: string) => string | null;
 }
 
+/** Tema da prova prática → lâmina do microscópio (data/histologia). */
+const HISTOLOGY_SLIDES: Record<string, string> = {
+  nervo: "nervo-periferico",
+};
+
 export const TOOLS: Record<string, Tool> = {
   histologia: {
-    title: "Lâmina virtual",
-    hint: "Histologia interativa — em construção",
-    href: () => null,
+    title: "Microscópio virtual",
+    hint: "Lâmina inteira, com zoom e o que procurar",
+    // Tema da prova prática → lâmina do microscópio. Os que ainda não têm
+    // lâmina (osso, tendão) ficam como "em construção".
+    href: (ref) => (HISTOLOGY_SLIDES[ref] ? `/histologia/${HISTOLOGY_SLIDES[ref]}` : null),
   },
   embriologia: {
     title: "Linha do tempo do desenvolvimento",
@@ -99,7 +106,13 @@ export function resolveLink(link: TopicLink): ResolvedLink | null {
     case "ferramenta": {
       const tool = TOOLS[link.tool];
       if (!tool) return null;
-      return { kind: "ferramenta", title: tool.title, hint: tool.hint, href: tool.href(link.ref) };
+      const href = tool.href(link.ref);
+      return {
+        kind: "ferramenta",
+        title: tool.title,
+        hint: href ? tool.hint : `${tool.title} — em construção`,
+        href,
+      };
     }
   }
 }
