@@ -27,7 +27,8 @@ test("o tópico da N2 avisa que é rascunho e mostra a fonte de cada ponto", asy
   // Abre o primeiro ponto-chave: a resposta traz a fonte, que abre o Moore na página.
   const first = page.locator("#perguntas details").first();
   await first.locator("summary").click();
-  const source = first.getByRole("link", { name: /Moore, 9ª ed\., cap\. 3/ });
+  // Um ponto pode ter mais de uma fonte: confere a primeira.
+  const source = first.getByRole("link", { name: /Moore, 9ª ed\., cap\. 3/ }).first();
   await expect(source).toBeVisible();
   await expect(source).toHaveAttribute(
     "href",

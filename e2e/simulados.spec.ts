@@ -161,7 +161,8 @@ test("the result points at the chapter that fixes the weak axis", async ({ page 
 
 test("IC I e AES 2 têm caderno próprio, cada um com seus eixos", async ({ page }) => {
   await page.goto("/simulados");
-  await expect(page.getByText("240 questões no banco da turma")).toBeVisible();
+  // Os quatro cadernos (240) e os 40 rascunhos da N2 de anatomia.
+  await expect(page.getByText("280 questões no banco da turma")).toBeVisible();
 
   const ic = page.locator("li", { hasText: "Simulado N1 — Iniciação Científica" }).last();
   await expect(ic).toContainText("Questões:");
