@@ -11,9 +11,12 @@ import {
 } from "@/lib/domain/exam-scoring";
 import type { ExamAttempt, ExamResult, LoadedExam } from "@/lib/domain/exam-types";
 import { optionLetters } from "@/lib/domain/exam-types";
+import { toSourceRefs } from "@/lib/domain/provenance";
 import { cn } from "@/lib/utils";
 import { StudyLinks } from "./study-links";
+import { ReviewBadge } from "@/components/book/book-badge";
 import { Button, ButtonLink, ToggleChip } from "@/components/ui/primitives";
+import { SourceList } from "@/components/ui/source-list";
 
 /**
  * What the student sees after correcting.
@@ -304,6 +307,17 @@ export function ExamResultView({
                       ))}
                     </ul>
                   )}
+                  {question.provenance?.length ? (
+                    <SourceList sources={toSourceRefs(question.provenance)} className="mt-3" />
+                  ) : null}
+                  {question.reviewStatus === "pendente" ? (
+                    <p className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+                      <ReviewBadge />
+                      <span className="text-ink-muted">
+                        Questão nova, ainda não revisada pela turma: confira na fonte.
+                      </span>
+                    </p>
+                  ) : null}
                 </li>
               );
             })}

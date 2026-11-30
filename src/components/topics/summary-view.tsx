@@ -12,6 +12,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { RichText } from "@/components/flashcards/rich-text";
+import { SourceList } from "@/components/ui/source-list";
 import { Topic3D } from "./topic-3d";
 import type { SummaryBlock } from "@/lib/domain/topic-types";
 import { resolveLink, type LinkKind, type ResolvedLink } from "@/lib/topic-links";
@@ -155,6 +156,9 @@ function Block({ block }: { block: SummaryBlock }) {
                   <RichText text={item.q} />
                 </summary>
                 <RichText text={item.a} className="text-ink-muted leading-relaxed" />
+                {item.sources?.length ? (
+                  <SourceList sources={item.sources} className="border-line/60 mt-3 border-t pt-2" />
+                ) : null}
               </details>
             </li>
           ))}

@@ -6,6 +6,7 @@ import type { PracticeTopic } from "@/lib/domain/practice";
 import { deckImageSrc, type CardTip, type FlashDeck } from "@/lib/domain/flashcard-types";
 import anatomyPoints from "./anatomia-pontos.json";
 import type { SummaryBlock, StudyTopic, TopicFigure, TopicLink } from "@/lib/domain/topic-types";
+import { toSourceRefs, type ContentReview, type Provenance } from "@/lib/domain/provenance";
 
 /**
  * Os tópicos de estudo, montados do que o Atlas já tem.
@@ -40,6 +41,59 @@ const ANATOMY_AXES: Record<string, { region?: string; netter: readonly string[] 
   dorso: { region: "dorso", netter: ["netter-dorso-musculos"] },
   "parede-abdominal": { region: "tronco", netter: ["netter-abdome-paredes"] },
   "assoalho-pelvico": { region: "quadril-pelve", netter: ["netter-pelve-ossos-perineo"] },
+  // N2 de MAC I: artrologia e membros.
+  "artrologia-geral": {
+    netter: ["netter-membro-superior-ossos", "netter-membro-inferior-ossos"],
+  },
+  "esqueleto-ms": { region: "ombro-braco", netter: ["netter-membro-superior-ossos"] },
+  "articulacoes-ms": { region: "ombro-braco", netter: ["netter-membro-superior-ossos"] },
+  "miologia-ms": {
+    region: "ombro-braco",
+    netter: [
+      "netter-membro-superior-ombro-braco",
+      "netter-membro-superior-antebraco",
+      "netter-membro-superior-mao",
+    ],
+  },
+  "plexo-braquial-nervos-ms": {
+    region: "ombro-braco",
+    netter: ["netter-membro-superior-nervos-vasos"],
+  },
+  "esqueleto-mi": { region: "coxa", netter: ["netter-membro-inferior-ossos"] },
+  "articulacoes-mi": { region: "coxa", netter: ["netter-membro-inferior-ossos"] },
+  "miologia-mi": {
+    region: "coxa",
+    netter: [
+      "netter-membro-inferior-quadril-coxa",
+      "netter-membro-inferior-perna",
+      "netter-membro-inferior-pe",
+    ],
+  },
+  "nervos-mi-plexo-lombossacral": {
+    region: "quadril-pelve",
+    netter: ["netter-membro-inferior-nervos-vasos"],
+  },
+  "pratica-articular": {
+    netter: ["netter-membro-superior-ossos", "netter-membro-inferior-ossos"],
+  },
+};
+
+/**
+ * Como os eixos da N2 aparecem no conteúdo da prova ("Anatomia: artrologia,
+ * membro superior e membro inferior"): é por essas palavras que o plano até
+ * a prova acha os tópicos.
+ */
+const ANATOMY_KEYWORDS: Record<string, readonly string[]> = {
+  "artrologia-geral": ["artrologia", "articulações"],
+  "esqueleto-ms": ["membro superior"],
+  "articulacoes-ms": ["membro superior", "artrologia"],
+  "miologia-ms": ["membro superior"],
+  "plexo-braquial-nervos-ms": ["membro superior", "plexo braquial"],
+  "esqueleto-mi": ["membro inferior"],
+  "articulacoes-mi": ["membro inferior", "artrologia"],
+  "miologia-mi": ["membro inferior"],
+  "nervos-mi-plexo-lombossacral": ["membro inferior", "plexo lombossacral"],
+  "pratica-articular": ["artrologia", "amplitude de movimento", "planos e eixos"],
 };
 
 /** Eixo de anatomia → estruturas acesas no corpo 3D dentro do resumo. */
@@ -70,6 +124,66 @@ const ANATOMY_3D: Record<string, readonly string[]> = {
     "transverso-do-abdome",
   ],
   "osteologia-geral": ["femur", "umero"],
+  "artrologia-geral": ["escapula", "umero", "osso-do-quadril", "femur"],
+  "esqueleto-ms": ["clavicula", "escapula", "umero", "radio", "ulna", "escafoide", "capitato", "hamato"],
+  "articulacoes-ms": [
+    "escapula",
+    "umero",
+    "radio",
+    "ulna",
+    "supraespinal",
+    "infraespinal",
+    "redondo-menor",
+    "subescapular",
+  ],
+  "miologia-ms": [
+    "supraespinal",
+    "infraespinal",
+    "deltoide",
+    "biceps-braquial",
+    "braquial",
+    "coracobraquial",
+    "triceps-braquial",
+    "braquiorradial",
+    "abdutor-curto-do-polegar",
+    "interosseos-dorsais-da-mao",
+  ],
+  // Um músculo de cada nervo: o 3D mostra o território motor.
+  "plexo-braquial-nervos-ms": [
+    "deltoide",
+    "biceps-braquial",
+    "triceps-braquial",
+    "extensor-dos-dedos",
+    "flexor-ulnar-do-carpo",
+    "oponente-do-polegar",
+    "interosseos-dorsais-da-mao",
+  ],
+  "esqueleto-mi": ["osso-do-quadril", "femur", "patela", "tibia", "fibula", "talus", "calcaneo"],
+  "articulacoes-mi": ["osso-do-quadril", "femur", "patela", "tibia", "fibula", "talus"],
+  "miologia-mi": [
+    "reto-femoral",
+    "vasto-lateral",
+    "vasto-medial",
+    "adutor-longo",
+    "biceps-femoral",
+    "semitendineo",
+    "gluteo-medio",
+    "tibial-anterior",
+    "fibular-longo",
+    "gastrocnemio",
+    "soleo",
+  ],
+  "nervos-mi-plexo-lombossacral": [
+    "reto-femoral",
+    "adutor-longo",
+    "gluteo-medio",
+    "gluteo-maximo",
+    "biceps-femoral",
+    "tibial-anterior",
+    "fibular-longo",
+    "gastrocnemio",
+  ],
+  "pratica-articular": ["umero", "radio", "ulna", "femur", "tibia", "talus"],
 };
 
 /** Tema da prova prática → regiões do 3D e baralhos do Netter. */
@@ -98,19 +212,25 @@ interface KeyPoint {
   readonly q: string;
   readonly a: string;
   readonly tip?: CardTip;
+  /** De onde veio (obrigatório no conteúdo novo: tests/anatomia-n2.test.ts). */
+  readonly provenance?: readonly Provenance[];
 }
 
+/** Um eixo de pontos-chave escritos à parte, como está em anatomia-pontos.json. */
+export interface WrittenPoints {
+  readonly areaId: string;
+  readonly axisId: string;
+  readonly title: string;
+  readonly source: string;
+  /** "pendente" enquanto a turma não revisou: a página mostra o selo "Revisar". */
+  readonly reviewStatus?: ContentReview;
+  readonly points: readonly KeyPoint[];
+}
+
+export const writtenPoints = anatomyPoints as unknown as readonly WrittenPoints[];
+
 /** Pontos-chave escritos à parte (a anatomia, que não tem mais baralho curado). */
-const POINTS = new Map(
-  (
-    anatomyPoints as unknown as readonly {
-      areaId: string;
-      axisId: string;
-      source: string;
-      points: readonly KeyPoint[];
-    }[]
-  ).map((p) => [`${p.areaId}/${p.axisId}`, p]),
-);
+const POINTS = new Map(writtenPoints.map((p) => [`${p.areaId}/${p.axisId}`, p]));
 
 /** Como cada tema da prova prática aparece num texto ("membro superior"). */
 const PRACTICE_KEYWORDS: Record<string, readonly string[]> = {
@@ -334,7 +454,13 @@ function fromAxes(): StudyTopic[] {
       if (figures.length) summary.push({ type: "figuras", items: figures });
       summary.push(
         { type: "secao", title: "Pontos-chave" },
-        { type: "perguntas", items: keyPoints.map((p) => ({ q: p.q, a: p.a })) },
+        {
+          type: "perguntas",
+          items: keyPoints.map((p) => {
+            const sources = toSourceRefs(p.provenance);
+            return { q: p.q, a: p.a, ...(sources.length ? { sources } : {}) };
+          }),
+        },
       );
       const tips = keyPoints.flatMap((p) => (p.tip ? [p.tip] : []));
       if (tips.length) {
@@ -359,6 +485,9 @@ function fromAxes(): StudyTopic[] {
         area: area.shortLabel,
         title: axis.label,
         lead: axis.remedy ? plain(axis.remedy) : `${axis.label}: o essencial para a prova.`,
+        ...(area.id === "anatomia" && ANATOMY_KEYWORDS[axis.id]
+          ? { keywords: ANATOMY_KEYWORDS[axis.id] }
+          : {}),
         summary,
         decks,
         questionAxes: objetivas > 0 ? [{ areaId: area.id, axisId: axis.id }] : [],
@@ -373,6 +502,7 @@ function fromAxes(): StudyTopic[] {
           (x): x is string => Boolean(x),
         ),
         draft: true,
+        ...(written?.reviewStatus ? { review: written.reviewStatus } : {}),
       });
     }
   }

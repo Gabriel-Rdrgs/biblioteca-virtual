@@ -11,9 +11,12 @@ import type {
   QuestionArea,
 } from "@/lib/domain/exam-types";
 import { optionLetters } from "@/lib/domain/exam-types";
+import { toSourceRefs } from "@/lib/domain/provenance";
 import { recordAnswer, recordSession, updateErrorQueue } from "@/lib/study-log";
 import { cn } from "@/lib/utils";
+import { ReviewBadge } from "@/components/book/book-badge";
 import { Button, ButtonLink } from "@/components/ui/primitives";
+import { SourceList } from "@/components/ui/source-list";
 
 /**
  * Modo rápido: uma objetiva por vez, corrigida na hora.
@@ -235,9 +238,12 @@ export function QuickRunner({
       </div>
 
       <article className="glass rounded-hero p-5 sm:p-7">
-        <p className="text-ink-faint text-xs font-semibold tracking-[0.14em] uppercase">
-          {area?.shortLabel ?? q.areaId} · {q.topic}
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-ink-faint text-xs font-semibold tracking-[0.14em] uppercase">
+            {area?.shortLabel ?? q.areaId} · {q.topic}
+          </p>
+          {q.reviewStatus === "pendente" ? <ReviewBadge /> : null}
+        </div>
         <p className="mt-3 leading-relaxed text-pretty">{q.stem}</p>
         {figure ? (
           <div className="mt-4">
@@ -339,6 +345,14 @@ export function QuickRunner({
                 : null}
             </p>
             <p className="text-ink mt-1.5">{q.explanation}</p>
+            {q.provenance?.length ? (
+              <SourceList sources={toSourceRefs(q.provenance)} className="mt-3" />
+            ) : null}
+            {q.reviewStatus === "pendente" ? (
+              <p className="text-ink-muted mt-2 text-xs">
+                Questão nova, ainda não revisada pela turma: confira na fonte.
+              </p>
+            ) : null}
           </div>
         ) : null}
       </article>
