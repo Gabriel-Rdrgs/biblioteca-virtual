@@ -1,40 +1,36 @@
-import { z } from "zod";
-
 /**
  * De onde vem um conteúdo de estudo: o livro da bibliografia, o capítulo, a
  * seção e a página — para a turma conferir, e para quem revisa saber onde
  * olhar.
  *
- * Todo conteúdo clínico novo (pontos-chave, questões, fichas) traz pelo
- * menos uma fonte e um estado de revisão. Enquanto ninguém da turma revisou,
- * o estado é "pendente" e a tela mostra o selo "Revisar".
+ * Todo conteúdo clínico novo (pontos-chave, questões, fichas de nervos)
+ * traz pelo menos uma fonte e um estado de revisão. Enquanto ninguém da
+ * turma revisou, o estado é "pendente" e a tela mostra o selo "Revisar".
  *
  * `page` é a página do **PDF da biblioteca** — é ela que o leitor abre
  * (`/livros/<livro>/ler?pagina=N`). O Moore é um e-book sem numeração
  * impressa; quando o livro tem número impresso (o Lippert), ele vai em
  * `printedPage`, que é o que se cita.
+ *
+ * Este arquivo é leve (vai para o navegador, nas telas de correção); o
+ * schema Zod que valida os dados mora em provenance-schema.ts.
  */
 
-export const provenanceSchema = z
-  .object({
-    /** O id do livro no catálogo (lib/data/books.ts). */
-    book: z.string().min(1),
-    chapter: z.string().min(1).optional(),
-    section: z.string().min(1),
-    /** Figura, quadro ou tabela: "Quadro 3.9", "Figura B3.13". */
-    locator: z.string().min(1).optional(),
-    /** Página do PDF da biblioteca (1 = primeira). */
-    page: z.number().int().positive().optional(),
-    /** A página impressa, quando o livro a tem. */
-    printedPage: z.string().min(1).optional(),
-  })
-  .strict();
-
-export type Provenance = z.infer<typeof provenanceSchema>;
+export interface Provenance {
+  /** O id do livro no catálogo (lib/data/books.ts). */
+  readonly book: string;
+  readonly chapter?: string;
+  readonly section: string;
+  /** Figura, quadro ou tabela: "Quadro 3.9", "Figura B3.13". */
+  readonly locator?: string;
+  /** Página do PDF da biblioteca (1 = primeira). */
+  readonly page?: number;
+  /** A página impressa, quando o livro a tem. */
+  readonly printedPage?: string;
+}
 
 /** O estado de revisão do conteúdo — o mesmo vocabulário do catálogo. */
-export const contentReviewSchema = z.enum(["pendente", "ok", "corrigido"]);
-export type ContentReview = z.infer<typeof contentReviewSchema>;
+export type ContentReview = "pendente" | "ok" | "corrigido";
 
 /** Uma fonte pronta para a tela: o que escrever e para onde levar. */
 export interface SourceRef {

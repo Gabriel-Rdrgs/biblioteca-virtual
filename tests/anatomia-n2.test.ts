@@ -6,13 +6,8 @@ import { anatomiaArea } from "@/lib/data/questions/anatomia";
 import { bankQuestions } from "@/lib/data/questions";
 import { writtenPoints } from "@/lib/data/topicos";
 import { matchTopics } from "@/lib/domain/topic-match";
-import {
-  BOOK_SHORT,
-  provenanceSchema,
-  sourceHref,
-  sourceLabel,
-  type Provenance,
-} from "@/lib/domain/provenance";
+import { BOOK_SHORT, sourceHref, sourceLabel, type Provenance } from "@/lib/domain/provenance";
+import { provenanceSchema } from "@/lib/domain/provenance-schema";
 import { getExamPrep } from "@/lib/repository/exam-prep";
 import { getTopic, topicSummaries } from "@/lib/repository/topics";
 
