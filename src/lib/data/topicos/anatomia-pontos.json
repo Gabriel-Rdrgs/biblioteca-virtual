@@ -334,5 +334,1154 @@
     "a": "Ponto de **convergência dos músculos do períneo**, entre a vagina (ou bulbo) e o canal anal. Sua lesão **enfraquece o suporte** pélvico."
    }
   ]
+ },
+ {
+  "areaId": "anatomia",
+  "axisId": "artrologia-geral",
+  "title": "Artrologia geral",
+  "source": "Rascunho a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed., cap. 1 (Sistema esquelético: Articulações). Aguarda revisão da turma.",
+  "reviewStatus": "pendente",
+  "points": [
+   {
+    "q": "O que é uma **articulação** e quais são as três classes, pelo material que une os ossos?",
+    "a": "É a união entre dois ou mais ossos ou partes rígidas do esqueleto. As classes são **sinoviais** (cápsula articular e cavidade com líquido sinovial), **fibrosas** (tecido fibroso) e **cartilagíneas** (cartilagem hialina ou fibrocartilagem).",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Articulações — Classificação das articulações",
+      "locator": "Figura 1.16",
+      "page": 64
+     }
+    ]
+   },
+   {
+    "q": "Quais são os componentes de uma **articulação sinovial**?",
+    "a": "**Cápsula articular** — membrana fibrosa externa revestida internamente pela **membrana sinovial**; **cavidade articular**, um espaço potencial com pequeno volume de **líquido sinovial** lubrificante, secretado pela membrana sinovial; e **cartilagem articular** cobrindo as faces articulares. As demais faces internas são revestidas por membrana sinovial.",
+    "tip": {
+     "label": "Atenção",
+     "text": "Ligamentos de reforço podem ser separados da cápsula (extrínsecos) ou um espessamento dela (intrínsecos). Discos e meniscos aparecem quando as faces articulares são desiguais."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Articulações — Classificação das articulações",
+      "locator": "Figura 1.16A",
+      "page": 64
+     }
+    ]
+   },
+   {
+    "q": "Quais são os tipos de **articulação fibrosa**? Dê um exemplo de cada.",
+    "a": "**Sutura** (ossos do crânio, bem próximos, em linha ondulada ou superpostos); **sindesmose** (lâmina de tecido fibroso — ligamento ou membrana —, com mobilidade parcial: a membrana interóssea entre rádio e ulna); **gonfose** ou sindesmose dentoalveolar (a raiz do dente no alvéolo).",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Articulações — Classificação das articulações",
+      "locator": "Figura 1.16B",
+      "page": 65
+     }
+    ]
+   },
+   {
+    "q": "Diferencie articulação **cartilagínea primária** e **secundária**.",
+    "a": "**Primária (sincondrose)**: cartilagem hialina, em geral temporária — a lâmina epifisial entre epífise e diáfise, que permite o crescimento em comprimento e se ossifica ao fim do crescimento. **Secundária (sínfise)**: fibrocartilagem, forte e ligeiramente móvel — os discos intervertebrais.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Articulações — Classificação das articulações",
+      "locator": "Figura 1.16C",
+      "page": 65
+     }
+    ]
+   },
+   {
+    "q": "Quais são os seis tipos de **articulação sinovial**, com o eixo e um exemplo de cada?",
+    "a": "**Plana** (deslizamento; acromioclavicular); **gínglimo** (uniaxial: flexão e extensão; cotovelo); **selar** (biaxial; carpometacarpal do polegar); **elipsóidea** (biaxial, um plano mais livre que o outro; metacarpofalângicas); **esferóidea** (multiaxial; quadril); **trocóidea** (uniaxial: rotação em torno de um eixo central; atlantoaxial mediana).",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Articulações — Classificação das articulações",
+      "locator": "Figura 1.17",
+      "page": 66
+     }
+    ]
+   },
+   {
+    "q": "Por que o **gínglimo** tem cápsula fina e frouxa na frente e atrás, e ligamentos fortes dos lados?",
+    "a": "A cápsula é frouxa onde há movimento (anterior e posterior, na flexão e na extensão); os **ligamentos colaterais**, fortes, unem os ossos lateralmente e impedem os outros movimentos. O cotovelo é o exemplo.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Articulações — Classificação das articulações",
+      "locator": "Figura 1.17",
+      "page": 66
+     }
+    ]
+   },
+   {
+    "q": "O que diz a **lei de Hilton**? E de onde vem a dor de uma lesão articular?",
+    "a": "Os nervos que suprem uma articulação também suprem os músculos que a movem e a pele sobre as inserções distais desses músculos. A membrana sinovial é relativamente insensível; as fibras de dor estão sobretudo na **membrana fibrosa da cápsula** e nos **ligamentos acessórios**.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Vascularização e inervação das articulações",
+      "page": 67
+     }
+    ]
+   },
+   {
+    "q": "O que é a **doença articular degenerativa (osteoartrite)** e onde ela é mais comum?",
+    "a": "É o desgaste da cartilagem articular com o uso e o envelhecimento, que reduz a absorção de choques e a lubrificação, com rigidez, desconforto e dor. É comum em idosos, sobretudo nas articulações que sustentam o peso do corpo (quadril e joelho).",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Anatomia clínica: Articulações — Doença articular degenerativa",
+      "page": 67
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "areaId": "anatomia",
+  "axisId": "esqueleto-ms",
+  "title": "Esqueleto do membro superior",
+  "source": "Rascunho a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed., cap. 3 (Ossos do membro superior e Anatomia clínica). Aguarda revisão da turma.",
+  "reviewStatus": "pendente",
+  "points": [
+   {
+    "q": "Onde fica a **cavidade glenoidal** e o que se prende no **processo coracoide**?",
+    "a": "A cavidade glenoidal está na região superolateral da escápula: fossa oval, côncava e **rasa**, bem menor que a cabeça do úmero que recebe. O processo coracoide, em forma de bico, fica acima dela e projeta-se anterolateralmente; é onde se insere o **ligamento coracoclavicular**.",
+    "tip": {
+     "label": "Por que importa",
+     "text": "Uma cavidade rasa para uma cabeça grande dá mobilidade ao ombro — e explica por que ele luxa com facilidade."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Ossos do membro superior — Escápula",
+      "locator": "Figura 3.5",
+      "page": 235
+     }
+    ]
+   },
+   {
+    "q": "Cite os **ossos carpais** de cada fileira, de lateral para medial.",
+    "a": "**Fileira proximal**: escafoide, semilunar, piramidal e pisiforme. **Fileira distal**: trapézio, trapezoide, capitato e hamato. O **capitato** é o maior osso carpal; o hamato tem o hâmulo, que se projeta anteriormente.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Ossos do membro superior — Ossos da mão",
+      "locator": "Figura 3.9",
+      "page": 240
+     }
+    ]
+   },
+   {
+    "q": "Qual nervo corre o risco em cada fratura do **úmero**?",
+    "a": "**Colo cirúrgico**: nervo axilar. **Sulco do nervo radial** (diáfise): nervo radial. **Extremidade distal**: nervo mediano. **Epicôndilo medial**: nervo ulnar.",
+    "tip": {
+     "label": "Pegadinha",
+     "text": "É a pergunta de prova que liga osso a nervo: memorize os quatro pares."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Anatomia clínica: Ossos do membro superior — Fraturas do úmero",
+      "locator": "Figura B3.2",
+      "page": 245
+     }
+    ]
+   },
+   {
+    "q": "Onde a **clavícula** costuma fraturar e para onde vai o fragmento medial?",
+    "a": "É um dos ossos fraturados com mais frequência, muitas vezes por força indireta da mão estendida. A parte mais fraca é a **junção dos terços médio e lateral**. O **esternocleidomastóideo eleva o fragmento medial**, que fica proeminente sob a pele.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Anatomia clínica: Ossos do membro superior — Fratura da clavícula",
+      "locator": "Figura B3.1",
+      "page": 244
+     }
+    ]
+   },
+   {
+    "q": "O que é a **fratura de Colles**?",
+    "a": "Fratura transversal completa dos **2 cm distais do rádio**, a mais comum do antebraço, com **deslocamento posterior** do fragmento distal, muitas vezes cominutivo, por queda com a mão estendida. O processo estiloide do rádio, que normalmente é mais distal que o da ulna, deixa de ser: com o encurtamento do rádio, a relação se inverte. É a deformidade **em dorso de garfo**.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Anatomia clínica: Ossos do membro superior — Fratura do rádio e da ulna",
+      "locator": "Figura B3.3",
+      "page": 246
+     }
+    ]
+   },
+   {
+    "q": "Por que a fratura do **escafoide** preocupa, e como ela aparece no exame?",
+    "a": "É o osso carpal fraturado com mais frequência, por queda sobre a palma com a mão em abdução, na parte estreita do osso. Dói à palpação da **tabaqueira anatômica**. A radiografia inicial pode ser normal. Como a parte proximal é pouco vascularizada, pode haver **necrose avascular** do fragmento proximal e doença articular degenerativa do punho.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Anatomia clínica: Ossos do membro superior — Fratura do osso escafoide",
+      "locator": "Figura B3.4",
+      "page": 246
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "areaId": "anatomia",
+  "axisId": "articulacoes-ms",
+  "title": "Articulações do membro superior",
+  "source": "Rascunho a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed., cap. 3 (Articulações do membro superior e Anatomia clínica). Aguarda revisão da turma.",
+  "reviewStatus": "pendente",
+  "points": [
+   {
+    "q": "Que tipo de articulação é o **ombro (glenoumeral)** e qual é o preço da sua mobilidade?",
+    "a": "Sinovial **esferóidea**, com grande amplitude de movimento; a mobilidade a torna **relativamente instável**. A cabeça do úmero, grande e redonda, articula-se com a cavidade glenoidal, rasa.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Articulações do membro superior — Articulação do ombro (glenoumeral)",
+      "page": 382
+     }
+    ]
+   },
+   {
+    "q": "Quais são os músculos do **manguito rotador** e qual a sua função básica?",
+    "a": "**SIRS**: supraespinal, infraespinal, redondo menor e subescapular. Cruzam e circundam a articulação, fundem-se à cápsula e mantêm a cabeça do úmero, grande, na cavidade glenoidal, pequena e rasa.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Articulação do ombro",
+      "page": 384
+     }
+    ]
+   },
+   {
+    "q": "Para onde a cabeça do úmero costuma luxar, e qual nervo pode sofrer?",
+    "a": "O arco coracoacromial e o manguito rotador impedem a luxação para cima; a maioria das luxações é **para baixo (inferior)**, descrita na clínica como **anterior** ou, mais raramente, posterior. O **nervo axilar** pode ser lesado, pela relação íntima com a parte inferior da cápsula.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Anatomia clínica: Articulações — Luxação da articulação do ombro",
+      "locator": "Figura B3.35",
+      "page": 407
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Anatomia clínica: Articulações — Lesão do nervo axilar",
+      "locator": "Figura B3.36",
+      "page": 409
+     }
+    ]
+   },
+   {
+    "q": "Que tipo de articulação é o **cotovelo** e quais são as suas faces articulares?",
+    "a": "Sinovial do tipo **gínglimo**, 2 a 3 cm abaixo dos epicôndilos. A **tróclea** e o **capítulo** do úmero articulam-se com a incisura troclear da ulna e com a cabeça do rádio. Os **ligamentos colaterais** radial e ulnar a reforçam dos lados.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Articulação do cotovelo",
+      "locator": "Figura 3.99",
+      "page": 388
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Articulação do cotovelo — ligamentos colaterais",
+      "page": 389
+     }
+    ]
+   },
+   {
+    "q": "O que forma a **articulação radiulnar proximal** e que movimento ela permite?",
+    "a": "É sinovial **trocóidea**: a cabeça do rádio gira na incisura radial da ulna, mantida pelo **ligamento anular do rádio**. Permite a **pronação e a supinação** do antebraço; a cavidade é contínua com a do cotovelo.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Articulação do cotovelo — ligamentos colaterais",
+      "page": 389
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Articulação radiulnar proximal",
+      "page": 392
+     }
+    ]
+   },
+   {
+    "q": "O que é o **cotovelo da babá**?",
+    "a": "Subluxação transitória da cabeça do rádio em pré-escolares, quando a criança é levantada pelo membro superior com o antebraço em pronação: a tração lacera a inserção distal do **ligamento anular** e a cabeça do rádio desloca-se distalmente. A criança protege o membro com o cotovelo fletido e o antebraço em pronação.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Anatomia clínica: Articulações — Subluxação e luxação da cabeça do rádio",
+      "locator": "Figura B3.41",
+      "page": 412
+     }
+    ]
+   },
+   {
+    "q": "Que tipo de articulação é o **punho (radiocarpal)** e onde ela fica na superfície?",
+    "a": "Sinovial **elipsóidea**. Fica aproximadamente na linha que une os processos estiloides do rádio e da ulna, ou na prega proximal do punho. A carpometacarpal do polegar é **selar** e tem cavidade independente.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Articulação radiocarpal (do punho)",
+      "page": 400
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Articulações do carpo",
+      "page": 403
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Articulações — tipos de articulação sinovial",
+      "locator": "Figura 1.17",
+      "page": 66
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "areaId": "anatomia",
+  "axisId": "miologia-ms",
+  "title": "Miologia do membro superior",
+  "source": "Rascunho a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed., cap. 3 (Quadros 3.6, 3.9, 3.10, 3.11 e 3.14). Aguarda revisão da turma.",
+  "reviewStatus": "pendente",
+  "points": [
+   {
+    "q": "Qual a ação e a inervação do **supraespinal** e do **infraespinal**?",
+    "a": "**Supraespinal**: inicia e ajuda o deltoide na abdução do braço (os primeiros 15°) — nervo supraescapular. **Infraespinal**: roda lateralmente o braço — nervo supraescapular. Os dois fazem parte do manguito rotador.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Músculos escapuloumerais",
+      "locator": "Quadro 3.6",
+      "page": 272
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Músculos do manguito rotador",
+      "page": 273
+     }
+    ]
+   },
+   {
+    "q": "Quais músculos ficam no **compartimento anterior do braço**, no posterior, e quem os inerva?",
+    "a": "**Anterior (flexor)**: bíceps braquial, braquial e coracobraquial — **nervo musculocutâneo**. **Posterior (extensor)**: tríceps braquial (com o ancôneo, auxiliar) — **nervo radial**.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Braço — Músculos do braço",
+      "locator": "Quadro 3.9",
+      "page": 302
+     }
+    ]
+   },
+   {
+    "q": "Quem inerva o **compartimento anterior do antebraço**? E qual é a exceção famosa do lado posterior?",
+    "a": "Os flexores–pronadores do compartimento anterior são supridos pelos nervos **mediano e/ou ulnar** — a maioria pelo mediano. O **braquiorradial** é flexor do antebraço, mas fica no compartimento posterior e é suprido pelo **nervo radial**: a exceção à regra.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Antebraço — Músculos flexores–pronadores",
+      "locator": "Quadro 3.10",
+      "page": 327
+     }
+    ]
+   },
+   {
+    "q": "Quem inerva o **compartimento posterior do antebraço**?",
+    "a": "Todos os músculos do compartimento posterior (extensor–supinador) são inervados por ramos do **nervo radial**.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Antebraço — Músculos extensores",
+      "locator": "Quadro 3.11",
+      "page": 329
+     }
+    ]
+   },
+   {
+    "q": "Como lembrar a ação dos **interósseos** da mão?",
+    "a": "Os quatro **interósseos dorsais abduzem** os dedos (DAB) e os três **palmares aduzem** (PAD).",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Mão — Músculos da mão",
+      "locator": "Quadro 3.14; Figura 3.80",
+      "page": 364
+     }
+    ]
+   },
+   {
+    "q": "O que faz a contração conjunta de **interósseos e lumbricais**?",
+    "a": "**Flexão da articulação metacarpofalângica** com **extensão das interfalângicas** proximal e distal — o movimento em Z.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Antebraço — expansão extensora",
+      "locator": "Figura 3.65E",
+      "page": 332
+     }
+    ]
+   },
+   {
+    "q": "Quem inerva os **músculos tenares**?",
+    "a": "O **ramo recorrente do nervo mediano** supre os tenares. Detalhe: no flexor curto do polegar, a cabeça superficial é do ramo recorrente e a profunda costuma ser do ramo palmar profundo do ulnar.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Mão — Músculos tenares",
+      "locator": "Quadro 3.14",
+      "page": 362
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "areaId": "anatomia",
+  "axisId": "plexo-braquial-nervos-ms",
+  "title": "Plexo braquial e nervos do membro superior",
+  "source": "Rascunho a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed., cap. 3 (Plexo braquial, Quadro 3.8, e Anatomia clínica). Aguarda revisão da turma.",
+  "reviewStatus": "pendente",
+  "points": [
+   {
+    "q": "Como se forma o **plexo braquial**?",
+    "a": "Pelos ramos anteriores de **C5 a C8 e T1** (as raízes). As raízes formam três **troncos**; cada tronco divide-se em divisões anterior e posterior, que se unem em três **fascículos**, de onde saem os ramos terminais (nervos periféricos).",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Axila — Plexo braquial",
+      "locator": "Quadro 3.8",
+      "page": 291
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Axila — Plexo braquial",
+      "locator": "Figura 3.46",
+      "page": 293
+     }
+    ]
+   },
+   {
+    "q": "O que é a **paralisia de Erb-Duchenne** e qual a posição do membro?",
+    "a": "Lesão das partes superiores do plexo (**C5 e C6**), por aumento excessivo do ângulo entre pescoço e ombro (queda de moto ou cavalo, parto). Paralisa deltoide, bíceps braquial e braquial: **ombro aduzido, braço em rotação medial e cotovelo estendido** (posição de \"mão de garçom\"), com perda parcial da sensibilidade na face lateral do antebraço.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Anatomia clínica: Axila — Lesões do plexo braquial",
+      "locator": "Figura B3.13",
+      "page": 300
+     }
+    ]
+   },
+   {
+    "q": "O que é a **paralisia de Klumpke**?",
+    "a": "Lesão das partes inferiores do plexo (**C8 e T1**), bem menos comum, quando o membro é puxado subitamente para cima (ao segurar-se numa queda, no parto). Afeta os músculos curtos da mão: **mão em garra**.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Anatomia clínica: Axila — Lesões do plexo braquial",
+      "locator": "Figura B3.13",
+      "page": 301
+     }
+    ]
+   },
+   {
+    "q": "Lesão do **nervo torácico longo**: qual o sinal?",
+    "a": "**Escápula alada**. Com o serrátil anterior paralisado, a margem medial e o ângulo inferior da escápula afastam-se da parede torácica — sobretudo ao apoiar a mão numa parede ou ao levantar o braço.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Anatomia clínica: Regiões peitoral e escapular — Lesão do nervo torácico longo",
+      "locator": "Figura B3.6",
+      "page": 279
+     }
+    ]
+   },
+   {
+    "q": "Qual o sinal clássico da lesão do **nervo radial**?",
+    "a": "**Queda do punho**: incapacidade de estender o punho e os dedos nas metacarpofalângicas, com paralisia do compartimento posterior do antebraço. Na lesão no sulco do nervo radial, o tríceps só enfraquece, porque apenas a cabeça medial é afetada.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Anatomia clínica: Braço — Lesão do nervo radial",
+      "locator": "Figura B3.18",
+      "page": 316
+     }
+    ]
+   },
+   {
+    "q": "Como fica a mão na lesão distal do **nervo ulnar**?",
+    "a": "**Mão em garra**: atrofia dos interósseos supridos pelo ulnar; a garra é produzida pela ação sem oposição dos extensores e do flexor profundo dos dedos. A adução do punho também enfraquece.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Anatomia clínica: Antebraço — Lesão do nervo ulnar",
+      "locator": "Figura B3.28",
+      "page": 354
+     }
+    ]
+   },
+   {
+    "q": "O que comprime o **nervo mediano** na síndrome do túnel do carpo e o que se perde?",
+    "a": "Qualquer redução do túnel ou aumento das estruturas que o atravessam (inflamação das bainhas sinoviais, retenção hídrica). Há parestesia nos **três dedos e meio laterais** — a palma central é poupada, porque o ramo cutâneo palmar não passa pelo túnel — e perda da coordenação e da força de **oposição do polegar** (ramo recorrente, tenares).",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Anatomia clínica: Mão — Síndrome do túnel do carpo",
+      "locator": "Figura B3.32",
+      "page": 377
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "areaId": "anatomia",
+  "axisId": "esqueleto-mi",
+  "title": "Esqueleto do membro inferior",
+  "source": "Rascunho a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed., cap. 7 (Ossos do membro inferior e Anatomia clínica). Aguarda revisão da turma.",
+  "reviewStatus": "pendente",
+  "points": [
+   {
+    "q": "Quais ossos formam o **osso do quadril** e quando se fundem?",
+    "a": "**Ílio, ísquio e púbis**, cada um com seu centro primário de ossificação. Na puberdade ainda estão separados pela **cartilagem trirradiada**, em Y, centrada no acetábulo; começam a fundir-se entre 15 e 17 anos e a fusão está completa entre 20 e 25 anos.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Ossos do membro inferior — Osso do quadril",
+      "locator": "Figura 7.5",
+      "page": 921
+     }
+    ]
+   },
+   {
+    "q": "O que é o **ângulo de inclinação** do fêmur e qual o seu valor no adulto?",
+    "a": "O ângulo entre o eixo do colo e o do corpo do fêmur: **115 a 140°, média de 126°**. É maior ao nascimento e menor nas mulheres (pelve mais larga). Aumenta a mobilidade e a alavanca dos abdutores, mas impõe tensão ao colo — por isso um tropeção pode fraturar o colo de um idoso com osteoporose.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Ossos do membro inferior — Fêmur",
+      "locator": "Figura 7.7",
+      "page": 925
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Ossos do membro inferior — Fêmur",
+      "page": 926
+     }
+    ]
+   },
+   {
+    "q": "O que é a **patela**?",
+    "a": "Um grande **osso sesamoide** formado no tendão do músculo quadríceps femoral após o nascimento; articula-se com a face patelar do fêmur.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Ossos do membro inferior — Patela",
+      "locator": "Figura 7.9",
+      "page": 929
+     }
+    ]
+   },
+   {
+    "q": "Qual osso da perna **sustenta o peso**? E para que serve a fíbula?",
+    "a": "A **tíbia** sustenta e transfere o peso do joelho para o tálus. A **fíbula** não se articula com o fêmur e **não sustenta peso**: serve à inserção muscular e ajuda a formar o encaixe da articulação talocrural.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Disposição dos ossos do membro inferior",
+      "locator": "Figura 7.4",
+      "page": 920
+     }
+    ]
+   },
+   {
+    "q": "Quais são os **ossos do tarso**? Qual deles se articula com a perna?",
+    "a": "Sete: **tálus, calcâneo, cuboide, navicular e três cuneiformes**. Só o **tálus** articula-se com os ossos da perna: a tróclea do tálus, presa entre os dois maléolos, recebe o peso pela tíbia.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Ossos do pé — Tarso",
+      "locator": "Figura 7.12",
+      "page": 931
+     }
+    ]
+   },
+   {
+    "q": "Por que a **tíbia** é o local mais comum de fratura exposta?",
+    "a": "Porque a face anterior do corpo da tíbia é **subcutânea**. A junção dos terços médio e inferior é o local mais frequente de fratura e também o de menor vascularização; a fratura através do canal nutrício predispõe à não consolidação.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Anatomia clínica: Ossos do membro inferior — Fraturas da tíbia",
+      "locator": "Figura B7.4",
+      "page": 937
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "areaId": "anatomia",
+  "axisId": "articulacoes-mi",
+  "title": "Articulações do membro inferior",
+  "source": "Rascunho a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed., cap. 7 (Articulações do membro inferior e Anatomia clínica). Aguarda revisão da turma.",
+  "reviewStatus": "pendente",
+  "points": [
+   {
+    "q": "Que tipo de articulação é o **quadril** e por que é tão estável?",
+    "a": "Sinovial **esferóidea multiaxial**: a cabeça do fêmur no acetábulo. É a articulação mais estável do corpo pela cavidade profunda, pela cápsula resistente e pelos músculos que a cruzam.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Articulação do quadril",
+      "locator": "Figura 7.82",
+      "page": 1057
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Articulação do quadril",
+      "page": 1060
+     }
+    ]
+   },
+   {
+    "q": "Qual o ligamento mais forte do corpo e o que ele impede?",
+    "a": "O **ligamento iliofemoral**, em forma de Y, anterior e superior: impede a **hiperextensão** do quadril na postura ereta. O pubofemoral impede a abdução excessiva; o isquiofemoral, posterior, é o mais fraco dos três.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Articulação do quadril — ligamentos",
+      "locator": "Figura 7.85",
+      "page": 1061
+     }
+    ]
+   },
+   {
+    "q": "Por que a **fratura do colo do fêmur** ameaça a cabeça do fêmur? E como fica o membro?",
+    "a": "Em geral é intracapsular e rompe as **artérias retinaculares**, ramos da circunflexa femoral medial, a maior fonte de sangue da cabeça e do colo. A artéria do ligamento da cabeça costuma ser insuficiente, e o fragmento proximal pode sofrer **necrose**. A fratura causa **rotação lateral** do membro inferior.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Anatomia clínica: Articulações — Fraturas do colo do fêmur",
+      "locator": "Figura B7.30",
+      "page": 1093
+     }
+    ]
+   },
+   {
+    "q": "Que tipo de articulação é o **joelho**?",
+    "a": "A maior e mais superficial articulação; basicamente sinovial do tipo **gínglimo** (flexão e extensão), com deslizamento, rolamento e rotação em torno de um eixo vertical associados. É vulnerável pelas faces incongruentes e pela sustentação do peso.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Articulação do joelho",
+      "page": 1064
+     }
+    ]
+   },
+   {
+    "q": "O que o **ligamento cruzado anterior (LCA)** impede, e como se testa?",
+    "a": "Impede o deslocamento posterior do fêmur sobre a tíbia e a hiperextensão do joelho; com o joelho fletido em ângulo reto, não deixa a tíbia ser puxada para a frente. Rompido, o **teste da gaveta anterior** fica positivo: a tíbia é tracionada anteriormente sob o fêmur. É o mais fraco dos cruzados e pouco vascularizado.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Articulação do joelho — ligamentos cruzados",
+      "locator": "Figura 7.93",
+      "page": 1072
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Estudo de caso — gaveta anterior",
+      "page": 1110
+     }
+    ]
+   },
+   {
+    "q": "O que é a **tríade infeliz** do joelho?",
+    "a": "Ruptura do **ligamento colateral tibial**, do **menisco medial** — firmemente inserido nele — e do **ligamento cruzado anterior**, por golpe na face lateral do joelho estendido ou torção do joelho fletido (basquete, futebol, vôlei).",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Anatomia clínica: Articulações — Lesões do joelho",
+      "locator": "Figura B7.34",
+      "page": 1096
+     }
+    ]
+   },
+   {
+    "q": "Qual o tipo da **articulação talocrural** e qual ligamento rompe na entorse comum?",
+    "a": "Sinovial do tipo **gínglimo**, entre as extremidades distais da tíbia e da fíbula e a parte superior do tálus. A entorse é quase sempre **por inversão**, com o pé em flexão plantar e sustentando peso; lesa o ligamento colateral lateral, mais fraco que o medial — sobretudo o **talofibular anterior**.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Articulação talocrural",
+      "locator": "Figuras 7.99 e 7.100",
+      "page": 1079
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Anatomia clínica: Articulações — Lesões do tornozelo",
+      "page": 1103
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "areaId": "anatomia",
+  "axisId": "miologia-mi",
+  "title": "Miologia do membro inferior",
+  "source": "Rascunho a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed., cap. 7 (Quadros 7.3, 7.4, 7.6, 7.7, 7.10 e 7.13). Aguarda revisão da turma.",
+  "reviewStatus": "pendente",
+  "points": [
+   {
+    "q": "Quais são as quatro partes do **quadríceps femoral**, sua ação e sua inervação?",
+    "a": "**Reto femoral, vasto lateral, vasto intermédio e vasto medial**. É o grande **extensor do joelho** (o reto femoral também flete o quadril) — **nervo femoral (L2–L4)**.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Músculos anteriores da coxa",
+      "locator": "Quadro 7.3.II",
+      "page": 966
+     }
+    ]
+   },
+   {
+    "q": "Quem são os **adutores da coxa** e qual nervo os supre?",
+    "a": "Os músculos do compartimento medial, inervados pelo **nervo obturatório (L2–L4)** — exceto a parte isquiática do adutor magno, que é da parte tibial do nervo isquiático, e parte do pectíneo.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Músculos mediais da coxa",
+      "locator": "Quadro 7.4",
+      "page": 967
+     }
+    ]
+   },
+   {
+    "q": "Quais são os **isquiotibiais** e o que fazem?",
+    "a": "**Semitendíneo, semimembranáceo e cabeça longa do bíceps femoral**. Saem do túber isquiático e vão aos ossos da perna: cruzam duas articulações, **estendendo o quadril e fletindo o joelho**. São supridos pela parte tibial do nervo isquiático.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Região femoral posterior",
+      "locator": "Quadro 7.7",
+      "page": 993
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Nervos periféricos do membro inferior",
+      "page": 954
+     }
+    ]
+   },
+   {
+    "q": "O que é o **sinal de Trendelenburg** e o que indica?",
+    "a": "Em apoio unipodal, a **pelve cai para o lado sem apoio**: indica fraqueza dos **glúteos médio e mínimo** do lado apoiado, por lesão do **nervo glúteo superior** (ou fratura do trocanter maior). Na marcha, o corpo inclina-se para o lado fraco.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Anatomia clínica: Regiões glútea e femoral posterior — Lesão do nervo glúteo superior",
+      "locator": "Figura B7.19",
+      "page": 1007
+     }
+    ]
+   },
+   {
+    "q": "Que músculos ficam em cada **compartimento da perna** e o que fazem?",
+    "a": "**Anterior**: dorsiflexores (extensores) — nervo fibular profundo. **Lateral**: fibulares longo e curto, eversores — nervo fibular superficial. **Posterior**: flexores plantares, em parte superficial e profunda — nervo tibial.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Compartimento anterior da perna — nervo",
+      "page": 1017
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Compartimento lateral da perna",
+      "locator": "Quadro 7.10",
+      "page": 1019
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Compartimento posterior da perna",
+      "page": 1024
+     }
+    ]
+   },
+   {
+    "q": "O que é o **tríceps sural**?",
+    "a": "**Gastrocnêmio e sóleo**, com o tendão comum do calcâneo: três cabeças que elevam o calcanhar e geram até 93% da força de **flexão plantar**. Testa-se ficando na ponta dos pés.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Compartimento posterior da perna",
+      "locator": "Figura 7.64",
+      "page": 1024
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Compartimento posterior da perna",
+      "page": 1025
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "areaId": "anatomia",
+  "axisId": "nervos-mi-plexo-lombossacral",
+  "title": "Plexo lombossacral e nervos do membro inferior",
+  "source": "Rascunho a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed., cap. 7 (Quadros 7.1, 7.8 e 7.11, e Anatomia clínica). Aguarda revisão da turma.",
+  "reviewStatus": "pendente",
+  "points": [
+   {
+    "q": "De onde vêm o **nervo femoral** e o **obturatório**, e o que suprem?",
+    "a": "Do **plexo lombar**, ambos de **L2–L4**. O **femoral** supre o compartimento anterior da coxa (flexores do quadril e extensores do joelho); o **obturatório**, os adutores do compartimento medial.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Músculos anteriores da coxa",
+      "locator": "Quadro 7.3.II",
+      "page": 966
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Músculos mediais da coxa",
+      "locator": "Quadro 7.4",
+      "page": 967
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Pontos-chave: Compartimentos anterior e medial da coxa",
+      "page": 984
+     }
+    ]
+   },
+   {
+    "q": "O que é o **nervo isquiático** e como ele termina?",
+    "a": "O **maior nervo do corpo**, continuação do **plexo sacral (L4–S3)**. Sai pelo forame isquiático maior, abaixo do piriforme; não supre músculos da região glútea; desce na coxa posterior e **bifurca-se no ápice da fossa poplítea** em **tibial** e **fibular comum**.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Estruturas neurovasculares das regiões glútea e femoral posterior",
+      "locator": "Quadro 7.8",
+      "page": 998
+     }
+    ]
+   },
+   {
+    "q": "Onde é seguro aplicar injeção intramuscular na **região glútea**, e por quê?",
+    "a": "Só no **quadrante superolateral**, acima da linha da espinha ilíaca posterossuperior à margem superior do trocanter maior — o **nervo isquiático** passa profundamente à parte mais proeminente das nádegas. Alternativa segura: a região anterolateral (glúteo médio e tensor da fáscia lata).",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Anatomia clínica: Regiões glútea e femoral posterior — Injeções intraglúteas",
+      "page": 1008
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Área segura para a injeção intraglútea",
+      "locator": "Figura B7.20",
+      "page": 1009
+     }
+    ]
+   },
+   {
+    "q": "Qual é o **nervo lesionado com mais frequência** no membro inferior, e qual o sinal?",
+    "a": "O **fibular comum**, que se espirala sob a pele ao redor do **colo da fíbula** (trauma direto, fratura do colo da fíbula, luxação do joelho). Paralisa os compartimentos anterior e lateral da perna: perde-se a dorsiflexão — **pé em gota**, agravado pela inversão sem oposição; os dedos arrastam no balanço da marcha.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Anatomia clínica: Fossa poplítea e perna — Lesão do nervo fibular comum e pé em gota",
+      "locator": "Figura B7.21",
+      "page": 1035
+     }
+    ]
+   },
+   {
+    "q": "Em quem termina o **nervo fibular comum**?",
+    "a": "Ao girar ao redor do colo da fíbula, divide-se em **fibular superficial** (eversores do compartimento lateral; pele da parte distal lateral da perna e do dorso do pé) e **fibular profundo** (compartimento anterior).",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Nervos periféricos do membro inferior",
+      "page": 954
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Compartimento anterior da perna — nervo",
+      "page": 1017
+     }
+    ]
+   },
+   {
+    "q": "Qual o maior ramo terminal do isquiático e o que ele supre?",
+    "a": "O **nervo tibial (L4, L5, S1–S3)**: cruza a fossa poplítea com a artéria poplítea e supre o compartimento posterior da perna — os flexores plantares.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Compartimento posterior da perna — nervos",
+      "locator": "Quadro 7.11",
+      "page": 1029
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "areaId": "anatomia",
+  "axisId": "pratica-articular",
+  "title": "Prática articular: planos, eixos, amplitude e lesões",
+  "source": "Rascunho a partir de Lippert, Cinesiologia Clínica e Anatomia (5ª ed., tradução de 2013 — a edição do arquivo da biblioteca), caps. 3, 10, 11, 12, 18, 19 e 20. As amplitudes são as do Lippert; outros livros dão valores um pouco diferentes. Aguarda revisão da turma.",
+  "reviewStatus": "pendente",
+  "points": [
+   {
+    "q": "Em que **plano** e em torno de que **eixo** ocorre cada movimento?",
+    "a": "**Flexão/extensão**: plano sagital, eixo transversal. **Abdução/adução** (e desvio radial/ulnar, eversão/inversão): plano frontal, eixo sagital. **Rotação medial/lateral** (e supinação/pronação): plano transversal, eixo vertical (longitudinal).",
+    "tip": {
+     "label": "Regra",
+     "text": "O eixo é sempre perpendicular ao plano do movimento. O polegar é a exceção: sua flexão e abdução não seguem os planos tradicionais."
+    },
+    "provenance": [
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "3",
+      "section": "Planos e eixos",
+      "locator": "Tabela 3.3",
+      "page": 30,
+      "printedPage": "23"
+     },
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "3",
+      "section": "Planos e eixos",
+      "locator": "Figuras 3.14 e 3.16",
+      "page": 29,
+      "printedPage": "22"
+     }
+    ]
+   },
+   {
+    "q": "O que são **graus de liberdade** de uma articulação?",
+    "a": "O número de planos e eixos em que ela se move: **uniaxial = 1**, **biaxial = 2**, **triaxial = 3** (o máximo para uma articulação). O ombro tem 3; cotovelo e radiulnar, 1 cada — juntos, 5.",
+    "provenance": [
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "3",
+      "section": "Graus de liberdade",
+      "page": 30,
+      "printedPage": "23"
+     },
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "3",
+      "section": "Graus de liberdade",
+      "page": 31,
+      "printedPage": "24"
+     }
+    ]
+   },
+   {
+    "q": "Qual a **amplitude de movimento** do ombro?",
+    "a": "Flexão de **0 a 180°** e cerca de **45° de hiperextensão** (plano sagital, eixo transversal); abdução de **180°** (plano frontal, eixo sagital); rotação medial e lateral de **90°** para cada lado a partir da posição neutra (plano transversal, eixo longitudinal).",
+    "provenance": [
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "10",
+      "section": "Articulação do ombro — Movimentos da articulação",
+      "locator": "Figura 10.2",
+      "page": 123,
+      "printedPage": "116"
+     }
+    ]
+   },
+   {
+    "q": "Qual a amplitude do **cotovelo** e da **radiulnar**? O que é o ângulo de carregamento?",
+    "a": "Cotovelo (gínglimo, uniaxial): de 0° de extensão a cerca de **145° de flexão**. Radiulnar (trocóidea): cerca de **90° de supinação e 80° de pronação** a partir da posição média. O **ângulo de carregamento**, entre braço e antebraço estendidos, mede cerca de **5° nos homens e 10 a 15° nas mulheres**.",
+    "provenance": [
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "11",
+      "section": "Articulação do cotovelo — Estrutura e movimentos",
+      "locator": "Figuras 11.2 e 11.4",
+      "page": 137,
+      "printedPage": "130"
+     },
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "11",
+      "section": "Articulação do cotovelo — ângulo de carregamento",
+      "locator": "Figura 11.6",
+      "page": 138,
+      "printedPage": "131"
+     }
+    ]
+   },
+   {
+    "q": "Qual a amplitude do **punho (radiocarpal)**?",
+    "a": "Flexão de cerca de **90°** e extensão de **70°** (plano sagital, eixo transversal); abdução (desvio radial) de cerca de **25°** e adução (desvio ulnar) de **35°** (plano frontal, eixo sagital).",
+    "provenance": [
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "12",
+      "section": "Articulação radiocarpal — Movimentos da articulação",
+      "locator": "Figura 12.2",
+      "page": 149,
+      "printedPage": "142"
+     }
+    ]
+   },
+   {
+    "q": "Qual a amplitude do **quadril**?",
+    "a": "Triaxial: cerca de **120° de flexão** e **15° de hiperextensão**; abdução de cerca de **45°** (e uns 25° de adução além da posição anatômica); rotação medial e lateral de cerca de **45°** para cada lado.",
+    "provenance": [
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "18",
+      "section": "Articulação do quadril — Estrutura e movimentos",
+      "locator": "Figura 18.3",
+      "page": 239,
+      "printedPage": "232"
+     },
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "18",
+      "section": "Articulação do quadril — Estrutura e movimentos",
+      "page": 240,
+      "printedPage": "233"
+     }
+    ]
+   },
+   {
+    "q": "Qual a amplitude do **joelho**? O que é joelho recurvado?",
+    "a": "De 0° de extensão a cerca de **120 a 135° de flexão**. Pode haver alguns graus de hiperextensão; **além de 5°** é o **joelho recurvado**. Não é um gínglimo verdadeiro: nos últimos 20° de extensão há rolamento, deslizamento e rotação.",
+    "provenance": [
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "19",
+      "section": "Articulação do joelho — Estrutura e movimentos",
+      "locator": "Figuras 19.1 e 19.2",
+      "page": 259,
+      "printedPage": "252"
+     }
+    ]
+   },
+   {
+    "q": "Qual a amplitude do **tornozelo (talocrural)**?",
+    "a": "Cerca de **30 a 50° de flexão plantar** e **20° de dorsiflexão**, a partir da posição neutra (a anatômica).",
+    "provenance": [
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "20",
+      "section": "Articulações do tornozelo e do pé — Articulações e movimentos",
+      "page": 278,
+      "printedPage": "271"
+     }
+    ]
+   },
+   {
+    "q": "Diferencie **entorse**, **estiramento**, **luxação** e **subluxação**.",
+    "a": "**Entorse**: ruptura parcial ou completa de fibras de um **ligamento** — leve (sem perda funcional), moderada (ruptura parcial, alguma perda) ou grave (ruptura total). **Estiramento**: tração excessiva das fibras **musculares**. **Luxação**: separação **completa** das faces articulares. **Subluxação**: deslocamento **parcial**.",
+    "provenance": [
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "3",
+      "section": "Termos de doenças comuns",
+      "page": 31,
+      "printedPage": "24"
+     }
+    ]
+   }
+  ]
  }
 ]

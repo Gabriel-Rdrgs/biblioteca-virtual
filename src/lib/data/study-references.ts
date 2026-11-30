@@ -27,6 +27,11 @@ export interface StudyReference {
 
 const MOORE = "moore-anatomia-clinica";
 const FERREIRA = "parasitologia-contemporanea";
+/**
+ * Lippert, Cinesiologia Clínica e Anatomia: o arquivo da biblioteca é a 5ª
+ * edição (2013), escaneada; a página citada é a do PDF (a impressa é 7 a menos).
+ */
+const LIPPERT = "cinesiologia-clinica-e-anatomia";
 
 export const studyReferences: readonly StudyReference[] = [
   // ------------------------------------------------------------ anatomia
@@ -184,6 +189,183 @@ export const studyReferences: readonly StudyReference[] = [
     chapter: "6 — Pelve e Períneo",
   },
 
+  // N2: artrologia, membros e prática articular (páginas conferidas no texto do arquivo).
+  {
+    axisId: "artrologia-geral",
+    areaId: "anatomia",
+    bookId: MOORE,
+    section: "Articulações",
+    page: 64,
+    chapter: "1 — Visão Geral e Conceitos Básicos",
+  },
+  {
+    axisId: "artrologia-geral",
+    areaId: "anatomia",
+    bookId: MOORE,
+    section: "Anatomia clínica: Articulações",
+    page: 67,
+    chapter: "1 — Visão Geral e Conceitos Básicos",
+  },
+  {
+    axisId: "esqueleto-ms",
+    areaId: "anatomia",
+    bookId: MOORE,
+    section: "Ossos do membro superior",
+    page: 232,
+    chapter: "3 — Membro Superior",
+  },
+  {
+    axisId: "esqueleto-ms",
+    areaId: "anatomia",
+    bookId: MOORE,
+    section: "Anatomia clínica: Ossos do membro superior",
+    page: 244,
+    chapter: "3 — Membro Superior",
+  },
+  {
+    axisId: "articulacoes-ms",
+    areaId: "anatomia",
+    bookId: MOORE,
+    section: "Articulações do membro superior",
+    page: 379,
+    chapter: "3 — Membro Superior",
+  },
+  {
+    axisId: "articulacoes-ms",
+    areaId: "anatomia",
+    bookId: MOORE,
+    section: "Anatomia clínica: Articulações do membro superior",
+    page: 405,
+    chapter: "3 — Membro Superior",
+  },
+  {
+    axisId: "miologia-ms",
+    areaId: "anatomia",
+    bookId: MOORE,
+    section: "Músculos do braço",
+    page: 302,
+    chapter: "3 — Membro Superior",
+  },
+  {
+    axisId: "miologia-ms",
+    areaId: "anatomia",
+    bookId: MOORE,
+    section: "Antebraço",
+    page: 319,
+    chapter: "3 — Membro Superior",
+  },
+  {
+    axisId: "miologia-ms",
+    areaId: "anatomia",
+    bookId: MOORE,
+    section: "Mão: fáscia, compartimentos e músculos",
+    page: 355,
+    chapter: "3 — Membro Superior",
+  },
+  {
+    axisId: "plexo-braquial-nervos-ms",
+    areaId: "anatomia",
+    bookId: MOORE,
+    section: "Plexo braquial",
+    page: 291,
+    chapter: "3 — Membro Superior",
+  },
+  {
+    axisId: "plexo-braquial-nervos-ms",
+    areaId: "anatomia",
+    bookId: MOORE,
+    section: "Anatomia clínica: Axila (lesões do plexo braquial)",
+    page: 298,
+    chapter: "3 — Membro Superior",
+  },
+  {
+    axisId: "esqueleto-mi",
+    areaId: "anatomia",
+    bookId: MOORE,
+    section: "Ossos do membro inferior",
+    page: 918,
+    chapter: "7 — Membro Inferior",
+  },
+  {
+    axisId: "esqueleto-mi",
+    areaId: "anatomia",
+    bookId: MOORE,
+    section: "Anatomia clínica: Ossos do membro inferior",
+    page: 934,
+    chapter: "7 — Membro Inferior",
+  },
+  {
+    axisId: "articulacoes-mi",
+    areaId: "anatomia",
+    bookId: MOORE,
+    section: "Articulações do membro inferior",
+    page: 1056,
+    chapter: "7 — Membro Inferior",
+  },
+  {
+    axisId: "articulacoes-mi",
+    areaId: "anatomia",
+    bookId: MOORE,
+    section: "Anatomia clínica: Articulações do membro inferior",
+    page: 1092,
+    chapter: "7 — Membro Inferior",
+  },
+  {
+    axisId: "miologia-mi",
+    areaId: "anatomia",
+    bookId: MOORE,
+    section: "Músculos anteriores da coxa",
+    page: 964,
+    chapter: "7 — Membro Inferior",
+  },
+  {
+    axisId: "miologia-mi",
+    areaId: "anatomia",
+    bookId: MOORE,
+    section: "Regiões glútea e femoral posterior",
+    page: 984,
+    chapter: "7 — Membro Inferior",
+  },
+  {
+    axisId: "miologia-mi",
+    areaId: "anatomia",
+    bookId: MOORE,
+    section: "Fossa poplítea e perna",
+    page: 1009,
+    chapter: "7 — Membro Inferior",
+  },
+  {
+    axisId: "nervos-mi-plexo-lombossacral",
+    areaId: "anatomia",
+    bookId: MOORE,
+    section: "Nervos periféricos do membro inferior",
+    page: 954,
+    chapter: "7 — Membro Inferior",
+  },
+  {
+    axisId: "nervos-mi-plexo-lombossacral",
+    areaId: "anatomia",
+    bookId: MOORE,
+    section: "Estruturas neurovasculares das regiões glútea e femoral posterior",
+    page: 998,
+    chapter: "7 — Membro Inferior",
+  },
+  {
+    axisId: "pratica-articular",
+    areaId: "anatomia",
+    bookId: LIPPERT,
+    section: "Sistema articular — Planos e eixos",
+    page: 29,
+    chapter: "3",
+  },
+  {
+    axisId: "pratica-articular",
+    areaId: "anatomia",
+    bookId: LIPPERT,
+    section: "Graus de liberdade e termos de doenças comuns",
+    page: 30,
+    chapter: "3",
+  },
   // ------------------------------------------------------- parasitologia
   {
     axisId: "introducao",
