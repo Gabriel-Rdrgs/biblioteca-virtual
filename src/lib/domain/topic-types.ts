@@ -11,10 +11,15 @@
  * cartões, questões no estilo da prova — e termina agendando as revisões.
  */
 
-import type { ContentReview, SourceRef } from "./provenance";
+import type { ContentReview, Provenance, SourceRef } from "./provenance";
 import type { DisciplineId } from "./types";
 
-/** Texto com **negrito** (a única marcação aceita, como nos cartões). */
+/**
+ * Texto com **negrito** e, nos resumos, ligações para o resto do atlas:
+ * `[nervo axilar](nervo:axilar)`, `[deltoide](musculo:deltoide)`,
+ * `[plexo braquial](topico:anatomia-plexo-braquial-nervos-ms)`. Uma ligação
+ * que não resolve vira texto comum (e o teste dos resumos acusa).
+ */
 export type Rich = string;
 
 /**
@@ -61,7 +66,18 @@ export type SummaryBlock =
         readonly keys: readonly string[];
       }[];
     }
-  | { readonly type: "ligacao"; readonly link: TopicLink };
+  | { readonly type: "ligacao"; readonly link: TopicLink }
+  /** Uma tabela: cabeçalho e linhas, cada célula com a mesma marcação do texto. */
+  | {
+      readonly type: "tabela";
+      readonly caption?: string;
+      readonly head: readonly string[];
+      readonly rows: readonly (readonly Rich[])[];
+    }
+  /** O resumo para copiar no caderno: linhas curtas, em fonte de máquina. */
+  | { readonly type: "caderno"; readonly title: string; readonly lines: readonly string[] }
+  /** As fontes do trecho que acaba de ser lido, com link para a página do livro. */
+  | { readonly type: "fontes"; readonly sources: readonly SourceRef[] };
 
 export interface TopicFigure {
   /** Endereço servido atrás da senha (/api/flashcards/figuras/…). */
@@ -79,6 +95,8 @@ export type TopicLink =
   | { readonly kind: "pratica"; readonly topicId: string }
   /** A ficha de um nervo (/anatomia/nervo/<id>). */
   | { readonly kind: "nervo"; readonly nerveId: string }
+  /** Outro tópico — o próximo passo de uma aula, o assunto vizinho. */
+  | { readonly kind: "topico"; readonly slug: string; readonly why?: string }
   /**
    * Ferramentas que vêm aí (lâminas de histologia, linha do tempo da
    * embriologia, roteiros de HA). O tópico já diz qual peça usa; a tela
@@ -118,4 +136,23 @@ export interface StudyTopic {
    * mostra o selo "Revisar" e diz como conferir.
    */
   readonly review?: ContentReview;
+}
+
+/**
+ * Uma aula: o resumo de um eixo escrito como explicação — a ideia central,
+ * as regras que organizam o resto, o porquê clínico e as ligações com os
+ * outros assuntos. Substitui os pontos-chave soltos no passo "Resumo" do
+ * tópico; as perguntas do fim viram o quiz do passo seguinte.
+ */
+export interface Lesson {
+  readonly areaId: string;
+  readonly axisId: string;
+  /** A frase do topo do tópico. */
+  readonly lead: string;
+  readonly reviewStatus: ContentReview;
+  readonly blocks: readonly SummaryBlock[];
+  /** Para onde seguir depois: os tópicos vizinhos, com o porquê. */
+  readonly next: readonly Extract<TopicLink, { kind: "topico" }>[];
+  /** Todas as fontes citadas, para os testes conferirem livro e página. */
+  readonly sources: Readonly<Record<string, Provenance>>;
 }

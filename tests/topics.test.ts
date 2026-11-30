@@ -147,6 +147,7 @@ describe("do texto da agenda para a trilha", () => {
       "anatomia-articulacoes-ms",
       "anatomia-miologia-ms",
       "anatomia-plexo-braquial-nervos-ms",
+      "anatomia-irrigacao-ms",
       "anatomia-esqueleto-mi",
       "anatomia-articulacoes-mi",
       "anatomia-miologia-mi",

@@ -5,6 +5,7 @@ import { practiceData } from "@/lib/data/pratica";
 import { bankQuestions, questionAreas } from "@/lib/data/questions";
 import type { TopicLink } from "@/lib/domain/topic-types";
 import { deckHref } from "@/lib/repository/flashcards";
+import { getTopic } from "@/lib/repository/topics";
 
 /**
  * De uma ligação de tópico para o que a tela mostra: nome, endereço, uma
@@ -16,7 +17,14 @@ import { deckHref } from "@/lib/repository/flashcards";
  * para uma lâmina ganha o atalho.
  */
 
-export type LinkKind = "baralho" | "questoes" | "corpo3d" | "pratica" | "nervo" | "ferramenta";
+export type LinkKind =
+  | "baralho"
+  | "questoes"
+  | "corpo3d"
+  | "pratica"
+  | "nervo"
+  | "topico"
+  | "ferramenta";
 
 export interface ResolvedLink {
   readonly kind: LinkKind;
@@ -114,6 +122,16 @@ export function resolveLink(link: TopicLink): ResolvedLink | null {
           [nerve.roots, nerve.injuries?.find((i) => i.sign)?.sign].filter(Boolean).join(" · ") ||
           "Músculos que inerva",
         href: `/anatomia/nervo/${nerve.id}`,
+      };
+    }
+    case "topico": {
+      const topic = getTopic(link.slug);
+      if (!topic) return null;
+      return {
+        kind: "topico",
+        title: topic.title,
+        hint: link.why ?? topic.area,
+        href: `/topicos/${topic.slug}`,
       };
     }
     case "ferramenta": {

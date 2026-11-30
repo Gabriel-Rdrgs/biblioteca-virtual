@@ -1,0 +1,47 @@
+import type { EntityKind } from "@/lib/domain/entity-text";
+import { entityRefs } from "@/lib/domain/entity-text";
+import type { Lesson, SummaryBlock } from "@/lib/domain/topic-types";
+import { irrigacaoMs } from "./irrigacao-ms";
+
+/**
+ * As aulas escritas. Cada uma é o resumo de um eixo do banco
+ * (`areaId/axisId`): o tópico daquele eixo passa a abrir com a aula.
+ */
+export const lessons: readonly Lesson[] = [irrigacaoMs];
+
+const BY_AXIS = new Map(lessons.map((l) => [`${l.areaId}/${l.axisId}`, l]));
+
+export function getLesson(areaId: string, axisId: string): Lesson | undefined {
+  return BY_AXIS.get(`${areaId}/${axisId}`);
+}
+
+/** Todo o texto de um bloco, para achar as ligações. */
+export function blockTexts(block: SummaryBlock): string[] {
+  switch (block.type) {
+    case "texto":
+      return [block.text];
+    case "lista":
+      return [...block.items];
+    case "ficha":
+      return block.rows.map((r) => r.text);
+    case "destaque":
+      return [block.text];
+    case "fluxo":
+      return [...block.steps];
+    case "perguntas":
+      return block.items.flatMap((i) => [i.q, i.a]);
+    case "tabela":
+      return block.rows.flat();
+    default:
+      return [];
+  }
+}
+
+/** As aulas que citam uma estrutura — a volta da ligação, para a ficha dela. */
+export function lessonsMentioning(kind: EntityKind, id: string): Lesson[] {
+  return lessons.filter((lesson) =>
+    lesson.blocks.some((block) =>
+      blockTexts(block).some((text) => entityRefs(text).some((r) => r.kind === kind && r.id === id)),
+    ),
+  );
+}

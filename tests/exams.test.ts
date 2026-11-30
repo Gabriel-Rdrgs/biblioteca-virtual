@@ -201,9 +201,9 @@ describe("catálogo de simulados", () => {
 
 describe("duas áreas na mesma unidade curricular", () => {
   it("counts both banks of MAC I", () => {
-    // Anatomia: as 15 + 45 do caderno da N1 e os 10 + 30 rascunhos da N2
-    // (reviewStatus "pendente", tests/anatomia-n2.test.ts).
-    expect(countAreaQuestions("anatomia")).toEqual({ discursivas: 25, objetivas: 75 });
+    // Anatomia: as 15 + 45 do caderno da N1, os 10 + 30 rascunhos da N2 e as
+    // 7 da aula de irrigação (reviewStatus "pendente", tests/anatomia-n2 e aulas).
+    expect(countAreaQuestions("anatomia")).toEqual({ discursivas: 25, objetivas: 82 });
     const printed = bankQuestions.filter((q) => q.areaId === "anatomia" && !q.reviewStatus);
     expect(printed.filter((q) => q.kind === "discursiva")).toHaveLength(15);
     expect(printed.filter((q) => q.kind === "objetiva")).toHaveLength(45);
@@ -213,10 +213,10 @@ describe("duas áreas na mesma unidade curricular", () => {
   it("counts the banks of IC I and AES 2", () => {
     expect(countAreaQuestions("iniciacao-cientifica")).toEqual({ discursivas: 15, objetivas: 45 });
     expect(countAreaQuestions("biologia-celular")).toEqual({ discursivas: 15, objetivas: 45 });
-    // Quatro cadernos de 60, mais os 40 rascunhos da N2 de anatomia —
-    // nenhuma questão duplicada entre eles.
-    expect(bankQuestions).toHaveLength(280);
-    expect(new Set(bankQuestions.map((q) => q.id)).size).toBe(280);
+    // Quatro cadernos de 60, mais os 40 rascunhos da N2 de anatomia e as 7 da
+    // aula de irrigação — nenhuma questão duplicada entre eles.
+    expect(bankQuestions).toHaveLength(287);
+    expect(new Set(bankQuestions.map((q) => q.id)).size).toBe(287);
   });
 
   it("the combined N1 draws from both áreas and reports each separately", () => {

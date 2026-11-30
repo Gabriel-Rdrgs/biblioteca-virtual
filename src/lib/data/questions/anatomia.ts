@@ -1,4 +1,5 @@
 import type { BankQuestion, QuestionArea } from "@/lib/domain/exam-types";
+import { anatomiaAulasObjetivas } from "./anatomia-aulas";
 import { anatomiaDiscursivas } from "./anatomia-discursivas";
 import { anatomiaN2Discursivas, anatomiaN2Objetivas } from "./anatomia-n2";
 import { anatomiaObjetivas } from "./anatomia-objetivas";
@@ -113,6 +114,13 @@ export const anatomiaArea: QuestionArea = {
       group: "nervos",
       remedy:
         "Do plexo ao sinal clínico: Erb-Duchenne, Klumpke, escápula alada, punho caído, mão em garra, túnel do carpo.",
+    },
+    {
+      id: "irrigacao-ms",
+      label: "Irrigação do membro superior",
+      group: "vasos",
+      remedy:
+        "Subclávia, axilar e braquial: os marcos que trocam o nome, os ramos de cada parte da axilar, as anastomoses da escápula e do cotovelo e o nervo que anda com cada artéria.",
     },
     {
       id: "esqueleto-mi",
@@ -285,4 +293,6 @@ export const anatomiaQuestions: readonly BankQuestion[] = [
   // N2: rascunhos escritos da bibliografia, "pendente" até a turma revisar.
   ...anatomiaN2Discursivas,
   ...anatomiaN2Objetivas,
+  // As questões dos eixos com aula escrita (data/topicos/aulas).
+  ...anatomiaAulasObjetivas,
 ];

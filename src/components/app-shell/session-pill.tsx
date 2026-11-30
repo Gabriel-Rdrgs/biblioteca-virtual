@@ -41,7 +41,7 @@ export function SessionPill() {
   return (
     <Link
       href="/estudar/agora"
-      className="bg-primary-soft text-ink border-gold-deep/40 inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-[0.8125rem] font-medium"
+      className="bg-primary-soft text-ink border-gold-deep/40 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[0.8125rem] font-medium whitespace-nowrap"
       aria-label={
         finished
           ? "Sessão concluída: voltar ao Estudar agora"
@@ -52,7 +52,7 @@ export function SessionPill() {
       <span className="tabular-nums">
         {finished ? "Sessão feita" : `${status.done + 1}/${status.total}`}
       </span>
-      <span className="hidden lg:inline">· voltar</span>
+      <span className="hidden 2xl:inline">· voltar</span>
     </Link>
   );
 }

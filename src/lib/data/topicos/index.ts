@@ -5,6 +5,7 @@ import { bankQuestions, questionAreas } from "@/lib/data/questions";
 import type { PracticeTopic } from "@/lib/domain/practice";
 import { deckImageSrc, type CardTip, type FlashDeck } from "@/lib/domain/flashcard-types";
 import anatomyPoints from "./anatomia-pontos.json";
+import { getLesson } from "./aulas";
 import type { SummaryBlock, StudyTopic, TopicFigure, TopicLink } from "@/lib/domain/topic-types";
 import { toSourceRefs, type ContentReview, type Provenance } from "@/lib/domain/provenance";
 
@@ -59,6 +60,7 @@ const ANATOMY_AXES: Record<string, { region?: string; netter: readonly string[] 
     region: "ombro-braco",
     netter: ["netter-membro-superior-nervos-vasos"],
   },
+  "irrigacao-ms": { region: "ombro-braco", netter: ["netter-membro-superior-nervos-vasos"] },
   "esqueleto-mi": { region: "coxa", netter: ["netter-membro-inferior-ossos"] },
   "articulacoes-mi": { region: "coxa", netter: ["netter-membro-inferior-ossos"] },
   "miologia-mi": {
@@ -81,6 +83,8 @@ const ANATOMY_AXES: Record<string, { region?: string; netter: readonly string[] 
 /** Eixo de anatomia → fichas de nervos (/anatomia/nervo/…) na lateral do tópico. */
 const ANATOMY_NERVES: Record<string, readonly string[]> = {
   "plexo-braquial-nervos-ms": ["axilar", "musculocutaneo", "radial", "mediano", "ulnar", "toracico-longo"],
+  // Os nervos que andam com as artérias da aula.
+  "irrigacao-ms": ["axilar", "radial", "ulnar", "mediano", "toracodorsal", "supraescapular"],
   "miologia-ms": ["musculocutaneo", "radial", "mediano", "ulnar"],
   "nervos-mi-plexo-lombossacral": [
     "femoral",
@@ -111,6 +115,7 @@ const ANATOMY_KEYWORDS: Record<string, readonly string[]> = {
   "articulacoes-ms": ["membro superior", "artrologia"],
   "miologia-ms": ["membro superior"],
   "plexo-braquial-nervos-ms": ["membro superior", "plexo braquial"],
+  "irrigacao-ms": ["membro superior", "artéria axilar", "artéria braquial", "irrigação"],
   "esqueleto-mi": ["membro inferior"],
   "articulacoes-mi": ["membro inferior", "artrologia"],
   "miologia-mi": ["membro inferior"],
@@ -169,6 +174,15 @@ const ANATOMY_3D: Record<string, readonly string[]> = {
     "braquiorradial",
     "abdutor-curto-do-polegar",
     "interosseos-dorsais-da-mao",
+  ],
+  // O que as artérias da aula irrigam (as figuras do Netter procuram por estes nomes).
+  "irrigacao-ms": [
+    "deltoide",
+    "redondo-maior",
+    "redondo-menor",
+    "latissimo-do-dorso",
+    "peitoral-menor",
+    "triceps-braquial",
   ],
   // Um músculo de cada nervo: o 3D mostra o território motor.
   "plexo-braquial-nervos-ms": [
@@ -438,6 +452,57 @@ const TIP_TONE: Record<string, "memorize" | "atencao" | "clinica" | "prova"> = {
   "Para memorizar": "memorize",
 };
 
+/**
+ * O resumo-esqueleto de um eixo sem aula: o corpo 3D, as figuras, os
+ * pontos-chave e as dicas. Fica marcado como rascunho.
+ */
+function skeleton(
+  areaId: string,
+  axisId: string,
+  label: string,
+  decks: readonly string[],
+  deck: FlashDeck | undefined,
+  keyPoints: readonly KeyPoint[],
+): SummaryBlock[] {
+  const out: SummaryBlock[] = [];
+  const model3d = areaId === "anatomia" ? body3d(ANATOMY_3D[axisId] ?? []) : null;
+  if (model3d) out.push({ type: "secao", title: "No corpo 3D" }, model3d);
+  const figures =
+    areaId === "anatomia"
+      ? netterFigures(decks, [
+          ...(ANATOMY_3D[axisId] ?? []).map((id) => getStructure(id)?.namePt ?? id),
+          label,
+        ])
+      : deckFigures(deck);
+  if (figures.length) out.push({ type: "figuras", items: figures });
+  out.push(
+    { type: "secao", title: "Pontos-chave" },
+    {
+      type: "perguntas",
+      items: keyPoints.map((p) => {
+        const sources = toSourceRefs(p.provenance);
+        return { q: p.q, a: p.a, ...(sources.length ? { sources } : {}) };
+      }),
+    },
+  );
+  const tips = keyPoints.flatMap((p) => (p.tip ? [p.tip] : []));
+  if (tips.length) {
+    out.push({ type: "secao", title: "Não esqueça" });
+    for (const tip of tips.slice(0, 6)) {
+      out.push({
+        type: "destaque",
+        tone: TIP_TONE[tip.label] ?? "prova",
+        title: tip.label,
+        text: tip.text,
+      });
+    }
+  }
+  return out;
+}
+
+const LESSON_SOURCE =
+  "Aula escrita a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed.; cada trecho traz as páginas. Aguarda revisão da turma.";
+
 function fromAxes(): StudyTopic[] {
   const out: StudyTopic[] = [];
   for (const area of questionAreas) {
@@ -449,12 +514,13 @@ function fromAxes(): StudyTopic[] {
           d.cards.every((c) => c.kind === "texto" && c.axisId === axis.id),
       );
       const written = POINTS.get(`${area.id}/${axis.id}`);
+      const lesson = getLesson(area.id, axis.id);
       const keyPoints: readonly KeyPoint[] | undefined = written
         ? written.points
         : deck?.cards.flatMap((c) =>
             c.kind === "texto" ? [{ q: c.front, a: c.back, ...(c.tip ? { tip: c.tip } : {}) }] : [],
           );
-      if (!keyPoints?.length) continue;
+      if (!keyPoints?.length && !lesson) continue;
       const objetivas = bankQuestions.filter(
         (q) => q.areaId === area.id && q.axisId === axis.id && q.kind === "objetiva",
       ).length;
@@ -462,40 +528,27 @@ function fromAxes(): StudyTopic[] {
       const decks = [...(deck ? [deck.id] : []), ...existing((extra?.netter ?? []).map(official))];
 
       const summary: SummaryBlock[] = [];
-      if (axis.remedy) {
-        summary.push({ type: "destaque", tone: "prova", title: "Como a prova cobra", text: axis.remedy });
-      }
-      const model3d = area.id === "anatomia" ? body3d(ANATOMY_3D[axis.id] ?? []) : null;
-      if (model3d) summary.push({ type: "secao", title: "No corpo 3D" }, model3d);
-      const figures =
-        area.id === "anatomia"
-          ? netterFigures(decks, [
-              ...(ANATOMY_3D[axis.id] ?? []).map((id) => getStructure(id)?.namePt ?? id),
-              axis.label,
-            ])
-          : deckFigures(deck);
-      if (figures.length) summary.push({ type: "figuras", items: figures });
-      summary.push(
-        { type: "secao", title: "Pontos-chave" },
-        {
-          type: "perguntas",
-          items: keyPoints.map((p) => {
-            const sources = toSourceRefs(p.provenance);
-            return { q: p.q, a: p.a, ...(sources.length ? { sources } : {}) };
-          }),
-        },
-      );
-      const tips = keyPoints.flatMap((p) => (p.tip ? [p.tip] : []));
-      if (tips.length) {
-        summary.push({ type: "secao", title: "Não esqueça" });
-        for (const tip of tips.slice(0, 6)) {
-          summary.push({
-            type: "destaque",
-            tone: TIP_TONE[tip.label] ?? "prova",
-            title: tip.label,
-            text: tip.text,
-          });
+      if (lesson) {
+        // A aula substitui o esqueleto: explicação, figuras do Netter no fim e
+        // o caminho para os vizinhos.
+        summary.push(...lesson.blocks);
+        if (axis.remedy) {
+          summary.push({ type: "destaque", tone: "prova", title: "Como a prova cobra", text: axis.remedy });
         }
+        const lessonFigures = netterFigures(
+          existing((extra?.netter ?? []).map(official)),
+          (ANATOMY_3D[axis.id] ?? []).map((id) => getStructure(id)?.namePt ?? id),
+        );
+        if (lessonFigures.length) {
+          summary.push({ type: "secao", title: "No atlas do Netter" }, { type: "figuras", items: lessonFigures });
+        }
+        summary.push({ type: "secao", title: "Continue por aqui" });
+        for (const link of lesson.next) summary.push({ type: "ligacao", link });
+      } else if (keyPoints?.length) {
+        if (axis.remedy) {
+          summary.push({ type: "destaque", tone: "prova", title: "Como a prova cobra", text: axis.remedy });
+        }
+        summary.push(...skeleton(area.id, axis.id, axis.label, decks, deck, keyPoints));
       }
       if (decks[0]) summary.push({ type: "ligacao", link: { kind: "baralho", deckId: decks[0] } });
       if (objetivas > 0) {
@@ -507,7 +560,11 @@ function fromAxes(): StudyTopic[] {
         disciplineId: area.disciplineId,
         area: area.shortLabel,
         title: axis.label,
-        lead: axis.remedy ? plain(axis.remedy) : `${axis.label}: o essencial para a prova.`,
+        lead: lesson
+          ? lesson.lead
+          : axis.remedy
+            ? plain(axis.remedy)
+            : `${axis.label}: o essencial para a prova.`,
         ...(area.id === "anatomia" && ANATOMY_KEYWORDS[axis.id]
           ? { keywords: ANATOMY_KEYWORDS[axis.id] }
           : {}),
@@ -524,12 +581,19 @@ function fromAxes(): StudyTopic[] {
             kind: "nervo" as const,
             nerveId,
           })),
+          ...(lesson?.next ?? []),
         ],
-        sources: [written?.source ?? deck?.sourceNote ?? area.sourceNote].filter(
-          (x): x is string => Boolean(x),
-        ),
-        draft: true,
-        ...(written?.reviewStatus ? { review: written.reviewStatus } : {}),
+        sources: lesson
+          ? [LESSON_SOURCE]
+          : [written?.source ?? deck?.sourceNote ?? area.sourceNote].filter(
+              (x): x is string => Boolean(x),
+            ),
+        ...(lesson ? {} : { draft: true }),
+        ...(lesson
+          ? { review: lesson.reviewStatus }
+          : written?.reviewStatus
+            ? { review: written.reviewStatus }
+            : {}),
       });
     }
   }

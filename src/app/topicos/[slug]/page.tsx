@@ -19,6 +19,7 @@ import { pickQuickQuestions } from "@/lib/repository/exams";
 import { deckHref } from "@/lib/repository/flashcards";
 import { getTopic } from "@/lib/repository/topics";
 import { resolveLink, type ResolvedLink } from "@/lib/topic-links";
+import { stripEntityLinks } from "@/lib/domain/entity-text";
 
 export const dynamic = "force-dynamic";
 
@@ -86,7 +87,12 @@ export default async function TopicPage({
     ...(topic.practiceTopic ? { practiceTopic: topic.practiceTopic } : {}),
   };
   const links = topic.links.map(resolveLink).filter((l): l is ResolvedLink => l !== null);
-  const reviewItems = topic.summary.flatMap((b) => (b.type === "perguntas" ? b.items : []));
+  // O quiz dos pontos-chave roda no navegador: vai sem a marcação das ligações.
+  const reviewItems = topic.summary.flatMap((b) =>
+    b.type === "perguntas"
+      ? b.items.map((item) => ({ ...item, q: stripEntityLinks(item.q), a: stripEntityLinks(item.a) }))
+      : [],
+  );
 
   // ------------------------------------------------------ os passos
   const resumo = (

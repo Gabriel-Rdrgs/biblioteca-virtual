@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Fragment } from "react";
 import {
   TriangleAlert,
   ArrowRight,
@@ -7,15 +8,18 @@ import {
   ClipboardCheck,
   Layers,
   ListChecks,
+  NotebookPen,
   PersonStanding,
+  Route,
   Stethoscope,
   Wrench,
   type LucideIcon,
 } from "lucide-react";
-import { RichText } from "@/components/flashcards/rich-text";
 import { SourceList } from "@/components/ui/source-list";
 import { Topic3D } from "./topic-3d";
 import type { SummaryBlock } from "@/lib/domain/topic-types";
+import { splitEntityLinks } from "@/lib/domain/entity-text";
+import { entityHref } from "@/lib/entity-links";
 import { resolveLink, type LinkKind, type ResolvedLink } from "@/lib/topic-links";
 import { cn } from "@/lib/utils";
 
@@ -33,6 +37,7 @@ export const LINK_ICONS: Record<LinkKind, LucideIcon> = {
   corpo3d: PersonStanding,
   pratica: Stethoscope,
   nervo: Cable,
+  topico: Route,
   ferramenta: Wrench,
 };
 
@@ -74,6 +79,62 @@ export function LinkCard({ link, compact = false }: { link: ResolvedLink; compac
     </Link>
   ) : (
     <div className={cn(cls, "opacity-70")}>{body}</div>
+  );
+}
+
+/** `**negrito**` dentro de um trecho sem ligações. */
+function bold(text: string, key: string) {
+  return text.split("**").map((part, i) =>
+    i % 2 === 1 ? (
+      <strong key={`${key}-${i}`} className="text-ink font-semibold">
+        {part}
+      </strong>
+    ) : (
+      <Fragment key={`${key}-${i}`}>{part}</Fragment>
+    ),
+  );
+}
+
+/** Uma linha: negrito e as ligações `[rótulo](tipo:id)` para o resto do atlas. */
+function Inline({ line, k }: { line: string; k: string }) {
+  return (
+    <>
+      {splitEntityLinks(line).map((part, i) => {
+        if (part.type === "text") return <Fragment key={i}>{bold(part.text, `${k}-${i}`)}</Fragment>;
+        const href = entityHref(part.ref);
+        if (!href) return <Fragment key={i}>{bold(part.label, `${k}-${i}`)}</Fragment>;
+        return (
+          <Link
+            key={i}
+            href={href}
+            className="text-ink decoration-gold-deep/60 hover:decoration-gold-deep underline decoration-1 underline-offset-[3px] print:no-underline"
+          >
+            {bold(part.label, `${k}-${i}`)}
+          </Link>
+        );
+      })}
+    </>
+  );
+}
+
+/**
+ * O texto de um resumo: parágrafos, quebras, negrito e ligações. Monta
+ * elementos React, nunca HTML (como o RichText dos cartões).
+ */
+function RichText({ text, className }: { text: string; className?: string }) {
+  return (
+    <div className={className}>
+      {text.split(/\n{2,}/).map((paragraph, p) => (
+        <p key={p} className={p > 0 ? "mt-3" : undefined}>
+          {paragraph.split("\n").map((line, l) => (
+            <Fragment key={l}>
+              {l > 0 ? <br /> : null}
+              <Inline line={line} k={`${p}-${l}`} />
+            </Fragment>
+          ))}
+        </p>
+      ))}
+    </div>
   );
 }
 
@@ -197,6 +258,90 @@ function Block({ block }: { block: SummaryBlock }) {
       );
     case "corpo3d":
       return <Topic3D structures={block.structures} />;
+    case "tabela":
+      return (
+        <figure className="border-line overflow-hidden rounded-panel border break-inside-avoid">
+          {/* No celular, cada linha vira um cartão: a primeira célula é o título. */}
+          <ul className="divide-line divide-y sm:hidden print:hidden">
+            {block.rows.map((row, r) => (
+              <li key={r} className="p-4">
+                <p className="text-ink font-medium">
+                  <Inline line={row[0] ?? ""} k={`m${r}`} />
+                </p>
+                <dl className="mt-2 space-y-2 text-sm">
+                  {row.slice(1).map((cell, c) => (
+                    <div key={c}>
+                      <dt className="text-ink-faint text-micro font-semibold tracking-[0.08em] uppercase">
+                        {block.head[c + 1]}
+                      </dt>
+                      <dd className="text-ink-muted leading-relaxed">
+                        <Inline line={cell} k={`m${r}-${c}`} />
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden overflow-x-auto sm:block print:block">
+            <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
+              <thead className="bg-surface-sunken">
+                <tr>
+                  {block.head.map((cell) => (
+                    <th
+                      key={cell}
+                      scope="col"
+                      className="text-ink-faint px-4 py-2.5 text-xs font-semibold tracking-[0.06em] uppercase"
+                    >
+                      {cell}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-line divide-y">
+                {block.rows.map((row, r) => (
+                  <tr key={r} className="align-top">
+                    {row.map((cell, c) => {
+                      const Cell = c === 0 ? "th" : "td";
+                      return (
+                        <Cell
+                          key={c}
+                          {...(c === 0 ? { scope: "row" as const } : {})}
+                          className={cn(
+                            "px-4 py-3 leading-relaxed",
+                            c === 0 ? "text-ink font-medium" : "text-ink-muted font-normal",
+                          )}
+                        >
+                          <Inline line={cell} k={`${r}-${c}`} />
+                        </Cell>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {block.caption ? (
+            <figcaption className="text-ink-faint border-line border-t px-4 py-2 text-xs">
+              {block.caption}
+            </figcaption>
+          ) : null}
+        </figure>
+      );
+    case "caderno":
+      return (
+        <aside className="bg-night rounded-panel p-5 text-white break-inside-avoid sm:p-6">
+          <p className="text-gold flex items-center gap-2 text-sm font-semibold">
+            <NotebookPen className="size-4" aria-hidden="true" />
+            {block.title}
+          </p>
+          <pre className="mt-3 overflow-x-auto font-mono text-[0.8125rem] leading-relaxed whitespace-pre-wrap text-white/85">
+            {block.lines.join("\n")}
+          </pre>
+        </aside>
+      );
+    case "fontes":
+      return <SourceList sources={block.sources} className="border-line/60 border-t pt-2" />;
     case "ligacao": {
       const link = resolveLink(block.link);
       if (!link) return null;

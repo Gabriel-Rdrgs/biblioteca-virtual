@@ -279,6 +279,22 @@ export const studyReferences: readonly StudyReference[] = [
     chapter: "3 — Membro Superior",
   },
   {
+    axisId: "irrigacao-ms",
+    areaId: "anatomia",
+    bookId: MOORE,
+    section: "Axila: artéria axilar (Quadro 3.7) e anastomoses periescapulares",
+    page: 287,
+    chapter: "3 — Membro Superior",
+  },
+  {
+    axisId: "irrigacao-ms",
+    areaId: "anatomia",
+    bookId: MOORE,
+    section: "Braço: artéria braquial e seus ramos",
+    page: 308,
+    chapter: "3 — Membro Superior",
+  },
+  {
     axisId: "esqueleto-mi",
     areaId: "anatomia",
     bookId: MOORE,

@@ -21,7 +21,7 @@ export function Header({ gated }: { gated: boolean }) {
 
   return (
     <header className="glass-bar border-line/70 sticky top-0 z-40 border-b print:hidden">
-      <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto] items-center gap-4 px-4 sm:px-6 md:grid-cols-[1fr_auto_1fr]">
+      <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto] items-center gap-4 px-4 sm:px-6 md:grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)]">
         <Link
           href="/"
           aria-label="Atlas, início"
@@ -29,7 +29,7 @@ export function Header({ gated }: { gated: boolean }) {
         >
           <Brasao size={34} decorative priority />
           {/* No celular o brasão basta: o espaço vai para o relógio do foco e a sessão. */}
-          <span className="hidden text-[1.2rem] font-medium tracking-[-0.02em] min-[400px]:inline">
+          <span className="hidden text-[1.2rem] font-medium tracking-[-0.02em] min-[400px]:inline md:hidden lg:inline">
             Atlas
           </span>
         </Link>
@@ -47,7 +47,7 @@ export function Header({ gated }: { gated: boolean }) {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[0.8125rem] whitespace-nowrap transition-colors",
+                  "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[0.8125rem] whitespace-nowrap transition-colors lg:px-3.5",
                   active ? "bg-primary text-on-primary" : "text-ink-muted hover:text-ink",
                 )}
               >
@@ -58,7 +58,7 @@ export function Header({ gated }: { gated: boolean }) {
           })}
         </nav>
 
-        <div className="flex items-center justify-end gap-2">
+        <div className="flex shrink-0 items-center justify-end gap-2 whitespace-nowrap">
           <SessionPill />
           <FocusPill />
           <Link
@@ -66,8 +66,8 @@ export function Header({ gated }: { gated: boolean }) {
             className="bg-surface-sunken border-line text-ink hover:bg-surface-sunken-2 inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-[0.8125rem] transition-colors"
           >
             <Search className="size-4" aria-hidden="true" />
-            <span className="hidden lg:inline">Buscar</span>
-            <span className="sr-only lg:hidden">Buscar</span>
+            <span className="hidden xl:inline">Buscar</span>
+            <span className="sr-only xl:hidden">Buscar</span>
           </Link>
           <ThemeToggle />
           {gated ? (

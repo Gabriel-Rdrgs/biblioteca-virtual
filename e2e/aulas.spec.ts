@@ -1,0 +1,51 @@
+import { expect, test } from "@playwright/test";
+
+/**
+ * As aulas: o tópico abre com a explicação (tabelas, fontes por seção, o
+ * caderno), os nomes no texto levam às fichas e a ficha do nervo leva de
+ * volta à aula.
+ */
+
+test.beforeEach(async ({ page }) => {
+  const senha = process.env.ATLAS_SENHA_TURMA;
+  if (!senha) return;
+  const response = await page.request.post("/api/entrar", {
+    form: { senha, proximo: "/" },
+    maxRedirects: 0,
+  });
+  expect(response.status()).toBe(303);
+});
+
+test("a aula de irrigação liga o texto às fichas e volta pela ficha do nervo", async ({ page }) => {
+  await page.goto("/topicos/anatomia-irrigacao-ms");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Irrigação do membro superior");
+  await expect(page.getByRole("heading", { name: "1. Uma artéria, três nomes" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "2. A axilar: a regra do 1-2-3" })).toBeVisible();
+  // A aula é texto corrido, não o esqueleto de rascunho.
+  await expect(page.getByText("Resumo em construção")).toHaveCount(0);
+  await expect(page.getByText("Para o caderno")).toBeVisible();
+
+  // Cada seção fecha com a página do Moore.
+  await expect(
+    page.locator('a[href="/livros/moore-anatomia-clinica/ler?pagina=298"]').first(),
+  ).toBeAttached();
+
+  // O nome no texto leva à ficha do nervo…
+  await page.locator('article a[href="/anatomia/nervo/axilar"]:visible').first().click();
+  await expect(page).toHaveURL(/\/anatomia\/nervo\/axilar$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nervo axilar");
+
+  // …e a ficha sabe em que aula o nervo aparece.
+  const back = page.getByRole("region", { name: "Aparece nas aulas" });
+  await back.getByRole("link", { name: /Irrigação do membro superior/ }).click();
+  await expect(page).toHaveURL(/\/topicos\/anatomia-irrigacao-ms$/);
+});
+
+test("as questões da aula entram no banco do eixo", async ({ page }) => {
+  await page.goto("/estudar/rapido?questoes=anat-irr-o2");
+  await page.getByRole("button", { name: /Alternativa B/ }).click();
+  await expect(page.getByText("Revisar").first()).toBeVisible();
+  await expect(
+    page.locator('a[href="/livros/moore-anatomia-clinica/ler?pagina=287"]').first(),
+  ).toBeAttached();
+});

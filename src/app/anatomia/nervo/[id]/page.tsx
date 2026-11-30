@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { ArrowRight, GitBranch, PenLine, TriangleAlert } from "lucide-react";
+import { ArrowRight, GitBranch, PenLine, Route, TriangleAlert } from "lucide-react";
 import { ReviewBadge } from "@/components/book/book-badge";
 import { Topic3D } from "@/components/topics/topic-3d";
 import { Breadcrumbs } from "@/components/ui/primitives";
 import { SourceList } from "@/components/ui/source-list";
 import { anatomyData, musclesOfNerveId, nerveIndex, regionsOfNerve } from "@/lib/data/anatomia";
 import { getNerve, nerves } from "@/lib/data/anatomia/nervos";
+import { lessonsMentioning } from "@/lib/data/topicos/aulas";
+import { getTopic } from "@/lib/repository/topics";
 import { NERVE_GROUP_LABELS, hasClinicalCard } from "@/lib/domain/nerves";
 import { toSourceRefs } from "@/lib/domain/provenance";
 
@@ -57,6 +59,10 @@ export default async function NervePage({ params }: { params: Promise<{ id: stri
   const regions = regionsOfNerve(nerve.id);
   const regionName = new Map(anatomyData.regions.map((r) => [r.id, r.name]));
   const clinical = hasClinicalCard(nerve);
+  // As aulas que falam deste nervo: a volta das ligações do texto.
+  const lessonTopics = lessonsMentioning("nervo", nerve.id).flatMap(
+    (l) => getTopic(`${l.areaId}-${l.axisId}`) ?? [],
+  );
   // O ramo por onde cada músculo chega (quando não é direto).
   const viaBranch = (muscleId: string) =>
     branches.find((b) => (nerveIndex.direct.get(b.id) ?? []).includes(muscleId)) ??
@@ -208,6 +214,30 @@ export default async function NervePage({ params }: { params: Promise<{ id: stri
         </div>
 
         <aside className="space-y-3">
+          {lessonTopics.length ? (
+            <section aria-labelledby="nas-aulas" className="glass rounded-panel p-2">
+              <h2 id="nas-aulas" className="px-3 pt-2 pb-1 text-sm font-medium">
+                Aparece nas aulas
+              </h2>
+              <ul>
+                {lessonTopics.map((topic) => (
+                  <li key={topic.slug}>
+                    <Link
+                      href={`/topicos/${topic.slug}`}
+                      className="hover:bg-surface-sunken flex items-center gap-3 rounded-xl px-3 py-2.5"
+                    >
+                      <Route className="text-accent size-4 shrink-0" aria-hidden="true" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm font-medium">{topic.title}</span>
+                        <span className="text-ink-faint block text-xs">{topic.area}</span>
+                      </span>
+                      <ArrowRight className="text-ink-faint size-4 shrink-0" aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
           {muscles.length ? (
             <section aria-label="Território motor no corpo 3D">
               <h2 className="mb-2 text-sm font-medium">O território motor, no corpo 3D</h2>

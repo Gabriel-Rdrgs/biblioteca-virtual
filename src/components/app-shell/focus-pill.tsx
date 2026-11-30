@@ -40,7 +40,7 @@ export function FocusPill() {
   const pausing = Boolean(focus.pauseUntil);
 
   return (
-    <div className="bg-night inline-flex h-9 items-center gap-1 rounded-full border border-[#2a2a2e] pr-1 pl-3 text-[0.8125rem] text-white">
+    <div className="bg-night inline-flex h-9 shrink-0 items-center gap-1 rounded-full whitespace-nowrap border border-[#2a2a2e] pr-1 pl-3 text-[0.8125rem] text-white">
       {timing ? (
         <Link
           href="/#foco"
@@ -54,7 +54,7 @@ export function FocusPill() {
             }
           />
           {time}
-          <span className="hidden text-white/55 sm:inline">{pausing ? "pausa" : "foco"}</span>
+          <span className="hidden text-white/55 sm:inline md:hidden xl:inline">{pausing ? "pausa" : "foco"}</span>
         </Link>
       ) : (
         <Link href="/#foco" className="text-white/80">
