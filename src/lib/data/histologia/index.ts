@@ -1,6 +1,12 @@
-import type { HistologySlide, SlideCategory } from "@/lib/domain/histology";
+import type {
+  HistologySlide,
+  SlideCategory,
+  SlideSystem,
+  StructureRegion,
+} from "@/lib/domain/histology";
 import { SLIDE_STRUCTURES } from "./estruturas";
 import generated from "./laminas.json";
+import regions from "./regioes.json";
 
 /**
  * As lâminas do microscópio.
@@ -34,6 +40,7 @@ const CONTENT: readonly Authored[] = [
     title: "Nervo periférico",
     organ: "Nervo tibial",
     category: "nervoso",
+    system: "nervoso",
     lead: "Um nervo misto em corte transversal: vários fascículos, cada um envolto pelo perineuro, dentro de uma capa de conjuntivo denso.",
     lookFor: [
       "**Epineuro**: o conjuntivo denso que envolve o nervo inteiro, com adipócitos e vasos entre os fascículos.",
@@ -56,6 +63,7 @@ const CONTENT: readonly Authored[] = [
     title: "Músculo estriado esquelético",
     organ: "Gastrocnêmio",
     category: "muscular",
+    system: "locomotor",
     lead: "Fibras longas e cilíndricas, multinucleadas, com os núcleos na periferia e estrias transversais nítidas no aumento maior.",
     lookFor: [
       "**Fibras musculares** em corte longitudinal: longas, paralelas, sem ramificação.",
@@ -75,6 +83,7 @@ const CONTENT: readonly Authored[] = [
     title: "Músculo estriado cardíaco",
     organ: "Ventrículo esquerdo",
     category: "muscular",
+    system: "cardiovascular",
     lead: "Cardiomiócitos ramificados, unidos por discos intercalares, com um ou dois núcleos centrais e estrias.",
     lookFor: [
       "**Cardiomiócitos** que se ramificam e se unem formando uma rede.",
@@ -94,6 +103,7 @@ const CONTENT: readonly Authored[] = [
     title: "Músculo liso",
     organ: "Camada muscular do esôfago",
     category: "muscular",
+    system: "digestorio",
     lead: "Células fusiformes, sem estrias, com núcleo central alongado — em camadas cortadas em planos diferentes.",
     lookFor: [
       "**Células fusiformes**, afiladas nas pontas, bem juntas.",
@@ -112,6 +122,7 @@ const CONTENT: readonly Authored[] = [
     title: "Epitélio estratificado pavimentoso não queratinizado",
     organ: "Mucosa do esôfago",
     category: "epitelio",
+    system: "digestorio",
     lead: "Muitas camadas de células, achatadas na superfície e ainda com núcleo — protege contra o atrito sem a camada córnea da pele.",
     lookFor: [
       "**Camada basal**: células cúbicas a cilíndricas, bem coradas, sobre a membrana basal.",
@@ -130,6 +141,7 @@ const CONTENT: readonly Authored[] = [
     title: "Pele",
     organ: "Pele da perna",
     category: "epitelio",
+    system: "tegumentar",
     lead: "Epiderme de epitélio estratificado pavimentoso queratinizado sobre a derme, com folículos e glândulas.",
     lookFor: [
       "**Epiderme**: camadas basal, espinhosa, granulosa e a **camada córnea** sem núcleos na superfície.",
@@ -149,6 +161,7 @@ const CONTENT: readonly Authored[] = [
     title: "Epitélio de transição (urotélio)",
     organ: "Bexiga urinária",
     category: "epitelio",
+    system: "urinario",
     lead: "Um epitélio estratificado que se estica: as células da superfície são grandes, em cúpula — as células em guarda-chuva.",
     lookFor: [
       "**Urotélio**: várias camadas, com **células em guarda-chuva** grandes, às vezes binucleadas, na superfície.",
@@ -166,6 +179,7 @@ const CONTENT: readonly Authored[] = [
     title: "Artéria elástica",
     organ: "Aorta torácica",
     category: "conjuntivo",
+    system: "cardiovascular",
     lead: "Uma túnica média espessa feita de lâminas elásticas onduladas, alternadas com músculo liso.",
     lookFor: [
       "**Túnica íntima**: endotélio e uma camada subendotelial fina.",
@@ -183,6 +197,7 @@ const CONTENT: readonly Authored[] = [
     title: "Tecido adiposo unilocular",
     organ: "Tecido subcutâneo",
     category: "conjuntivo",
+    system: "tegumentar",
     lead: "Células grandes com uma única gota de gordura — que o processamento dissolve, deixando a célula vazia no HE.",
     lookFor: [
       "**Adipócitos** grandes, poligonais, com o citoplasma reduzido a um anel fino.",
@@ -200,6 +215,7 @@ const CONTENT: readonly Authored[] = [
     title: "Pulmão",
     organ: "Parênquima pulmonar",
     category: "orgao",
+    system: "respiratorio",
     lead: "Alvéolos de paredes finas, com bronquíolos e ramos da artéria pulmonar entre eles.",
     lookFor: [
       "**Alvéolos**: espaços de ar separados por **septos interalveolares** finos, cheios de capilares.",
@@ -224,6 +240,23 @@ export const CATEGORY_LABELS: Record<SlideCategory, string> = {
   orgao: "Órgãos",
 };
 
+/** Os contornos traçados por scripts/histologia/contornos.py. */
+const REGIONS = regions as unknown as Record<string, Record<string, StructureRegion>>;
+
+/** Na ordem em que aparecem no acervo. */
+export const SYSTEM_LABELS: Record<SlideSystem, string> = {
+  tegumentar: "Tegumentar",
+  locomotor: "Locomotor",
+  nervoso: "Nervoso",
+  cardiovascular: "Cardiovascular",
+  respiratorio: "Respiratório",
+  digestorio: "Digestório",
+  urinario: "Urinário",
+  endocrino: "Endócrino",
+  linfatico: "Linfático e imune",
+  reprodutor: "Reprodutor",
+};
+
 const measures = new Map((generated as unknown as Generated[]).map((g) => [g.slug, g]));
 
 /** Só entram as lâminas que o script já montou. */
@@ -238,7 +271,10 @@ export const histologySlides: readonly HistologySlide[] = CONTENT.flatMap((c) =>
           mpp: g.mpp,
           tissuePoints: g.tissuePoints,
           series: g.source.series,
-          structures: SLIDE_STRUCTURES[c.slug] ?? [],
+          structures: (SLIDE_STRUCTURES[c.slug] ?? []).map((s) => ({
+            ...s,
+            region: REGIONS[c.slug]?.[s.id],
+          })),
         },
       ]
     : [];

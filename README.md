@@ -207,6 +207,24 @@ de cada lâmina DICOM e monta a pirâmide (pulando o fundo) em
 `/api/histologia/...` serve os blocos atrás da senha. O texto de cada lâmina
 fica em `src/lib/data/histologia/index.ts`.
 
+**Estruturas destacadas.** Cada lâmina tem estruturas com contorno (região que
+acende, em dourado, como num atlas) e um ponto de seta. Em "Explorar", passar
+sobre o nome mostra a região e tocar leva o microscópio até ela, no tamanho
+que cabe na tela; "Contornar todas" traceja as demais. Em "Treinar", só a
+seta: a pessoa escreve o nome (aceita sinônimos, sem acento e com erro de
+digitação) e, depois, a região acende. `/histologia/nomear` faz o mesmo com
+todas as lâminas. Os nomes, dicas e pontos ficam em
+`src/lib/data/histologia/estruturas.ts`; a forma de cada região (elipse, anel,
+faixa ao longo de uma linha, polígono ou núcleo achado pela cor da
+hematoxilina) em `scripts/histologia/estruturas_spec.json`, e
+`scripts/histologia/contornos.py` gera `regioes.json` — com `--ver` sobrepõe o
+contorno à lâmina para conferir. O teste garante que toda estrutura tem
+contorno e que a seta cai dentro dele.
+
+**O acervo** (`/histologia`) busca por lâmina, órgão ou estrutura e agrupa por
+tecido ou por sistema; cada cartão mostra quantas estruturas a pessoa já
+acerta no treino.
+
 Ligações: os músculos do atlas 3D têm "Ver ao microscópio"; a lâmina do
 músculo esquelético (gastrocnêmio) e a de nervo e pele levam ao corpo 3D; o
 tópico de nervo da prova prática abre a lâmina.

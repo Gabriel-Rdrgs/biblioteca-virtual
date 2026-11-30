@@ -2,10 +2,14 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Check, Eye, RotateCcw, X } from "lucide-react";
-import type { MicroscopeField, MicroscopeMarker } from "@/components/histologia/microscope";
+import type {
+  MicroscopeField,
+  MicroscopeMarker,
+  MicroscopeRegion,
+} from "@/components/histologia/microscope";
 import {
+  arrowField,
   structureAnswer,
-  structureField,
   type HistologySlide,
   type SlideStructure,
 } from "@/lib/domain/histology";
@@ -57,7 +61,7 @@ export function useStructureDrill(items: readonly DrillItem[]) {
   const finished = order.length > 0 && index >= order.length;
 
   const field = useMemo<MicroscopeField | null>(
-    () => (current ? structureField(current.slide, current.structure) : null),
+    () => (current ? arrowField(current.slide, current.structure) : null),
     [current],
   );
 
@@ -69,8 +73,26 @@ export function useStructureDrill(items: readonly DrillItem[]) {
               id: current.structure.id,
               x: current.structure.x,
               y: current.structure.y,
-              label: verdict ? current.structure.name : null,
+              // Com contorno, o nome vai na região; sem, na seta.
+              label: verdict && !current.structure.region ? current.structure.name : null,
               active: true,
+            },
+          ]
+        : [],
+    [current, verdict],
+  );
+
+  // Depois da resposta, a estrutura inteira acende: o tamanho e a forma
+  // também ensinam.
+  const regions = useMemo<readonly MicroscopeRegion[]>(
+    () =>
+      verdict && current?.structure.region
+        ? [
+            {
+              id: current.structure.id,
+              rings: current.structure.region,
+              tone: "ativa",
+              label: current.structure.name,
             },
           ]
         : [],
@@ -100,6 +122,7 @@ export function useStructureDrill(items: readonly DrillItem[]) {
     finished,
     field,
     markers,
+    regions,
     typed,
     setTyped,
     verdict,

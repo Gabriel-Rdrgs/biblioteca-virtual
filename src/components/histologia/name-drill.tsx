@@ -24,6 +24,7 @@ export function NameDrill({ items }: { items: readonly DrillItem[] }) {
             mpp={slide.mpp}
             field={drill.field}
             markers={drill.markers}
+            regions={drill.regions}
             className="h-[62vh] min-h-[420px] lg:h-[72vh]"
           />
         ) : (

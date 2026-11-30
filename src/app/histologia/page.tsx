@@ -1,95 +1,99 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Microscope as MicroscopeIcon, PenLine } from "lucide-react";
+import { SlideLibrary } from "@/components/histologia/slide-library";
 import { PageHeader } from "@/components/ui/primitives";
-import { CATEGORY_LABELS, GTEX_CREDIT, histologySlides } from "@/lib/data/histologia";
-import { thumbnailUrl, type SlideCategory } from "@/lib/domain/histology";
+import { CATEGORY_LABELS, GTEX_CREDIT, SYSTEM_LABELS, histologySlides } from "@/lib/data/histologia";
+import { thumbnailUrl } from "@/lib/domain/histology";
 
 export const metadata: Metadata = {
   title: "Histologia",
   description:
-    "Lâminas inteiras de tecidos humanos com zoom contínuo, objetivas, escala e o treino de reconhecer o tecido.",
+    "Lâminas inteiras de tecidos humanos com zoom contínuo, estruturas destacadas e os treinos de nomear e reconhecer.",
 };
 
 /**
- * O acervo do microscópio: as lâminas por tipo de tecido, e o treino de
- * reconhecer um campo sorteado. Cada lâmina abre no microscópio.
+ * Histologia: os dois treinos em destaque, em cima, e o acervo embaixo —
+ * com busca e dois jeitos de agrupar, para continuar fácil de achar quando
+ * forem dezenas de lâminas.
  */
 export default function HistologyPage() {
-  const groups = (Object.keys(CATEGORY_LABELS) as SlideCategory[])
-    .map((category) => ({
-      category,
-      slides: histologySlides.filter((s) => s.category === category),
-    }))
-    .filter((g) => g.slides.length > 0);
+  const structures = histologySlides.reduce((n, s) => n + s.structures.length, 0);
+  const preview = histologySlides.slice(0, 3);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <PageHeader
         title="Histologia"
-        description="Lâminas inteiras de tecidos humanos: do aumento panorâmico à célula, com objetivas, escala e o que procurar em cada uma."
-        actions={
-          <div className="flex flex-wrap gap-2">
-            <Link
-              href="/histologia/nomear"
-              className="btn-gold inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-sm font-medium"
-            >
-              <PenLine className="size-4" aria-hidden="true" />
-              Nomeie a estrutura
-            </Link>
-            <Link
-              href="/histologia/quiz"
-              className="border-line hover:bg-surface-sunken inline-flex min-h-11 items-center gap-2 rounded-xl border px-5 text-sm font-medium"
-            >
-              <MicroscopeIcon className="size-4" aria-hidden="true" />
-              Que tecido é esse?
-            </Link>
-          </div>
-        }
+        description="Lâminas inteiras de tecidos humanos, do aumento panorâmico à célula, com cada estrutura destacada no lugar."
       />
 
-      <div className="space-y-10">
-        {groups.map(({ category, slides }) => (
-          <section key={category} aria-labelledby={`cat-${category}`}>
-            <h2 id={`cat-${category}`} className="mb-3 text-xl font-medium">
-              {CATEGORY_LABELS[category]}
-            </h2>
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {slides.map((slide) => (
-                <li key={slide.slug}>
-                  <Link
-                    href={`/histologia/${slide.slug}`}
-                    className="glass hover:glass-strong group flex h-full flex-col overflow-hidden rounded-panel"
-                  >
-                    <span className="relative block aspect-[4/3] overflow-hidden bg-white">
-                      {/* Miniatura atrás da senha, servida pela rota da turma. */}
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={thumbnailUrl(slide.slug)}
-                        alt=""
-                        loading="lazy"
-                        className="size-full object-contain p-3 transition-transform group-hover:scale-[1.03]"
-                      />
-                    </span>
-                    <span className="flex flex-1 items-start gap-3 p-4">
-                      <span className="min-w-0 flex-1">
-                        <span className="block font-medium">{slide.title}</span>
-                        <span className="text-ink-faint block text-xs">
-                          {slide.organ}
-                          {slide.structures.length
-                            ? ` · ${slide.structures.length} estruturas marcadas`
-                            : ""}
-                        </span>
-                      </span>
-                      <ArrowRight className="text-ink-faint mt-1 size-4 shrink-0" aria-hidden="true" />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+      <div className="grid gap-4 md:grid-cols-[1.4fr_1fr]">
+        <Link
+          href="/histologia/nomear"
+          className="bg-night group relative flex min-h-48 flex-col justify-between overflow-hidden rounded-panel p-6 text-white"
+        >
+          {/* As lâminas ao fundo, esmaecidas: é o treino com elas. */}
+          <span aria-hidden="true" className="absolute inset-y-0 right-0 flex w-1/2 gap-2 p-4 opacity-35">
+            {preview.map((s) => (
+              <span key={s.slug} className="flex-1 overflow-hidden rounded-xl bg-white">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={thumbnailUrl(s.slug)} alt="" className="size-full object-cover" />
+              </span>
+            ))}
+          </span>
+          <span aria-hidden="true" className="from-night via-night/90 absolute inset-0 bg-gradient-to-r to-transparent" />
+          <span className="relative">
+            <span className="text-gold inline-flex items-center gap-2 text-sm font-semibold">
+              <PenLine className="size-4" aria-hidden="true" />
+              Treino da prova prática
+            </span>
+            <span className="mt-2 block text-2xl font-medium tracking-[-0.02em]">Nomeie a estrutura</span>
+            <span className="mt-1 block max-w-sm text-sm text-white/75">
+              A seta aponta, você escreve o nome. {structures} estruturas em{" "}
+              {histologySlides.length} lâminas, sorteadas.
+            </span>
+          </span>
+          <span className="btn-gold relative mt-5 inline-flex min-h-11 w-fit items-center gap-2 rounded-xl px-4 text-sm font-medium">
+            Começar
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          </span>
+        </Link>
+
+        <Link
+          href="/histologia/quiz"
+          className="glass hover:glass-strong group flex min-h-48 flex-col justify-between rounded-panel p-6"
+        >
+          <span>
+            <span className="text-gold-deep inline-flex items-center gap-2 text-sm font-semibold">
+              <MicroscopeIcon className="size-4" aria-hidden="true" />
+              Reconhecer
+            </span>
+            <span className="mt-2 block text-2xl font-medium tracking-[-0.02em]">Que tecido é esse?</span>
+            <span className="text-ink-muted mt-1 block text-sm">
+              Um campo sorteado, sem nome e sem mexer: diga de que lâmina é.
+            </span>
+          </span>
+          <span className="text-ink mt-5 inline-flex items-center gap-1.5 text-sm font-medium">
+            Treinar
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          </span>
+        </Link>
       </div>
+
+      <h2 className="mt-10 mb-4 text-xl font-medium">Acervo</h2>
+      <SlideLibrary
+        slides={histologySlides.map((s) => ({
+          slug: s.slug,
+          title: s.title,
+          organ: s.organ,
+          category: s.category,
+          system: s.system,
+          structures: s.structures.map((x) => ({ id: x.id, name: x.name })),
+        }))}
+        categoryLabels={CATEGORY_LABELS}
+        systemLabels={SYSTEM_LABELS}
+      />
 
       <p className="text-ink-faint mt-12 text-xs leading-relaxed">
         Lâminas de tecidos humanos normais do {GTEX_CREDIT}. Corte em HE, escaneado a 0,49 µm por

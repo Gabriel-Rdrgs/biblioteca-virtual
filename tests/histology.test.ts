@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getSlide, histologySlides } from "@/lib/data/histologia";
+import { SYSTEM_LABELS, getSlide, histologySlides } from "@/lib/data/histologia";
 import { SLIDE_STRUCTURES } from "@/lib/data/histologia/estruturas";
 import generated from "@/lib/data/histologia/laminas.json";
 import {
@@ -7,6 +7,10 @@ import {
   magnificationOf,
   randomField,
   scaleBar,
+  arrowField,
+  masteredStructures,
+  regionBounds,
+  regionContains,
   structureAnswer,
   structureField,
   tilesUrl,
@@ -109,5 +113,69 @@ describe("as estruturas marcadas", () => {
     expect(checkAnswer("perimizio", structureAnswer(perimisio))).toBe("quase");
     expect(checkAnswer("endomísio", structureAnswer(perimisio))).toBe("errado");
     expect(checkAnswer("núcleo periférico", structureAnswer(sinete))).toBe("certo");
+  });
+});
+
+describe("os contornos das estruturas", () => {
+  it("toda estrutura tem contorno, e a seta do treino aponta para dentro dele", () => {
+    for (const slide of histologySlides) {
+      for (const s of slide.structures) {
+        const where = `${slide.slug}/${s.id}`;
+        expect(s.region, where).toBeDefined();
+        expect(s.region![0]!.length, where).toBeGreaterThanOrEqual(3);
+        expect(regionContains(s.region!, s.x, s.y), where).toBe(true);
+        const box = regionBounds(s.region!)!;
+        expect(box.x0, where).toBeGreaterThanOrEqual(0);
+        expect(box.y0, where).toBeGreaterThanOrEqual(0);
+        expect(box.x1, where).toBeLessThanOrEqual(slide.width);
+        expect(box.y1, where).toBeLessThanOrEqual(slide.height);
+      }
+    }
+  });
+
+  it("o anel tem furo: o perineuro não acende o fascículo inteiro", () => {
+    const nerve = getSlide("nervo-periferico")!;
+    const perineuro = nerve.structures.find((s) => s.id === "perineuro")!;
+    const fasciculo = nerve.structures.find((s) => s.id === "fasciculo")!;
+    expect(perineuro.region!.length).toBe(2);
+    expect(regionContains(perineuro.region!, fasciculo.x, fasciculo.y)).toBe(false);
+  });
+
+  it("com contorno, o campo centra na região e diz o tamanho; o treino centra na seta", () => {
+    const region = [
+      [
+        [100, 100],
+        [300, 100],
+        [300, 200],
+        [100, 200],
+      ],
+    ] as const;
+    const s = { x: 120, y: 150, magnification: 40, region };
+    expect(structureField({ width: 1000, height: 1000 }, s)).toEqual({
+      x: 0.2,
+      y: 0.15,
+      magnification: 40,
+      span: { w: 200, h: 100 },
+    });
+    expect(arrowField({ width: 1000, height: 1000 }, s)).toEqual({ x: 0.12, y: 0.15, magnification: 40 });
+  });
+});
+
+describe("o acervo", () => {
+  it("toda lâmina tem um sistema com nome", () => {
+    for (const slide of histologySlides) expect(SYSTEM_LABELS[slide.system], slide.slug).toBeTruthy();
+  });
+
+  it("domina a estrutura quem acertou a última vez, não quem acertou alguma vez", () => {
+    const events = [
+      { ref: "histologia:pele:foliculo", ok: true },
+      { ref: "histologia:pele:sebacea", ok: true },
+      { ref: "histologia:pele:sebacea", ok: false },
+      { ref: "histologia:pele:camada-basal", ok: false },
+      { ref: "histologia:pele:camada-basal", ok: true },
+      { ref: "histologia:nervo-periferico:perineuro", ok: true },
+      { ref: "histologia:pele", ok: true },
+    ];
+    expect([...masteredStructures(events, "pele")].sort()).toEqual(["camada-basal", "foliculo"]);
   });
 });

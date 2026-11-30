@@ -56,6 +56,94 @@ export interface MicroscopeField {
   readonly x: number;
   readonly y: number;
   readonly magnification: number;
+  /** O tamanho do que precisa caber na tela (px da imagem): limita o aumento. */
+  readonly span?: { readonly w: number; readonly h: number };
+}
+
+/** Uma região contornada: anéis em px da imagem (o 2º em diante são furos). */
+export interface MicroscopeRegion {
+  readonly id: string;
+  readonly rings: readonly (readonly (readonly [number, number])[])[];
+  /** "ativa": preenchida e com o nome; "contorno": só a linha, discreta. */
+  readonly tone: "ativa" | "contorno";
+  readonly label?: string | null;
+}
+
+interface Transform {
+  readonly s: number;
+  readonly tx: number;
+  readonly ty: number;
+}
+
+function regionPath(rings: MicroscopeRegion["rings"]): string {
+  return rings
+    .map((ring) => `M${ring.map(([x, y]) => `${x} ${y}`).join("L")}Z`)
+    .join("");
+}
+
+/** As regiões, num SVG que cobre o visor e segue a lâmina pela transformação. */
+function RegionLayer({
+  regions,
+  xf,
+  onSelect,
+}: {
+  regions: readonly MicroscopeRegion[];
+  xf: Transform;
+  onSelect?: (id: string) => void;
+}) {
+  // A ativa por cima das outras.
+  const ordered = [...regions].sort(
+    (a, b) => Number(a.tone === "ativa") - Number(b.tone === "ativa"),
+  );
+  const labels = ordered.filter((r) => r.label && r.tone === "ativa");
+  return (
+    <>
+      <svg className="pointer-events-none absolute inset-0 size-full" aria-hidden="true">
+        <g transform={`matrix(${xf.s} 0 0 ${xf.s} ${xf.tx} ${xf.ty})`}>
+          {ordered.map((r) => {
+            const on = r.tone === "ativa";
+            return (
+              <path
+                key={r.id}
+                d={regionPath(r.rings)}
+                fillRule="evenodd"
+                vectorEffect="non-scaling-stroke"
+                onClick={onSelect && !on ? () => onSelect(r.id) : undefined}
+                className={cn(onSelect && !on && "pointer-events-auto cursor-pointer")}
+                style={{
+                  fill: on ? "rgb(226 181 82 / 0.30)" : "rgb(255 244 214 / 0.10)",
+                  stroke: on ? "#e2b552" : "rgb(255 244 214 / 0.95)",
+                  strokeWidth: on ? 2.5 : 2,
+                  strokeDasharray: on ? undefined : "7 5",
+                  filter: "drop-shadow(0 0 1px rgb(0 0 0 / 0.9)) drop-shadow(0 0 3px rgb(0 0 0 / 0.5))",
+                }}
+              />
+            );
+          })}
+        </g>
+      </svg>
+      {labels.map((r) => {
+        // O nome em cima da região, no ponto mais alto do contorno.
+        const outer = r.rings[0] ?? [];
+        const top = outer.reduce((best, p) => (p[1] < best[1] ? p : best), outer[0] ?? [0, 0]);
+        const xs = outer.map((p) => p[0]);
+        const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+        return (
+          <span
+            key={r.id}
+            className="bg-gold pointer-events-none absolute rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap text-[#241703] shadow-lg"
+            style={{
+              left: xf.tx + cx * xf.s,
+              top: xf.ty + top[1] * xf.s,
+              transform: "translate(-50%, calc(-100% - 8px))",
+            }}
+          >
+            {r.label}
+          </span>
+        );
+      })}
+    </>
+  );
 }
 
 /** Uma seta sobre a lâmina, apontando um ponto em pixels da resolução cheia. */
@@ -122,6 +210,8 @@ export function Microscope({
   locked = false,
   markers,
   onMarkerSelect,
+  regions,
+  onRegionSelect,
   className,
 }: {
   slug: string;
@@ -136,6 +226,10 @@ export function Microscope({
   markers?: readonly MicroscopeMarker[];
   /** Tocar no nome de uma seta. */
   onMarkerSelect?: (id: string) => void;
+  /** Regiões contornadas sobre a lâmina (o destaque das estruturas). */
+  regions?: readonly MicroscopeRegion[];
+  /** Tocar numa região (só as que aparecem contornadas). */
+  onRegionSelect?: (id: string) => void;
   className?: string;
 }) {
   const host = useRef<HTMLDivElement>(null);
@@ -145,35 +239,42 @@ export function Microscope({
   const [ready, setReady] = useState(false);
   const [ocular, setOcular] = useState(false);
   const [full, setFull] = useState(false);
-  // Onde cada seta cai na tela, recalculado a cada quadro do visualizador.
-  const markersRef = useRef<readonly MicroscopeMarker[]>(markers ?? []);
-  const [positions, setPositions] = useState<Record<string, Point>>({});
+  // Da imagem para a tela: sem rotação, é só escala e deslocamento.
+  // Recalculado a cada quadro do visualizador; setas e regiões usam o mesmo.
+  const [xf, setXf] = useState<Transform | null>(null);
+  const overlays = Boolean(markers?.length || regions?.length);
+  const overlaysRef = useRef(overlays);
+  overlaysRef.current = overlays;
 
   const project = useCallback(() => {
     const v = viewer.current;
-    const list = markersRef.current;
-    if (!v || list.length === 0) {
-      setPositions((p) => (Object.keys(p).length ? {} : p));
-      return;
-    }
-    const next: Record<string, Point> = {};
-    for (const m of list) {
-      const p = v.viewport.pixelFromPoint(v.viewport.imageToViewportCoordinates(m.x, m.y), true);
-      next[m.id] = { x: p.x, y: p.y };
-    }
-    setPositions(next);
+    if (!v || !overlaysRef.current) return;
+    const a = v.viewport.pixelFromPoint(v.viewport.imageToViewportCoordinates(0, 0), true);
+    const b = v.viewport.pixelFromPoint(v.viewport.imageToViewportCoordinates(10000, 0), true);
+    const s = (b.x - a.x) / 10000;
+    setXf((prev) =>
+      prev && prev.s === s && prev.tx === a.x && prev.ty === a.y ? prev : { s, tx: a.x, ty: a.y },
+    );
   }, []);
 
   useEffect(() => {
-    markersRef.current = markers ?? [];
     project();
-  }, [markers, project]);
+  }, [overlays, project]);
 
   const goTo = useCallback(
     (f: MicroscopeField, immediately = false) => {
       const v = viewer.current;
       if (!v) return;
-      v.viewport.zoomTo(v.viewport.imageToViewportZoom(imageZoomFor(f.magnification)), null, immediately);
+      let imageZoom = imageZoomFor(f.magnification);
+      // Uma região grande pede menos aumento para caber inteira na tela.
+      if (f.span && host.current) {
+        const fit = Math.min(
+          host.current.clientWidth / (f.span.w * 1.5),
+          host.current.clientHeight / (f.span.h * 1.5),
+        );
+        imageZoom = Math.min(imageZoom, fit);
+      }
+      v.viewport.zoomTo(v.viewport.imageToViewportZoom(imageZoom), null, immediately);
       v.viewport.panTo(v.viewport.imageToViewportCoordinates(f.x * width, f.y * height), immediately);
     },
     [width, height],
@@ -265,15 +366,20 @@ export function Microscope({
     >
       <div ref={host} className="absolute inset-0 bg-white" aria-label="Lâmina no microscópio" />
 
-      {ready && markers?.length ? (
-        <div aria-hidden={!onMarkerSelect} className="pointer-events-none absolute inset-0 overflow-hidden">
-          {/* A ativa por último, para ficar por cima das outras. */}
-          {[...markers]
+      {ready && xf && (regions?.length || markers?.length) ? (
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          {regions?.length ? <RegionLayer regions={regions} xf={xf} onSelect={onRegionSelect} /> : null}
+          {/* A seta ativa por último, para ficar por cima das outras. */}
+          {[...(markers ?? [])]
             .sort((a, b) => Number(Boolean(a.active)) - Number(Boolean(b.active)))
-            .map((m) => {
-              const at = positions[m.id];
-              return at ? <MarkerArrow key={m.id} marker={m} at={at} onSelect={onMarkerSelect} /> : null;
-            })}
+            .map((m) => (
+              <MarkerArrow
+                key={m.id}
+                marker={m}
+                at={{ x: xf.tx + m.x * xf.s, y: xf.ty + m.y * xf.s }}
+                onSelect={onMarkerSelect}
+              />
+            ))}
         </div>
       ) : null}
 

@@ -6,7 +6,23 @@
 
 export type SlideCategory = "epitelio" | "conjuntivo" | "muscular" | "nervoso" | "orgao";
 
-/** Uma estrutura marcada na lâmina: para onde a seta aponta. */
+/** O sistema do corpo de onde vem o corte: o outro jeito de organizar o acervo. */
+export type SlideSystem =
+  | "tegumentar"
+  | "locomotor"
+  | "nervoso"
+  | "cardiovascular"
+  | "respiratorio"
+  | "digestorio"
+  | "urinario"
+  | "endocrino"
+  | "linfatico"
+  | "reprodutor";
+
+/** O contorno de uma estrutura: anéis em px cheios; do 2º em diante, furos. */
+export type StructureRegion = readonly (readonly (readonly [number, number])[])[];
+
+/** Uma estrutura marcada na lâmina: a região que acende e o ponto da seta. */
 export interface SlideStructure {
   readonly id: string;
   readonly name: string;
@@ -14,11 +30,37 @@ export interface SlideStructure {
   readonly aliases?: readonly string[];
   /** Uma linha: o que é e como se vê. */
   readonly hint: string;
-  /** Pixels da resolução cheia. */
+  /** Para onde a seta do treino aponta (px da resolução cheia), dentro da região. */
   readonly x: number;
   readonly y: number;
   /** A objetiva em que a estrutura se vê bem. */
   readonly magnification: number;
+  /** O contorno (scripts/histologia/contornos.py → regioes.json). */
+  readonly region?: StructureRegion;
+}
+
+/** O retângulo que contém o contorno (só o anel de fora). */
+export function regionBounds(
+  region: StructureRegion,
+): { readonly x0: number; readonly y0: number; readonly x1: number; readonly y1: number } | null {
+  const outer = region[0];
+  if (!outer?.length) return null;
+  const xs = outer.map((p) => p[0]);
+  const ys = outer.map((p) => p[1]);
+  return { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) };
+}
+
+/** O ponto está dentro da região (par-ímpar: dentro do contorno, fora dos furos). */
+export function regionContains(region: StructureRegion, x: number, y: number): boolean {
+  let inside = false;
+  for (const ring of region) {
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i]!;
+      const [xj, yj] = ring[j]!;
+      if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+    }
+  }
+  return inside;
 }
 
 export interface HistologySlide {
@@ -28,6 +70,7 @@ export interface HistologySlide {
   /** De onde é o corte: "Gastrocnêmio". */
   readonly organ: string;
   readonly category: SlideCategory;
+  readonly system: SlideSystem;
   readonly lead: string;
   /** O que procurar, com **negrito** no nome de cada estrutura. */
   readonly lookFor: readonly string[];
@@ -50,8 +93,38 @@ export interface HistologySlide {
   readonly structures: readonly SlideStructure[];
 }
 
-/** O campo do microscópio que mostra uma estrutura: centro e objetiva. */
+/**
+ * O campo do microscópio que mostra uma estrutura. Com contorno, centra na
+ * região e diz o tamanho dela (o visor reduz o aumento para caber inteira);
+ * sem contorno, centra no ponto da seta.
+ */
 export function structureField(
+  slide: Pick<HistologySlide, "width" | "height">,
+  structure: Pick<SlideStructure, "x" | "y" | "magnification" | "region">,
+): {
+  readonly x: number;
+  readonly y: number;
+  readonly magnification: number;
+  readonly span?: { readonly w: number; readonly h: number };
+} {
+  const box = structure.region ? regionBounds(structure.region) : null;
+  if (!box) {
+    return {
+      x: structure.x / slide.width,
+      y: structure.y / slide.height,
+      magnification: structure.magnification,
+    };
+  }
+  return {
+    x: (box.x0 + box.x1) / 2 / slide.width,
+    y: (box.y0 + box.y1) / 2 / slide.height,
+    magnification: structure.magnification,
+    span: { w: Math.max(1, box.x1 - box.x0), h: Math.max(1, box.y1 - box.y0) },
+  };
+}
+
+/** O campo do treino: sempre centrado no ponto da seta, no aumento da estrutura. */
+export function arrowField(
   slide: Pick<HistologySlide, "width" | "height">,
   structure: Pick<SlideStructure, "x" | "y" | "magnification">,
 ): { readonly x: number; readonly y: number; readonly magnification: number } {
@@ -122,4 +195,19 @@ export function randomField(
   const point = points[Math.floor(random() * points.length)] ?? [0.5, 0.5];
   const magnification = [10, 20, 20, 40][Math.floor(random() * 4)] ?? 20;
   return { x: point[0], y: point[1], magnification };
+}
+
+/**
+ * As estruturas de uma lâmina que a pessoa domina: as que, no treino de
+ * nomear, tiveram a última resposta certa. Lê os eventos do histórico
+ * (ref "histologia:<lâmina>:<estrutura>"), em ordem.
+ */
+export function masteredStructures(
+  events: readonly { readonly ref: string; readonly ok: boolean }[],
+  slug: string,
+): Set<string> {
+  const prefix = `histologia:${slug}:`;
+  const last = new Map<string, boolean>();
+  for (const e of events) if (e.ref.startsWith(prefix)) last.set(e.ref.slice(prefix.length), e.ok);
+  return new Set([...last].filter(([, ok]) => ok).map(([id]) => id));
 }

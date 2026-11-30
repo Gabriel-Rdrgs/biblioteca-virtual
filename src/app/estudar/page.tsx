@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import {
-  BookX,
+  ArrowRight,
   ChevronRight,
   ClipboardCheck,
-  Images,
   LineChart,
   Microscope,
   PersonStanding,
   Route,
-  Shuffle,
   Sparkles,
   Stethoscope,
   WalletCards,
-  Zap,
   type LucideIcon,
 } from "lucide-react";
 import { PageHeader } from "@/components/ui/primitives";
 import { TodayCard } from "@/components/exam/today-card";
+import { anatomyData, landmarkCount } from "@/lib/data/anatomia";
+import { histologySlides } from "@/lib/data/histologia";
+import { practiceData } from "@/lib/data/pratica";
 import { bankQuestions } from "@/lib/data/questions";
 import {
   assessmentLabel,
@@ -26,71 +27,139 @@ import {
   isExam,
 } from "@/lib/domain/assessment-types";
 import { isImageExamCard } from "@/lib/domain/flashcard-types";
+import { thumbnailUrl } from "@/lib/domain/histology";
 import { getDisciplines } from "@/lib/repository";
 import { getUpcomingAssessments } from "@/lib/repository/assessments";
 import { getExams } from "@/lib/repository/exams";
 import { getDeckSummaries, getImageDecks } from "@/lib/repository/flashcards";
+import { getTopics } from "@/lib/repository/topics";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Estudar",
-  description: "O que fazer hoje, as próximas provas e todos os modos de estudo, organizados.",
+  description: "O que fazer hoje, as próximas provas e as ferramentas de estudo, em destaque.",
 };
 export const dynamic = "force-dynamic";
 
 /**
  * Estudar — a visão geral.
  *
- * Três perguntas, de cima para baixo: o que faço agora (o botão do
- * "Estudar agora"), o que está esperando (hoje e as próximas provas) e de
- * que jeito estudar (os modos, em três grupos). O detalhe de cada modo mora
- * na aba dele, na barra da seção.
+ * Em cima, o que está esperando (hoje e as próximas provas). Embaixo, as
+ * ferramentas, num mosaico em que cada uma aparece pelo que tem de melhor:
+ * o corpo 3D, as lâminas, o número que importa. O cartão inteiro leva à
+ * ferramenta; os atalhos de baixo vão direto a um modo dela.
  */
 
-interface Mode {
+interface Shortcut {
   readonly href: string;
-  readonly icon: LucideIcon;
-  readonly title: string;
-  readonly stat?: string;
+  readonly label: string;
 }
 
-function ModeGroup({ title, hint, modes }: { title: string; hint: string; modes: readonly Mode[] }) {
+function Shortcuts({ items, dark = false }: { items: readonly Shortcut[]; dark?: boolean }) {
   return (
-    <section className="glass rounded-panel p-2" aria-label={title}>
-      <div className="px-3 pt-3 pb-1">
-        <h3 className="text-lg font-medium">{title}</h3>
-        <p className="text-ink-faint text-xs">{hint}</p>
-      </div>
-      <ul>
-        {modes.map((mode) => {
-          const Icon = mode.icon;
-          return (
-            <li key={mode.href}>
-              <Link
-                href={mode.href}
-                className="hover:bg-surface-sunken group flex items-center gap-3 rounded-xl px-3 py-2.5"
-              >
-                <span
-                  aria-hidden="true"
-                  className="bg-surface-sunken group-hover:bg-surface-sunken-2 grid size-9 shrink-0 place-items-center rounded-full"
-                >
-                  <Icon className="size-4" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[0.95rem] font-medium">{mode.title}</span>
-                  {mode.stat ? (
-                    <span className="text-ink-faint block truncate text-xs">{mode.stat}</span>
-                  ) : null}
-                </span>
-                <ChevronRight className="text-ink-faint size-4 shrink-0" aria-hidden="true" />
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+    <span className="relative z-10 mt-4 flex flex-wrap gap-1.5">
+      {items.map((s) => (
+        <Link
+          key={s.href}
+          href={s.href}
+          className={cn(
+            "inline-flex min-h-8 items-center rounded-full px-3 text-xs font-medium transition-colors",
+            dark
+              ? "bg-white/10 text-white/90 hover:bg-white/20"
+              : "bg-surface-sunken text-ink-muted hover:bg-surface-sunken-2 hover:text-ink",
+          )}
+        >
+          {s.label}
+        </Link>
+      ))}
+    </span>
+  );
+}
+
+/**
+ * Um cartão do mosaico. O título é o link principal, esticado sobre o
+ * cartão inteiro (::after); os atalhos ficam por cima dele.
+ */
+function Tile({
+  href,
+  icon: Icon,
+  eyebrow,
+  title,
+  children,
+  stat,
+  shortcuts,
+  dark = false,
+  narrow = false,
+  className,
+  visual,
+}: {
+  href: string;
+  icon: LucideIcon;
+  eyebrow: string;
+  title: string;
+  children?: ReactNode;
+  stat?: { readonly value: string; readonly label: string };
+  shortcuts?: readonly Shortcut[];
+  dark?: boolean;
+  /** Texto só na parte esquerda: a direita é da imagem. */
+  narrow?: boolean;
+  className?: string;
+  visual?: ReactNode;
+}) {
+  return (
+    <section
+      className={cn(
+        "group relative isolate flex flex-col overflow-hidden rounded-panel p-5 transition-shadow hover:shadow-lg sm:p-6",
+        dark ? "bg-night text-white" : "glass",
+        className,
+      )}
+    >
+      {visual}
+      <span
+        className={cn(
+          "inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.08em] uppercase",
+          dark ? "text-gold" : "text-gold-deep",
+        )}
+      >
+        <Icon className="size-3.5" aria-hidden="true" />
+        {eyebrow}
+      </span>
+      <h3 className={cn("mt-2 text-xl font-medium tracking-[-0.02em] sm:text-2xl", narrow && "sm:max-w-[60%]")}>
+        <Link href={href} className="after:absolute after:inset-0 after:content-['']">
+          {title}
+        </Link>
+      </h3>
+      {children ? (
+        <p
+          className={cn(
+            "mt-1 max-w-sm text-sm leading-relaxed",
+            dark ? "text-white/70" : "text-ink-muted",
+            narrow && "sm:max-w-[60%]",
+          )}
+        >
+          {children}
+        </p>
+      ) : null}
+      <span className="flex-1" />
+      {stat ? (
+        <span className="mt-4 flex items-baseline gap-2">
+          <span className="font-mono text-3xl font-medium tracking-[-0.04em]">{stat.value}</span>
+          <span className={cn("text-sm", dark ? "text-white/60" : "text-ink-faint")}>{stat.label}</span>
+        </span>
+      ) : null}
+      {shortcuts?.length ? <Shortcuts items={shortcuts} dark={dark} /> : null}
+      <ArrowRight
+        aria-hidden="true"
+        className={cn(
+          "absolute top-5 right-5 size-5 transition-transform group-hover:translate-x-0.5 sm:top-6 sm:right-6",
+          dark ? "text-white/50" : "text-ink-faint",
+        )}
+      />
     </section>
   );
 }
+
+const STEPS = ["Resumo", "Cartões", "Questões", "Revisão"];
 
 export default async function EstudarPage() {
   const [disciplines, upcoming, decks] = await Promise.all([
@@ -102,14 +171,20 @@ export default async function EstudarPage() {
   const objetivas = bankQuestions.filter((q) => q.kind === "objetiva").length;
   const figures = getImageDecks().reduce((n, d) => n + d.cards.filter(isImageExamCard).length, 0);
   const simulados = getExams().length;
+  const topics = getTopics().length;
+  const muscles = anatomyData.structures.filter((s) => s.kind === "muscle").length;
+  const bones = anatomyData.structures.filter((s) => s.kind === "bone").length;
+  const landmarks = landmarkCount();
+  const structures = histologySlides.reduce((n, s) => n + s.structures.length, 0);
   const disciplineById = new Map(disciplines.map((d) => [d.id, d]));
   const nextExams = upcoming.filter((u) => isExam(u.assessment)).slice(0, 4);
+  const fmt = (n: number) => n.toLocaleString("pt-BR");
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <PageHeader
         title="Estudar"
-        description="O que está esperando você hoje, as próximas provas e cada modo de estudo, no seu lugar."
+        description="O que está esperando você hoje, as próximas provas e as ferramentas para cada jeito de estudar."
         actions={
           <Link
             href="/estudar/agora"
@@ -177,38 +252,146 @@ export default async function EstudarPage() {
         </section>
       </div>
 
-      <h2 className="mt-10 mb-4 text-xl font-medium">Modos de estudo</h2>
-      <div className="grid gap-4 md:grid-cols-3">
-        <ModeGroup
-          title="Revisar"
-          hint="Lembrar o que já viu, no dia certo"
-          modes={[
-            { href: "/topicos", icon: Route, title: "Tópicos de estudo", stat: "Resumo, cartões e questões numa trilha" },
-            { href: "/flashcards", icon: WalletCards, title: "Flashcards", stat: `${cards.toLocaleString("pt-BR")} cartões` },
-            { href: "/flashcards/erros", icon: BookX, title: "Meus erros", stat: "As questões que você errou, em cartão" },
-            { href: "/progresso", icon: LineChart, title: "Desempenho", stat: "Semana, acerto por assunto, foco" },
+      <h2 className="mt-12 mb-4 text-xl font-medium">Ferramentas</h2>
+      <div className="grid gap-4 md:grid-cols-2 lg:auto-rows-[minmax(13.5rem,auto)] lg:grid-cols-4">
+        <Tile
+          href="/anatomia"
+          icon={PersonStanding}
+          eyebrow="Anatomia 3D"
+          title="O corpo inteiro, em 3D"
+          dark
+          className="min-h-[26rem] md:col-span-2 lg:row-span-2"
+          stat={{ value: fmt(muscles), label: `músculos · ${fmt(bones)} ossos · ${fmt(landmarks)} acidentes` }}
+          shortcuts={[
+            { href: "/anatomia/atlas", label: "Atlas" },
+            { href: "/anatomia/licoes", label: "Lições" },
+            { href: "/anatomia/quiz", label: "Desafio" },
+            { href: "/anatomia/revisar", label: "Revisar" },
+          ]}
+          visual={
+            <span aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 w-[62%]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/estudar/corpo-3d.jpg"
+                alt=""
+                className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <span className="from-night absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r to-transparent" />
+              <span className="from-night absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t to-transparent" />
+              {/* No celular o texto passa por cima do tronco: escurece o topo. */}
+              <span className="from-night/90 absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b to-transparent sm:hidden" />
+            </span>
+          }
+        >
+          Gire, aproxime e escreva o nome: músculos, ossos e acidentes, por sistema e por região.
+        </Tile>
+
+        <Tile
+          href="/histologia"
+          icon={Microscope}
+          eyebrow="Histologia"
+          title="Microscópio virtual"
+          className="md:col-span-2"
+          narrow
+          stat={{ value: String(histologySlides.length), label: `lâminas · ${structures} estruturas destacadas` }}
+          shortcuts={[
+            { href: "/histologia/nomear", label: "Nomeie a estrutura" },
+            { href: "/histologia/quiz", label: "Que tecido é esse?" },
+          ]}
+          visual={
+            <span aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-[36%] gap-2 p-3 sm:flex">
+              {histologySlides.slice(0, 3).map((s) => (
+                <span key={s.slug} className="flex-1 overflow-hidden rounded-xl bg-white opacity-80">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={thumbnailUrl(s.slug)} alt="" className="size-full object-cover" />
+                </span>
+              ))}
+            </span>
+          }
+        >
+          Lâminas inteiras com zoom contínuo e cada estrutura acesa no lugar.
+        </Tile>
+
+        <Tile
+          href="/flashcards"
+          icon={WalletCards}
+          eyebrow="Flashcards"
+          title="Repetição espaçada"
+          stat={{ value: fmt(cards), label: "cartões" }}
+          shortcuts={[{ href: "/flashcards/erros", label: "Meus erros" }]}
+        >
+          Cada cartão volta no dia certo, antes de você esquecer.
+        </Tile>
+
+        <Tile
+          href="/simulados"
+          icon={ClipboardCheck}
+          eyebrow="Questões"
+          title="Como na prova"
+          stat={{ value: fmt(objetivas), label: "objetivas" }}
+          shortcuts={[
+            { href: "/estudar/rapido", label: "Modo rápido" },
+            { href: "/simulados", label: `${simulados} simulados` },
+            { href: "/simulados#treino", label: "Montar treino" },
           ]}
         />
-        <ModeGroup
-          title="Questões"
-          hint="Resolver como na prova"
-          modes={[
-            { href: "/estudar/rapido", icon: Zap, title: "Modo rápido", stat: `${objetivas} objetivas, corrigidas na hora` },
-            { href: "/simulados", icon: ClipboardCheck, title: "Simulados", stat: `${simulados} provas completas` },
-            { href: "/simulados#treino", icon: Shuffle, title: "Montar um treino", stat: "Do banco, do tamanho que quiser" },
-          ]}
+
+        <Tile
+          href="/topicos"
+          icon={Route}
+          eyebrow="Tópicos"
+          title="Trilhas de estudo"
+          className="md:col-span-2"
+          stat={{ value: String(topics), label: "tópicos com resumo, cartões e questões" }}
+          visual={
+            <ol
+              aria-hidden="true"
+              className="absolute top-6 right-14 hidden items-center gap-1.5 text-xs font-medium sm:flex"
+            >
+              {STEPS.map((step, i) => (
+                <li key={step} className="flex items-center gap-1.5">
+                  <span
+                    className={cn(
+                      "grid size-6 place-items-center rounded-full font-mono",
+                      i === 0 ? "bg-gold text-[#241703]" : "bg-surface-sunken-2 text-ink-muted",
+                    )}
+                  >
+                    {i + 1}
+                  </span>
+                  <span className="text-ink-muted">{step}</span>
+                  {i < STEPS.length - 1 ? <span className="bg-line h-px w-3" /> : null}
+                </li>
+              ))}
+            </ol>
+          }
+        >
+          Um assunto do começo ao fim: lê o resumo, faz os cartões e as questões, e a revisão entra na
+          agenda sozinha.
+        </Tile>
+
+        <Tile
+          href="/estudar/pratica"
+          icon={Stethoscope}
+          eyebrow="Prova prática"
+          title="Estações"
+          stat={{ value: String(practiceData.stations.length), label: "estações cronometradas" }}
+          shortcuts={[{ href: "/estudar/imagem", label: `Simulado de imagem · ${figures}` }]}
         />
-        <ModeGroup
-          title="Prática"
-          hint="Reconhecer na peça, na lâmina, na figura"
-          modes={[
-            { href: "/estudar/pratica", icon: Stethoscope, title: "Prova prática", stat: "Estações cronometradas" },
-            { href: "/estudar/imagem", icon: Images, title: "Simulado de imagem", stat: `${figures} figuras sem legenda` },
-            { href: "/anatomia", icon: PersonStanding, title: "Anatomia 3D", stat: "Músculos, ossos e acidentes" },
-            { href: "/histologia", icon: Microscope, title: "Histologia", stat: "Lâminas inteiras com zoom e o treino de reconhecer" },
-          ]}
-        />
+
+        <Tile
+          href="/progresso"
+          icon={LineChart}
+          eyebrow="Desempenho"
+          title="Como você está"
+        >
+          A semana, o acerto por assunto e o tempo de foco.
+        </Tile>
       </div>
+
+      <p className="text-ink-faint mt-10 text-xs">
+        Corpo 3D: modelo “ecorche”, de Charleeh, CC BY-SA 4.0 (BodyParts3D e Z-Anatomy). Lâminas: GTEx,
+        CC BY 4.0.
+      </p>
     </div>
   );
 }
