@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   createContext,
   useCallback,
@@ -88,6 +89,13 @@ export function EntityDrawerProvider({ children }: { children: ReactNode }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [current, close]);
+
+  // Mudou de página (a ficha completa, o atlas): o painel fecha.
+  const pathname = usePathname();
+  useEffect(() => {
+    setStack([]);
+    returnTo.current = null;
+  }, [pathname]);
 
   const api = useMemo(() => ({ open }), [open]);
 

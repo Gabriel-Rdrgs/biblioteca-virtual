@@ -457,7 +457,7 @@ export function AnatomyQuiz({ data, landmarks }: { data: AnatomyData; landmarks:
       {/* No celular o corpo fica preso no topo e as alternativas rolam embaixo dele. */}
       <section
         aria-label="Corpo em 3D"
-        className="rounded-panel sticky top-[4.75rem] z-10 h-[42dvh] min-h-[16rem] overflow-hidden bg-[radial-gradient(ellipse_at_center,#1b2333,#0a0d14_70%)] shadow-lg lg:static lg:h-auto lg:shadow-none"
+        className="rounded-panel sticky top-[4.75rem] z-10 h-[42dvh] min-h-[16rem] overflow-hidden bg-[radial-gradient(ellipse_at_center,#1b2333,#0a0d14_70%)] shadow-lg lg:relative lg:top-auto lg:h-auto lg:shadow-none"
       >
         <AnatomyViewer
           focusKeys={focusKeys}
