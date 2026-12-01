@@ -56,8 +56,8 @@ import { ViewToggle } from "./view-toggle";
 
 export interface TrainerMuscle {
   readonly id: string;
-  /** Músculo, osso ou acidente ósseo. */
-  readonly kind: "muscle" | "bone" | "landmark";
+  /** Músculo, osso, acidente ósseo ou nervo. */
+  readonly kind: "muscle" | "bone" | "landmark" | "nerve";
   readonly namePt: string;
   readonly region: string;
   readonly regionName: string;
@@ -71,6 +71,8 @@ export interface TrainerMuscle {
     readonly mirror: boolean;
     readonly path?: readonly (readonly number[])[];
   };
+  /** Nervo: o trajeto no modelo (tronco e ramos), aceso sobre o território. */
+  readonly nerve?: readonly (readonly (readonly number[])[])[];
 }
 
 type Round = 1 | 2 | 3;
@@ -382,16 +384,28 @@ export function NameTrainer({
   const parts = muscle?.parts ?? [];
   const green = state.phase === "pause" && state.round === 3;
   const point = muscle?.marker;
+  const nerveLines = muscle?.nerve;
+  // Nervo: o trajeto entra no enquadramento (as pontas e o meio de cada linha).
+  const nerveFrame = useMemo(
+    () =>
+      nerveLines?.flatMap((l) =>
+        [l[0], l[Math.floor(l.length / 2)], l[l.length - 1]].filter(
+          (p): p is readonly number[] => Boolean(p),
+        ),
+      ),
+    [nerveLines],
+  );
   const focus = useMemo(
     () => ({
       keys: parts,
       side: (state.round === 3 ? "right" : "left") as "left" | "right",
+      ...(nerveFrame ? { extra: nerveFrame } : {}),
       // Acidente: a câmera mira o ponto, com o osso de contexto.
-      ...(point ? { point } : { padding: 3.1 }),
+      ...(point ? { point } : { padding: nerveFrame ? 1.6 : 3.1 }),
       nonce: `${state.round}-${state.index}-${refocus}`,
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [state.round, state.index, refocus, parts.join("|"), point],
+    [state.round, state.index, refocus, parts.join("|"), point, nerveFrame],
   );
   // Acidente: a região acende na própria superfície do osso, que mantém a
   // cor natural; no acerto da rodada de memória, a mancha fica verde.
@@ -432,7 +446,9 @@ export function NameTrainer({
         ? "Nomeie o osso em vermelho."
         : muscle?.kind === "landmark"
           ? "Nomeie o acidente aceso no osso."
-          : ROUND_INFO[3].instruction
+          : muscle?.kind === "nerve"
+            ? "Nomeie o nervo aceso (o território dele está em vermelho)."
+            : ROUND_INFO[3].instruction
       : state.round === 3 && answered
         ? muscle?.explanation
         : muscle?.clue;
@@ -450,6 +466,7 @@ export function NameTrainer({
         selectedKeys={green || point ? [] : parts}
         result={green && !point ? { keys: parts, ok: true } : null}
         spot={spot}
+        nerves={muscle && nerveLines ? [{ id: muscle.id, lines: nerveLines, tone: "ativo" }] : []}
         focus={focus}
         insets
         sway

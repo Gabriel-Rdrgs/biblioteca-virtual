@@ -2,22 +2,18 @@ import { musclesOfNerveId, nerveIndex } from "@/lib/data/anatomia";
 import { nerves } from "@/lib/data/anatomia/nervos";
 import type { AtlasNerve } from "@/lib/domain/nerves";
 import { toSourceRefs } from "@/lib/domain/provenance";
-import traces from "./z-anatomy/nervos.json";
+import { nerveLines } from "./nervos-3d";
 
 /**
  * Os nervos para o atlas 3D (servidor): a ficha resumida, os músculos do
  * índice derivado e o trajeto do nervo no modelo Z-Anatomy (tronco e ramos),
  * montado por scripts/anatomia/z-anatomy/montar.py.
  */
-const TRACES = (traces as unknown as { nerves: Record<string, { lines: number[][][] }> }).nerves;
-
-export function nerveLines(id: string): readonly (readonly (readonly number[])[])[] | undefined {
-  return TRACES[id]?.lines;
-}
+export { nerveLines };
 
 export function atlasNerves(): AtlasNerve[] {
   return nerves.map((n) => {
-    const lines = TRACES[n.id]?.lines;
+    const lines = nerveLines(n.id);
     const sources = toSourceRefs([
       ...(n.provenance ?? []),
       ...(n.injuries ?? []).flatMap((i) => i.provenance),

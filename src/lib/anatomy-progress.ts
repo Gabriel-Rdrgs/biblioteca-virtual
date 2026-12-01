@@ -92,14 +92,16 @@ export function recordMuscleAnswer(
     readonly namePt: string;
     readonly region: string;
     readonly regionName: string;
-    readonly kind?: "muscle" | "bone" | "landmark";
+    readonly kind?: "muscle" | "bone" | "landmark" | "nerve";
   },
   ok: boolean,
   now = Date.now(),
 ): void {
   const kind = muscle.kind ?? "muscle";
-  const label = kind === "bone" ? "Ossos" : kind === "landmark" ? "Acidentes" : "Músculos";
-  const suffix = kind === "bone" ? "-ossos" : kind === "landmark" ? "-acidentes" : "";
+  const LABEL = { bone: "Ossos", landmark: "Acidentes", nerve: "Nervos", muscle: "Músculos" } as const;
+  const SUFFIX = { bone: "-ossos", landmark: "-acidentes", nerve: "-nervos", muscle: "" } as const;
+  const label = LABEL[kind];
+  const suffix = SUFFIX[kind];
   const state = read();
   write({ ...state, cards: { ...state.cards, [muscle.id]: scheduleAnswer(state.cards[muscle.id], ok, now) } });
   recordAnswer({

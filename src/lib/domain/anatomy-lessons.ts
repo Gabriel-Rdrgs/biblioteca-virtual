@@ -22,11 +22,11 @@ export const REVIEW_INTERVALS = [1, 3, 7, 14, 30] as const;
 const DAY = 86_400_000;
 const MAX_HISTORY = 20;
 
-/** O que se treina: um músculo, um osso ou um acidente ósseo. */
-export type ItemKind = "muscle" | "bone" | "landmark";
+/** O que se treina: um músculo, um osso, um acidente ósseo ou um nervo. */
+export type ItemKind = "muscle" | "bone" | "landmark" | "nerve";
 
 /** As etapas de cada região, na ordem em que aparecem. */
-export type LessonTrack = "ossos" | "acidentes" | "superficiais" | "profundos";
+export type LessonTrack = "ossos" | "acidentes" | "superficiais" | "profundos" | "nervos";
 
 export const TRACKS: readonly {
   readonly id: LessonTrack;
@@ -39,7 +39,16 @@ export const TRACKS: readonly {
   { id: "acidentes", label: "Acidentes ósseos", kind: "landmark", hint: "Os pontos do osso onde os músculos se prendem." },
   { id: "superficiais", label: "Músculos superficiais", kind: "muscle", hint: "Os que se veem logo abaixo da pele." },
   { id: "profundos", label: "Músculos profundos", kind: "muscle", hint: "Os que ficam embaixo dos superficiais." },
+  {
+    id: "nervos",
+    label: "Nervos",
+    kind: "nerve",
+    hint: "Os nervos que chegam aos músculos da região, desenhados no corpo.",
+  },
 ];
+
+/** O id de um nervo como item de treino: "nervo:radial" (não colide com estruturas). */
+export const nerveItemId = (nerveId: string) => `nervo:${nerveId}`;
 
 export function trackOf(id: LessonTrack) {
   return TRACKS.find((t) => t.id === id) ?? TRACKS[0]!;
@@ -106,7 +115,16 @@ export function chunk<T>(items: readonly T[], size = LESSON_SIZE): T[][] {
 
 const difficulty = (s: AnatomyStructure) => (s.ficha ?? s.bone)?.difficulty ?? 3;
 
-export function buildLessons(data: AnatomyData, landmarks: LandmarkIndex = {}): Lesson[] {
+/**
+ * `nerves`: por região, os nervos que inervam algum músculo dela (ids de item,
+ * "nervo:radial"), na ordem em que se estudam. Um nervo que passa por duas
+ * regiões entra nas duas — a revisão espaçada é uma só, pelo id.
+ */
+export function buildLessons(
+  data: AnatomyData,
+  landmarks: LandmarkIndex = {},
+  nerves: Readonly<Record<string, readonly string[]>> = {},
+): Lesson[] {
   const lessons: Lesson[] = [];
   for (const region of data.regions) {
     const here = data.structures
@@ -125,6 +143,7 @@ export function buildLessons(data: AnatomyData, landmarks: LandmarkIndex = {}): 
       acidentes: bones.flatMap((id) => (landmarks[id] ?? []).map((m) => m.id)),
       superficiais: sorted((s) => s.kind === "muscle" && s.layer === "superficial"),
       profundos: sorted((s) => s.kind === "muscle" && s.layer === "deep"),
+      nervos: [...(nerves[region.id] ?? [])],
     };
 
     for (const track of TRACKS) {

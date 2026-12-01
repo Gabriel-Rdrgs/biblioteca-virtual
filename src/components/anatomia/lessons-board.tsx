@@ -23,19 +23,21 @@ import { cn } from "@/lib/utils";
  * etapa só, no corpo inteiro — "quero treinar só acidentes".
  */
 
-type Filter = "tudo" | "ossos" | "acidentes" | "musculos";
+type Filter = "tudo" | "ossos" | "acidentes" | "musculos" | "nervos";
 
 const FILTERS: readonly { id: Filter; label: string; tracks: readonly LessonTrack[] }[] = [
-  { id: "tudo", label: "Tudo", tracks: ["ossos", "acidentes", "superficiais", "profundos"] },
+  { id: "tudo", label: "Tudo", tracks: ["ossos", "acidentes", "superficiais", "profundos", "nervos"] },
   { id: "ossos", label: "Ossos", tracks: ["ossos"] },
   { id: "acidentes", label: "Acidentes", tracks: ["acidentes"] },
   { id: "musculos", label: "Músculos", tracks: ["superficiais", "profundos"] },
+  { id: "nervos", label: "Nervos", tracks: ["nervos"] },
 ];
 
 const NOUN: Record<Lesson["kind"], [string, string]> = {
   bone: ["osso", "ossos"],
   landmark: ["acidente", "acidentes"],
   muscle: ["músculo", "músculos"],
+  nerve: ["nervo", "nervos"],
 };
 
 export function LessonsBoard({

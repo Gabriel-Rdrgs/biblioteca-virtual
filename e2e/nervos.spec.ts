@@ -122,3 +122,17 @@ test("o índice do atlas tem a aba dos nervos, por plexo", async ({ page, isMobi
     page.getByRole("heading", { name: "Nervo isquiático" }).filter({ visible: true }),
   ).toBeVisible();
 });
+
+test("as lições de nervos: o filtro mostra a etapa, e a lição pede o nome do nervo", async ({ page }) => {
+  await page.goto("/anatomia/licoes");
+  await page.getByRole("tab", { name: "Nervos", exact: true }).click();
+  // O filtro recolhe as regiões: abre a do ombro e braço.
+  await page.getByRole("button", { name: /Ombro e braço/ }).first().click();
+  const licao = page.locator('a[href="/anatomia/licao/ombro-braco-nervos-1"]').first();
+  await expect(licao).toBeVisible();
+  await licao.click();
+  await expect(page).toHaveURL(/\/anatomia\/licao\/ombro-braco-nervos-1$/);
+  await expect(page.getByText("Ombro e braço · Nervos").first()).toBeVisible();
+  // A primeira rodada mostra o nome e a dica com o plexo, sem a palavra "nervo" no nome.
+  await expect(page.getByText(/Plexo braquial/).first()).toBeVisible();
+});
