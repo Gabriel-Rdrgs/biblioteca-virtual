@@ -34,8 +34,9 @@ test("the simulado is listed with its bank and opens its cover", async ({ page }
   await page.goto("/simulados");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Praticar");
   // Both áreas of MAC I appear with the size of their bank.
-  await expect(page.getByText("Anatomia clínica").first()).toBeVisible();
-  await expect(page.getByText("Parasitologia").first()).toBeVisible();
+  // (as opções escondidas do lançador também têm esses nomes: só o que se vê)
+  await expect(page.getByText("Anatomia clínica").filter({ visible: true }).first()).toBeVisible();
+  await expect(page.getByText("Parasitologia").filter({ visible: true }).first()).toBeVisible();
   await expect(page.getByText("60 questões").first()).toBeVisible();
 
   // Three simulados share the MAC I group; each row opens its own cover.
@@ -219,4 +220,19 @@ test("o código genético fica junto da questão que manda consultá-lo", async 
   await goToQuestion(page, "28");
   await expect(page.getByText(/converte, no RNAm, o códon CAG em UAG/)).toBeVisible();
   await expect(page.getByRole("img", { name: /código genético/i })).toBeVisible();
+});
+
+test("o lançador do Praticar monta o treino pela matéria, o jeito e o assunto", async ({ page }) => {
+  await page.goto("/simulados");
+  const lancador = page.getByRole("region", { name: "Praticar agora" });
+  const comecar = lancador.getByRole("link", { name: "Começar" });
+  await lancador.getByRole("button", { name: "MAC I", exact: true }).click();
+  await lancador.getByRole("button", { name: "Questões" }).click();
+  await lancador.getByRole("combobox").selectOption("irrigacao-ms");
+  await lancador.getByRole("button", { name: "20", exact: true }).click();
+  await expect(comecar).toHaveAttribute("href", "/estudar/rapido?areas=anatomia&eixos=irrigacao-ms&n=20");
+  await lancador.getByRole("button", { name: "Meus erros" }).click();
+  await expect(comecar).toHaveAttribute("href", "/estudar/erros");
+  await lancador.getByRole("button", { name: "No corpo 3D" }).click();
+  await expect(comecar).toHaveAttribute("href", "/anatomia/quiz");
 });

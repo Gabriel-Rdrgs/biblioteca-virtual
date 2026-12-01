@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  BookX,
   ChevronDown,
   ChevronRight,
   ClipboardCheck,
   FileText,
-  ImageIcon,
   Shuffle,
-  Stethoscope,
-  WalletCards,
-  Zap,
 } from "lucide-react";
 import { DrillBuilder } from "@/components/exam/drill-builder";
+import { PracticeLauncher } from "@/components/exam/practice-launcher";
+import { bankQuestions } from "@/lib/data/questions";
+import { getImageDecks } from "@/lib/repository/flashcards";
+import { getTopics } from "@/lib/repository/topics";
 import { PageHeader } from "@/components/ui/primitives";
 import { isExam } from "@/lib/domain/assessment-types";
 import { getDisciplines } from "@/lib/repository";
@@ -26,44 +25,13 @@ export const metadata: Metadata = {
 };
 export const dynamic = "force-dynamic";
 
-/** Os outros jeitos de praticar, além do modo rápido. */
-const MODES = [
-  {
-    href: "/flashcards",
-    icon: WalletCards,
-    title: "Flashcards",
-    hint: "Cada cartão volta no dia certo",
-    tone: "bg-accent-soft text-accent",
-  },
-  {
-    href: "/estudar/erros",
-    icon: BookX,
-    title: "Meus erros",
-    hint: "O que você errou, até acertar duas vezes",
-    tone: "bg-danger-soft text-danger",
-  },
-  {
-    href: "/estudar/pratica",
-    icon: Stethoscope,
-    title: "Prova prática",
-    hint: "Estações cronometradas, como no dia",
-    tone: "bg-surface-sunken-2 text-ink",
-  },
-  {
-    href: "/estudar/imagem",
-    icon: ImageIcon,
-    title: "Simulado de imagem",
-    hint: "Nomeie a estrutura na figura",
-    tone: "bg-surface-sunken-2 text-ink",
-  },
-] as const;
-
 /**
  * Praticar: tudo o que é resolver, num lugar só.
  *
- * Em cima, os modos (uma objetiva por vez, cartões, os erros, as estações,
- * as figuras). Embaixo, por matéria e recolhidos, os simulados completos e
- * o montador de treino — a matéria da próxima prova vem aberta.
+ * Em cima, o lançador: a matéria, o jeito de treinar (questões, cartões, os
+ * erros, figuras, o corpo 3D, lâminas, estações) e um botão. Embaixo, por
+ * matéria e recolhidos, os simulados completos e o montador de treino — a
+ * matéria da próxima prova vem primeiro.
  */
 export default async function QuestoesPage() {
   const [disciplines, upcoming] = await Promise.all([getDisciplines(), getUpcomingAssessments()]);
@@ -100,41 +68,29 @@ export default async function QuestoesPage() {
         description={`${total} questões no banco da turma, com gabarito comentado, e os outros jeitos de treinar.`}
       />
 
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Link
-          href="/estudar/rapido"
-          className="bg-night group flex items-center gap-4 rounded-panel p-5 text-white sm:col-span-2"
-        >
-          <span className="bg-gold grid size-11 shrink-0 place-items-center rounded-full text-[#241703]">
-            <Zap className="size-5" aria-hidden="true" />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block font-medium">Modo rápido</span>
-            <span className="block text-sm text-white/65">
-              Uma objetiva por vez, corrigida na hora
-            </span>
-          </span>
-          <ChevronRight className="size-4 text-white/50" aria-hidden="true" />
-        </Link>
-        {MODES.map((mode) => (
-          <Link
-            key={mode.href}
-            href={mode.href}
-            className="glass hover:glass-strong group flex items-center gap-4 rounded-panel p-5"
-          >
-            <span
-              className={`grid size-11 shrink-0 place-items-center rounded-full ${mode.tone}`}
-            >
-              <mode.icon className="size-5" aria-hidden="true" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block font-medium">{mode.title}</span>
-              <span className="text-ink-muted block text-sm">{mode.hint}</span>
-            </span>
-            <ChevronRight className="text-ink-faint size-4" aria-hidden="true" />
-          </Link>
-        ))}
-      </div>
+      <PracticeLauncher
+        subjects={groups
+          .filter((g) => g.areas.length > 0)
+          .map((g) => ({
+            id: g.discipline.id,
+            name: g.discipline.shortName,
+            areas: g.areas.map((area) => ({
+              id: area.id,
+              label: area.shortLabel,
+              axes: area.axes.map((axis) => ({
+                id: axis.id,
+                label: axis.label,
+                count: bankQuestions.filter(
+                  (q) => q.areaId === area.id && q.axisId === axis.id && q.kind === "objetiva",
+                ).length,
+              })),
+            })),
+            images: getImageDecks().some((d) => d.disciplineId === g.discipline.id),
+            atlas: g.areas.some((a) => a.id === "anatomia"),
+            slides: getTopics(g.discipline.id).some((t) => t.area === "Histologia"),
+            stations: getTopics(g.discipline.id).some((t) => Boolean(t.practiceTopic)),
+          }))}
+      />
 
       <h2 className="mt-10 mb-4 text-xl font-medium">Simulados e treinos por matéria</h2>
       <div className="space-y-3">
