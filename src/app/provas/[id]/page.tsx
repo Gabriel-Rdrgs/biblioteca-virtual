@@ -14,6 +14,7 @@ import {
   Zap,
 } from "lucide-react";
 import { BookGrid } from "@/components/book/book-grid";
+import { ExamJourney } from "@/components/exam/exam-journey";
 import { ExamPlan } from "@/components/exam/exam-plan";
 import { matchTopics } from "@/lib/domain/topic-match";
 import { topicSummaries } from "@/lib/repository/topics";
@@ -29,6 +30,7 @@ import {
   isExam,
 } from "@/lib/domain/assessment-types";
 import { getExamPrep, prepHref } from "@/lib/repository/exam-prep";
+import { examJourney } from "@/lib/repository/journey";
 import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -50,11 +52,11 @@ export async function generateMetadata({
 /**
  * "Estudar para esta prova."
  *
- * A página que o cartão da próxima prova abre. Em vez de mandar a pessoa
- * caçar o material em cinco lugares, ela parte da prova e põe em ordem o
- * que existe da matéria: primeiro o que cai, depois um roteiro numerado —
- * flashcards, figuras, questões, resumos, livros — e só os passos que têm
- * conteúdo aparecem.
+ * A página que o cartão da próxima prova abre. Parte da prova e abre na
+ * jornada: o que cai, em cinco etapas (reconhecer, entender, conectar,
+ * aplicar, a prova), montada só com o que já existe no Atlas
+ * (lib/repository/journey). "Como estou", o plano até a prova e o material
+ * da matéria (baralhos, resumos, livros) ficam nas abas ao lado.
  */
 
 function Step({
@@ -345,8 +347,13 @@ export default async function ExamPrepPage({ params }: { params: Promise<{ id: s
       <Tabs
         className="mt-8"
         label="Esta prova"
-        initial={upcoming ? "prontidao" : "material"}
+        initial="jornada"
         items={[
+          {
+            id: "jornada",
+            label: "Jornada",
+            content: <ExamJourney stages={examJourney(prep)} />,
+          },
           ...(upcoming
             ? [
                 {
