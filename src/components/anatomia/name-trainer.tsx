@@ -532,7 +532,7 @@ export function NameTrainer({
       </div>
 
       <p className="pointer-events-none absolute bottom-1 left-2 hidden text-[10px] text-white/30 sm:block">
-        Modelo 3D “ecorche”, Charleeh · CC BY-SA 4.0 · BodyParts3D, Z-Anatomy
+        Modelo 3D Z-Anatomy · CC BY-SA 4.0 · sobre a BodyParts3D
       </p>
       <div className="absolute right-2 bottom-1 hidden items-center gap-2 text-[11px] text-white/45 sm:flex">
         <span className="pointer-events-none">Arraste para girar · role para aproximar</span>

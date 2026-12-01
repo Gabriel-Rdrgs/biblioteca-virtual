@@ -57,7 +57,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "frontalis"
+    "frontalis muscle"
    ],
    "ficha": {
     "nameEn": "Frontal belly of occipitofrontalis",
@@ -133,7 +133,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "orbicularis oris"
+    "orbicularis oris muscle"
    ],
    "ficha": {
     "nameEn": "Orbicularis oris",
@@ -167,7 +167,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "zygomaticus major"
+    "zygomaticus major muscle"
    ],
    "ficha": {
     "nameEn": "Zygomaticus major",
@@ -201,7 +201,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "zygomaticus minor"
+    "zygomaticus minor muscle"
    ],
    "ficha": {
     "nameEn": "Zygomaticus minor",
@@ -339,7 +339,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "mentalis"
+    "mentalis muscle"
    ],
    "ficha": {
     "nameEn": "Mentalis",
@@ -375,7 +375,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "nasalis"
+    "nasalis muscle"
    ],
    "ficha": {
     "nameEn": "Nasalis",
@@ -407,7 +407,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "procerus"
+    "procerus muscle"
    ],
    "ficha": {
     "nameEn": "Procerus",
@@ -442,7 +442,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "risorius"
+    "risorius muscle"
    ],
    "ficha": {
     "nameEn": "Risorius",
@@ -546,7 +546,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "temporalis"
+    "temporalis muscle"
    ],
    "ficha": {
     "nameEn": "Temporalis",
@@ -579,7 +579,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "medial pterygoid"
+    "medial pterygoid muscle"
    ],
    "ficha": {
     "nameEn": "Medial pterygoid",
@@ -615,8 +615,8 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "superior head of lateral pterygoid",
-    "inferior head of lateral pterygoid"
+    "superior head of lateral pterygoid muscle",
+    "inferior head of lateral pterygoid muscle"
    ],
    "ficha": {
     "nameEn": "Lateral pterygoid",
@@ -652,7 +652,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "sternocleidomastoid"
+    "sternocleidomastoid muscle"
    ],
    "ficha": {
     "nameEn": "Sternocleidomastoid",
@@ -689,7 +689,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "omohyoid"
+    "omohyoid muscle"
    ],
    "ficha": {
     "nameEn": "Omohyoid",
@@ -725,7 +725,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "sternohyoid"
+    "sternohyoid muscle"
    ],
    "ficha": {
     "nameEn": "Sternohyoid",
@@ -760,7 +760,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "sternothyroid"
+    "sternothyroid muscle"
    ],
    "ficha": {
     "nameEn": "Sternothyroid",
@@ -795,7 +795,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "thyrohyoid"
+    "thyrohyoid muscle"
    ],
    "ficha": {
     "nameEn": "Thyrohyoid",
@@ -830,7 +830,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "scalenus anterior"
+    "scalenus anterior muscle"
    ],
    "ficha": {
     "nameEn": "Anterior scalene",
@@ -863,7 +863,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "scalenus medius"
+    "scalenus medius muscle"
    ],
    "ficha": {
     "nameEn": "Middle scalene",
@@ -897,7 +897,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "scalenus posterior"
+    "scalenus posterior muscle"
    ],
    "ficha": {
     "nameEn": "Posterior scalene",
@@ -931,7 +931,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "obliquus capitis inferior"
+    "obliquus inferior capitis muscle"
    ],
    "ficha": {
     "nameEn": "Obliquus capitis inferior",
@@ -964,7 +964,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "obliquus capitis superior"
+    "obliquus superior capitis muscle"
    ],
    "ficha": {
     "nameEn": "Obliquus capitis superior",
@@ -997,7 +997,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "rectus capitis posterior major"
+    "rectus posterior major capitis muscle"
    ],
    "ficha": {
     "nameEn": "Rectus capitis posterior major",
@@ -1032,7 +1032,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "rectus capitis posterior minor"
+    "rectus posterior minor capitis muscle"
    ],
    "ficha": {
     "nameEn": "Rectus capitis posterior minor",
@@ -1067,9 +1067,9 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "clavicular part of pectoralis major",
-    "sternocostal part of pectoralis major",
-    "abdominal part of pectoralis major"
+    "clavicular head of pectoralis major muscle",
+    "sternocostal head of pectoralis major muscle",
+    "(abdominal part of pectoralis major muscle)"
    ],
    "ficha": {
     "nameEn": "Pectoralis major",
@@ -1104,7 +1104,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "pectoralis minor"
+    "pectoralis minor muscle"
    ],
    "ficha": {
     "nameEn": "Pectoralis minor",
@@ -1139,7 +1139,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "subclavius"
+    "subclavius muscle"
    ],
    "ficha": {
     "nameEn": "Subclavius",
@@ -1171,7 +1171,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "serratus anterior"
+    "serratus anterior muscle"
    ],
    "ficha": {
     "nameEn": "Serratus anterior",
@@ -1207,7 +1207,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "external intercostal muscle"
+    "external intercostal muscles"
    ],
    "ficha": {
     "nameEn": "External intercostal muscles",
@@ -1242,7 +1242,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "rectus abdominis"
+    "rectus abdominis muscle"
    ],
    "ficha": {
     "nameEn": "Rectus abdominis",
@@ -1278,7 +1278,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "external oblique"
+    "external abdominal oblique muscle"
    ],
    "ficha": {
     "nameEn": "External oblique",
@@ -1315,7 +1315,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "internal oblique"
+    "internal abdominal oblique muscle"
    ],
    "ficha": {
     "nameEn": "Internal oblique",
@@ -1352,7 +1352,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "transversus abdominis"
+    "transversus abdominis muscle"
    ],
    "ficha": {
     "nameEn": "Transversus abdominis",
@@ -1387,7 +1387,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "quadratus lumborum"
+    "quadratus lumborum muscle"
    ],
    "ficha": {
     "nameEn": "Quadratus lumborum",
@@ -1433,9 +1433,9 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "descending part of trapezius",
-    "transverse part of trapezius",
-    "ascending part of trapezius"
+    "descending part of trapezius muscle",
+    "transverse part of trapezius muscle",
+    "ascending part of trapezius muscle"
    ],
    "ficha": {
     "nameEn": "Trapezius",
@@ -1468,7 +1468,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "latissimus dorsi"
+    "latissimus dorsi muscle"
    ],
    "ficha": {
     "nameEn": "Latissimus dorsi",
@@ -1539,7 +1539,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "rhomboid major"
+    "rhomboid major muscle"
    ],
    "ficha": {
     "nameEn": "Rhomboid major",
@@ -1574,7 +1574,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "rhomboid minor"
+    "rhomboid minor muscle"
    ],
    "ficha": {
     "nameEn": "Rhomboid minor",
@@ -1609,7 +1609,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "serratus posterior superior"
+    "serratus posterior superior muscle"
    ],
    "ficha": {
     "nameEn": "Serratus posterior superior",
@@ -1646,7 +1646,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "serratus posterior inferior"
+    "serratus posterior inferior muscle"
    ],
    "ficha": {
     "nameEn": "Serratus posterior inferior",
@@ -1683,7 +1683,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "splenius capitis"
+    "splenius capitis muscle"
    ],
    "ficha": {
     "nameEn": "Splenius capitis",
@@ -1716,7 +1716,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "splenius cervicis"
+    "splenius colli muscle"
    ],
    "ficha": {
     "nameEn": "Splenius cervicis",
@@ -1750,9 +1750,9 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "iliocostalis cervicis",
-    "iliocostalis thoracis",
-    "iliocostalis lumborum"
+    "iliocostalis colli muscle",
+    "iliocostalis thoracis muscle",
+    "iliocostalis lumborum muscle"
    ],
    "ficha": {
     "nameEn": "Iliocostalis",
@@ -1786,9 +1786,9 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "longissimus capitis",
-    "longissimus cervicis",
-    "longissimus thoracis"
+    "longissimus capitis muscle",
+    "longissimus colli muscle",
+    "longissimus thoracis muscle"
    ],
    "ficha": {
     "nameEn": "Longissimus",
@@ -1824,7 +1824,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "spinalis thoracis"
+    "spinalis thoracis muscle"
    ],
    "ficha": {
     "nameEn": "Spinalis thoracis",
@@ -1861,9 +1861,8 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "semispinalis capitis",
-    "semispinalis cervicis",
-    "semispinalis thoracis"
+    "semispinalis colli muscle",
+    "semispinalis thoracis muscle"
    ],
    "ficha": {
     "nameEn": "Semispinalis",
@@ -1899,9 +1898,9 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "multifidus cervicis",
-    "multifidus thoracis",
-    "multifidus lumborum"
+    "multifidus colli muscle",
+    "multifidus thoracis muscle",
+    "multifidus lumborum muscle"
    ],
    "ficha": {
     "nameEn": "Multifidus",
@@ -1979,9 +1978,9 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "clavicular part of deltoid",
-    "acromial part of deltoid",
-    "spinal part of deltoid"
+    "clavicular part of deltoid muscle",
+    "acromial part of deltoid muscle",
+    "scapular spinal part of deltoid muscle"
    ],
    "ficha": {
     "nameEn": "Deltoid",
@@ -2016,7 +2015,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "supraspinatus"
+    "supraspinatus muscle"
    ],
    "ficha": {
     "nameEn": "Supraspinatus",
@@ -2088,7 +2087,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "teres minor"
+    "teres minor muscle"
    ],
    "ficha": {
     "nameEn": "Teres minor",
@@ -2123,7 +2122,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "teres major"
+    "teres major muscle"
    ],
    "ficha": {
     "nameEn": "Teres major",
@@ -2158,7 +2157,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "subscapularis"
+    "subscapularis muscle"
    ],
    "ficha": {
     "nameEn": "Subscapularis",
@@ -2226,7 +2225,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "brachialis"
+    "brachialis muscle"
    ],
    "ficha": {
     "nameEn": "Brachialis",
@@ -2261,7 +2260,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "coracobrachialis"
+    "coracobrachialis muscle"
    ],
    "ficha": {
     "nameEn": "Coracobrachialis",
@@ -2331,7 +2330,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "anconeus"
+    "anconeus muscle"
    ],
    "ficha": {
     "nameEn": "Anconeus",
@@ -2363,8 +2362,8 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "humeral head of pronator teres",
-    "ulnar head of pronator teres"
+    "superficial head of pronator teres",
+    "deep head of pronator teres"
    ],
    "ficha": {
     "nameEn": "Pronator teres",
@@ -2433,7 +2432,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "palmaris longus"
+    "palmaris longus muscle"
    ],
    "ficha": {
     "nameEn": "Palmaris longus",
@@ -2502,8 +2501,8 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "flexor digitorum superficialis",
-    "flexor digitorum superficialis (2)"
+    "humero-ulnar head of flexor digitorum superficialis",
+    "radial head of flexor digitorum superficialis"
    ],
    "ficha": {
     "nameEn": "Flexor digitorum superficialis",
@@ -2643,7 +2642,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "brachioradialis"
+    "brachioradialis muscle"
    ],
    "ficha": {
     "nameEn": "Brachioradialis",
@@ -2819,8 +2818,8 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "extensor carpi ulnaris",
-    "extensor carpi ulnaris (2)"
+    "humeral head of extensor carpi ulnaris",
+    "ulnar head of extensor carpi ulnaris"
    ],
    "ficha": {
     "nameEn": "Extensor carpi ulnaris",
@@ -3062,7 +3061,8 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "flexor pollicis brevis"
+    "superficial head of flexor pollicis brevis",
+    "deep head of flexor pollicis brevis"
    ],
    "ficha": {
     "nameEn": "Flexor pollicis brevis",
@@ -3097,7 +3097,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "opponens pollicis"
+    "opponens pollicis muscle"
    ],
    "ficha": {
     "nameEn": "Opponens pollicis",
@@ -3198,7 +3198,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "flexor digiti minimi brevis of hand"
+    "flexor digiti minimi of hand"
    ],
    "ficha": {
     "nameEn": "Flexor digiti minimi brevis of hand",
@@ -3233,7 +3233,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "opponens digiti minimi of hand"
+    "opponens digiti minimi muscle of hand"
    ],
    "ficha": {
     "nameEn": "Opponens digiti minimi of hand",
@@ -3268,7 +3268,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "set of lumbricals of hand"
+    "lumbrical muscles of hand"
    ],
    "ficha": {
     "nameEn": "Lumbricals of hand",
@@ -3305,7 +3305,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "set of dorsal interossei of hand"
+    "dorsal interossei muscles of hand"
    ],
    "ficha": {
     "nameEn": "Dorsal interossei of hand",
@@ -3342,7 +3342,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "set of palmar interossei of hand"
+    "palmar interossei muscles"
    ],
    "ficha": {
     "nameEn": "Palmar interossei",
@@ -3390,7 +3390,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "gluteus maximus"
+    "gluteus maximus muscle"
    ],
    "ficha": {
     "nameEn": "Gluteus maximus",
@@ -3426,7 +3426,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "gluteus medius"
+    "gluteus medius muscle"
    ],
    "ficha": {
     "nameEn": "Gluteus medius",
@@ -3461,7 +3461,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "gluteus minimus"
+    "gluteus minimus muscle"
    ],
    "ficha": {
     "nameEn": "Gluteus minimus",
@@ -3532,7 +3532,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "piriformis"
+    "piriformis muscle"
    ],
    "ficha": {
     "nameEn": "Piriformis",
@@ -3636,7 +3636,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "gemellus superior"
+    "superior gemellus muscle"
    ],
    "ficha": {
     "nameEn": "Gemellus superior",
@@ -3669,7 +3669,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "gemellus inferior"
+    "inferior gemellus muscle"
    ],
    "ficha": {
     "nameEn": "Gemellus inferior",
@@ -3702,7 +3702,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "quadratus femoris"
+    "quadratus femoris muscle"
    ],
    "ficha": {
     "nameEn": "Quadratus femoris",
@@ -3737,7 +3737,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "iliacus"
+    "iliacus muscle"
    ],
    "ficha": {
     "nameEn": "Iliacus",
@@ -3816,7 +3816,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "rectus femoris"
+    "rectus femoris muscle"
    ],
    "ficha": {
     "nameEn": "Rectus femoris",
@@ -3852,7 +3852,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "vastus lateralis"
+    "vastus lateralis muscle"
    ],
    "ficha": {
     "nameEn": "Vastus lateralis",
@@ -3887,7 +3887,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "vastus medialis"
+    "vastus medialis muscle"
    ],
    "ficha": {
     "nameEn": "Vastus medialis",
@@ -3922,7 +3922,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "vastus intermedius"
+    "vastus intermedius muscle"
    ],
    "ficha": {
     "nameEn": "Vastus intermedius",
@@ -3955,7 +3955,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "sartorius"
+    "sartorius muscle"
    ],
    "ficha": {
     "nameEn": "Sartorius",
@@ -3990,7 +3990,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "gracilis"
+    "gracilis muscle"
    ],
    "ficha": {
     "nameEn": "Gracilis",
@@ -4025,7 +4025,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "pectineus"
+    "pectineus muscle"
    ],
    "ficha": {
     "nameEn": "Pectineus",
@@ -4127,7 +4127,7 @@
    "layer": "superficial",
    "parts": [
     "adductor magnus",
-    "adductor minimus"
+    "(adductor minimus)"
    ],
    "ficha": {
     "nameEn": "Adductor magnus",
@@ -4201,7 +4201,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "semitendinosus"
+    "semitendinosus muscle"
    ],
    "ficha": {
     "nameEn": "Semitendinosus",
@@ -4236,7 +4236,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "semimembranosus"
+    "semimembranosus muscle"
    ],
    "ficha": {
     "nameEn": "Semimembranosus",
@@ -4308,7 +4308,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "soleus"
+    "soleus muscle"
    ],
    "ficha": {
     "nameEn": "Soleus",
@@ -4343,7 +4343,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "plantaris"
+    "plantaris muscle"
    ],
    "ficha": {
     "nameEn": "Plantaris",
@@ -4378,7 +4378,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "popliteus"
+    "popliteus muscle"
    ],
    "ficha": {
     "nameEn": "Popliteus",
@@ -4410,7 +4410,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "tibialis anterior"
+    "tibialis anterior muscle"
    ],
    "ficha": {
     "nameEn": "Tibialis anterior",
@@ -4443,7 +4443,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "tibialis posterior"
+    "tibialis posterior muscle"
    ],
    "ficha": {
     "nameEn": "Tibialis posterior",
@@ -4614,7 +4614,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "fibularis longus"
+    "fibularis longus muscle"
    ],
    "ficha": {
     "nameEn": "Fibularis longus",
@@ -4650,7 +4650,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "fibularis brevis"
+    "fibularis brevis muscle"
    ],
    "ficha": {
     "nameEn": "Fibularis brevis",
@@ -4686,7 +4686,7 @@
    "kind": "muscle",
    "layer": "superficial",
    "parts": [
-    "fibularis tertius"
+    "fibularis tertius muscle"
    ],
    "ficha": {
     "nameEn": "Fibularis tertius",
@@ -4929,7 +4929,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "flexor digiti minimi brevis of foot"
+    "flexor digiti minimi of foot"
    ],
    "ficha": {
     "nameEn": "Flexor digiti minimi brevis of foot",
@@ -4966,10 +4966,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "first lumbrical of foot",
-    "second lumbrical of foot",
-    "third lumbrical of foot",
-    "fourth lumbrical of foot"
+    "lumbrical muscles of foot"
    ],
    "ficha": {
     "nameEn": "Lumbricals of foot",
@@ -5004,9 +5001,7 @@
    "kind": "muscle",
    "layer": "deep",
    "parts": [
-    "first plantar interosseous of foot",
-    "second plantar interosseous of foot",
-    "third plantar interosseous of foot"
+    "plantar interossei muscles"
    ],
    "ficha": {
     "nameEn": "Plantar interossei",

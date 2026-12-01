@@ -59,9 +59,9 @@ export function NerveCard({
         </h2>
         <p className="text-ink-faint mt-2 flex items-start gap-1.5 text-xs leading-snug">
           <Route className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-          {nerve.path
-            ? "Trajeto esquemático, desenhado sobre o modelo a partir da descrição do livro: a posição é aproximada."
-            : "Este nervo ainda não tem trajeto desenhado no 3D; os músculos que ele inerva estão acesos."}
+          {nerve.lines
+            ? "O nervo e os seus ramos, no modelo 3D (Z-Anatomy). Os músculos que ele inerva estão acesos."
+            : "O modelo 3D ainda não tem este nervo; os músculos que ele inerva estão acesos."}
         </p>
       </header>
 

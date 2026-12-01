@@ -81,7 +81,7 @@ test("no atlas, o nervo do músculo abre a ficha do nervo no mesmo painel", asyn
   await abrirFicha(page);
   const ficha = page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Nervo axilar" }) }).filter({ visible: true });
   await expect(ficha).toBeVisible();
-  await expect(ficha.getByText(/Trajeto esquemático/)).toBeVisible();
+  await expect(ficha.getByText(/no modelo 3D \(Z-Anatomy\)/)).toBeVisible();
   await expect(ficha.getByRole("link", { name: /Ficha completa do nervo/ })).toHaveAttribute(
     "href",
     "/anatomia/nervo/axilar",

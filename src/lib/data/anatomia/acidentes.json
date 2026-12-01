@@ -6,14 +6,14 @@
    "info": "Articula-se com a cavidade glenoidal da escápula.",
    "part": "humerus",
    "pos": [
-    0.1431,
-    1.4027,
-    -0.0076
+    0.1484,
+    1.3929,
+    -0.0319
    ],
    "normal": [
-    -0.697,
-    0.675,
-    -0.24
+    0.849,
+    -0.472,
+    0.237
    ],
    "mirror": true
   },
@@ -23,14 +23,14 @@
    "info": "Recebe supraespinal, infraespinal e redondo menor.",
    "part": "humerus",
    "pos": [
-    0.1865,
-    1.4076,
-    -0.0015
+    0.1925,
+    1.3979,
+    -0.0249
    ],
    "normal": [
-    0.813,
-    0.58,
-    -0.052
+    -0.914,
+    -0.406,
+    0.001
    ],
    "mirror": true
   },
@@ -40,14 +40,14 @@
    "info": "Recebe o subescapular.",
    "part": "humerus",
    "pos": [
-    0.1661,
-    1.3929,
-    0.0209
+    0.1705,
+    1.3816,
+    -0.0013
    ],
    "normal": [
-    0.083,
-    0.071,
-    0.994
+    0.152,
+    -0.082,
+    -0.985
    ],
    "mirror": true
   },
@@ -57,14 +57,14 @@
    "info": "Onde se insere o deltoide, no meio da face lateral.",
    "part": "humerus",
    "pos": [
-    0.206,
-    1.2707,
-    -0.0049
+    0.2128,
+    1.2587,
+    -0.0301
    ],
    "normal": [
-    0.878,
-    0.076,
-    0.472
+    -0.991,
+    -0.097,
+    -0.094
    ],
    "mirror": true
   },
@@ -74,14 +74,14 @@
    "info": "Origem dos flexores do antebraço; atrás dele passa o nervo ulnar.",
    "part": "humerus",
    "pos": [
-    0.1777,
-    1.1265,
-    -0.0111
+    0.1835,
+    1.107,
+    -0.0356
    ],
    "normal": [
-    -0.994,
-    0.075,
-    -0.081
+    0.985,
+    0.042,
+    -0.17
    ],
    "mirror": true
   },
@@ -91,14 +91,14 @@
    "info": "Origem dos extensores do antebraço (epicondilite = cotovelo de tenista).",
    "part": "humerus",
    "pos": [
-    0.2408,
-    1.1324,
-    -0.0186
+    0.2487,
+    1.1129,
+    -0.0439
    ],
    "normal": [
-    0.926,
-    0.191,
-    -0.325
+    -0.894,
+    -0.036,
+    0.447
    ],
    "mirror": true
   },
@@ -108,14 +108,14 @@
    "info": "Face arredondada lateral que articula com a cabeça do rádio.",
    "part": "humerus",
    "pos": [
-    0.2356,
-    1.1168,
-    -0.009
+    0.2425,
+    1.0966,
+    -0.0331
    ],
    "normal": [
-    0.784,
-    -0.601,
-    0.155
+    -0.339,
+    0.873,
+    -0.35
    ],
    "mirror": true
   },
@@ -125,14 +125,14 @@
    "info": "Carretel medial que articula com a ulna.",
    "part": "humerus",
    "pos": [
-    0.1978,
-    1.1076,
-    -0.0114
+    0.2042,
+    1.0873,
+    -0.036
    ],
    "normal": [
-    -0.232,
-    -0.96,
-    -0.159
+    0.583,
+    0.788,
+    0.197
    ],
    "mirror": true
   },
@@ -142,14 +142,14 @@
    "info": "Onde o úmero mais se fratura; o nervo axilar contorna aqui.",
    "part": "humerus",
    "pos": [
-    0.1903,
-    1.3614,
-    0.0018
+    0.1965,
+    1.3499,
+    -0.0211
    ],
    "normal": [
-    0.944,
-    -0.147,
-    0.297
+    -0.965,
+    -0.123,
+    -0.231
    ],
    "mirror": true
   }
@@ -161,14 +161,14 @@
    "info": "Gira no ligamento anular na pronação e supinação.",
    "part": "radius",
    "pos": [
-    0.2313,
-    1.1131,
-    -0.0017
+    0.2396,
+    1.0855,
+    -0.0208
    ],
    "normal": [
-    0.102,
-    0.914,
-    0.393
+    -0.191,
+    0.268,
+    -0.944
    ],
    "mirror": true
   },
@@ -178,14 +178,14 @@
    "info": "Inserção do bíceps braquial.",
    "part": "radius",
    "pos": [
-    0.2242,
-    1.0789,
-    0.0007
+    0.2331,
+    1.0531,
+    -0.0196
    ],
    "normal": [
-    -0.57,
-    -0.818,
-    0.078
+    0.858,
+    0.187,
+    -0.479
    ],
    "mirror": true
   },
@@ -195,14 +195,14 @@
    "info": "Ponta lateral do punho; inserção do braquiorradial.",
    "part": "radius",
    "pos": [
-    0.2775,
-    0.8843,
-    0.039
+    0.2857,
+    0.8563,
+    0.017
    ],
    "normal": [
-    0.844,
-    -0.501,
-    0.193
+    -0.079,
+    0.981,
+    0.175
    ],
    "mirror": true
   },
@@ -212,14 +212,14 @@
    "info": "Polia do tendão do extensor longo do polegar.",
    "part": "radius",
    "pos": [
-    0.2643,
-    0.9003,
-    0.0235
+    0.2737,
+    0.8723,
+    0.0015
    ],
    "normal": [
-    0.252,
-    0.312,
-    -0.916
+    -0.243,
+    0.095,
+    0.965
    ],
    "mirror": true
   }
@@ -231,14 +231,14 @@
    "info": "A ponta do cotovelo; recebe o tríceps.",
    "part": "ulna",
    "pos": [
-    0.2162,
-    1.1283,
-    -0.0273
+    0.2231,
+    1.109,
+    -0.0523
    ],
    "normal": [
-    0.441,
-    0.812,
-    -0.382
+    -0.284,
+    -0.779,
+    0.56
    ],
    "mirror": true
   },
@@ -248,14 +248,14 @@
    "info": "Recebe o braquial; prende a tróclea pela frente.",
    "part": "ulna",
    "pos": [
-    0.21,
-    1.1112,
-    0.0015
+    0.2168,
+    1.0911,
+    -0.0229
    ],
    "normal": [
-    -0.034,
-    0.264,
-    0.964
+    0.667,
+    -0.484,
+    -0.566
    ],
    "mirror": true
   },
@@ -265,14 +265,14 @@
    "info": "Ponta medial do punho, mais alta que a do rádio.",
    "part": "ulna",
    "pos": [
-    0.2357,
-    0.8835,
-    0.0318
+    0.2434,
+    0.8556,
+    0.0111
    ],
    "normal": [
-    -0.257,
-    -0.911,
-    -0.322
+    0.231,
+    0.972,
+    0.047
    ],
    "mirror": true
   }
@@ -284,14 +284,14 @@
    "info": "A ponta do ombro; articula-se com a clavícula.",
    "part": "scapula",
    "pos": [
-    0.1659,
-    1.4249,
-    -0.0216
+    0.1731,
+    1.4139,
+    -0.0435
    ],
    "normal": [
-    0.905,
-    0.423,
-    -0.039
+    -0.855,
+    -0.446,
+    -0.263
    ],
    "mirror": true
   },
@@ -301,14 +301,14 @@
    "info": "Bico anterior: peitoral menor, coracobraquial e cabeça curta do bíceps.",
    "part": "scapula",
    "pos": [
-    0.1325,
-    1.4015,
-    0.0235
+    0.1347,
+    1.3918,
+    0.0011
    ],
    "normal": [
-    0.213,
-    -0.191,
-    0.958
+    0.157,
+    -0.105,
+    -0.982
    ],
    "mirror": true
   },
@@ -318,14 +318,14 @@
    "info": "Recebe a cabeça do úmero.",
    "part": "scapula",
    "pos": [
-    0.1514,
-    1.3746,
-    -0.0166
+    0.1551,
+    1.3632,
+    -0.039
    ],
    "normal": [
-    0.942,
-    -0.305,
-    0.141
+    -0.901,
+    -0.016,
+    -0.433
    ],
    "mirror": true
   },
@@ -335,14 +335,14 @@
    "info": "Na altura da 7ª costela: referência na palpação das costas.",
    "part": "scapula",
    "pos": [
-    0.0951,
-    1.2621,
-    -0.0738
+    0.0935,
+    1.2543,
+    -0.1011
    ],
    "normal": [
-    0.024,
-    -0.996,
-    0.083
+    0.05,
+    0.999,
+    -0.017
    ],
    "mirror": true
   },
@@ -352,14 +352,14 @@
    "info": "Inserção do levantador da escápula.",
    "part": "scapula",
    "pos": [
-    0.0712,
-    1.413,
-    -0.0536
+    0.0772,
+    1.4076,
+    -0.0812
    ],
    "normal": [
-    -0.31,
-    0.948,
-    -0.066
+    0.746,
+    -0.605,
+    -0.28
    ],
    "mirror": true
   },
@@ -369,51 +369,51 @@
    "info": "Separa as fossas supra e infraespinal; origem do deltoide e inserção do trapézio.",
    "part": "scapula",
    "pos": [
-    0.0961,
-    1.3855,
-    -0.0713
+    0.1018,
+    1.3777,
+    -0.0982
    ],
    "normal": [
-    0.406,
-    -0.062,
-    -0.912
+    -0.383,
+    -0.064,
+    0.922
    ],
    "mirror": true,
    "path": [
     [
-     0.0689,
-     1.3804,
-     -0.0703
+     0.0737,
+     1.3746,
+     -0.0994
     ],
     [
-     0.0856,
-     1.3832,
-     -0.0718
+     0.0916,
+     1.376,
+     -0.0995
     ],
     [
-     0.0919,
-     1.3856,
-     -0.0717
+     0.0982,
+     1.3779,
+     -0.0989
     ],
     [
-     0.0961,
-     1.3855,
-     -0.0713
+     0.1018,
+     1.3777,
+     -0.0982
     ],
     [
-     0.1103,
-     1.3982,
-     -0.0641
+     0.1169,
+     1.3894,
+     -0.0899
     ],
     [
-     0.1239,
-     1.3984,
-     -0.051
+     0.1299,
+     1.389,
+     -0.0761
     ],
     [
-     0.1376,
-     1.4009,
-     -0.0459
+     0.1435,
+     1.3919,
+     -0.0711
     ]
    ]
   },
@@ -423,51 +423,51 @@
    "info": "Recebe os romboides e o serrátil anterior; descola na escápula alada.",
    "part": "scapula",
    "pos": [
-    0.0582,
-    1.3554,
-    -0.0707
+    0.0619,
+    1.349,
+    -0.1007
    ],
    "normal": [
-    -0.647,
-    -0.747,
-    -0.15
+    0.671,
+    0.042,
+    -0.74
    ],
    "mirror": true,
    "path": [
     [
-     0.0712,
-     1.2978,
-     -0.0824
+     0.0723,
+     1.2895,
+     -0.1115
     ],
     [
-     0.0644,
-     1.3177,
-     -0.0791
+     0.0662,
+     1.3103,
+     -0.1089
     ],
     [
-     0.0598,
-     1.3378,
-     -0.0739
+     0.0635,
+     1.332,
+     -0.1035
     ],
     [
-     0.0582,
-     1.3554,
-     -0.0707
+     0.0619,
+     1.349,
+     -0.1007
     ],
     [
-     0.0572,
-     1.3733,
-     -0.0692
+     0.0616,
+     1.3679,
+     -0.0981
     ],
     [
-     0.0571,
-     1.3779,
-     -0.0682
+     0.0612,
+     1.3732,
+     -0.0973
     ],
     [
-     0.0583,
-     1.3886,
-     -0.0649
+     0.0636,
+     1.3833,
+     -0.0934
     ]
    ]
   },
@@ -477,51 +477,51 @@
    "info": "Origem do redondo menor e do redondo maior.",
    "part": "scapula",
    "pos": [
-    0.1259,
-    1.327,
-    -0.05
+    0.1282,
+    1.3163,
+    -0.075
    ],
    "normal": [
-    0.823,
-    -0.516,
-    -0.237
+    -0.943,
+    0.331,
+    0.032
    ],
    "mirror": true,
    "path": [
     [
      0.1129,
-     1.2926,
-     -0.0627
+     1.2819,
+     -0.0879
     ],
     [
-     0.1161,
-     1.3035,
-     -0.0598
+     0.1166,
+     1.2933,
+     -0.0855
     ],
     [
-     0.121,
-     1.3172,
-     -0.0542
+     0.1227,
+     1.3069,
+     -0.0803
     ],
     [
-     0.1259,
-     1.327,
-     -0.05
+     0.1282,
+     1.3163,
+     -0.075
     ],
     [
-     0.1293,
-     1.3405,
-     -0.0408
+     0.1319,
+     1.3295,
+     -0.0652
     ],
     [
-     0.1343,
-     1.3517,
-     -0.0298
+     0.1365,
+     1.3409,
+     -0.0534
     ],
     [
-     0.1413,
-     1.3608,
-     -0.0246
+     0.1447,
+     1.3495,
+     -0.0478
     ]
    ]
   },
@@ -531,14 +531,14 @@
    "info": "Face posterior, abaixo da espinha: origem do infraespinal.",
    "part": "scapula",
    "pos": [
-    0.0692,
-    1.3125,
-    -0.0815
+    0.0707,
+    1.3059,
+    -0.1115
    ],
    "normal": [
-    -0.747,
-    0.127,
-    -0.653
+    -0.378,
+    -0.215,
+    0.9
    ],
    "mirror": true
   }
@@ -550,14 +550,14 @@
    "info": "Articula-se com o manúbrio.",
    "part": "clavicle",
    "pos": [
-    0.0084,
-    1.3978,
-    0.0505
+    0.0118,
+    1.4015,
+    0.0304
    ],
    "normal": [
-    -0.854,
-    -0.121,
-    -0.506
+    0.951,
+    -0.302,
+    -0.072
    ],
    "mirror": true
   },
@@ -567,14 +567,14 @@
    "info": "Articula-se com o acrômio.",
    "part": "clavicle",
    "pos": [
-    0.1439,
-    1.4302,
-    -0.0082
+    0.1542,
+    1.4199,
+    -0.0326
    ],
    "normal": [
-    0.939,
-    0.239,
-    0.246
+    -0.988,
+    0.105,
+    -0.111
    ],
    "mirror": true
   },
@@ -584,14 +584,14 @@
    "info": "Fixa o ligamento coracoclavicular (parte conoide).",
    "part": "clavicle",
    "pos": [
-    0.1366,
-    1.4205,
-    -0.0217
+    0.1453,
+    1.4102,
+    -0.0472
    ],
    "normal": [
-    0.552,
-    -0.443,
-    -0.706
+    -0.295,
+    0.919,
+    0.263
    ],
    "mirror": true
   }
@@ -601,16 +601,16 @@
    "id": "incisura-jugular",
    "name": "Incisura jugular",
    "info": "O 'V' palpável na base do pescoço, acima do manúbrio.",
-   "part": "manubrium",
+   "part": "manubrium of sternum",
    "pos": [
-    -0.0055,
-    1.4014,
-    0.0605
+    -0.0062,
+    1.4005,
+    0.045
    ],
    "normal": [
-    -0.13,
-    0.974,
-    -0.187
+    0.233,
+    0.959,
+    0.159
    ],
    "mirror": false
   },
@@ -620,14 +620,14 @@
    "info": "Junção manúbrio–corpo, no nível da 2ª cartilagem costal.",
    "part": "body of sternum",
    "pos": [
-    0.0029,
-    1.3662,
-    0.1004
+    0.0033,
+    1.3579,
+    0.0838
    ],
    "normal": [
-    0.202,
-    0.888,
-    0.413
+    0.217,
+    0.944,
+    0.25
    ],
    "mirror": false
   },
@@ -637,14 +637,14 @@
    "info": "Ponta inferior do esterno.",
    "part": "xiphoid process",
    "pos": [
-    -0.0013,
-    1.2421,
-    0.1266
+    -0.0024,
+    1.2217,
+    0.1031
    ],
    "normal": [
-    -0.1,
-    -0.992,
-    -0.076
+    -0.44,
+    -0.848,
+    0.296
    ],
    "mirror": false
   }
@@ -656,14 +656,14 @@
    "info": "Encaixa no acetábulo.",
    "part": "femur",
    "pos": [
-    0.0675,
-    0.9011,
-    0.0028
+    0.0633,
+    0.8723,
+    -0.001
    ],
    "normal": [
-    -0.818,
-    0.544,
-    0.189
+    0.923,
+    -0.38,
+    -0.06
    ],
    "mirror": true
   },
@@ -673,14 +673,14 @@
    "info": "Recebe glúteos médio e mínimo; palpável na lateral do quadril.",
    "part": "femur",
    "pos": [
-    0.1461,
-    0.8766,
-    -0.0061
+    0.1429,
+    0.8513,
+    -0.015
    ],
    "normal": [
-    0.995,
-    0.101,
-    -0.004
+    -0.876,
+    -0.481,
+    0.04
    ],
    "mirror": true
   },
@@ -690,14 +690,14 @@
    "info": "Recebe o iliopsoas.",
    "part": "femur",
    "pos": [
-    0.0948,
-    0.8239,
-    -0.0202
+    0.0894,
+    0.7972,
+    -0.0281
    ],
    "normal": [
-    -0.631,
-    -0.083,
-    -0.771
+    0.715,
+    -0.329,
+    0.617
    ],
    "mirror": true
   },
@@ -707,14 +707,14 @@
    "info": "Articula-se com a tíbia.",
    "part": "femur",
    "pos": [
-    0.0382,
-    0.4507,
-    -0.0098
+    0.0412,
+    0.4327,
+    -0.0394
    ],
    "normal": [
-    -0.808,
-    -0.542,
-    0.231
+    0.474,
+    0.867,
+    0.152
    ],
    "mirror": true
   },
@@ -724,14 +724,14 @@
    "info": "Articula-se com a tíbia.",
    "part": "femur",
    "pos": [
-    0.108,
-    0.4543,
-    -0.0073
+    0.1091,
+    0.4372,
+    -0.0394
    ],
    "normal": [
-    0.684,
-    -0.709,
-    0.172
+    -0.432,
+    0.885,
+    0.17
    ],
    "mirror": true
   },
@@ -741,14 +741,14 @@
    "info": "Fixa o ligamento colateral medial do joelho.",
    "part": "femur",
    "pos": [
-    0.032,
-    0.4818,
-    -0.0073
+    0.0319,
+    0.465,
+    -0.0353
    ],
    "normal": [
-    -0.888,
-    0.315,
-    0.336
+    1.0,
+    0.001,
+    0.021
    ],
    "mirror": true
   },
@@ -758,14 +758,14 @@
    "info": "Fixa o ligamento colateral lateral do joelho.",
    "part": "femur",
    "pos": [
-    0.1126,
-    0.4732,
-    -0.0005
+    0.1161,
+    0.4581,
+    -0.0318
    ],
    "normal": [
-    0.671,
-    0.388,
-    0.631
+    -0.997,
+    0.068,
+    -0.035
    ],
    "mirror": true
   },
@@ -775,14 +775,14 @@
    "info": "Inserção do adutor magno, acima do epicôndilo medial.",
    "part": "femur",
    "pos": [
-    0.0358,
-    0.4901,
-    -0.0057
+    0.0348,
+    0.4738,
+    -0.0327
    ],
    "normal": [
-    -0.716,
-    0.624,
-    0.312
+    0.901,
+    -0.383,
+    -0.203
    ],
    "mirror": true
   },
@@ -792,14 +792,14 @@
    "info": "Inserção do glúteo máximo.",
    "part": "femur",
    "pos": [
-    0.1234,
-    0.8174,
-    -0.0176
+    0.1215,
+    0.7898,
+    -0.03
    ],
    "normal": [
-    0.957,
-    -0.235,
-    -0.17
+    -0.355,
+    0.387,
+    0.851
    ],
    "mirror": true
   },
@@ -809,51 +809,51 @@
    "info": "Crista posterior da diáfise: adutores e vastos.",
    "part": "femur",
    "pos": [
-    0.0982,
-    0.6619,
-    0.0003
+    0.0936,
+    0.6378,
+    -0.0183
    ],
    "normal": [
-    0.236,
-    -0.439,
-    -0.867
+    0.405,
+    -0.077,
+    0.911
    ],
    "mirror": true,
    "path": [
     [
-     0.0936,
-     0.6018,
-     0.0021
+     0.0897,
+     0.5809,
+     -0.0205
+    ],
+    [
+     0.0897,
+     0.5809,
+     -0.0205
     ],
     [
      0.0936,
-     0.6018,
-     0.0021
+     0.6378,
+     -0.0183
     ],
     [
-     0.0982,
-     0.6619,
-     0.0003
+     0.0936,
+     0.6378,
+     -0.0183
     ],
     [
-     0.0982,
-     0.6619,
-     0.0003
+     0.099,
+     0.6781,
+     -0.0169
     ],
     [
-     0.1005,
-     0.7013,
-     0.0
+     0.1071,
+     0.7269,
+     -0.0178
     ],
     [
-     0.1077,
-     0.7494,
-     -0.0024
-    ],
-    [
-     0.1077,
-     0.7744,
-     -0.0059
+     0.1051,
+     0.7478,
+     -0.0194
     ]
    ]
   },
@@ -863,14 +863,14 @@
    "info": "Onde a patela desliza.",
    "part": "femur",
    "pos": [
-    0.0975,
-    0.4721,
-    0.033
+    0.101,
+    0.4529,
+    0.0032
    ],
    "normal": [
-    0.578,
-    0.411,
-    0.705
+    0.087,
+    0.284,
+    -0.955
    ],
    "mirror": true
   }
@@ -882,14 +882,14 @@
    "info": "Borda superior; recebe o tendão do quadríceps.",
    "part": "patella",
    "pos": [
-    0.0856,
-    0.4789,
-    0.0339
+    0.0885,
+    0.4647,
+    0.0081
    ],
    "normal": [
-    0.027,
-    0.999,
-    -0.041
+    -0.214,
+    -0.948,
+    0.234
    ],
    "mirror": true
   },
@@ -899,14 +899,14 @@
    "info": "Ponta inferior; daqui parte o ligamento da patela.",
    "part": "patella",
    "pos": [
-    0.0836,
-    0.4396,
-    0.0306
+    0.0871,
+    0.4238,
+    0.0056
    ],
    "normal": [
-    -0.009,
-    -0.999,
-    -0.033
+    0.039,
+    0.939,
+    -0.341
    ],
    "mirror": true
   }
@@ -918,14 +918,14 @@
    "info": "Recebe o ligamento da patela.",
    "part": "tibia",
    "pos": [
-    0.0868,
-    0.4174,
-    0.0352
+    0.0801,
+    0.4052,
+    0.0031
    ],
    "normal": [
-    -0.52,
-    -0.201,
-    0.83
+    0.149,
+    -0.394,
+    -0.907
    ],
    "mirror": true
   },
@@ -935,14 +935,14 @@
    "info": "Platô tibial medial.",
    "part": "tibia",
    "pos": [
-    0.035,
-    0.4367,
-    -0.0012
+    0.0395,
+    0.4201,
+    -0.0415
    ],
    "normal": [
-    -0.952,
-    0.14,
-    0.273
+    0.418,
+    -0.869,
+    0.266
    ],
    "mirror": true
   },
@@ -952,14 +952,14 @@
    "info": "Platô tibial lateral; articula-se com a fíbula por baixo.",
    "part": "tibia",
    "pos": [
-    0.1095,
-    0.4423,
-    0.0034
+    0.1128,
+    0.424,
+    -0.0245
    ],
    "normal": [
-    0.874,
-    0.348,
-    0.34
+    -0.971,
+    -0.15,
+    -0.187
    ],
    "mirror": true
   },
@@ -969,14 +969,14 @@
    "info": "Entre os platôs; fixa os ligamentos cruzados e os meniscos.",
    "part": "tibia",
    "pos": [
-    0.0753,
-    0.452,
-    -0.0012
+    0.0783,
+    0.4331,
+    -0.0362
    ],
    "normal": [
-    0.325,
-    0.92,
-    0.22
+    0.333,
+    -0.929,
+    0.159
    ],
    "mirror": true
   },
@@ -986,14 +986,14 @@
    "info": "O 'osso' de dentro do tornozelo.",
    "part": "tibia",
    "pos": [
-    0.0454,
-    0.0787,
-    -0.0011
+    0.0474,
+    0.0955,
+    -0.0401
    ],
    "normal": [
-    -0.94,
-    -0.337,
-    -0.06
+    0.879,
+    -0.47,
+    0.079
    ],
    "mirror": true
   },
@@ -1003,51 +1003,51 @@
    "info": "A canela: subcutânea, sente-se com o dedo.",
    "part": "tibia",
    "pos": [
-    0.0849,
-    0.2784,
-    0.0245
+    0.0827,
+    0.2779,
+    -0.0045
    ],
    "normal": [
-    0.591,
-    -0.151,
-    0.792
+    0.325,
+    0.072,
+    -0.943
    ],
    "mirror": true,
    "path": [
     [
-     0.08,
-     0.1726,
-     0.0167
+     0.078,
+     0.1762,
+     -0.016
     ],
     [
-     0.0832,
-     0.1882,
-     0.0172
+     0.0815,
+     0.1956,
+     -0.0134
     ],
     [
-     0.0865,
-     0.2477,
-     0.0221
+     0.0839,
+     0.2445,
+     -0.0074
     ],
     [
-     0.0849,
-     0.2784,
-     0.0245
+     0.0827,
+     0.2779,
+     -0.0045
     ],
     [
-     0.0849,
-     0.2784,
-     0.0245
+     0.0827,
+     0.2779,
+     -0.0045
     ],
     [
-     0.0897,
-     0.3418,
-     0.029
+     0.0763,
+     0.3278,
+     -0.007
     ],
     [
-     0.0928,
-     0.3698,
-     0.0309
+     0.0867,
+     0.3576,
+     0.0026
     ]
    ]
   }
@@ -1059,14 +1059,14 @@
    "info": "Recebe o bíceps femoral; o nervo fibular comum contorna o colo logo abaixo.",
    "part": "fibula",
    "pos": [
-    0.1049,
-    0.4372,
-    -0.0203
+    0.1105,
+    0.4174,
+    -0.0458
    ],
    "normal": [
-    -0.243,
-    0.892,
-    -0.381
+    0.112,
+    -0.819,
+    -0.562
    ],
    "mirror": true
   },
@@ -1076,14 +1076,14 @@
    "info": "O 'osso' de fora do tornozelo, mais baixo que o medial.",
    "part": "fibula",
    "pos": [
-    0.0976,
-    0.0529,
-    -0.023
+    0.1059,
+    0.0798,
+    -0.056
    ],
    "normal": [
-    0.175,
-    -0.944,
-    -0.28
+    -0.761,
+    -0.198,
+    0.618
    ],
    "mirror": true
   },
@@ -1093,14 +1093,14 @@
    "info": "O nervo fibular comum contorna aqui: pé caído na lesão.",
    "part": "fibula",
    "pos": [
-    0.1121,
-    0.4013,
-    -0.0183
+    0.119,
+    0.387,
+    -0.0419
    ],
    "normal": [
-    0.42,
-    -0.857,
-    -0.299
+    -0.904,
+    0.379,
+    -0.195
    ],
    "mirror": true
   }
@@ -1112,14 +1112,14 @@
    "info": "Recebe o tendão do calcâneo.",
    "part": "calcaneus",
    "pos": [
-    0.0644,
-    0.0319,
-    -0.0551
+    0.0799,
+    0.0341,
+    -0.0915
    ],
    "normal": [
-    0.24,
-    -0.063,
-    -0.969
+    0.086,
+    0.066,
+    0.994
    ],
    "mirror": true
   },
@@ -1129,14 +1129,14 @@
    "info": "Prateleira medial que apoia o tálus; sob ela corre o flexor longo do hálux.",
    "part": "calcaneus",
    "pos": [
-    0.0488,
-    0.0422,
-    -0.0422
+    0.0608,
+    0.0446,
+    -0.0835
    ],
    "normal": [
-    -0.9,
-    0.314,
-    -0.301
+    0.829,
+    -0.286,
+    0.481
    ],
    "mirror": true
   },
@@ -1146,14 +1146,14 @@
    "info": "Separa os tendões dos fibulares longo e curto.",
    "part": "calcaneus",
    "pos": [
-    0.1006,
-    0.0392,
-    0.0019
+    0.1018,
+    0.0409,
+    -0.0248
    ],
    "normal": [
-    0.926,
-    -0.246,
-    0.286
+    -0.919,
+    0.367,
+    -0.143
    ],
    "mirror": true
   }
@@ -1165,51 +1165,51 @@
    "info": "Borda superior do ílio; a linha entre as duas cristas passa em L4.",
    "part": "hip bone",
    "pos": [
-    0.1078,
-    1.0361,
-    -0.0169
+    0.1044,
+    1.0111,
+    -0.0227
    ],
    "normal": [
-    0.272,
-    0.955,
-    -0.116
+    -0.309,
+    -0.924,
+    0.223
    ],
    "mirror": true,
    "path": [
     [
-     0.0624,
-     1.0126,
-     -0.0568
+     0.0628,
+     0.9858,
+     -0.0662
     ],
     [
-     0.0758,
-     1.0262,
-     -0.0413
+     0.0743,
+     0.9947,
+     -0.0497
     ],
     [
-     0.1078,
-     1.0361,
-     -0.0169
+     0.1044,
+     1.0111,
+     -0.0227
     ],
     [
-     0.1078,
-     1.0361,
-     -0.0169
+     0.1044,
+     1.0111,
+     -0.0227
     ],
     [
-     0.1246,
-     1.0301,
-     0.0029
+     0.1202,
+     1.0035,
+     -0.0
     ],
     [
-     0.1351,
-     1.0189,
-     0.0222
+     0.1265,
+     0.9904,
+     0.021
     ],
     [
-     0.1355,
-     1.0023,
-     0.0406
+     0.127,
+     0.975,
+     0.0363
     ]
    ]
   },
@@ -1219,14 +1219,14 @@
    "info": "Ponto mais anterior da crista; fixa o ligamento inguinal e o sartório.",
    "part": "hip bone",
    "pos": [
-    0.1297,
-    0.976,
-    0.0595
+    0.1213,
+    0.9483,
+    0.0558
    ],
    "normal": [
-    0.115,
-    0.498,
-    0.859
+    -0.263,
+    -0.124,
+    -0.957
    ],
    "mirror": true
   },
@@ -1236,14 +1236,14 @@
    "info": "As 'covinhas' da lombar, no nível de S2.",
    "part": "hip bone",
    "pos": [
-    0.0421,
-    0.9873,
-    -0.0774
+    0.0425,
+    0.9573,
+    -0.0861
    ],
    "normal": [
-    -0.428,
-    0.341,
-    -0.837
+    0.445,
+    0.03,
+    0.895
    ],
    "mirror": true
   },
@@ -1253,14 +1253,14 @@
    "info": "Onde se senta; origem dos isquiotibiais.",
    "part": "hip bone",
    "pos": [
-    0.0499,
-    0.8334,
-    -0.0383
+    0.0464,
+    0.8007,
+    -0.0444
    ],
    "normal": [
-    -0.153,
-    -0.837,
-    -0.526
+    0.168,
+    0.759,
+    0.629
    ],
    "mirror": true
   },
@@ -1270,14 +1270,14 @@
    "info": "Referência para o bloqueio do nervo pudendo.",
    "part": "hip bone",
    "pos": [
-    0.0453,
-    0.8969,
-    -0.0443
+    0.044,
+    0.8673,
+    -0.0526
    ],
    "normal": [
-    -0.798,
-    0.364,
-    -0.481
+    0.166,
+    -0.25,
+    0.954
    ],
    "mirror": true
   },
@@ -1287,14 +1287,14 @@
    "info": "Fixa a outra ponta do ligamento inguinal.",
    "part": "hip bone",
    "pos": [
-    0.0139,
-    0.8801,
-    0.0585
+    0.0076,
+    0.8505,
+    0.0505
    ],
    "normal": [
-    -0.178,
-    0.219,
-    0.959
+    0.717,
+    -0.273,
+    -0.642
    ],
    "mirror": true
   },
@@ -1304,14 +1304,14 @@
    "info": "Cavidade onde encaixa a cabeça do fêmur.",
    "part": "hip bone",
    "pos": [
-    0.1118,
-    0.9324,
-    0.031
+    0.104,
+    0.9035,
+    0.0265
    ],
    "normal": [
-    0.689,
-    0.281,
-    0.668
+    -0.85,
+    0.369,
+    -0.377
    ],
    "mirror": true
   },
@@ -1321,14 +1321,14 @@
    "info": "Origem do reto femoral.",
    "part": "hip bone",
    "pos": [
-    0.1186,
-    0.9499,
-    0.0392
+    0.1109,
+    0.9229,
+    0.0361
    ],
    "normal": [
-    -0.195,
-    -0.721,
-    -0.665
+    0.422,
+    0.461,
+    -0.78
    ],
    "mirror": true
   },
@@ -1338,14 +1338,14 @@
    "info": "O ponto mais largo da crista ilíaca.",
    "part": "hip bone",
    "pos": [
-    0.1445,
-    1.0061,
-    0.0211
+    0.1337,
+    0.9819,
+    0.0167
    ],
    "normal": [
-    0.998,
-    -0.063,
-    0.03
+    -0.933,
+    -0.321,
+    -0.165
    ],
    "mirror": true
   }
@@ -1357,14 +1357,14 @@
    "info": "Articula-se com o temporal (ATM).",
    "part": "mandible",
    "pos": [
-    0.0435,
-    1.5823,
-    0.012
+    0.0297,
+    1.5314,
+    0.0326
    ],
    "normal": [
-    -0.034,
-    0.82,
-    -0.571
+    -0.807,
+    0.05,
+    -0.588
    ],
    "mirror": false
   },
@@ -1374,14 +1374,14 @@
    "info": "Recebe o temporal.",
    "part": "mandible",
    "pos": [
-    0.0432,
-    1.5724,
-    0.0558
+    0.0245,
+    1.5269,
+    0.0524
    ],
    "normal": [
-    0.133,
-    0.856,
-    0.5
+    -0.272,
+    0.254,
+    0.928
    ],
    "mirror": false
   },
@@ -1391,14 +1391,14 @@
    "info": "Recebe masseter (por fora) e pterigóideo medial (por dentro).",
    "part": "mandible",
    "pos": [
-    0.0396,
-    1.5284,
-    0.0235
+    0.0232,
+    1.5083,
+    0.0471
    ],
    "normal": [
-    0.222,
-    -0.683,
-    -0.696
+    -0.592,
+    -0.486,
+    -0.643
    ],
    "mirror": false
   },
@@ -1408,14 +1408,14 @@
    "info": "O queixo.",
    "part": "mandible",
    "pos": [
-    -0.0015,
-    1.5051,
-    0.0927
+    -0.0023,
+    1.5001,
+    0.0809
    ],
    "normal": [
-    -0.062,
-    -0.776,
-    0.628
+    -0.238,
+    -0.385,
+    0.892
    ],
    "mirror": false
   }
@@ -1427,14 +1427,14 @@
    "info": "Palpável atrás da orelha; recebe o ECM.",
    "part": "temporal bone",
    "pos": [
-    0.0555,
-    1.5783,
-    -0.0393
+    0.0519,
+    1.568,
+    -0.0432
    ],
    "normal": [
-    0.086,
-    -0.442,
-    -0.893
+    -0.521,
+    0.731,
+    0.441
    ],
    "mirror": true
   },
@@ -1444,14 +1444,14 @@
    "info": "Ponta fina para baixo e para frente: estilo-hióideo e ligamentos.",
    "part": "temporal bone",
    "pos": [
-    0.0388,
-    1.5537,
-    0.0093
+    0.0381,
+    1.5547,
+    0.0001
    ],
    "normal": [
-    -0.098,
-    -0.939,
-    0.329
+    0.774,
+    -0.063,
+    -0.63
    ],
    "mirror": true
   },
@@ -1461,14 +1461,14 @@
    "info": "Forma o arco zigomático com o zigomático.",
    "part": "temporal bone",
    "pos": [
-    0.0559,
-    1.585,
-    0.0543
+    0.0614,
+    1.5794,
+    0.0303
    ],
    "normal": [
-    0.086,
-    -0.168,
-    0.982
+    0.38,
+    -0.924,
+    0.036
    ],
    "mirror": true
   }
@@ -1481,13 +1481,13 @@
    "part": "occipital bone",
    "pos": [
     -0.0067,
-    1.6284,
-    -0.0973
+    1.623,
+    -0.1034
    ],
    "normal": [
-    0.413,
-    -0.737,
-    -0.536
+    -0.034,
+    0.046,
+    -0.998
    ],
    "mirror": false
   },
@@ -1497,14 +1497,14 @@
    "info": "Apoia o crânio no atlas (o 'sim').",
    "part": "occipital bone",
    "pos": [
-    0.0174,
-    1.557,
-    -0.0045
+    0.0187,
+    1.552,
+    -0.0132
    ],
    "normal": [
-    -0.254,
-    -0.887,
-    0.386
+    0.164,
+    -0.964,
+    0.207
    ],
    "mirror": false
   }
@@ -1516,14 +1516,14 @@
    "info": "Ponto liso entre as sobrancelhas.",
    "part": "frontal bone",
    "pos": [
-    -0.0075,
-    1.6289,
-    0.0981
+    -0.0093,
+    1.6222,
+    0.0871
    ],
    "normal": [
-    -0.205,
-    0.652,
-    0.73
+    -0.075,
+    -0.049,
+    0.996
    ],
    "mirror": false
   },
@@ -1533,14 +1533,14 @@
    "info": "Saliência acima da órbita, sob a sobrancelha.",
    "part": "frontal bone",
    "pos": [
-    0.0297,
-    1.6467,
-    0.0935
+    0.0282,
+    1.6407,
+    0.0832
    ],
    "normal": [
-    0.396,
-    0.606,
-    0.689
+    0.404,
+    0.103,
+    0.909
    ],
    "mirror": false
   },
@@ -1550,14 +1550,14 @@
    "info": "Desce para encontrar o zigomático na lateral da órbita.",
    "part": "frontal bone",
    "pos": [
-    0.0597,
-    1.6371,
-    0.0479
+    0.0585,
+    1.6304,
+    0.0375
    ],
    "normal": [
-    0.874,
-    -0.142,
-    -0.464
+    0.882,
+    -0.458,
+    0.114
    ],
    "mirror": false
   },
@@ -1567,14 +1567,14 @@
    "info": "A bossa da testa.",
    "part": "frontal bone",
    "pos": [
-    0.0268,
-    1.6555,
-    0.0922
+    0.0269,
+    1.6493,
+    0.0807
    ],
    "normal": [
-    0.525,
-    0.559,
-    0.642
+    0.321,
+    0.43,
+    0.844
    ],
    "mirror": false
   }
@@ -1584,16 +1584,16 @@
    "id": "tuberculo-anterior-atlas",
    "name": "Tubérculo anterior",
    "info": "Na frente do arco anterior; atrás dele, a fóvea do dente.",
-   "part": "atlas",
+   "part": "atlas (c1)",
    "pos": [
-    -0.0006,
-    1.546,
-    0.0083
+    0.0,
+    1.5388,
+    0.003
    ],
    "normal": [
-    -0.028,
-    -0.366,
-    0.93
+    0.0,
+    -0.291,
+    0.957
    ],
    "mirror": false
   },
@@ -1601,16 +1601,16 @@
    "id": "processo-transverso-atlas",
    "name": "Processo transverso do atlas",
    "info": "O mais largo das cervicais; palpável entre mastoide e ângulo da mandíbula.",
-   "part": "atlas",
+   "part": "atlas (c1)",
    "pos": [
-    0.0402,
-    1.5469,
-    -0.0098
+    0.0429,
+    1.5392,
+    -0.0162
    ],
    "normal": [
-    0.983,
-    -0.173,
-    0.056
+    0.843,
+    -0.467,
+    -0.268
    ],
    "mirror": false
   }
@@ -1620,16 +1620,16 @@
    "id": "dente-axis",
    "name": "Dente do áxis",
    "info": "Pivô em torno do qual o atlas gira.",
-   "part": "axis",
+   "part": "axis (c2)",
    "pos": [
-    -0.0009,
-    1.5563,
-    -0.0034
+    0.0,
+    1.5514,
+    -0.0074
    ],
    "normal": [
-    0.03,
-    0.994,
-    0.109
+    0.0,
+    0.914,
+    0.406
    ],
    "mirror": false
   },
@@ -1637,16 +1637,16 @@
    "id": "espinhoso-axis",
    "name": "Processo espinhoso do áxis",
    "info": "Bífido e grande: o primeiro palpável abaixo do occipital.",
-   "part": "axis",
+   "part": "axis (c2)",
    "pos": [
-    -0.0027,
-    1.5142,
-    -0.0426
+    -0.0023,
+    1.5109,
+    -0.0515
    ],
    "normal": [
-    -0.119,
-    -0.412,
-    -0.903
+    -0.673,
+    -0.083,
+    -0.735
    ],
    "mirror": false
   }
@@ -1656,16 +1656,16 @@
    "id": "espinhoso-c7",
    "name": "Processo espinhoso de C7",
    "info": "A saliência na base da nuca.",
-   "part": "seventh cervical vertebra",
+   "part": "vertebra c7",
    "pos": [
-    -0.0037,
-    1.4447,
-    -0.0577
+    -0.0031,
+    1.4427,
+    -0.0764
    ],
    "normal": [
-    -0.285,
-    -0.393,
-    -0.874
+    0.196,
+    -0.304,
+    -0.932
    ],
    "mirror": false
   }
@@ -1677,14 +1677,14 @@
    "info": "Borda anterior de S1; referência obstétrica.",
    "part": "sacrum",
    "pos": [
-    -0.0023,
-    0.9741,
-    0.002
+    -0.0,
+    0.9434,
+    -0.009
    ],
    "normal": [
-    0.109,
-    -0.279,
-    0.954
+    0.0,
+    -0.922,
+    0.387
    ],
    "mirror": false
   },
@@ -1694,14 +1694,14 @@
    "info": "Articula-se com o cóccix.",
    "part": "sacrum",
    "pos": [
-    -0.0012,
-    0.861,
-    -0.0654
+    -0.0016,
+    0.8658,
+    -0.0851
    ],
    "normal": [
-    -0.058,
-    -0.967,
-    0.25
+    -0.172,
+    -0.694,
+    -0.699
    ],
    "mirror": false
   },
@@ -1711,51 +1711,51 @@
    "info": "Processos espinhosos fundidos, na linha média de trás.",
    "part": "sacrum",
    "pos": [
-    -0.0007,
-    0.9391,
-    -0.085
+    -0.0,
+    0.9221,
+    -0.0841
    ],
    "normal": [
-    -0.037,
-    0.509,
-    -0.86
+    -0.0,
+    0.591,
+    -0.807
    ],
    "mirror": false,
    "path": [
     [
-     -0.0007,
-     0.9167,
-     -0.0834
+     -0.0,
+     0.9059,
+     -0.0915
     ],
     [
-     -0.0007,
-     0.923,
-     -0.0865
+     -0.0,
+     0.9117,
+     -0.0932
     ],
     [
-     -0.0007,
-     0.9251,
-     -0.0862
+     -0.0,
+     0.9132,
+     -0.0929
     ],
     [
-     -0.0007,
-     0.9391,
-     -0.085
+     -0.0,
+     0.9221,
+     -0.0841
     ],
     [
-     -0.0007,
-     0.9533,
+     -0.0,
+     0.9365,
+     -0.0769
+    ],
+    [
+     0.0007,
+     0.9401,
      -0.0721
     ],
     [
-     -0.0007,
-     0.9625,
-     -0.0699
-    ],
-    [
-     -0.0007,
-     0.9715,
-     -0.0604
+     -0.0,
+     0.9501,
+     -0.0659
     ]
    ]
   },
@@ -1765,14 +1765,14 @@
    "info": "Parte lateral da base; apoia o ílio na sacroilíaca.",
    "part": "sacrum",
    "pos": [
-    0.0562,
-    0.9908,
-    -0.0296
+    0.0519,
+    0.9622,
+    -0.0339
    ],
    "normal": [
-    0.896,
-    0.374,
-    0.24
+    -0.015,
+    0.376,
+    0.926
    ],
    "mirror": false
   }
@@ -1784,14 +1784,14 @@
    "info": "O ponto mais saliente da lateral da calvária.",
    "part": "parietal bone",
    "pos": [
-    0.0719,
-    1.6667,
-    -0.0184
+    0.0714,
+    1.6583,
+    -0.0288
    ],
    "normal": [
-    0.89,
-    0.416,
-    -0.186
+    0.977,
+    0.212,
+    -0.024
    ],
    "mirror": true
   }
@@ -1803,14 +1803,14 @@
    "info": "Onde ficam os dentes de cima.",
    "part": "maxilla",
    "pos": [
-    0.0075,
-    1.5422,
-    0.0984
+    0.0082,
+    1.5374,
+    0.0873
    ],
    "normal": [
-    -0.309,
-    -0.597,
-    0.74
+    -0.031,
+    0.999,
+    0.035
    ],
    "mirror": true
   },
@@ -1820,14 +1820,14 @@
    "info": "Sobe ao lado do nariz até o frontal.",
    "part": "maxilla",
    "pos": [
-    0.0075,
-    1.6114,
-    0.0886
+    0.0082,
+    1.605,
+    0.0777
    ],
    "normal": [
-    0.031,
-    0.999,
-    -0.029
+    -0.389,
+    -0.919,
+    0.061
    ],
    "mirror": true
   },
@@ -1837,14 +1837,14 @@
    "info": "Encontra o zigomático na maçã do rosto.",
    "part": "maxilla",
    "pos": [
-    0.045,
-    1.5702,
-    0.0653
+    0.0445,
+    1.5653,
+    0.0548
    ],
    "normal": [
-    0.897,
-    0.428,
-    -0.109
+    -0.908,
+    -0.406,
+    0.105
    ],
    "mirror": true
   }
@@ -1856,14 +1856,14 @@
    "info": "Vai para trás e forma o arco zigomático.",
    "part": "zygomatic bone",
    "pos": [
-    0.0605,
-    1.5765,
-    0.0424
+    0.0595,
+    1.5708,
+    0.0327
    ],
    "normal": [
-    0.399,
-    -0.119,
-    -0.909
+    -0.039,
+    -0.029,
+    0.999
    ],
    "mirror": true
   },
@@ -1873,14 +1873,14 @@
    "info": "Sobe pela lateral da órbita.",
    "part": "zygomatic bone",
    "pos": [
-    0.0499,
-    1.6149,
-    0.0741
+    0.0498,
+    1.6085,
+    0.0634
    ],
    "normal": [
-    0.228,
-    0.809,
-    0.542
+    -0.232,
+    -0.955,
+    -0.184
    ],
    "mirror": true
   }
@@ -1892,14 +1892,14 @@
    "info": "Desce atrás da maxila: origem dos pterigóideos.",
    "part": "sphenoid bone",
    "pos": [
-    0.0259,
-    1.5592,
-    0.04
+    0.0263,
+    1.554,
+    0.0301
    ],
    "normal": [
-    0.208,
-    -0.912,
-    0.353
+    0.126,
+    -0.992,
+    -0.025
    ],
    "mirror": false
   },
@@ -1909,14 +1909,14 @@
    "info": "Parte lateral: fossa temporal e parede da órbita; tem os forames redondo, oval e espinhoso.",
    "part": "sphenoid bone",
    "pos": [
-    0.0539,
-    1.612,
-    0.0421
+    0.0533,
+    1.6059,
+    0.0325
    ],
    "normal": [
-    0.885,
-    0.136,
-    -0.445
+    0.933,
+    -0.123,
+    0.337
    ],
    "mirror": false
   }
@@ -1926,16 +1926,16 @@
    "id": "crista-galli",
    "name": "Crista etmoidal (crista galli)",
    "info": "Crista que sobe na fossa anterior; prende a foice do cérebro.",
-   "part": "ethmoid",
+   "part": "ethmoid bone",
    "pos": [
-    -0.0005,
-    1.6105,
-    0.0738
+    -0.0,
+    1.6052,
+    0.0605
    ],
    "normal": [
-    0.006,
-    0.976,
-    0.217
+    0.0,
+    0.982,
+    -0.186
    ],
    "mirror": false
   },
@@ -1943,16 +1943,16 @@
    "id": "lamina-perpendicular",
    "name": "Lâmina perpendicular",
    "info": "Desce e forma a parte de cima do septo nasal.",
-   "part": "ethmoid",
+   "part": "ethmoid bone",
    "pos": [
-    0.0033,
-    1.5762,
-    0.0565
+    0.0032,
+    1.5717,
+    0.0483
    ],
    "normal": [
-    0.267,
-    -0.938,
-    -0.22
+    -0.781,
+    -0.611,
+    0.126
    ],
    "mirror": false
   }
@@ -1962,16 +1962,16 @@
    "id": "espinhoso-cervical",
    "name": "Processo espinhoso bífido (C5)",
    "info": "Curto e bífido: a marca das cervicais típicas.",
-   "part": "fifth cervical vertebra",
+   "part": "vertebra c5",
    "pos": [
-    -0.004,
-    1.4734,
-    -0.0432
+    -0.0014,
+    1.4705,
+    -0.0576
    ],
    "normal": [
-    -0.225,
-    -0.3,
-    -0.927
+    -0.553,
+    0.086,
+    -0.829
    ],
    "mirror": false
   },
@@ -1979,16 +1979,16 @@
    "id": "transverso-cervical",
    "name": "Processo transverso (C5)",
    "info": "Tem o forame transversário, por onde sobe a artéria vertebral.",
-   "part": "fifth cervical vertebra",
+   "part": "vertebra c5",
    "pos": [
-    0.0283,
-    1.4813,
-    -0.0002
+    0.0303,
+    1.4758,
+    -0.0144
    ],
    "normal": [
-    0.932,
-    -0.298,
-    0.207
+    0.558,
+    -0.134,
+    0.819
    ],
    "mirror": false
   },
@@ -1996,16 +1996,16 @@
    "id": "corpo-cervical",
    "name": "Corpo vertebral (C5)",
    "info": "Pequeno e largo, com os uncos nos lados de cima.",
-   "part": "fifth cervical vertebra",
+   "part": "vertebra c5",
    "pos": [
-    -0.0007,
-    1.4858,
-    0.0115
+    -0.0,
+    1.4798,
+    -0.0016
    ],
    "normal": [
-    -0.066,
-    -0.012,
-    0.998
+    0.0,
+    -0.035,
+    0.999
    ],
    "mirror": false
   }
@@ -2015,16 +2015,16 @@
    "id": "espinhoso-toracico",
    "name": "Processo espinhoso (T6)",
    "info": "Longo e inclinado para baixo, como uma telha.",
-   "part": "sixth thoracic vertebra",
+   "part": "vertebra t6",
    "pos": [
-    -0.0007,
-    1.2885,
-    -0.0772
+    -0.0,
+    1.2841,
+    -0.0985
    ],
    "normal": [
-    0.007,
-    -0.866,
-    -0.5
+    -0.0,
+    -0.872,
+    -0.49
    ],
    "mirror": false
   },
@@ -2032,16 +2032,16 @@
    "id": "transverso-toracico",
    "name": "Processo transverso (T6)",
    "info": "Tem a fóvea para o tubérculo da costela.",
-   "part": "sixth thoracic vertebra",
+   "part": "vertebra t6",
    "pos": [
-    0.0347,
-    1.3331,
-    -0.0679
+    0.0378,
+    1.3307,
+    -0.089
    ],
    "normal": [
-    0.822,
-    0.096,
-    -0.561
+    0.848,
+    0.121,
+    -0.516
    ],
    "mirror": false
   },
@@ -2049,16 +2049,16 @@
    "id": "corpo-toracico",
    "name": "Corpo vertebral (T6)",
    "info": "Em forma de coração, com fóveas para a cabeça das costelas.",
-   "part": "sixth thoracic vertebra",
+   "part": "vertebra t6",
    "pos": [
     -0.0011,
-    1.3162,
-    -0.0141
+    1.3127,
+    -0.0336
    ],
    "normal": [
-    -0.033,
-    -0.462,
-    0.886
+    -0.03,
+    -0.588,
+    0.808
    ],
    "mirror": false
   }
@@ -2068,16 +2068,16 @@
    "id": "espinhoso-lombar",
    "name": "Processo espinhoso (L3)",
    "info": "Curto, largo e quadrado, quase horizontal.",
-   "part": "third lumbar vertebra",
+   "part": "vertebra l3",
    "pos": [
-    0.0012,
-    1.051,
-    -0.0497
+    0.0,
+    1.0252,
+    -0.0644
    ],
    "normal": [
-    0.084,
-    -0.214,
-    -0.973
+    -0.0,
+    -0.585,
+    -0.811
    ],
    "mirror": false
   },
@@ -2085,16 +2085,16 @@
    "id": "transverso-lombar",
    "name": "Processo transverso (L3)",
    "info": "Longo e fino; dá origem ao psoas e ao quadrado do lombo.",
-   "part": "third lumbar vertebra",
+   "part": "vertebra l3",
    "pos": [
-    0.0386,
-    1.0722,
-    -0.0144
+    0.0415,
+    1.0497,
+    -0.0325
    ],
    "normal": [
-    0.989,
-    -0.086,
-    -0.122
+    0.79,
+    -0.582,
+    -0.191
    ],
    "mirror": false
   },
@@ -2102,16 +2102,16 @@
    "id": "corpo-lombar",
    "name": "Corpo vertebral (L3)",
    "info": "Grande, em forma de rim: carrega o peso do tronco.",
-   "part": "third lumbar vertebra",
+   "part": "vertebra l3",
    "pos": [
-    0.0019,
-    1.0777,
-    0.036
+    0.0,
+    1.0603,
+    0.0188
    ],
    "normal": [
-    0.164,
-    0.616,
-    0.77
+    -0.0,
+    0.058,
+    0.998
    ],
    "mirror": false
   }
@@ -2123,14 +2123,14 @@
    "info": "Articula-se com os corpos de duas vértebras.",
    "part": "sixth rib",
    "pos": [
-    0.0135,
-    1.3352,
-    -0.0447
+    0.0161,
+    1.3339,
+    -0.0649
    ],
    "normal": [
-    -0.952,
-    0.02,
-    0.304
+    0.961,
+    0.014,
+    0.276
    ],
    "mirror": true
   },
@@ -2140,14 +2140,14 @@
    "info": "Onde a costela vira para a frente; o ponto mais posterior.",
    "part": "sixth rib",
    "pos": [
-    0.0763,
+    0.0812,
     1.3109,
-    -0.075
+    -0.0963
    ],
    "normal": [
-    0.146,
-    -0.365,
-    -0.919
+    -0.342,
+    -0.092,
+    0.935
    ],
    "mirror": true
   },
@@ -2157,14 +2157,14 @@
    "info": "Continua na cartilagem costal.",
    "part": "sixth rib",
    "pos": [
-    0.0885,
-    1.2301,
-    0.1142
+    0.0937,
+    1.2241,
+    0.0974
    ],
    "normal": [
-    -0.489,
-    0.127,
-    0.863
+    -0.398,
+    -0.323,
+    -0.858
    ],
    "mirror": true
   }
@@ -2174,16 +2174,16 @@
    "id": "tuberculo-escafoide",
    "name": "Tubérculo do escafoide",
    "info": "Palpável na base da eminência tenar; fixa o retináculo dos flexores.",
-   "part": "scaphoid",
+   "part": "scaphoid bone",
    "pos": [
-    0.2718,
-    0.8824,
-    0.0465
+    0.2804,
+    0.8549,
+    0.0256
    ],
    "normal": [
-    0.817,
-    0.014,
-    0.576
+    -0.462,
+    0.246,
+    -0.852
    ],
    "mirror": true
   }
@@ -2193,16 +2193,16 @@
    "id": "hamulo-hamato",
    "name": "Hâmulo do hamato",
    "info": "Gancho na palma: limita o túnel do carpo e o canal de Guyon.",
-   "part": "hamate",
+   "part": "hamate bone",
    "pos": [
-    0.2459,
-    0.8676,
-    0.0545
+    0.2541,
+    0.8392,
+    0.0333
    ],
    "normal": [
-    0.065,
-    -0.031,
-    0.997
+    0.213,
+    0.356,
+    -0.91
    ],
    "mirror": true
   }
@@ -2212,16 +2212,16 @@
    "id": "tuberculo-trapezio",
    "name": "Tubérculo do trapézio",
    "info": "Fixa o retináculo dos flexores; ao lado, o sulco do flexor radial do carpo.",
-   "part": "trapezium",
+   "part": "trapezium bone",
    "pos": [
-    0.2698,
-    0.876,
-    0.0552
+    0.2785,
+    0.848,
+    0.0342
    ],
    "normal": [
-    -0.419,
-    0.257,
-    0.871
+    0.04,
+    -0.001,
+    -0.999
    ],
    "mirror": true
   }
@@ -2233,14 +2233,14 @@
    "info": "Articulação em sela com o trapézio; fratura de Bennett.",
    "part": "first metacarpal bone",
    "pos": [
-    0.2824,
-    0.8755,
-    0.0519
+    0.2914,
+    0.8477,
+    0.0307
    ],
    "normal": [
-    -0.05,
-    0.995,
-    -0.086
+    0.161,
+    -0.982,
+    -0.096
    ],
    "mirror": true
   },
@@ -2250,14 +2250,14 @@
    "info": "Fratura do boxeador.",
    "part": "fifth metacarpal bone",
    "pos": [
-    0.2293,
-    0.8217,
-    0.0519
+    0.2359,
+    0.7886,
+    0.0318
    ],
    "normal": [
-    -0.578,
-    -0.198,
-    -0.792
+    0.491,
+    0.23,
+    0.84
    ],
    "mirror": true
   }
@@ -2267,16 +2267,16 @@
    "id": "tuberosidade-falange-distal",
    "name": "Tuberosidade da falange distal",
    "info": "A ponta do dedo, sob a polpa.",
-   "part": "distal phalanx of middle finger",
+   "part": "distal phalanx of third finger of hand",
    "pos": [
-    0.2765,
-    0.7315,
-    0.1142
+    0.2854,
+    0.6992,
+    0.0957
    ],
    "normal": [
-    -0.025,
-    -0.684,
-    0.729
+    0.303,
+    0.845,
+    -0.441
    ],
    "mirror": true
   }
@@ -2288,14 +2288,14 @@
    "info": "Encaixa entre os maléolos: a articulação do tornozelo.",
    "part": "talus",
    "pos": [
-    0.0645,
-    0.0812,
-    0.0016
+    0.0636,
+    0.0853,
+    -0.0317
    ],
    "normal": [
-    -0.297,
-    0.953,
-    -0.062
+    0.238,
+    -0.952,
+    -0.192
    ],
    "mirror": true
   },
@@ -2305,14 +2305,14 @@
    "info": "Articula-se com o navicular.",
    "part": "talus",
    "pos": [
-    0.0734,
-    0.0655,
-    0.0264
+    0.0694,
+    0.0699,
+    -0.007
    ],
    "normal": [
-    0.063,
-    0.18,
-    0.982
+    0.178,
+    -0.019,
+    -0.984
    ],
    "mirror": true
   }
@@ -2322,16 +2322,16 @@
    "id": "tuberosidade-navicular",
    "name": "Tuberosidade do navicular",
    "info": "Inserção do tibial posterior; palpável na borda medial do pé.",
-   "part": "navicular bone of foot",
+   "part": "navicular bone",
    "pos": [
-    0.0579,
-    0.0536,
-    0.0287
+    0.0528,
+    0.0569,
+    -0.009
    ],
    "normal": [
-    -0.978,
-    -0.194,
-    -0.077
+    0.936,
+    0.131,
+    0.326
    ],
    "mirror": true
   }
@@ -2343,14 +2343,14 @@
    "info": "Inserção do fibular curto; arranca na entorse em inversão.",
    "part": "fifth metatarsal bone",
    "pos": [
-    0.1491,
-    0.0161,
-    0.0609
+    0.1366,
+    0.018,
+    0.0462
    ],
    "normal": [
-    0.818,
-    -0.056,
-    -0.572
+    -0.827,
+    0.043,
+    0.56
    ],
    "mirror": true
   },
@@ -2360,14 +2360,14 @@
    "info": "Apoio da frente do pé; o joanete se forma aqui.",
    "part": "first metatarsal bone",
    "pos": [
-    0.0925,
-    0.0214,
-    0.1126
+    0.068,
+    0.0238,
+    0.0841
    ],
    "normal": [
-    -0.096,
-    -0.007,
-    0.995
+    0.099,
+    0.254,
+    -0.962
    ],
    "mirror": true
   }

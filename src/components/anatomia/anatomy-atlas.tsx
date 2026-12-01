@@ -83,6 +83,12 @@ const EMPHASIS: readonly { id: Exclude<Emphasis, "none">; label: string; icon: t
   { id: "isolate", label: "Isolar", icon: Focus },
 ];
 
+/** As pontas e o meio de cada linha do nervo: o bastante para enquadrar. */
+const framePoints = (lines: readonly (readonly (readonly number[])[])[]) =>
+  lines.flatMap((l) => [l[0], l[Math.floor(l.length / 2)], l[l.length - 1]]).filter(
+    (p): p is readonly number[] => Boolean(p),
+  );
+
 const keysOf = (structures: readonly AnatomyStructure[]) =>
   structures.flatMap((s) => s.parts.map((p) => p.toLowerCase()));
 
@@ -145,7 +151,7 @@ function StructureTree({
         )}
       >
         <span className="flex min-w-0 items-center gap-1.5">
-          <Cable className={cn("size-3.5 shrink-0", n.path ? "text-gold-deep" : "text-ink-faint")} aria-hidden="true" />
+          <Cable className={cn("size-3.5 shrink-0", n.lines ? "text-gold-deep" : "text-ink-faint")} aria-hidden="true" />
           <span className="min-w-0 truncate">{n.name}</span>
         </span>
         <span className="text-ink-faint shrink-0 font-mono text-[11px]" title="Músculos que inerva">
@@ -402,7 +408,7 @@ export function AnatomyAtlas({
         keys: keysOf(territory),
         side: "left",
         padding: 1.15,
-        ...(initialNerveInfo.path ? { extra: initialNerveInfo.path } : {}),
+        ...(initialNerveInfo.lines ? { extra: framePoints(initialNerveInfo.lines) } : {}),
         nonce: 1,
       };
     }
@@ -447,7 +453,7 @@ export function AnatomyAtlas({
   const traces: NerveTrace[] = useMemo(() => {
     const drawn = (id: string, tone: NerveTrace["tone"]): NerveTrace[] => {
       const n = nerveById.get(id);
-      return n?.path ? [{ id, points: n.path, tone }] : [];
+      return n?.lines ? [{ id, lines: n.lines, tone }] : [];
     };
     if (nerve) {
       return [
@@ -520,7 +526,7 @@ export function AnatomyAtlas({
       keys: keysOf(muscles),
       side: "left",
       padding: 1.15,
-      ...(next.path ? { extra: next.path } : {}),
+      ...(next.lines ? { extra: framePoints(next.lines) } : {}),
       nonce: (Number(f?.nonce) || 0) + 1,
     }));
   };

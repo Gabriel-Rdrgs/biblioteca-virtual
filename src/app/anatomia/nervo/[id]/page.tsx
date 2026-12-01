@@ -9,7 +9,7 @@ import { Breadcrumbs } from "@/components/ui/primitives";
 import { SourceList } from "@/components/ui/source-list";
 import { anatomyData, musclesOfNerveId, nerveIndex, regionsOfNerve } from "@/lib/data/anatomia";
 import { getNerve, nerves } from "@/lib/data/anatomia/nervos";
-import { nervePath } from "@/lib/data/anatomia/nervos-atlas";
+import { nerveLines } from "@/lib/data/anatomia/nervos-atlas";
 import { lessonsMentioning } from "@/lib/data/topicos/aulas";
 import { getTopic } from "@/lib/repository/topics";
 import { NERVE_GROUP_LABELS, hasClinicalCard } from "@/lib/domain/nerves";
@@ -239,7 +239,7 @@ export default async function NervePage({ params }: { params: Promise<{ id: stri
               </ul>
             </section>
           ) : null}
-          {nervePath(nerve.id) ? (
+          {nerveLines(nerve.id) ? (
             <Link
               href={`/anatomia/atlas?nervo=${nerve.id}`}
               className="bg-night flex items-center gap-3 rounded-panel p-4 text-white"

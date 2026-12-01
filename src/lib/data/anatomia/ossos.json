@@ -190,7 +190,7 @@
    "kind": "bone",
    "layer": "skeleton",
    "parts": [
-    "ethmoid"
+    "ethmoid bone"
    ],
    "bone": {
     "nameLatin": "Os ethmoidale",
@@ -463,7 +463,7 @@
    "kind": "bone",
    "layer": "skeleton",
    "parts": [
-    "inferior nasal concha"
+    "inferior nasal concha bone"
    ],
    "bone": {
     "nameLatin": "Concha nasalis inferior",
@@ -494,7 +494,7 @@
    "kind": "bone",
    "layer": "skeleton",
    "parts": [
-    "atlas"
+    "atlas (c1)"
    ],
    "bone": {
     "nameLatin": "Atlas",
@@ -532,7 +532,7 @@
    "kind": "bone",
    "layer": "skeleton",
    "parts": [
-    "axis"
+    "axis (c2)"
    ],
    "bone": {
     "nameLatin": "Axis",
@@ -568,10 +568,10 @@
    "kind": "bone",
    "layer": "skeleton",
    "parts": [
-    "third cervical vertebra",
-    "fourth cervical vertebra",
-    "fifth cervical vertebra",
-    "sixth cervical vertebra"
+    "vertebra c3",
+    "vertebra c4",
+    "vertebra c5",
+    "vertebra c6"
    ],
    "bone": {
     "nameLatin": "Vertebrae cervicales",
@@ -607,7 +607,7 @@
    "kind": "bone",
    "layer": "skeleton",
    "parts": [
-    "seventh cervical vertebra"
+    "vertebra c7"
    ],
    "bone": {
     "nameLatin": "Vertebra prominens",
@@ -642,18 +642,18 @@
    "kind": "bone",
    "layer": "skeleton",
    "parts": [
-    "first thoracic vertebra",
-    "second thoracic vertebra",
-    "third thoracic vertebra",
-    "fourth thoracic vertebra",
-    "fifth thoracic vertebra",
-    "sixth thoracic vertebra",
-    "seventh thoracic vertebra",
-    "eighth thoracic vertebra",
-    "ninth thoracic vertebra",
-    "tenth thoracic vertebra",
-    "eleventh thoracic vertebra",
-    "twelfth thoracic vertebra"
+    "vertebra t1",
+    "vertebra t2",
+    "vertebra t3",
+    "vertebra t4",
+    "vertebra t5",
+    "vertebra t6",
+    "vertebra t7",
+    "vertebra t8",
+    "vertebra t9",
+    "vertebra t10",
+    "vertebra t11",
+    "vertebra t12"
    ],
    "bone": {
     "nameLatin": "Vertebrae thoracicae",
@@ -688,11 +688,11 @@
    "kind": "bone",
    "layer": "skeleton",
    "parts": [
-    "first lumbar vertebra",
-    "second lumbar vertebra",
-    "third lumbar vertebra",
-    "fourth lumbar vertebra",
-    "fifth lumbar vertebra"
+    "vertebra l1",
+    "vertebra l2",
+    "vertebra l3",
+    "vertebra l4",
+    "vertebra l5"
    ],
    "bone": {
     "nameLatin": "Vertebrae lumbales",
@@ -763,7 +763,7 @@
    "kind": "bone",
    "layer": "skeleton",
    "parts": [
-    "manubrium",
+    "manubrium of sternum",
     "body of sternum",
     "xiphoid process"
    ],
@@ -939,13 +939,13 @@
    "kind": "connective",
    "layer": "skeleton",
    "parts": [
-    "first costal cartilage",
-    "second costal cartilage",
-    "third costal cartilage",
-    "fourth costal cartilage",
-    "fifth costal cartilage",
-    "sixth costal cartilage",
-    "seventh costal cartilage"
+    "costal cartilage of first rib",
+    "costal cartilage of second rib",
+    "costal cartilage of third rib",
+    "costal cartilage of fourth rib",
+    "costal cartilage of fifth rib",
+    "costal cartilage of sixth rib",
+    "costal cartilage of seventh rib"
    ],
    "summary": "Barras de cartilagem hialina que prolongam as costelas para a frente. As sete primeiras chegam ao esterno; da 8ª à 10ª, unem-se à de cima e formam a margem costal. Dão elasticidade ao tórax na respiração e calcificam com a idade."
   },
@@ -956,28 +956,28 @@
    "kind": "connective",
    "layer": "skeleton",
    "parts": [
-    "intervertebral disk of axis",
-    "intervertebral disk of third cervical vertebra",
-    "intervertebral disk of fourth cervical vertebra",
-    "intervertebral disk of fifth cervical vertebra",
-    "intervertebral disk of sixth cervical vertebra",
-    "intervertebral disk of seventh cervical vertebra",
-    "intervertebral disk of first thoracic vertebra",
-    "intervertebral disk of second thoracic vertebra",
-    "intervertebral disk of third thoracic vertebra",
-    "intervertebral disk of fourth thoracic vertebra",
-    "intervertebral disk of fifth thoracic vertebra",
-    "intervertebral disk of sixth thoracic vertebra",
-    "intervertebral disk of seventh thoracic vertebra",
-    "intervertebral disk of eighth thoracic vertebra",
-    "intervertebral disk of ninth thoracic vertebra",
-    "intervertebral disk of tenth thoracic vertebra",
-    "intervertebral disk of eleventh thoracic vertebra",
-    "intervertebral disk of first lumbar vertebra",
-    "intervertebral disk of second lumbar vertebra",
-    "intervertebral disk of third lumbar vertebra",
-    "intervertebral disk of fourth lumbar vertebra",
-    "intervertebral disk of fifth lumbar vertebra"
+    "intervertebral disc c2-c3",
+    "intervertebral disc c3-c4",
+    "intervertebral disc c4-c5",
+    "intervertebral disc c5-c6",
+    "intervertebral disc c6-c7",
+    "intervertebral disc c7-t1",
+    "intervertebral disc t1-t2",
+    "intervertebral disc t2-t3",
+    "intervertebral disc t3-t4",
+    "intervertebral disc t4-t5",
+    "intervertebral disc t5-t6",
+    "intervertebral disc t6-t7",
+    "intervertebral disc t7-t8",
+    "intervertebral disc t8-t9",
+    "intervertebral disc t9-t10",
+    "intervertebral disc t10-t11",
+    "intervertebral disc t11-t12",
+    "intervertebral disc l1-l2",
+    "intervertebral disc l2-l3",
+    "intervertebral disc l3-l4",
+    "intervertebral disc l4-l5",
+    "intervertebral disc l5-s1"
    ],
    "summary": "Fibrocartilagem entre os corpos vertebrais: anel fibroso por fora e núcleo pulposo gelatinoso no centro. Na hérnia de disco, o núcleo escapa pelo anel, quase sempre para trás e para o lado, e comprime a raiz que sai abaixo — a hérnia de L4–L5 pega a raiz de L5."
   },
@@ -1181,7 +1181,7 @@
    "kind": "bone",
    "layer": "skeleton",
    "parts": [
-    "scaphoid"
+    "scaphoid bone"
    ],
    "bone": {
     "nameLatin": "Os scaphoideum",
@@ -1214,7 +1214,7 @@
    "kind": "bone",
    "layer": "skeleton",
    "parts": [
-    "lunate"
+    "lunate bone"
    ],
    "bone": {
     "nameLatin": "Os lunatum",
@@ -1245,7 +1245,7 @@
    "kind": "bone",
    "layer": "skeleton",
    "parts": [
-    "pisiform"
+    "pisiform bone"
    ],
    "bone": {
     "nameLatin": "Os pisiforme",
@@ -1277,7 +1277,7 @@
    "kind": "bone",
    "layer": "skeleton",
    "parts": [
-    "trapezium"
+    "trapezium bone"
    ],
    "bone": {
     "nameLatin": "Os trapezium",
@@ -1311,7 +1311,7 @@
    "kind": "bone",
    "layer": "skeleton",
    "parts": [
-    "trapezoid"
+    "trapezoid bone"
    ],
    "bone": {
     "nameLatin": "Os trapezoideum",
@@ -1341,7 +1341,7 @@
    "kind": "bone",
    "layer": "skeleton",
    "parts": [
-    "capitate"
+    "capitate bone"
    ],
    "bone": {
     "nameLatin": "Os capitatum",
@@ -1373,7 +1373,7 @@
    "kind": "bone",
    "layer": "skeleton",
    "parts": [
-    "hamate"
+    "hamate bone"
    ],
    "bone": {
     "nameLatin": "Os hamatum",
@@ -1442,20 +1442,20 @@
    "kind": "bone",
    "layer": "skeleton",
    "parts": [
-    "proximal phalanx of thumb",
-    "proximal phalanx of index finger",
-    "proximal phalanx of middle finger",
-    "proximal phalanx of ring finger",
-    "proximal phalanx of little finger",
-    "middle phalanx of index finger",
-    "middle phalanx of middle finger",
-    "middle phalanx of ring finger",
-    "middle phalanx of little finger",
-    "distal phalanx of thumb",
-    "distal phalanx of index finger",
-    "distal phalanx of middle finger",
-    "distal phalanx of ring finger",
-    "distal phalanx of little finger"
+    "proximal phalanx of first finger of hand",
+    "proximal phalanx of second finger of hand",
+    "proximal phalanx of third finger of hand",
+    "proximal phalanx of fourth finger of hand",
+    "proximal phalanx of fifth finger of hand",
+    "middle phalanx of second finger of hand",
+    "middle phalanx of third finger of hand",
+    "middle phalanx of fourth finger of hand",
+    "middle phalanx of fifth finger of hand",
+    "distal phalanx of first finger of hand",
+    "distal phalanx of second finger of hand",
+    "distal phalanx of third finger of hand",
+    "distal phalanx of fourth finger of hand",
+    "distal phalanx of fifth finger of hand"
    ],
    "bone": {
     "nameLatin": "Phalanges manus",
@@ -1751,7 +1751,7 @@
    "kind": "bone",
    "layer": "skeleton",
    "parts": [
-    "navicular bone of foot"
+    "navicular bone"
    ],
    "bone": {
     "nameLatin": "Os naviculare",
@@ -1887,20 +1887,20 @@
    "kind": "bone",
    "layer": "skeleton",
    "parts": [
-    "proximal phalanx of big toe",
-    "proximal phalanx of second toe",
-    "proximal phalanx of third toe",
-    "proximal phalanx of fourth toe",
-    "proximal phalanx of little toe",
-    "middle phalanx of second toe",
-    "middle phalanx of third toe",
-    "middle phalanx of fourth toe",
-    "middle phalanx of little toe",
-    "distal phalanx of big toe",
-    "distal phalanx of second toe",
-    "distal phalanx of third toe",
-    "distal phalanx of fourth toe",
-    "distal phalanx of little toe"
+    "proximal phalanx of first finger of foot",
+    "proximal phalanx of second finger of foot",
+    "proximal phalanx of third finger of foot",
+    "proximal phalanx of fourth finger of foot",
+    "proximal phalanx of fifth finger of foot",
+    "middle phalanx of second finger of foot",
+    "middle phalanx of third finger of foot",
+    "middle phalanx of fourth finger of foot",
+    "middle phalanx of fifth finger of foot",
+    "distal phalanx of first finger of foot",
+    "distal phalanx of second finger of foot",
+    "distal phalanx of third finger of foot",
+    "distal phalanx of fourth finger of foot",
+    "distal phalanx of fifth finger of foot"
    ],
    "bone": {
     "nameLatin": "Phalanges pedis",
@@ -1933,20 +1933,20 @@
    "kind": "connective",
    "layer": "skeleton",
    "parts": [
-    "upper central secondary incisor tooth",
-    "upper lateral secondary incisor tooth",
-    "upper secondary canine tooth",
-    "upper first secondary premolar tooth",
-    "upper second secondary premolar tooth",
-    "upper first secondary molar tooth",
-    "upper second secondary molar tooth",
-    "lower central secondary incisor tooth",
-    "lower lateral secondary incisor tooth",
-    "lower secondary canine tooth",
-    "lower first secondary premolar tooth",
-    "lower second secondary premolar tooth",
-    "lower first secondary molar tooth",
-    "lower second secondary molar tooth"
+    "upper medial incisor",
+    "upper lateral incisor",
+    "upper canine",
+    "upper first premolar",
+    "upper second premolar",
+    "upper first molar tooth",
+    "upper second molar tooth",
+    "lower medial incisor",
+    "lower lateral incisor",
+    "lower canine",
+    "lower first premolar",
+    "lower second premolar",
+    "lower first molar tooth",
+    "lower second molar tooth"
    ],
    "summary": "O adulto tem 32 dentes: em cada hemiarcada, 2 incisivos, 1 canino, 2 pré-molares e 3 molares (o terceiro molar, o siso, não está no modelo). Os de cima são inervados pelos nervos alveolares superiores (V2); os de baixo, pelo alveolar inferior (V3)."
   },
@@ -1957,9 +1957,9 @@
    "kind": "connective",
    "layer": "skeleton",
    "parts": [
-    "lateral nasal cartilage",
+    "lateral process of nasal septal cartilage",
     "major alar cartilage",
-    "septal nasal cartilage"
+    "nasal septal cartilage"
    ],
    "summary": "Cartilagem hialina dá forma à parte móvel do nariz: a do septo divide as cavidades, as laterais continuam os ossos nasais e as alares maiores contornam as narinas."
   },
@@ -1970,7 +1970,19 @@
    "kind": "connective",
    "layer": "skeleton",
    "parts": [
-    "external ear"
+    "helix",
+    "antihelix",
+    "crura of antihelix",
+    "scapha",
+    "triangular fossa",
+    "concha of auricle",
+    "cymba conchae",
+    "cavity of concha",
+    "tragus",
+    "antitragus",
+    "intertragic incisure",
+    "lobule of auricle",
+    "apex of auricle"
    ],
    "summary": "Cartilagem elástica coberta de pele, exceto o lóbulo, que é só gordura. Um hematoma não drenado deforma a cartilagem — a 'orelha em couve-flor' dos lutadores."
   },

@@ -95,11 +95,14 @@ describe("os ossos", () => {
     expect(structureNames(patela!).map(fold)).toContain("rotula");
   });
 
-  it("cobrem as 165 peças do esqueleto do modelo, sem repetir nenhuma", () => {
+  it("usam 177 peças do esqueleto do modelo (Z-Anatomy), sem repetir nenhuma", () => {
+    // O Z-Anatomy divide mais que o modelo antigo (165): a orelha em 13 partes,
+    // a cabeça do flexor curto do polegar em duas. Que cada peça exista no GLB
+    // publicado, quem confere é tests/nerves-3d.test.ts.
     const skeleton = anatomyData.structures.filter((s) => s.layer === "skeleton");
     const parts = skeleton.flatMap((s) => s.parts);
     expect(new Set(parts).size).toBe(parts.length);
-    expect(parts).toHaveLength(165);
+    expect(parts).toHaveLength(177);
   });
 });
 

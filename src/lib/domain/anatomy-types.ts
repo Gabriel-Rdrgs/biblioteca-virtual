@@ -1,7 +1,7 @@
 /**
  * Anatomia 3D: o modelo do Atlas.
  *
- * O modelo 3D (ecorche, sobre BodyParts3D e Z-Anatomy) é feito de malhas
+ * O modelo 3D (Z-Anatomy, sobre a BodyParts3D) é feito de malhas
  * com nome em inglês e lado — "Left pronator teres". Uma **estrutura** é o
  * que a turma estuda ("Pronador redondo"): junta as malhas dos dois lados e,
  * às vezes, várias partes (as três porções do deltoide). A ponte entre as
@@ -141,4 +141,4 @@ export const LAYER_LABELS: Record<AnatomyLayer, string> = {
 };
 
 export const MODEL_CREDIT =
-  "Modelo 3D “ecorche”, de Charleeh (github.com/Charleeh/ecorche), CC BY-SA 4.0 — baseado em BodyParts3D (© The Database Center for Life Science, CC BY 4.0) e em Z-Anatomy (Gauthier Kervyn, CC BY-SA 4.0). Usado sem alterações na geometria. Fichas dos músculos do MioLab.";
+  "Modelo 3D: Z-Anatomy — o atlas 3D livre de anatomia (Gauthier Kervyn e colaboradores, z-anatomy.com), CC BY-SA 4.0, sobre malhas da BodyParts3D (© The Database Center for Life Science, CC BY-SA 2.1 Japão). Simplificado e comprimido para a web; nervos e acidentes ósseos do próprio modelo. Fichas dos músculos do MioLab.";

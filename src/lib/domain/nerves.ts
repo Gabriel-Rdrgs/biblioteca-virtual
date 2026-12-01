@@ -200,8 +200,12 @@ export interface AtlasNerve {
   readonly parent?: string;
   readonly branches: readonly string[];
   readonly muscles: readonly string[];
-  /** Âncoras do trajeto no lado esquerdo (+X); sem isso, o nervo ainda não foi desenhado. */
-  readonly path?: readonly (readonly number[])[];
+  /**
+   * O trajeto no modelo 3D (Z-Anatomy): o tronco e os ramos, cada um uma
+   * linha de pontos no lado esquerdo (+X; o visualizador espelha). Sem
+   * isso, o modelo não tem o nervo.
+   */
+  readonly lines?: readonly (readonly (readonly number[])[])[];
   readonly sources: readonly { readonly label: string; readonly href: string }[];
   readonly review?: ContentReview;
 }

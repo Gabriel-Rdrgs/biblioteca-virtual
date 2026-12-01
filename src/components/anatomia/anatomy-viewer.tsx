@@ -41,8 +41,8 @@ import { cn } from "@/lib/utils";
  * No treino, duas vistas pequenas giram devagar em volta do mesmo ponto, e
  * a câmera principal balança de leve até a pessoa pegar no modelo.
  *
- * Destaque e transparência trocam apenas o material — a geometria não é
- * alterada, como pede a licença do modelo.
+ * Destaque e transparência trocam apenas o material; a geometria é a do
+ * Z-Anatomy (CC BY-SA 4.0), simplificada para a web em scripts/anatomia/z-anatomy.
  */
 
 export type ViewName = "front" | "back" | "left" | "right" | "perspective";
@@ -113,13 +113,13 @@ export interface Spot {
 }
 
 /**
- * Um nervo desenhado sobre o modelo: um tubo que passa pelas âncoras do
- * trajeto (lado esquerdo; o direito é o espelho). O modelo não tem nervos —
- * o trajeto é esquemático (scripts/anatomia/trajetos-nervos.py).
+ * Um nervo desenhado sobre o modelo: um tubo por linha (o tronco e cada
+ * ramo), no lado esquerdo; o direito é o espelho. As linhas são as curvas do
+ * próprio Z-Anatomy (scripts/anatomia/z-anatomy/montar.py).
  */
 export interface NerveTrace {
   readonly id: string;
-  readonly points: readonly (readonly number[])[];
+  readonly lines: readonly (readonly (readonly number[])[])[];
   /** "ativo": o escolhido, aceso e visto através dos músculos; "apagado": contexto. */
   readonly tone: "ativo" | "apagado";
 }
@@ -1089,16 +1089,17 @@ export function AnatomyViewer({
         nerveIds.clear();
         nervePick = [];
         for (const nerve of list) {
-          if (nerve.points.length < 2) continue;
           const on = nerve.tone === "ativo";
+          for (const line of nerve.lines) {
+          if (line.length < 2) continue;
           for (const sx of [1, -1]) {
             const curve = new THREE.CatmullRomCurve3(
-              nerve.points.map((q) => new THREE.Vector3((q[0] ?? 0) * sx, q[1] ?? 0, q[2] ?? 0)),
+              line.map((q) => new THREE.Vector3((q[0] ?? 0) * sx, q[1] ?? 0, q[2] ?? 0)),
               false,
               "centripetal",
             );
-            const segments = Math.max(48, nerve.points.length * 24);
-            const tube = new THREE.TubeGeometry(curve, segments, on ? 0.0038 : 0.0024, 10, false);
+            const segments = Math.min(400, Math.max(16, line.length * 6));
+            const tube = new THREE.TubeGeometry(curve, segments, on ? 0.0018 : 0.0012, 8, false);
             const solid = new THREE.Mesh(tube, on ? nerveMats.ativo : nerveMats.apagado);
             nerveGroup.add(solid);
             if (on) {
@@ -1108,12 +1109,13 @@ export function AnatomyViewer({
             }
             // Um tubo invisível mais grosso: um nervo de 2 mm é difícil de acertar com o dedo.
             const target = new THREE.Mesh(
-              new THREE.TubeGeometry(curve, Math.round(segments / 2), 0.008, 6, false),
+              new THREE.TubeGeometry(curve, Math.max(8, Math.round(segments / 3)), 0.006, 6, false),
               nerveMats.alvo,
             );
             nerveGroup.add(target);
             nerveIds.set(target, nerve.id);
             nervePick.push(target);
+          }
           }
         }
         invalidate();

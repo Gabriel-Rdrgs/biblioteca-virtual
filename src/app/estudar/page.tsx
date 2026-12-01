@@ -446,7 +446,7 @@ export default async function EstudarPage() {
       </div>
 
       <p className="text-ink-faint mt-10 text-xs">
-        Corpo 3D: modelo “ecorche”, de Charleeh, CC BY-SA 4.0 (BodyParts3D e Z-Anatomy). Lâminas: GTEx,
+        Corpo 3D: Z-Anatomy, CC BY-SA 4.0 (sobre a BodyParts3D). Lâminas: GTEx,
         CC BY 4.0.
       </p>
     </div>
