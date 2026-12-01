@@ -5,6 +5,7 @@ import { Header } from "@/components/app-shell/header";
 import { StudyNav } from "@/components/app-shell/study-nav";
 import { MobileNav } from "@/components/app-shell/mobile-nav";
 import { Footer } from "@/components/app-shell/footer";
+import { EntityDrawerProvider } from "@/components/topics/entity-drawer";
 import { gateConfigured } from "@/lib/auth";
 
 // A tipografia do Córtex: Inter Tight em tudo, dos números grandes e finos
@@ -80,7 +81,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Header gated={gated} />
           <StudyNav />
           <main id="conteudo" className="flex-1 pb-24 md:pb-4">
-            {children}
+            {/* O painel das estruturas: um nome numa aula abre a ficha ao lado. */}
+            <EntityDrawerProvider>{children}</EntityDrawerProvider>
           </main>
           <Footer />
         </div>

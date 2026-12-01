@@ -16,6 +16,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { SourceList } from "@/components/ui/source-list";
+import { EntityLink } from "./entity-drawer";
 import { Topic3D } from "./topic-3d";
 import type { SummaryBlock } from "@/lib/domain/topic-types";
 import { splitEntityLinks } from "@/lib/domain/entity-text";
@@ -103,12 +104,18 @@ function Inline({ line, k }: { line: string; k: string }) {
         if (part.type === "text") return <Fragment key={i}>{bold(part.text, `${k}-${i}`)}</Fragment>;
         const href = entityHref(part.ref);
         if (!href) return <Fragment key={i}>{bold(part.label, `${k}-${i}`)}</Fragment>;
+        const style =
+          "text-ink decoration-gold-deep/60 hover:decoration-gold-deep underline decoration-1 underline-offset-[3px] print:no-underline";
+        // Nervo e músculo abrem a ficha no painel, sem sair da leitura; tópico é outra página.
+        if (part.ref.kind === "nervo" || part.ref.kind === "musculo") {
+          return (
+            <EntityLink key={i} kind={part.ref.kind} id={part.ref.id} href={href} className={style}>
+              {bold(part.label, `${k}-${i}`)}
+            </EntityLink>
+          );
+        }
         return (
-          <Link
-            key={i}
-            href={href}
-            className="text-ink decoration-gold-deep/60 hover:decoration-gold-deep underline decoration-1 underline-offset-[3px] print:no-underline"
-          >
+          <Link key={i} href={href} className={style}>
             {bold(part.label, `${k}-${i}`)}
           </Link>
         );

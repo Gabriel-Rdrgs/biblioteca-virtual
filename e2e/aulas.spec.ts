@@ -30,8 +30,19 @@ test("a aula de irrigação liga o texto às fichas e volta pela ficha do nervo"
     page.locator('a[href="/livros/moore-anatomia-clinica/ler?pagina=298"]').first(),
   ).toBeAttached();
 
-  // O nome no texto leva à ficha do nervo…
+  // O nome no texto abre a ficha no painel, sem sair da aula…
   await page.locator('article a[href="/anatomia/nervo/axilar"]:visible').first().click();
+  const painel = page.getByRole("dialog", { name: "Nervo axilar" });
+  await expect(painel).toBeVisible();
+  await expect(page).toHaveURL(/\/topicos\/anatomia-irrigacao-ms$/);
+  await expect(painel.getByText("Função motora")).toBeVisible();
+  // …um músculo do território troca a ficha, e a seta volta.
+  await painel.getByRole("button", { name: "Deltoide" }).click();
+  await expect(page.getByRole("dialog", { name: "Deltoide" })).toBeVisible();
+  await page.getByRole("button", { name: "Voltar à ficha anterior" }).click();
+  await expect(page.getByRole("dialog", { name: "Nervo axilar" })).toBeVisible();
+  // A ficha completa continua a um toque.
+  await page.getByRole("dialog").getByRole("link", { name: /Ficha completa/ }).click();
   await expect(page).toHaveURL(/\/anatomia\/nervo\/axilar$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nervo axilar");
 
