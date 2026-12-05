@@ -201,9 +201,10 @@ describe("catálogo de simulados", () => {
 
 describe("duas áreas na mesma unidade curricular", () => {
   it("counts both banks of MAC I", () => {
-    // Anatomia: as 15 + 45 do caderno da N1, os 10 + 30 rascunhos da N2 e as
-    // 7 da aula de irrigação (reviewStatus "pendente", tests/anatomia-n2 e aulas).
+    // Anatomia: as 15 + 45 do caderno da N1, os 10 + 30 da N2 e as 7 da aula de
+    // irrigação (os três lotes trazem reviewStatus, tests/anatomia-n2 e aulas).
     expect(countAreaQuestions("anatomia")).toEqual({ discursivas: 25, objetivas: 82 });
+    // O filtro é a presença do campo, não o valor: "ok" continua fora da prova.
     const printed = bankQuestions.filter((q) => q.areaId === "anatomia" && !q.reviewStatus);
     expect(printed.filter((q) => q.kind === "discursiva")).toHaveLength(15);
     expect(printed.filter((q) => q.kind === "objetiva")).toHaveLength(45);
