@@ -292,8 +292,9 @@ simulado; trocando para `"ok"`, a contagem 25/82 fica igual.
   ele fica para o próximo registro que precisar de revisão.
 - `getBooksPendingReview()` devolve lista vazia e `LibraryStats.pendingReview` fica em **0** — é o
   número que o painel e a home mostram.
-- Os três comentários que ainda diziam "a página mostra o selo Revisar" (`topic-types.ts`,
-  `topicos/index.ts` e `provenance.ts`) foram corrigidos: era o achado 1 da seção 7.
+- Os quatro comentários que ainda diziam que a página mostra o selo "Revisar" ou que o conteúdo
+  "fica pendente até a turma revisar" foram corrigidos: `topic-types.ts`, `topicos/index.ts`,
+  `provenance.ts` (o achado 1 da seção 7) e `questions/anatomia.ts`.
 
 ### 11.2 Efeito nos testes
 
@@ -311,5 +312,10 @@ simulado; trocando para `"ok"`, a contagem 25/82 fica igual.
 grep -rn 'status: "pendente"\|"reviewStatus": "pendente"\|reviewStatus: "pendente"' src/lib/data
 ```
 
-Não deve devolver nada. `grep -rn 'pendente' src/lib/data` continua devolvendo as ocorrências de
-texto listadas na seção 8 (a descrição "o punho fica pendente em flexão", "independente" etc.).
+Não deve devolver nada. A palavra "pendente" ainda aparece **22 vezes** em `src/lib/data`, todas em
+texto — a lista da seção 8 é o retrato de `f6b1ff5`, e a diferença é que os comentários de
+`anatomia-aulas.ts`, `anatomia-n2.ts`, `topicos/index.ts` e `questions/anatomia.ts` foram reescritos.
+Hoje são: `ic-1-discursivas.ts` (6), `miolab.json` (3), `ossos.json` (2), `netter.json` (2),
+`ic-1-objetivas.ts` (2) e, com uma ocorrência cada, `histologia.json`, `aes-2-objetivas.ts`,
+`anatomia-discursivas.ts`, `anatomia-n2.ts` ("o punho fica pendente em flexão", sinal clínico),
+`histologia-objetivas.ts`, `anatomia-pontos.json` e `histologia-musculos.ts`.
