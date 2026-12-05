@@ -696,3 +696,23 @@
     text-decoration: none !important;
   }
 }
+
+/* A cor de destaque dos resumos convertidos (o laranja da parasitologia, o azul
+   da anatomia): vem do resumo original em --accent-x; no tema escuro, clareia. */
+.accent-x-text {
+  color: var(--accent-x, var(--ink));
+}
+.accent-x-border {
+  border-color: var(--accent-x, var(--line));
+}
+.accent-x-bg {
+  background-color: var(--accent-x, var(--ink));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .accent-x-text {
+    color: color-mix(in oklab, var(--accent-x, var(--ink)) 55%, white);
+  }
+}
+:root[data-theme="dark"] .accent-x-text {
+  color: color-mix(in oklab, var(--accent-x, var(--ink)) 55%, white);
+}

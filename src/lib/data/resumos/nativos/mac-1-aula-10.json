@@ -1,0 +1,876 @@
+{
+ "slug": "mac-1-aula-10",
+ "pages": 7,
+ "blocks": [
+  {
+   "type": "panorama",
+   "items": [
+    {
+     "eyebrow": "Parasitologia",
+     "title": "Platelmintos — Teníase e cisticercose",
+     "color": "#c2410c"
+    },
+    {
+     "eyebrow": "Anatomia Clínica",
+     "title": "Esqueleto axial — coluna vertebral",
+     "color": "#1d5fbf"
+    }
+   ]
+  },
+  {
+   "type": "secao",
+   "title": "Platelmintos — Teníase e cisticercose (*Taenia solium* e *T. saginata*)",
+   "eyebrow": "Parasitologia",
+   "color": "#c2410c"
+  },
+  {
+   "type": "destaque",
+   "tone": "conceito",
+   "title": "Complexo teníase–cisticercose: mesma família, duas doenças",
+   "text": "**Teníase** = verme **adulto** no intestino delgado → o homem é **hospedeiro definitivo** → adquirida comendo **cisticerco** (larva) em carne crua ou malpassada (\"canjiquinha\"/\"pipoca\" na carne). **Cisticercose = larva** (cisticerco) nos tecidos → o homem é **hospedeiro intermediário** (acidental) → adquirida ingerindo **ovos de *T. solium.***",
+   "color": "#0d795e"
+  },
+  {
+   "type": "cartoes",
+   "items": [
+    {
+     "type": "cartao",
+     "title": "Cestódeos — biologia",
+     "color": "#c2400c",
+     "blocks": [
+      {
+       "type": "texto",
+       "text": "Vermes achatados em fita, **sem tubo digestivo** (absorvem nutrientes pelo tegumento), **hermafroditas.** Corpo: **escólex** (fixação) → **colo** (zona de crescimento) → **estróbilo** (cadeia de proglotes jovens, maduras e **grávidas,** cheias de ovos). Conhecida popularmente como \"solitária\" (geralmente 1 verme)."
+      }
+     ]
+    },
+    {
+     "type": "cartao",
+     "title": "O ovo",
+     "color": "#c2400c",
+     "blocks": [
+      {
+       "type": "texto",
+       "text": "Esférico, ~30–40 µm, casca espessa e **radiada** (embrióforo) contendo a **oncosfera** (embrião hexacanto, com 6 **ganchos). Ovos de solium e saginata são idênticos** ao microscópio."
+      }
+     ]
+    },
+    {
+     "type": "cartao",
+     "title": "Cisticerco",
+     "color": "#c2400c",
+     "blocks": [
+      {
+       "type": "texto",
+       "text": "Vesícula com líquido claro e um **escólex invaginado.** *Cysticercus cellulosae (T. solium,* no porco e no homem) e *C. bovis* (T. *saginata,* no boi). Prefere músculo, SNC, olho, subcutâneo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "tabela",
+   "head": [
+    "",
+    "T. solium",
+    "T. saginata"
+   ],
+   "rows": [
+    [
+     "**HI (carne)**",
+     "**Porco**",
+     "**Boi**"
+    ],
+    [
+     "**Escólex**",
+     "**Armado:** 4 ventosas + rostro com **dupla coroa de ganchos**",
+     "**Inerme: só** 4 ventosas"
+    ],
+    [
+     "**Útero da proglote grávida**",
+     "Poucas ramificações (7–12), dendríticas",
+     "Muitas (15–30), dicotômicas"
+    ],
+    [
+     "**Saída das proglotes**",
+     "**Passiva,** em grupos, com as fezes",
+     "**Ativa,** isoladas, saem sozinhas (até fora da evacuação)"
+    ],
+    [
+     "**Tamanho**",
+     "1,5–4 m",
+     "4–12 m"
+    ],
+    [
+     "**Causa cisticercose humana?**",
+     "**SIM**",
+     "Não"
+    ]
+   ],
+   "color": "#c2400c"
+  },
+  {
+   "type": "colunas",
+   "columns": [
+    [
+     {
+      "type": "subsecao",
+      "title": "Ciclo da *T. solium*",
+      "color": "#c2410c"
+     },
+     {
+      "type": "fluxo",
+      "steps": [
+       "Homem com teníase elimina **proglotes/ovos** nas fezes.",
+       "Porco ingere ovos → **oncosfera** eclode, atravessa o intestino e chega pelo sangue aos tecidos → **cisticerco** no músculo (~2–3 meses).",
+       "Homem come carne de porco crua/malpassada → escólex **desenvagina,** fixa-se no jejuno → adulto em ~3 meses **(teníase).**",
+       "Se o homem ingerir **ovos** (água, verduras, mãos sujas, **autoinfecção** do próprio portador) → oncosferas → cisticercos nos tecidos **(cisticercose).**"
+      ]
+     }
+    ],
+    [
+     {
+      "type": "subsecao",
+      "title": "Clínica",
+      "color": "#c2410c"
+     },
+     {
+      "type": "lista",
+      "items": [
+       "**Teníase:** pouco sintomática — dor abdominal, náuseas, alteração do apetite, perda de peso; percepção de proglotes nas fezes ou na roupa íntima (sobretudo *saginata).*",
+       "**Neurocisticercose: principal causa de epilepsia adquirida** em países em desenvolvimento. Cistos no **parênquima** → convulsões, cefaleia; nos **ventrículos/espaço subaracnóideo → hidrocefalia e** hipertensão intracraniana; forma racemosa (cachos na base).",
+       "Outras: **ocular** (risco de cegueira), muscular, **subcutânea** (nódulos palpáveis); calcificações musculares \"em grão de arroz\"."
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "type": "subsecao",
+   "title": "Estágios do cisticerco no SNC (aspecto na imagem)",
+   "color": "#c2410c"
+  },
+  {
+   "type": "etapas",
+   "items": [
+    {
+     "type": "etapa",
+     "title": "Vesicular",
+     "text": "Cisto viável, líquido claro, **escólex visível** (\"ponto dentro do cisto\"); pouca inflamação"
+    },
+    {
+     "type": "etapa",
+     "title": "Coloidal",
+     "text": "Cisto morrendo → inflamação, edema, **realce anelar** (fase mais sintomática)"
+    },
+    {
+     "type": "etapa",
+     "title": "Granular-nodular",
+     "text": "Retração, nódulo"
+    },
+    {
+     "type": "etapa",
+     "title": "Calcificada",
+     "text": "Ponto calcificado na TC (inativo, mas pode manter crises)"
+    }
+   ]
+  },
+  {
+   "type": "cartoes",
+   "items": [
+    {
+     "type": "cartao",
+     "title": "Diagnóstico",
+     "color": "#c2400c",
+     "blocks": [
+      {
+       "type": "lista",
+       "items": [
+        "**Teníase:** pesquisa de proglotes **(tamização** das fezes) e contagem das ramificações uterinas; EPF/fita adesiva mostram ovos (não diferenciam a espécie); coproantígeno/PCR.",
+        "**Neurocisticercose:** TC (ótima para calcificações) e RM (cistos, escólex, formas ventriculares) + sorologia **(Western blot/EITB)** no sangue/líquor; fundo de olho antes do tratamento."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "cartao",
+     "title": "Tratamento e prevenção",
+     "color": "#c2400c",
+     "blocks": [
+      {
+       "type": "lista",
+       "items": [
+        "**Teníase: praziquantel** (dose única) ou niclosamida; albendazol.",
+        "**Neurocisticercose: albendazol** (± praziquantel) + **corticoide** (a morte dos cistos inflama) + **anticonvulsivante; não** tratar com antiparasitário cistos só calcificados; hidrocefalia → derivação/neuroendoscopia.",
+        "**Prevenção:** inspeção sanitária da carne, cozinhar bem (ou congelar), criação de porcos sem acesso a fezes humanas, saneamento, higiene das mãos, **tratar o portador de teníase** (fonte de ovos para a família)."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "colunas",
+   "columns": [
+    [
+     {
+      "type": "destaque",
+      "tone": "atencao",
+      "title": "Pegadinha",
+      "text": "Comer carne de porco com cisticerco dá **teníase,** não cisticercose. Cisticercose vem de **ovos** (contaminação fecal-oral) — inclusive em **vegetarianos. A** *T. saginata* **não** causa cisticercose humana.",
+      "color": "#d4a017"
+     }
+    ],
+    [
+     {
+      "type": "destaque",
+      "tone": "aprofundar",
+      "title": "Aprofundando — outros cestódeos",
+      "text": "*Hymenolepis nana:* a tênia mais comum em crianças; ciclo direto, **autoinfecção** interna. *Echinococcus granulosus:* o homem é HI acidental (ovos de fezes de cão) → **cisto hidático** no fígado/pulmão (Sul do Brasil, áreas de ovinos); ruptura → anafilaxia.",
+      "color": "#3b6e8f"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "destaque",
+   "tone": "memorize",
+   "title": "Macete",
+   "text": "**\"SOLium = SUíno = SÓ ela dá cisticercose\"; \"SAGinata = boi que SAI andando\"** (proglotes ativas). Solium tem **poucos** ramos uterinos e **é armada** (ganchos).",
+   "color": "#4e45e4"
+  },
+  {
+   "type": "subsecao",
+   "title": "Reconhecer na imagem",
+   "color": "#c2410c"
+  },
+  {
+   "type": "colunas",
+   "columns": [
+    [
+     {
+      "type": "figura",
+      "src": "/api/resumos/mac-1-aula-10-f2.webp",
+      "width": 399,
+      "height": 432,
+      "caption": "**Escólex armado de *T. solium*** (carmim): coroa de ganchos + ventosas. Porco = HI."
+     }
+    ],
+    [
+     {
+      "type": "figura",
+      "src": "/api/resumos/mac-1-aula-10-f3.webp",
+      "width": 619,
+      "height": 292,
+      "caption": "**Cisticerco:** A escólex evaginado; B corte de lesão cerebral (neurocisticercose). Vem da ingestão de ovos → homem como HI acidental → epilepsia."
+     }
+    ]
+   ]
+  },
+  {
+   "type": "cartoes",
+   "items": [
+    {
+     "type": "cartao",
+     "title": "*Taenia solium* × *T. saginata*",
+     "color": "#c2400c",
+     "blocks": [
+      {
+       "type": "figura",
+       "src": "/api/resumos/mac-1-aula-10-f1.webp",
+       "width": 404,
+       "height": 479
+      },
+      {
+       "type": "fluxo",
+       "steps": [
+        "Escólex de *T. solium:* 4 ventosas + rostro com ganchos **(armado)**",
+        "Escólex de *T. saginata:* 4 ventosas, sem ganchos **(inerme)**",
+        "Proglote grávida *de solium:* 7–12 ramificações uterinas, dendríticas",
+        "Proglote grávida *de saginata:* 15–30 ramificações, dicotômicas"
+       ]
+      },
+      {
+       "type": "destaque",
+       "tone": "clinica",
+       "title": "",
+       "text": "**Na imagem:** Ovos das duas espécies são idênticos (30–40 µm, oncosfera) — a espécie se define pela **proglote** ou pelo **escólex.**"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "rodape",
+   "text": "Figuras: Ferreira, *Parasitologia Contemporânea,* 2ª ed. (material do estudante, para estudo pessoal)."
+  },
+  {
+   "type": "secao",
+   "title": "Esqueleto axial — coluna vertebral: estrutura, curvaturas, articulações e clínica",
+   "eyebrow": "Anatomia Clínica",
+   "color": "#1d5fbf"
+  },
+  {
+   "type": "numeros",
+   "items": [
+    {
+     "type": "numero",
+     "value": "7",
+     "label": "cervicais (C1–C7)"
+    },
+    {
+     "type": "numero",
+     "value": "12",
+     "label": "torácicas (T1–T12)"
+    },
+    {
+     "type": "numero",
+     "value": "5",
+     "label": "lombares (L1–L5)"
+    },
+    {
+     "type": "numero",
+     "value": "5 + 4",
+     "label": "sacrais (fundidas = sacro) + coccígeas (3– 5)"
+    }
+   ]
+  },
+  {
+   "type": "texto",
+   "text": "Total ~33 vértebras, 26 ossos no adulto (sacro e cóccix fundidos). Funções: **sustentar** o peso da cabeça e do tronco e transmiti-lo à pelve, **proteger** a medula espinal e as raízes, permitir **movimento** e servir de **alavanca/inserção** muscular. ~1/4 do comprimento da coluna é formado pelos discos."
+  },
+  {
+   "type": "subsecao",
+   "title": "Vértebra típica",
+   "color": "#1d5fbf"
+  },
+  {
+   "type": "cartoes",
+   "items": [
+    {
+     "type": "cartao",
+     "title": "Partes",
+     "color": "#1c5ebe",
+     "blocks": [
+      {
+       "type": "lista",
+       "items": [
+        "**Corpo** (anterior): sustenta peso; aumenta de tamanho de cima para baixo",
+        "**Arco vertebral = 2 pedículos + 2 lâminas;** com o corpo delimita o **forame vertebral** (os forames em sequência formam o **canal vertebral)**",
+        "**7 processos: 1 espinhoso, 2 transversos** (alavancas musculares) e **4 articulares (2** superiores + 2 inferiores, com faces articulares)",
+        "**Incisuras vertebrais** superior e inferior → formam **o forame intervertebral** com a vértebra vizinha"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "cartao",
+     "title": "Forame intervertebral — \"porta\" do nervo espinal",
+     "color": "#1c5ebe",
+     "blocks": [
+      {
+       "type": "texto",
+       "text": "Limitado anteriormente pelo **disco** e pelo corpo, posteriormente pela **articulação dos processos articulares** (facetária), acima e abaixo pelos **pedículos.** Passam o nervo espinal, gânglio sensitivo e vasos. Osteófitos e hérnias estreitam esse espaço **→ radiculopatia.**"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "subsecao",
+   "title": "Curvaturas",
+   "color": "#1d5fbf"
+  },
+  {
+   "type": "colunas",
+   "columns": [
+    [
+     {
+      "type": "tabela",
+      "head": [
+       "Curvatura",
+       "Tipo",
+       "Quando surge"
+      ],
+      "rows": [
+       [
+        "Cervical",
+        "Lordose **(secundária)**",
+        "~3 meses — sustentar a cabeça"
+       ],
+       [
+        "Torácica",
+        "Cifose **(primária)**",
+        "Vida fetal"
+       ],
+       [
+        "Lombar",
+        "Lordose **(secundária)**",
+        "~12 meses — ficar em pé/andar"
+       ],
+       [
+        "Sacral",
+        "Cifose **(primária)**",
+        "Vida fetal"
+       ]
+      ],
+      "color": "#1c5ebe"
+     }
+    ],
+    [
+     {
+      "type": "destaque",
+      "tone": "memorize",
+      "title": "Macete das curvaturas",
+      "text": "**Primárias** = côncavas anteriormente, como o feto (\"C\"). As regiões que sustentam as **costelas e a pelve** (torácica e sacral) são as primárias — já nascem conosco. **Secundárias** (lordoses) são adquiridas com a postura ereta. As curvaturas dão **flexibilidade** e absorvem impacto.",
+      "color": "#4e45e4"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "cartoes",
+   "items": [
+    {
+     "type": "cartao",
+     "title": "Hipercifose",
+     "color": "#1c5ebe",
+     "blocks": [
+      {
+       "type": "texto",
+       "text": "\"Corcunda\": idosos com fraturas osteoporóticas em **cunha;** doença de Scheuermann em adolescentes."
+      }
+     ]
+    },
+    {
+     "type": "cartao",
+     "title": "Hiperlordose",
+     "color": "#1c5ebe",
+     "blocks": [
+      {
+       "type": "texto",
+       "text": "Lombar acentuada: gestação, obesidade abdominal, fraqueza abdominal."
+      }
+     ]
+    },
+    {
+     "type": "cartao",
+     "title": "Escoliose",
+     "color": "#1c5ebe",
+     "blocks": [
+      {
+       "type": "texto",
+       "text": "Curvatura **lateral com rotação** dos corpos; idiopática na adolescência (meninas); teste de Adams (flexão do tronco revela a giba costal)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "subsecao",
+   "title": "Articulações da coluna",
+   "color": "#1d5fbf"
+  },
+  {
+   "type": "cartoes",
+   "items": [
+    {
+     "type": "cartao",
+     "title": "Entre os corpos — discos intervertebrais",
+     "color": "#1c5ebe",
+     "blocks": [
+      {
+       "type": "texto",
+       "text": "**Sínfises** (cartilagíneas secundárias). **Núcleo pulposo** (gelatinoso, ~80% água, remanescente da **notocorda,** absorve carga) + **anel fibroso** (lamelas concêntricas de fibrocartilagem). Avasculares no adulto; perdem água com a idade (diminuímos de altura). **Não há disco entre** C1–C2 (nem entre occipital e C1)."
+      }
+     ]
+    },
+    {
+     "type": "cartao",
+     "title": "Entre os arcos — articulações dos processos articulares",
+     "color": "#1c5ebe",
+     "blocks": [
+      {
+       "type": "texto",
+       "text": "**Sinoviais planas** (zigapofisárias/facetárias). A **orientação das faces** determina o movimento de cada região. Inervadas por ramos mediais dos ramos posteriores → fonte de dor lombar (bloqueio facetário)."
+      }
+     ]
+    },
+    {
+     "type": "cartao",
+     "title": "Uncovertebrais e craniovertebrais",
+     "color": "#1c5ebe",
+     "blocks": [
+      {
+       "type": "texto",
+       "text": "**Uncovertebrais (de Luschka):** C3–C6, entre os uncos dos corpos. **Atlantoccipital** (sim, flexão/extensão) e **atlantoaxiais** (não, rotação — ~50% da rotação cervical), estabilizadas pelo **ligamento transverso do atlas e** ligamentos alares."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "tabela",
+   "head": [
+    "Ligamento",
+    "Posição",
+    "Função / clínica"
+   ],
+   "rows": [
+    [
+     "**Longitudinal anterior**",
+     "Face anterior dos corpos e discos",
+     "**Largo e forte;** limita a **extensão** (lesado na hiperextensão — \"chicote\")"
+    ],
+    [
+     "**Longitudinal posterior**",
+     "Face posterior dos corpos (dentro do canal)",
+     "**Estreito e fraco;** limita a flexão; por ser estreito, as hérnias saem **posterolateralmente**"
+    ],
+    [
+     "**Amarelo**",
+     "Entre as lâminas",
+     "**Elástico** (amarelo pela elastina); ajuda a retornar da flexão; na punção lombar dá o \"estalo\"; hipertrofia → estenose de canal"
+    ],
+    [
+     "**Interespinal / supraespinal**",
+     "Entre os processos espinhosos / sobre suas pontas",
+     "Limitam a flexão"
+    ],
+    [
+     "**Nucal**",
+     "Continuação do supraespinal de C7 ao occipital",
+     "Inserção muscular; sustenta a cabeça"
+    ],
+    [
+     "**Intertransversários**",
+     "Entre processos transversos",
+     "Limitam a flexão lateral"
+    ]
+   ],
+   "color": "#1c5ebe"
+  },
+  {
+   "type": "subsecao",
+   "title": "Características e movimentos por região",
+   "color": "#1d5fbf"
+  },
+  {
+   "type": "tabela",
+   "head": [
+    "Região",
+    "Marca registrada",
+    "Faces articulares → movimento"
+   ],
+   "rows": [
+    [
+     "**Cervical**",
+     "**Forame transversário** (a. vertebral, C1–C6), espinhoso bífido (C3–C6), corpo pequeno com uncos",
+     "Oblíquas → **grande mobilidade** (flexão, extensão, rotação, inclinação)"
+    ],
+    [
+     "**Torácica**",
+     "**Fóveas costais** no corpo e no processo transverso; espinhoso longo inclinado para baixo",
+     "Plano frontal → **rotação** (limitada pelas costelas)"
+    ],
+    [
+     "**Lombar**",
+     "Corpo grande (\"rim\"); espinhoso curto e quadrado (\"machadinha\")",
+     "Plano sagital → **flexão/extensão,** pouca rotação"
+    ],
+    [
+     "**Sacro**",
+     "5 vértebras fundidas; promontório, forames sacrais, hiato",
+     "Imóvel; articula-se com os ilíacos (sacroilíacas)"
+    ]
+   ],
+   "color": "#1c5ebe"
+  },
+  {
+   "type": "colunas",
+   "columns": [
+    [
+     {
+      "type": "cartoes",
+      "items": [
+       {
+        "type": "cartao",
+        "title": "Medula e nervos espinais × vértebras",
+        "color": "#1c5ebe",
+        "blocks": [
+         {
+          "type": "lista",
+          "items": [
+           "31 pares de nervos espinais: 8 cervicais, 12 torácicos, 5 lombares, 5 sacrais, 1 coccígeo",
+           "Cervicais: o nervo sai **acima** da vértebra de mesmo número (C1 entre occipital e atlas); C8 sai entre C7 e T1; daí para baixo, **abaixo** da vértebra de mesmo número",
+           "A medula termina em **L1–L2** no adulto **(cone medular) e** em L3 no recém-nascido; abaixo dela, as raízes formam a **cauda equina**"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "type": "destaque",
+      "tone": "clinica",
+      "title": "Hérnia de disco",
+      "text": "O núcleo pulposo rompe o anel e sai **posterolateralmente** (onde o ligamento longitudinal posterior é fraco). Mais comum em **L4–L5 e L5–S1** (e C5–C6, C6–C7). Na lombar, comprime a raiz que sai **abaixo:** hérnia L4–L5 → raiz L5; L5–S1 → raiz S1 (ciatalgia). Hérnia volumosa central → **síndrome da cauda equina** (anestesia em sela, retenção urinária) = cirurgia de urgência.",
+      "color": "#b91b1b"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "destaque",
+   "tone": "clinica",
+   "title": "Punção lombar",
+   "text": "A medula termina em L1–L2. Punciona-se em **L3–L4 ou L4–L5;** a linha que une as cristas ilíacas (linha de Tuffier) passa em **~L4.**",
+   "color": "#b91b1b"
+  },
+  {
+   "type": "colunas",
+   "columns": [
+    [
+     {
+      "type": "destaque",
+      "tone": "aprofundar",
+      "title": "Aprofundando — outras lesões",
+      "text": "**Espondilólise:** fratura por estresse da parte interarticular *(pars)* da lâmina, comum em L5 (atletas). **Espondilolistese:** escorregamento anterior de uma vértebra sobre a de baixo. **Estenose do canal lombar:** claudicação neurogênica (melhora ao sentar/fletir). **Fratura de Jefferson** (C1, explosão por carga axial — mergulho) e **fratura do enforcado** (pedículos de C2).",
+      "color": "#3b6e8f"
+     }
+    ],
+    [
+     {
+      "type": "destaque",
+      "tone": "atencao",
+      "title": "Pegadinha",
+      "text": "Escoliose = curvatura **lateral + rotação;** hipercifose = \"corcunda\"; hiperlordose = lombar acentuada. E não confunda: **disco** = articulação entre **corpos** (sínfise); **facetária** = entre **arcos** (sinovial).",
+      "color": "#d4a017"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "subsecao",
+   "title": "Reconhecer na imagem",
+   "color": "#1d5fbf"
+  },
+  {
+   "type": "cartoes",
+   "items": [
+    {
+     "type": "cartao",
+     "title": "Coluna — vistas lateral e posterior (Netter 2-1)",
+     "color": "#1c5ebe",
+     "blocks": [
+      {
+       "type": "figura",
+       "src": "/api/resumos/mac-1-aula-10-f5.webp",
+       "width": 460,
+       "height": 479
+      },
+      {
+       "type": "fluxo",
+       "steps": [
+        "Atlas (C1)",
+        "Sacro (S1–S5) — cifose"
+       ]
+      },
+      {
+       "type": "texto",
+       "text": "primária"
+      },
+      {
+       "type": "fluxo",
+       "steps": [
+        "T1",
+        "Vértebras lombares — lordose",
+        "L1",
+        "Vértebras torácicas — cifose",
+        "Cóccix",
+        "Vértebras cervicais — lordose",
+        "Áxis (C2)"
+       ]
+      },
+      {
+       "type": "destaque",
+       "tone": "clinica",
+       "title": "",
+       "text": "**Na imagem:** Escoliose (lateral + rotação, adolescente), hipercifose (idosa com fraturas osteoporóticas em cunha), hiperlordose (gestante)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cartoes",
+   "items": [
+    {
+     "type": "cartao",
+     "title": "Vértebra típica (Moore, Fig. 2.5)",
+     "color": "#1c5ebe",
+     "blocks": [
+      {
+       "type": "figura",
+       "src": "/api/resumos/mac-1-aula-10-f4.webp",
+       "width": 557,
+       "height": 338
+      },
+      {
+       "type": "lista",
+       "items": [
+        "**Corpo** (anterior) e **arco vertebral** (pedículos + lâminas)",
+        "**Processos:** espinhoso, transversos, articulares superiores e inferiores",
+        "**Forame vertebral; incisuras vertebrais** superior e inferior",
+        "Vista lateral: as incisuras de duas vértebras formam o **forame intervertebral**"
+       ]
+      },
+      {
+       "type": "destaque",
+       "tone": "clinica",
+       "title": "",
+       "text": "**Na imagem:** Pedículo = \"pé\" curto que liga o arco ao corpo; lâmina = placa que fecha o arco atrás."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cartoes",
+   "items": [
+    {
+     "type": "cartao",
+     "title": "Ligamentos vertebrais — região lombar (Netter 2-6)",
+     "color": "#1c5ebe",
+     "blocks": [
+      {
+       "type": "figura",
+       "src": "/api/resumos/mac-1-aula-10-f6.webp",
+       "width": 460,
+       "height": 479
+      },
+      {
+       "type": "fluxo",
+       "steps": [
+        "Lig. supraespinal",
+        "Lig. longitudinal anterior",
+        "Disco intervertebral",
+        "Lig. interespinal",
+        "Pedículo (seccionado)",
+        "Lig. amarelo",
+        "Lig. longitudinal posterior",
+        "Cápsula da articulação dos"
+       ]
+      },
+      {
+       "type": "texto",
+       "text": "processos articulares"
+      },
+      {
+       "type": "fluxo",
+       "steps": [
+        "Lig. amarelo (vista anterior)"
+       ]
+      },
+      {
+       "type": "destaque",
+       "tone": "clinica",
+       "title": "",
+       "text": "**Na imagem:** Punção lombar atravessa: pele → subcutâneo → **supraespinal → interespinal → amarelo** (\"estalo\") → espaço extradural → dura e aracnoide → espaço subaracnóideo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cartoes",
+   "items": [
+    {
+     "type": "cartao",
+     "title": "Discos e forame intervertebral (Netter 2-5)",
+     "color": "#1c5ebe",
+     "blocks": [
+      {
+       "type": "figura",
+       "src": "/api/resumos/mac-1-aula-10-f7.webp",
+       "width": 461,
+       "height": 479
+      },
+      {
+       "type": "fluxo",
+       "steps": [
+        "Anel fibroso",
+        "Núcleo pulposo",
+        "Disco intervertebral",
+        "Processo articular inferior",
+        "Incisura vertebral inferior",
+        "Forame intervertebral",
+        "Incisura vertebral superior"
+       ]
+      },
+      {
+       "type": "destaque",
+       "tone": "clinica",
+       "title": "",
+       "text": "**Na imagem:** Note como o disco forma a parede **anterior do** forame intervertebral — por isso a hérnia comprime a raiz."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cartoes",
+   "items": [
+    {
+     "type": "cartao",
+     "title": "Curvaturas ao longo da vida (Moore, Fig. 2.26)",
+     "color": "#1c5ebe",
+     "blocks": [
+      {
+       "type": "figura",
+       "src": "/api/resumos/mac-1-aula-10-f8.webp",
+       "width": 486,
+       "height": 479
+      },
+      {
+       "type": "texto",
+       "text": "**No feto** a coluna é toda em \"C\" (curvatura primária). A **lordose cervical** aparece quando o bebê sustenta a cabeça (~3 meses) e **a lordose lombar** quando começa a andar (~1 ano)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "rodape",
+   "text": "Figuras: Hansen, *Netter Flash Cards de Anatomia,* 3ª ed.; Moore, *Anatomia Orientada para a Clínica,* 9ª ed. (material do estudante, para estudo pessoal)."
+  },
+  {
+   "type": "cartoes",
+   "items": [
+    {
+     "type": "cartao",
+     "title": "Autoteste rápido",
+     "color": null,
+     "blocks": [
+      {
+       "type": "lista",
+       "items": [
+        "Como alguém pega cisticercose sem nunca comer carne de porco? *(ingerindo ovos* de *T. solium* em *água/alimentos contaminados)*",
+        "Que achado na proglote grávida diferencia solium de saginata? *(número de ramificações uterinas:* 7–12 × 15–30)",
+        "Por que associar corticoide ao albendazol na neurocisticercose? *(a morte dos cistos provoca inflamação* e *edema)*",
+        "Quais são as curvaturas primárias e quando surgem as secundárias? *(torácica e sacral; cervical ~3 meses, lombar ~1 ano)*",
+        "Qual estrutura exclusiva identifica uma vértebra cervical? *(forame transversário)*",
+        "Hérnia em L5–S1 comprime qual raiz? (S1)",
+        "Por que a hérnia de disco é posterolateral? *(o ligamento longitudinal posterior é estreito e não cobre* as *laterais)*",
+        "Em que nível termina a medula no adulto e onde se faz a punção lombar? (L1–L2; L3–L4 ou L4–L5)"
+       ],
+       "ordered": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

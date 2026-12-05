@@ -95,3 +95,16 @@ test("a matéria lista os resumos por prova, com o apanhado da véspera primeiro
   // As aulas vêm numeradas, na ordem em que aconteceram.
   await expect(secao.getByText("Aula 01").first()).toBeVisible();
 });
+
+test("um resumo convertido abre como página, com o PDF original a um clique", async ({ page }) => {
+  await page.goto("/resumos/mac-1-aula-10-teniase-e-coluna-vertebral");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Teníase/Cisticercose + Coluna vertebral");
+  await expect(
+    page.getByRole("heading", { name: /Platelmintos — Teníase e cisticercose/ }),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Cestódeos — biologia" })).toBeVisible();
+  await expect(page.getByText("Pegadinha").first()).toBeVisible();
+  await page.getByRole("link", { name: "PDF original" }).click();
+  await expect(page).toHaveURL(/\?pdf=1$/);
+  await expect(page.getByRole("link", { name: "Versão do Atlas" })).toBeVisible();
+});

@@ -27,8 +27,19 @@ export type Rich = string;
  * ("cartoes", "questoes", "corpo3d", "pratica", "ferramenta") apontam para
  * outra parte do Atlas e aparecem como um atalho no meio da leitura.
  */
+/** Uma cor de destaque vinda do resumo original (o laranja da parasitologia, o azul da anatomia). */
+export type Accent = string | null | undefined;
+
 export type SummaryBlock =
-  | { readonly type: "secao"; readonly title: string }
+  | {
+      readonly type: "secao";
+      readonly title: string;
+      /** A matéria da seção, no selo ("Parasitologia"), nos resumos convertidos. */
+      readonly eyebrow?: string | null;
+      readonly color?: Accent;
+    }
+  /** Subtítulo dentro de uma seção. */
+  | { readonly type: "subsecao"; readonly title: string; readonly color?: Accent }
   | { readonly type: "texto"; readonly text: Rich }
   | { readonly type: "lista"; readonly items: readonly Rich[]; readonly ordered?: boolean }
   | {
@@ -38,9 +49,10 @@ export type SummaryBlock =
     }
   | {
       readonly type: "destaque";
-      readonly tone: "memorize" | "atencao" | "clinica" | "prova";
+      readonly tone: "memorize" | "atencao" | "clinica" | "prova" | "conceito" | "aprofundar";
       readonly title: string;
       readonly text: Rich;
+      readonly color?: Accent;
     }
   | {
       readonly type: "perguntas";
@@ -73,7 +85,38 @@ export type SummaryBlock =
       readonly caption?: string;
       readonly head: readonly string[];
       readonly rows: readonly (readonly Rich[])[];
+      readonly color?: Accent;
     }
+  /** O que o resumo cobre, por matéria (o topo do resumo da aula). */
+  | {
+      readonly type: "panorama";
+      readonly items: readonly { readonly eyebrow: string; readonly title: Rich; readonly color?: Accent }[];
+    }
+  /** Cartões lado a lado, cada um com título e o seu conteúdo. */
+  | {
+      readonly type: "cartoes";
+      readonly items: readonly {
+        readonly title: Rich;
+        readonly color?: Accent;
+        readonly blocks: readonly SummaryBlock[];
+      }[];
+    }
+  /** Etapas em sequência, ligadas por seta (vesicular → coloidal → …). */
+  | { readonly type: "etapas"; readonly items: readonly { readonly title: Rich; readonly text: Rich }[] }
+  /** Números grandes com o que contam ("7 · cervicais"). */
+  | { readonly type: "numeros"; readonly items: readonly { readonly value: string; readonly label: Rich }[] }
+  /** Duas (ou mais) colunas lado a lado; no celular, uma embaixo da outra. */
+  | { readonly type: "colunas"; readonly columns: readonly (readonly SummaryBlock[])[] }
+  /** Uma figura do resumo, servida atrás da senha (/api/resumos/…). */
+  | {
+      readonly type: "figura";
+      readonly src: string;
+      readonly width: number;
+      readonly height: number;
+      readonly caption?: Rich;
+    }
+  /** A nota de rodapé: o crédito das figuras. */
+  | { readonly type: "rodape"; readonly text: Rich }
   /** O resumo para copiar no caderno: linhas curtas, em fonte de máquina. */
   | { readonly type: "caderno"; readonly title: string; readonly lines: readonly string[] }
   /** As fontes do trecho que acaba de ser lido, com link para a página do livro. */

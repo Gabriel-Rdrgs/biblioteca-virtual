@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { Fragment } from "react";
+import type { CSSProperties } from "react";
 import {
   TriangleAlert,
+  ArrowDown,
   ArrowRight,
+  Diamond,
+  Star,
   Cable,
   Brain,
   ClipboardCheck,
@@ -47,7 +51,13 @@ const TONES = {
   atencao: { icon: TriangleAlert, box: "border-danger/30 bg-danger-soft", title: "text-danger" },
   clinica: { icon: Stethoscope, box: "border-sage/30 bg-sage-soft", title: "text-sage" },
   prova: { icon: ClipboardCheck, box: "border-line bg-surface-sunken", title: "text-ink" },
+  conceito: { icon: Star, box: "border-sage/30 bg-sage-soft", title: "text-sage" },
+  aprofundar: { icon: Diamond, box: "border-line bg-surface-sunken", title: "text-ink" },
 } as const;
+
+/** A cor de destaque do resumo original, para as classes accent-x-*. */
+const accent = (color: string | null | undefined): CSSProperties | undefined =>
+  color ? ({ "--accent-x": color } as CSSProperties) : undefined;
 
 export function LinkCard({ link, compact = false }: { link: ResolvedLink; compact?: boolean }) {
   const Icon = LINK_ICONS[link.kind];
@@ -83,17 +93,50 @@ export function LinkCard({ link, compact = false }: { link: ResolvedLink; compac
   );
 }
 
-/** `**negrito**` dentro de um trecho sem ligações. */
+/**
+ * `**negrito**`, `*itálico*` e os dois juntos (`***x***`, ou um itálico dentro
+ * de um negrito) num trecho sem ligações: cada marcador liga ou desliga o
+ * seu estilo, como no texto dos resumos convertidos.
+ */
 function bold(text: string, key: string) {
-  return text.split("**").map((part, i) =>
-    i % 2 === 1 ? (
-      <strong key={`${key}-${i}`} className="text-ink font-semibold">
-        {part}
+  const parts: { text: string; b: boolean; i: boolean }[] = [];
+  let b = false;
+  let it = false;
+  let buf = "";
+  const push = () => {
+    if (buf) parts.push({ text: buf, b, i: it });
+    buf = "";
+  };
+  for (let k = 0; k < text.length; ) {
+    if (text.startsWith("***", k)) {
+      push();
+      b = !b;
+      it = !it;
+      k += 3;
+    } else if (text.startsWith("**", k)) {
+      push();
+      b = !b;
+      k += 2;
+    } else if (text[k] === "*") {
+      push();
+      it = !it;
+      k += 1;
+    } else {
+      buf += text[k];
+      k += 1;
+    }
+  }
+  push();
+  return parts.map((part, n) => {
+    const node = part.i ? <em key={`${key}-i${n}`}>{part.text}</em> : part.text;
+    return part.b ? (
+      <strong key={`${key}-${n}`} className="text-ink font-semibold">
+        {node}
       </strong>
     ) : (
-      <Fragment key={`${key}-${i}`}>{part}</Fragment>
-    ),
-  );
+      <Fragment key={`${key}-${n}`}>{node}</Fragment>
+    );
+  });
 }
 
 /** Uma linha: negrito e as ligações `[rótulo](tipo:id)` para o resto do atlas. */
@@ -149,9 +192,164 @@ function Block({ block }: { block: SummaryBlock }) {
   switch (block.type) {
     case "secao":
       return (
-        <h2 className="mt-10 mb-3 text-xl font-medium tracking-[-0.02em] first:mt-0 print:mt-6">
-          {block.title}
-        </h2>
+        <div
+          style={accent(block.color)}
+          className={cn("mt-10 mb-3 first:mt-0 print:mt-6", block.eyebrow && "accent-x-border border-b-2 pb-2")}
+        >
+          {block.eyebrow ? (
+            <span className="accent-x-bg mb-1.5 inline-block rounded-md px-2 py-0.5 text-[0.65rem] font-semibold tracking-[0.12em] text-white uppercase">
+              {block.eyebrow}
+            </span>
+          ) : null}
+          <h2 className={cn("text-xl font-medium tracking-[-0.02em]", block.color && "accent-x-text font-semibold")}>
+            <Inline line={block.title} k="t" />
+          </h2>
+        </div>
+      );
+    case "subsecao":
+      return (
+        <h3
+          style={accent(block.color)}
+          className="accent-x-text mt-6 flex items-center gap-2 text-base font-semibold"
+        >
+          <span aria-hidden="true" className="accent-x-bg size-2 shrink-0 rounded-[2px]" />
+          <Inline line={block.title} k="s" />
+        </h3>
+      );
+    case "panorama":
+      return (
+        <ul className="grid gap-2 sm:grid-cols-2">
+          {block.items.map((item, i) => (
+            <li key={i} style={accent(item.color)} className="bg-surface-sunken rounded-xl px-4 py-3">
+              <span className="accent-x-text block text-[0.65rem] font-semibold tracking-[0.12em] uppercase">
+                {item.eyebrow}
+              </span>
+              <span className="mt-0.5 block text-sm font-semibold">
+                <Inline line={item.title} k={`p${i}`} />
+              </span>
+            </li>
+          ))}
+        </ul>
+      );
+    case "cartoes":
+      return (
+        <div
+          className={cn(
+            "grid gap-3",
+            block.items.length >= 3 ? "md:grid-cols-3" : block.items.length === 2 ? "md:grid-cols-2" : "",
+          )}
+        >
+          {block.items.map((item, i) => (
+            <section
+              key={i}
+              style={accent(item.color)}
+              className="border-line accent-x-border bg-surface rounded-panel min-w-0 border border-t-[3px] p-4 break-inside-avoid"
+            >
+              {item.title ? (
+                <h3 className="accent-x-text mb-2 text-[0.95rem] font-semibold leading-snug">
+                  <Inline line={item.title} k={`c${i}`} />
+                </h3>
+              ) : null}
+              {item.blocks[0]?.type === "figura" && item.blocks.length > 1 && block.items.length === 1 ? (
+                // Figura com legenda ao lado, como no resumo original.
+                <div className="grid gap-4 text-[0.95rem] md:grid-cols-2 md:items-start">
+                  <Block block={item.blocks[0]} />
+                  <div className="space-y-3">
+                    {item.blocks.slice(1).map((b, j) => (
+                      <Block key={j} block={b} />
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-3 text-[0.95rem]">
+                  {item.blocks.map((b, j) => (
+                    <Block key={j} block={b} />
+                  ))}
+                </div>
+              )}
+            </section>
+          ))}
+        </div>
+      );
+    case "etapas":
+      return (
+        <ol className="flex flex-col gap-2 lg:flex-row lg:items-stretch">
+          {block.items.map((item, i) => (
+            <li key={i} className="flex flex-col items-center gap-2 lg:flex-1 lg:flex-row">
+              <div className="bg-accent-soft w-full flex-1 rounded-xl px-3 py-2.5 text-sm lg:self-stretch">
+                {item.title ? (
+                  <p className="text-accent font-semibold">
+                    <Inline line={item.title} k={`e${i}`} />
+                  </p>
+                ) : null}
+                <RichText text={item.text} className="text-ink-muted leading-snug" />
+              </div>
+              {i < block.items.length - 1 ? (
+                <>
+                  <ArrowRight className="text-ink-faint hidden size-4 shrink-0 lg:block" aria-hidden="true" />
+                  <ArrowDown className="text-ink-faint size-4 shrink-0 lg:hidden" aria-hidden="true" />
+                </>
+              ) : null}
+            </li>
+          ))}
+        </ol>
+      );
+    case "numeros":
+      return (
+        <ul className="grid grid-cols-2 gap-2 md:grid-cols-4">
+          {block.items.map((item, i) => (
+            <li key={i} className="bg-surface-sunken rounded-xl px-3 py-3 text-center">
+              <span className="block text-2xl font-semibold tabular-nums">{item.value}</span>
+              <RichText text={item.label} className="text-ink-muted text-sm leading-snug" />
+            </li>
+          ))}
+        </ul>
+      );
+    case "colunas":
+      return (
+        <div
+          className={cn(
+            "grid gap-4",
+            block.columns.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2",
+          )}
+        >
+          {block.columns.map((column, i) => (
+            <div key={i} className="min-w-0 space-y-3">
+              {column.map((b, j) => (
+                <Block key={j} block={b} />
+              ))}
+            </div>
+          ))}
+        </div>
+      );
+    case "figura":
+      return (
+        <figure className="break-inside-avoid">
+          <a href={block.src} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-xl bg-white">
+            {/* Figura atrás da senha, servida pela rota dos resumos: o otimizador não a alcança. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={block.src}
+              alt={block.caption ? block.caption.replace(/\*/g, "") : "Figura do resumo"}
+              width={block.width}
+              height={block.height}
+              loading="lazy"
+              style={{ aspectRatio: `${block.width} / ${block.height}` }}
+              className="mx-auto h-auto max-h-[28rem] w-auto max-w-full object-contain"
+            />
+          </a>
+          {block.caption ? (
+            <figcaption className="text-ink-muted mt-1.5 text-xs leading-snug">
+              <Inline line={block.caption} k="fc" />
+            </figcaption>
+          ) : null}
+        </figure>
+      );
+    case "rodape":
+      return (
+        <p className="text-ink-faint text-xs leading-relaxed">
+          <Inline line={block.text} k="r" />
+        </p>
       );
     case "texto":
       return <RichText text={block.text} className="text-ink-muted leading-relaxed" />;
@@ -191,12 +389,33 @@ function Block({ block }: { block: SummaryBlock }) {
       const tone = TONES[block.tone];
       const Icon = tone.icon;
       return (
-        <aside className={cn("rounded-panel border p-4 break-inside-avoid", tone.box)}>
-          <p className={cn("flex items-center gap-2 text-sm font-semibold", tone.title)}>
-            <Icon className="size-4" aria-hidden="true" />
-            {block.title}
-          </p>
-          <RichText text={block.text} className="mt-1.5 leading-relaxed" />
+        <aside
+          style={
+            block.color
+              ? {
+                  ...accent(block.color),
+                  // O fundo sai da própria cor do resumo original, bem clara.
+                  backgroundColor: `color-mix(in oklab, ${block.color} 9%, var(--surface))`,
+                }
+              : undefined
+          }
+          className={cn(
+            "rounded-panel border p-4 break-inside-avoid",
+            block.color ? "accent-x-border border-l-4" : tone.box,
+          )}
+        >
+          {block.title ? (
+            <p
+              className={cn(
+                "flex items-center gap-2 text-sm font-semibold",
+                block.color ? "accent-x-text" : tone.title,
+              )}
+            >
+              <Icon className="size-4" aria-hidden="true" />
+              {block.title}
+            </p>
+          ) : null}
+          <RichText text={block.text} className={cn("leading-relaxed", block.title && "mt-1.5")} />
         </aside>
       );
     }
@@ -291,14 +510,25 @@ function Block({ block }: { block: SummaryBlock }) {
             ))}
           </ul>
           <div className="hidden overflow-x-auto sm:block print:block">
-            <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
-              <thead className="bg-surface-sunken">
+            <table
+              className={cn(
+                "w-full border-collapse text-left text-sm",
+                block.head.length >= 4 && "min-w-[32rem]",
+              )}
+            >
+              <thead
+                className={cn(!block.color && "bg-surface-sunken")}
+                style={block.color ? { backgroundColor: block.color } : undefined}
+              >
                 <tr>
                   {block.head.map((cell) => (
                     <th
                       key={cell}
                       scope="col"
-                      className="text-ink-faint px-4 py-2.5 text-xs font-semibold tracking-[0.06em] uppercase"
+                      className={cn(
+                        "px-4 py-2.5 text-xs font-semibold tracking-[0.06em] uppercase",
+                        block.color ? "text-white" : "text-ink-faint",
+                      )}
                     >
                       {cell}
                     </th>

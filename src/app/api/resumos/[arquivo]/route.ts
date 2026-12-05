@@ -6,14 +6,17 @@ import { NextResponse, type NextRequest } from "next/server";
 import { signedFileUrl, storageMode } from "@/lib/storage";
 
 /**
- * Serve o PDF de um resumo do mesmo lugar privado dos livros, para ele
- * continuar atrás da senha da turma. O middleware já conferiu a sessão
+ * Serve o PDF de um resumo (e as figuras da versão nativa) do mesmo lugar
+ * privado dos livros, para continuarem atrás da senha da turma. O middleware já conferiu a sessão
  * quando isto roda.
  */
 const STORAGE_DIR = resolve(process.cwd(), "storage", "resumos");
 
 const TYPES: Record<string, string> = {
   ".pdf": "application/pdf",
+  // As figuras dos resumos convertidos (scripts/resumos/converter.py).
+  ".webp": "image/webp",
+  ".png": "image/png",
 };
 
 export async function GET(request: NextRequest, context: { params: Promise<{ arquivo: string }> }) {
