@@ -64,10 +64,10 @@ export function SlideExplorer({
   const exploreRegions = useMemo<readonly MicroscopeRegion[]>(
     () =>
       structures.flatMap((s) => {
-        if (!s.region) return [];
+        if (!s.pieces.length) return [];
         const on = s.id === lit;
         if (!on && !showAll) return [];
-        return [{ id: s.id, rings: s.region, tone: on ? "ativa" : "contorno", label: on ? s.name : null }];
+        return [{ id: s.id, pieces: s.pieces, anchor: [s.x, s.y] as const, tone: on ? "ativa" : "contorno", label: on ? s.name : null }];
       }),
     [structures, lit, showAll],
   );
@@ -76,7 +76,7 @@ export function SlideExplorer({
   const exploreMarkers = useMemo<readonly MicroscopeMarker[]>(
     () =>
       structures
-        .filter((s) => !s.region && (showAll || s.id === lit))
+        .filter((s) => !s.pieces.length && (showAll || s.id === lit))
         .map((s) => ({ id: s.id, x: s.x, y: s.y, label: s.name, active: s.id === lit })),
     [structures, showAll, lit],
   );
@@ -196,7 +196,7 @@ export function SlideExplorer({
                 </ul>
                 {current ? (
                   <p className="text-ink-muted mt-3 text-sm leading-relaxed">
-                    <span className="text-ink font-medium">{current.name}:</span> {current.hint}
+                    <span className="text-ink font-medium">{current.name}:</span> {current.description}
                   </p>
                 ) : null}
                 <button

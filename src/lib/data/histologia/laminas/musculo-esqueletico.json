@@ -1,0 +1,76 @@
+{
+ "slug": "musculo-esqueletico",
+ "title": "Músculo estriado esquelético",
+ "organ": "Gastrocnêmio",
+ "category": "muscular",
+ "system": "locomotor",
+ "lead": "Fibras longas e cilíndricas, multinucleadas, com os núcleos na periferia e estrias transversais nítidas no aumento maior.",
+ "lookFor": [
+  "**Fibras musculares** em corte longitudinal: longas, paralelas, sem ramificação.",
+  "**Núcleos periféricos**, achatados, logo abaixo do sarcolema — vários por fibra.",
+  "**Estrias transversais** (bandas A e I): aproxime até 40× para vê-las.",
+  "**Endomísio** entre as fibras e **perimísio** entre os fascículos."
+ ],
+ "recognize": "Núcleos na borda e estrias: é esquelético. Núcleo no centro muda tudo.",
+ "confuseWith": [
+  "**Músculo cardíaco**: núcleo central (1 ou 2), fibras que se ramificam e discos intercalares.",
+  "**Músculo liso**: núcleo central em charuto e nenhuma estria."
+ ],
+ "body3d": {
+  "href": "/anatomia/atlas?estrutura=gastrocnemio",
+  "label": "O gastrocnêmio no corpo 3D"
+ },
+ "source": {
+  "collection": "GTEx",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "GTEx Consortium · NCI Imaging Data Commons"
+ },
+ "structures": [
+  {
+   "id": "fibra",
+   "name": "Fibra muscular esquelética",
+   "aliases": [
+    "fibra muscular",
+    "célula muscular",
+    "rabdomiócito"
+   ],
+   "description": "Uma célula longa e cilíndrica, multinucleada, sem ramificação.",
+   "x": 3960,
+   "y": 10600,
+   "magnification": 10
+  },
+  {
+   "id": "nucleos-perifericos",
+   "name": "Núcleos periféricos",
+   "aliases": [
+    "núcleo periférico",
+    "núcleos"
+   ],
+   "description": "Achatados, logo abaixo do sarcolema, na borda da fibra.",
+   "x": 3885,
+   "y": 10690,
+   "magnification": 40
+  },
+  {
+   "id": "perimisio",
+   "name": "Perimísio",
+   "description": "O septo de conjuntivo entre os fascículos, por onde correm os vasos.",
+   "x": 4360,
+   "y": 10460,
+   "magnification": 10
+  },
+  {
+   "id": "vaso",
+   "name": "Vaso sanguíneo",
+   "aliases": [
+    "arteríola",
+    "vaso"
+   ],
+   "description": "Um vaso correndo no perimísio, entre os fascículos.",
+   "x": 4264,
+   "y": 10704,
+   "magnification": 20
+  }
+ ]
+}

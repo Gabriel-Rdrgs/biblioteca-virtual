@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { SYSTEM_LABELS, getSlide, histologySlides } from "@/lib/data/histologia";
-import { SLIDE_STRUCTURES } from "@/lib/data/histologia/estruturas";
-import generated from "@/lib/data/histologia/laminas.json";
+import { readdirSync } from "node:fs";
+import { resolve } from "node:path";
+import {
+  REGISTERED_CONTOURS,
+  REGISTERED_SLUGS,
+  SYSTEM_LABELS,
+  getSlide,
+  histologySlides,
+} from "@/lib/data/histologia";
+import generated from "@/lib/data/histologia/medidas.json";
 import {
   imageZoomFor,
   magnificationOf,
@@ -9,6 +16,8 @@ import {
   scaleBar,
   arrowField,
   masteredStructures,
+  pieceAt,
+  piecesContain,
   regionBounds,
   regionContains,
   structureAnswer,
@@ -90,18 +99,36 @@ describe("as estruturas marcadas", () => {
         expect(s.y, `${slide.slug}/${s.id}`).toBeGreaterThan(0);
         expect(s.y, `${slide.slug}/${s.id}`).toBeLessThan(slide.height);
         expect([4, 10, 20, 40], `${slide.slug}/${s.id}`).toContain(s.magnification);
-        expect(s.hint.length, `${slide.slug}/${s.id}`).toBeGreaterThan(10);
+        expect(s.description.length, `${slide.slug}/${s.id}`).toBeGreaterThan(10);
       }
     }
   });
 
-  it("toda estrutura marcada é de uma lâmina que existe", () => {
-    const slugs = new Set(histologySlides.map((s) => s.slug));
-    for (const slug of Object.keys(SLIDE_STRUCTURES)) expect(slugs.has(slug), slug).toBe(true);
+  it("todo arquivo de lâmina e de contorno da pasta está registrado, e vice-versa", () => {
+    const dir = resolve(__dirname, "../src/lib/data/histologia");
+    const files = (sub: string) =>
+      readdirSync(resolve(dir, sub))
+        .filter((f) => f.endsWith(".json"))
+        .map((f) => f.replace(/[.]json$/, ""))
+        .sort();
+    expect([...REGISTERED_SLUGS].sort()).toEqual(files("laminas"));
+    expect([...REGISTERED_CONTOURS].sort()).toEqual(files("contornos"));
+  });
+
+  it("toda lâmina diz de onde vem a imagem, com licença e crédito", () => {
+    for (const slide of histologySlides) {
+      expect(slide.source.collection, slide.slug).toBeTruthy();
+      expect(slide.source.license, slide.slug).toBeTruthy();
+      expect(slide.source.licenseUrl, slide.slug).toMatch(/^https:[/][/]/);
+      expect(slide.source.credit, slide.slug).toBeTruthy();
+    }
   });
 
   it("o campo da estrutura centra a seta, em frações da peça", () => {
-    const field = structureField({ width: 1000, height: 500 }, { x: 250, y: 100, magnification: 40 });
+    const field = structureField(
+      { width: 1000, height: 500 },
+      { x: 250, y: 100, magnification: 40, pieces: [] },
+    );
     expect(field).toEqual({ x: 0.25, y: 0.2, magnification: 40 });
   });
 
@@ -117,28 +144,50 @@ describe("as estruturas marcadas", () => {
 });
 
 describe("os contornos das estruturas", () => {
-  it("toda estrutura tem contorno, e a seta do treino aponta para dentro dele", () => {
+  it("toda estrutura tem contorno, e a seta do treino aponta para dentro de uma peça", () => {
     for (const slide of histologySlides) {
       for (const s of slide.structures) {
         const where = `${slide.slug}/${s.id}`;
-        expect(s.region, where).toBeDefined();
-        expect(s.region![0]!.length, where).toBeGreaterThanOrEqual(3);
-        expect(regionContains(s.region!, s.x, s.y), where).toBe(true);
-        const box = regionBounds(s.region!)!;
-        expect(box.x0, where).toBeGreaterThanOrEqual(0);
-        expect(box.y0, where).toBeGreaterThanOrEqual(0);
-        expect(box.x1, where).toBeLessThanOrEqual(slide.width);
-        expect(box.y1, where).toBeLessThanOrEqual(slide.height);
+        expect(s.pieces.length, where).toBeGreaterThan(0);
+        expect(s.method, where).toBeDefined();
+        expect(piecesContain(s.pieces, s.x, s.y), where).toBe(true);
+        for (const piece of s.pieces) {
+          expect(piece[0]!.length, where).toBeGreaterThanOrEqual(3);
+          const box = regionBounds(piece)!;
+          expect(box.x0, where).toBeGreaterThanOrEqual(0);
+          expect(box.y0, where).toBeGreaterThanOrEqual(0);
+          expect(box.x1, where).toBeLessThanOrEqual(slide.width);
+          expect(box.y1, where).toBeLessThanOrEqual(slide.height);
+        }
       }
     }
+  });
+
+  it("com várias peças, acha a que tem o ponto; fora de todas, a mais próxima", () => {
+    const square = (x: number, y: number) =>
+      [
+        [
+          [x, y],
+          [x + 10, y],
+          [x + 10, y + 10],
+          [x, y + 10],
+        ],
+      ] as const;
+    const pieces = [square(0, 0), square(100, 0)];
+    expect(pieceAt(pieces, 105, 5)).toBe(pieces[1]);
+    expect(pieceAt(pieces, 80, 5)).toBe(pieces[1]);
+    expect(piecesContain(pieces, 5, 5)).toBe(true);
+    expect(piecesContain(pieces, 50, 5)).toBe(false);
+    expect(pieceAt([], 0, 0)).toBeUndefined();
   });
 
   it("o anel tem furo: o perineuro não acende o fascículo inteiro", () => {
     const nerve = getSlide("nervo-periferico")!;
     const perineuro = nerve.structures.find((s) => s.id === "perineuro")!;
     const fasciculo = nerve.structures.find((s) => s.id === "fasciculo")!;
-    expect(perineuro.region!.length).toBe(2);
-    expect(regionContains(perineuro.region!, fasciculo.x, fasciculo.y)).toBe(false);
+    expect(perineuro.pieces[0]!.length).toBe(2);
+    expect(piecesContain(perineuro.pieces, fasciculo.x, fasciculo.y)).toBe(false);
+    expect(regionContains(perineuro.pieces[0]!, perineuro.x, perineuro.y)).toBe(true);
   });
 
   it("com contorno, o campo centra na região e diz o tamanho; o treino centra na seta", () => {
@@ -150,7 +199,7 @@ describe("os contornos das estruturas", () => {
         [100, 200],
       ],
     ] as const;
-    const s = { x: 120, y: 150, magnification: 40, region };
+    const s = { x: 120, y: 150, magnification: 40, pieces: [region] };
     expect(structureField({ width: 1000, height: 1000 }, s)).toEqual({
       x: 0.2,
       y: 0.15,

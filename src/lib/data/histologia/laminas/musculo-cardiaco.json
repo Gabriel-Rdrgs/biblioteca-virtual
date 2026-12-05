@@ -1,0 +1,63 @@
+{
+ "slug": "musculo-cardiaco",
+ "title": "Músculo estriado cardíaco",
+ "organ": "Ventrículo esquerdo",
+ "category": "muscular",
+ "system": "cardiovascular",
+ "lead": "Cardiomiócitos ramificados, unidos por discos intercalares, com um ou dois núcleos centrais e estrias.",
+ "lookFor": [
+  "**Cardiomiócitos** que se ramificam e se unem formando uma rede.",
+  "**Núcleo central**, às vezes com um halo claro em volta (região perinuclear).",
+  "**Discos intercalares**: linhas escuras transversais entre as células (aproxime bem).",
+  "**Estrias transversais**, mais discretas que no esquelético.",
+  "**Conjuntivo frouxo** muito vascularizado entre as fibras."
+ ],
+ "recognize": "Estrias com núcleo central e fibras que se ramificam: é cardíaco.",
+ "confuseWith": [
+  "**Músculo esquelético**: núcleos periféricos, fibras que não se ramificam.",
+  "**Músculo liso**: sem estrias e sem discos intercalares."
+ ],
+ "source": {
+  "collection": "GTEx",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "GTEx Consortium · NCI Imaging Data Commons"
+ },
+ "structures": [
+  {
+   "id": "cardiomiocito",
+   "name": "Cardiomiócito",
+   "aliases": [
+    "fibra muscular cardíaca",
+    "célula muscular cardíaca"
+   ],
+   "description": "A célula do músculo cardíaco, que se ramifica e se une às vizinhas.",
+   "x": 6410,
+   "y": 9335,
+   "magnification": 20
+  },
+  {
+   "id": "nucleo-central",
+   "name": "Núcleo central",
+   "aliases": [
+    "núcleo"
+   ],
+   "description": "Um (ou dois) por célula, no centro — não na borda, como no esquelético.",
+   "x": 6450,
+   "y": 9385,
+   "magnification": 40
+  },
+  {
+   "id": "endomisio",
+   "name": "Endomísio",
+   "aliases": [
+    "conjuntivo frouxo",
+    "tecido conjuntivo"
+   ],
+   "description": "O conjuntivo frouxo entre as células, cheio de capilares.",
+   "x": 6455,
+   "y": 9260,
+   "magnification": 40
+  }
+ ]
+}

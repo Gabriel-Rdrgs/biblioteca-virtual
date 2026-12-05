@@ -1,0 +1,89 @@
+{
+ "slug": "esofago",
+ "title": "Epitélio estratificado pavimentoso não queratinizado",
+ "organ": "Mucosa do esôfago",
+ "category": "epitelio",
+ "system": "digestorio",
+ "lead": "Muitas camadas de células, achatadas na superfície e ainda com núcleo — protege contra o atrito sem a camada córnea da pele.",
+ "lookFor": [
+  "**Camada basal**: células cúbicas a cilíndricas, bem coradas, sobre a membrana basal.",
+  "**Camadas intermediárias** de células poliédricas.",
+  "**Células superficiais achatadas, com núcleo**: não há camada córnea.",
+  "**Lâmina própria** (conjuntivo frouxo) e a **muscular da mucosa** (músculo liso) logo abaixo."
+ ],
+ "recognize": "Várias camadas, superfície achatada e ainda nucleada, sem queratina: é o não queratinizado.",
+ "confuseWith": [
+  "**Pele**: queratinizada — camada granulosa e uma camada córnea anucleada na superfície.",
+  "**Epitélio de transição** (bexiga): células superficiais grandes, em guarda-chuva, não achatadas."
+ ],
+ "source": {
+  "collection": "GTEx",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "GTEx Consortium · NCI Imaging Data Commons"
+ },
+ "structures": [
+  {
+   "id": "epitelio",
+   "name": "Epitélio estratificado pavimentoso não queratinizado",
+   "aliases": [
+    "epitélio estratificado pavimentoso",
+    "epitélio pavimentoso estratificado",
+    "epitélio"
+   ],
+   "description": "Muitas camadas de células, achatadas na superfície e ainda com núcleo.",
+   "x": 2467,
+   "y": 11571,
+   "magnification": 10
+  },
+  {
+   "id": "camada-basal",
+   "name": "Camada basal",
+   "aliases": [
+    "células basais",
+    "estrato basal"
+   ],
+   "description": "Células cúbicas a cilíndricas, mais coradas, sobre a membrana basal.",
+   "x": 2964,
+   "y": 11440,
+   "magnification": 40
+  },
+  {
+   "id": "celulas-superficiais",
+   "name": "Células superficiais achatadas",
+   "aliases": [
+    "células superficiais",
+    "camada superficial",
+    "células pavimentosas"
+   ],
+   "description": "Achatadas e ainda nucleadas: não há camada córnea.",
+   "x": 2202,
+   "y": 11804,
+   "magnification": 40
+  },
+  {
+   "id": "papila",
+   "name": "Papila de lâmina própria",
+   "aliases": [
+    "papila",
+    "papila conjuntiva"
+   ],
+   "description": "O conjuntivo da lâmina própria entrando no epitélio, com um capilar.",
+   "x": 2762,
+   "y": 11540,
+   "magnification": 20
+  },
+  {
+   "id": "lamina-propria",
+   "name": "Lâmina própria",
+   "aliases": [
+    "tecido conjuntivo frouxo",
+    "conjuntivo frouxo"
+   ],
+   "description": "O conjuntivo frouxo logo abaixo do epitélio.",
+   "x": 2778,
+   "y": 11011,
+   "magnification": 20
+  }
+ ]
+}

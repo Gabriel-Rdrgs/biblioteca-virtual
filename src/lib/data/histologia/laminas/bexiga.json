@@ -1,0 +1,75 @@
+{
+ "slug": "bexiga",
+ "title": "Epitélio de transição (urotélio)",
+ "organ": "Bexiga urinária",
+ "category": "epitelio",
+ "system": "urinario",
+ "lead": "Um epitélio estratificado que se estica: as células da superfície são grandes, em cúpula — as células em guarda-chuva.",
+ "lookFor": [
+  "**Urotélio**: várias camadas, com **células em guarda-chuva** grandes, às vezes binucleadas, na superfície.",
+  "**Lâmina própria** de conjuntivo sob o epitélio.",
+  "**Músculo detrusor**: feixes grossos de músculo liso em várias direções."
+ ],
+ "recognize": "Estratificado com células superficiais grandes e abauladas, não achatadas: é de transição.",
+ "confuseWith": [
+  "**Estratificado pavimentoso** (esôfago): superfície achatada.",
+  "**Pseudoestratificado** (traqueia): todas as células tocam a membrana basal, com cílios."
+ ],
+ "source": {
+  "collection": "GTEx",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "GTEx Consortium · NCI Imaging Data Commons"
+ },
+ "structures": [
+  {
+   "id": "urotelio",
+   "name": "Urotélio",
+   "aliases": [
+    "epitélio de transição",
+    "epitélio transicional"
+   ],
+   "description": "Epitélio estratificado que se estica, com células superficiais abauladas.",
+   "x": 620,
+   "y": 11560,
+   "magnification": 20
+  },
+  {
+   "id": "guarda-chuva",
+   "name": "Célula em guarda-chuva",
+   "aliases": [
+    "células em guarda-chuva",
+    "célula superficial",
+    "células em cúpula"
+   ],
+   "description": "Grande e abaulada, na superfície do urotélio.",
+   "x": 575,
+   "y": 11450,
+   "magnification": 40
+  },
+  {
+   "id": "lamina-propria",
+   "name": "Lâmina própria",
+   "aliases": [
+    "conjuntivo",
+    "tecido conjuntivo"
+   ],
+   "description": "O conjuntivo logo abaixo do urotélio.",
+   "x": 850,
+   "y": 11500,
+   "magnification": 20
+  },
+  {
+   "id": "detrusor",
+   "name": "Músculo detrusor",
+   "aliases": [
+    "detrusor",
+    "músculo liso"
+   ],
+   "description": "Feixes grossos de músculo liso, em várias direções.",
+   "x": 8200,
+   "y": 4914,
+   "magnification": 10
+  }
+ ]
+}

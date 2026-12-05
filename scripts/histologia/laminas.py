@@ -12,7 +12,7 @@ Para cada lâmina:
    GTEx põe várias réplicas na mesma lâmina);
 2. recorta essa peça na resolução cheia (0,49 µm/px) e monta a pirâmide
    Deep Zoom (blocos de 512 px, JPEG), pulando os blocos só de fundo;
-3. grava a miniatura e, em src/lib/data/histologia/laminas.json, o
+3. grava a miniatura e, em src/lib/data/histologia/medidas.json, o
    tamanho, a escala e pontos de tecido para o "Que tecido é esse?".
 
 Os blocos DICOM do GTEx são JPEG em RGB (marca Adobe, sem conversão
@@ -35,7 +35,7 @@ ONLY = set(sys.argv[3:])
 TILE = 512
 QUALITY = 80
 OUT = os.path.join(REPO, "storage", "histologia")
-DATA = os.path.join(REPO, "src", "lib", "data", "histologia", "laminas.json")
+DATA = os.path.join(REPO, "src", "lib", "data", "histologia", "medidas.json")
 
 
 class Level:

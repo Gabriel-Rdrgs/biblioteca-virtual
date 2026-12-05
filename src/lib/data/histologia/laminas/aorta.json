@@ -1,0 +1,59 @@
+{
+ "slug": "aorta",
+ "title": "Artéria elástica",
+ "organ": "Aorta torácica",
+ "category": "conjuntivo",
+ "system": "cardiovascular",
+ "lead": "Uma túnica média espessa feita de lâminas elásticas onduladas, alternadas com músculo liso.",
+ "lookFor": [
+  "**Túnica íntima**: endotélio e uma camada subendotelial fina.",
+  "**Túnica média**: dezenas de **lâminas elásticas** fenestradas, onduladas, com músculo liso entre elas.",
+  "**Túnica adventícia**: conjuntivo com **vasa vasorum** e nervos."
+ ],
+ "recognize": "Uma média enorme, com camadas elásticas paralelas e onduladas: é artéria elástica.",
+ "confuseWith": [
+  "**Artéria muscular**: média de músculo liso, com só duas lâminas elásticas (interna e externa).",
+  "**Veia**: média fina, adventícia mais grossa que a média."
+ ],
+ "source": {
+  "collection": "GTEx",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "GTEx Consortium · NCI Imaging Data Commons"
+ },
+ "structures": [
+  {
+   "id": "intima",
+   "name": "Túnica íntima",
+   "aliases": [
+    "íntima"
+   ],
+   "description": "O endotélio e a camada subendotelial, voltados para a luz.",
+   "x": 6278,
+   "y": 10194,
+   "magnification": 10
+  },
+  {
+   "id": "media",
+   "name": "Túnica média",
+   "aliases": [
+    "média"
+   ],
+   "description": "Lâminas elásticas onduladas alternadas com músculo liso — a camada mais grossa.",
+   "x": 5200,
+   "y": 10400,
+   "magnification": 20
+  },
+  {
+   "id": "adventicia",
+   "name": "Túnica adventícia",
+   "aliases": [
+    "adventícia"
+   ],
+   "description": "Conjuntivo por fora da média, com vasa vasorum e adipócitos.",
+   "x": 3500,
+   "y": 10200,
+   "magnification": 10
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "slug": "pulmao",
+ "title": "Pulmão",
+ "organ": "Parênquima pulmonar",
+ "category": "orgao",
+ "system": "respiratorio",
+ "lead": "Alvéolos de paredes finas, com bronquíolos e ramos da artéria pulmonar entre eles.",
+ "lookFor": [
+  "**Alvéolos**: espaços de ar separados por **septos interalveolares** finos, cheios de capilares.",
+  "**Pneumócitos tipo I** (achatados) e **tipo II** (cúbicos, nos cantos).",
+  "**Bronquíolos**: epitélio simples, músculo liso na parede e **sem cartilagem**.",
+  "**Ramos da artéria pulmonar** acompanhando as vias aéreas.",
+  "**Macrófagos alveolares**, às vezes com pigmento escuro."
+ ],
+ "recognize": "Uma renda de espaços de ar com paredes finíssimas: é pulmão.",
+ "confuseWith": [
+  "**Tecido adiposo**: espaços vazios com núcleo em sinete, sem capilares nas paredes.",
+  "**Brônquio**: tem cartilagem e glândulas; o bronquíolo não."
+ ],
+ "source": {
+  "collection": "GTEx",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "GTEx Consortium · NCI Imaging Data Commons"
+ },
+ "structures": [
+  {
+   "id": "alveolo",
+   "name": "Alvéolo",
+   "aliases": [
+    "alvéolos",
+    "alvéolo pulmonar",
+    "espaço alveolar"
+   ],
+   "description": "O espaço de ar onde acontece a troca gasosa.",
+   "x": 10250,
+   "y": 7800,
+   "magnification": 10
+  },
+  {
+   "id": "septo",
+   "name": "Septo interalveolar",
+   "aliases": [
+    "parede alveolar",
+    "septo alveolar"
+   ],
+   "description": "A parede finíssima entre dois alvéolos, cheia de capilares.",
+   "x": 10393,
+   "y": 7833,
+   "magnification": 20
+  },
+  {
+   "id": "vaso",
+   "name": "Vaso sanguíneo",
+   "aliases": [
+    "vaso",
+    "ramo da artéria pulmonar",
+    "vênula"
+   ],
+   "description": "Um vaso com hemácias no conjuntivo entre os alvéolos.",
+   "x": 11933,
+   "y": 7450,
+   "magnification": 20
+  }
+ ]
+}

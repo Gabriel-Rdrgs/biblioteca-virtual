@@ -1,4 +1,7 @@
-"""Traça os contornos das estruturas marcadas nas lâminas.
+"""[Anterior à migração de dez/2026: grava o formato antigo (regioes.json), que o
+app não lê mais. Será trocado pelo pipeline de segmentação.]
+
+Traça os contornos das estruturas marcadas nas lâminas.
 
 Cada estrutura em estruturas_spec.json diz como achar a sua região nos blocos
 locais (storage/histologia):

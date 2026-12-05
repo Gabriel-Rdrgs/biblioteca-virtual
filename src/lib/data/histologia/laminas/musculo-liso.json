@@ -1,0 +1,66 @@
+{
+ "slug": "musculo-liso",
+ "title": "Músculo liso",
+ "organ": "Camada muscular do esôfago",
+ "category": "muscular",
+ "system": "digestorio",
+ "lead": "Células fusiformes, sem estrias, com núcleo central alongado — em camadas cortadas em planos diferentes.",
+ "lookFor": [
+  "**Células fusiformes**, afiladas nas pontas, bem juntas.",
+  "**Núcleo central alongado** (em charuto) no corte longitudinal; redondo no transversal.",
+  "**Camadas em planos diferentes**: a circular interna e a longitudinal externa aparecem uma em corte transversal e a outra em longitudinal.",
+  "**Nenhuma estria transversal**, mesmo a 40×."
+ ],
+ "recognize": "Sem estrias, núcleo central em charuto: é liso.",
+ "confuseWith": [
+  "**Nervo periférico**: fascículos com perineuro e halos de mielina.",
+  "**Conjuntivo denso**: fibroblastos com núcleo achatado e muito colágeno entre eles."
+ ],
+ "source": {
+  "collection": "GTEx",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "GTEx Consortium · NCI Imaging Data Commons"
+ },
+ "structures": [
+  {
+   "id": "feixe-liso",
+   "name": "Feixe de músculo liso",
+   "aliases": [
+    "músculo liso",
+    "fibras musculares lisas",
+    "leiomiócitos"
+   ],
+   "description": "Células fusiformes, bem juntas, sem estrias.",
+   "x": 5747,
+   "y": 7004,
+   "magnification": 10
+  },
+  {
+   "id": "nucleo-charuto",
+   "name": "Núcleo em charuto",
+   "aliases": [
+    "núcleo central",
+    "núcleo alongado",
+    "núcleo"
+   ],
+   "description": "Central e alongado, no meio da célula fusiforme.",
+   "x": 5752,
+   "y": 7072,
+   "magnification": 40
+  },
+  {
+   "id": "conjuntivo-septo",
+   "name": "Conjuntivo entre os feixes",
+   "aliases": [
+    "tecido conjuntivo",
+    "septo",
+    "septo conjuntivo"
+   ],
+   "description": "Conjuntivo frouxo separando os feixes de músculo liso.",
+   "x": 5529,
+   "y": 7113,
+   "magnification": 20
+  }
+ ]
+}

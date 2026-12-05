@@ -19,24 +19,78 @@ export type SlideSystem =
   | "linfatico"
   | "reprodutor";
 
-/** O contorno de uma estrutura: anéis em px cheios; do 2º em diante, furos. */
+/**
+ * Uma peça do contorno: um polígono em px da resolução cheia. O 1º anel é a
+ * borda; os seguintes são furos (o perineuro é um anel em volta do fascículo).
+ */
 export type StructureRegion = readonly (readonly (readonly [number, number])[])[];
 
-/** Uma estrutura marcada na lâmina: a região que acende e o ponto da seta. */
+/**
+ * Como o contorno foi feito — o que diz quanto confiar nele:
+ * "aproximado" (forma geométrica em volta de um exemplo), "cor" (mancha de
+ * cor parecida) ou "segmentado" (o pipeline de segmentação, auditado).
+ */
+export type ContourMethod = "aproximado" | "cor" | "segmentado";
+
+/** De onde vem a imagem da lâmina, para o crédito que a licença pede. */
+export interface SlideSource {
+  /** "GTEx". */
+  readonly collection: string;
+  readonly license: string;
+  readonly licenseUrl: string;
+  /** A linha de crédito, como aparece embaixo da lâmina. */
+  readonly credit: string;
+  /** A página da lâmina no acervo de origem, quando houver. */
+  readonly url?: string;
+  /** Identificador da lâmina no acervo (série DICOM no GTEx), para refazer. */
+  readonly series?: string;
+}
+
+/** Uma estrutura marcada na lâmina: as peças que acendem e o ponto do rótulo. */
 export interface SlideStructure {
   readonly id: string;
   readonly name: string;
   /** Outras formas aceitas quando a pessoa digita o nome. */
   readonly aliases?: readonly string[];
-  /** Uma linha: o que é e como se vê. */
-  readonly hint: string;
-  /** Para onde a seta do treino aponta (px da resolução cheia), dentro da região. */
+  /** Uma linha: o que é. */
+  readonly description: string;
+  /** Como reconhecer na lâmina (o cartão do destaque mostra embaixo). */
+  readonly hint?: string;
+  /** Para onde a seta do treino aponta (px da resolução cheia), dentro de uma peça. */
   readonly x: number;
   readonly y: number;
   /** A objetiva em que a estrutura se vê bem. */
   readonly magnification: number;
-  /** O contorno (scripts/histologia/contornos.py → regioes.json). */
-  readonly region?: StructureRegion;
+  /**
+   * Todas as peças da estrutura na lâmina (todas as fibras, todos os
+   * folículos…), de contornos/<lâmina>.json. Vazio: ainda sem contorno.
+   */
+  readonly pieces: readonly StructureRegion[];
+  readonly method?: ContourMethod;
+}
+
+/** A peça que contém o ponto; sem nenhuma, a de centro mais próximo. */
+export function pieceAt(
+  pieces: readonly StructureRegion[],
+  x: number,
+  y: number,
+): StructureRegion | undefined {
+  const inside = pieces.find((p) => regionContains(p, x, y));
+  if (inside) return inside;
+  let best: StructureRegion | undefined;
+  let bestD = Infinity;
+  for (const p of pieces) {
+    const b = regionBounds(p);
+    if (!b) continue;
+    const d = ((b.x0 + b.x1) / 2 - x) ** 2 + ((b.y0 + b.y1) / 2 - y) ** 2;
+    if (d < bestD) [best, bestD] = [p, d];
+  }
+  return best;
+}
+
+/** O ponto cai em alguma peça (dentro da borda, fora dos furos). */
+export function piecesContain(pieces: readonly StructureRegion[], x: number, y: number): boolean {
+  return pieces.some((p) => regionContains(p, x, y));
 }
 
 /** O retângulo que contém o contorno (só o anel de fora). */
@@ -87,27 +141,28 @@ export interface HistologySlide {
   readonly mpp: number;
   /** Pontos com tecido (0–1), para sortear campos. */
   readonly tissuePoints: readonly (readonly [number, number])[];
-  /** Série DICOM de origem, para o crédito e para refazer. */
-  readonly series: string;
-  /** As estruturas marcadas (data/histologia/estruturas.ts). */
+  /** De onde vem a imagem e o crédito que a licença pede. */
+  readonly source: SlideSource;
+  /** As estruturas marcadas (data/histologia/laminas e contornos). */
   readonly structures: readonly SlideStructure[];
 }
 
 /**
  * O campo do microscópio que mostra uma estrutura. Com contorno, centra na
- * região e diz o tamanho dela (o visor reduz o aumento para caber inteira);
- * sem contorno, centra no ponto da seta.
+ * peça do rótulo e diz o tamanho dela (o visor reduz o aumento para caber
+ * inteira); sem contorno, centra no ponto da seta.
  */
 export function structureField(
   slide: Pick<HistologySlide, "width" | "height">,
-  structure: Pick<SlideStructure, "x" | "y" | "magnification" | "region">,
+  structure: Pick<SlideStructure, "x" | "y" | "magnification" | "pieces">,
 ): {
   readonly x: number;
   readonly y: number;
   readonly magnification: number;
   readonly span?: { readonly w: number; readonly h: number };
 } {
-  const box = structure.region ? regionBounds(structure.region) : null;
+  const piece = pieceAt(structure.pieces, structure.x, structure.y);
+  const box = piece ? regionBounds(piece) : null;
   if (!box) {
     return {
       x: structure.x / slide.width,

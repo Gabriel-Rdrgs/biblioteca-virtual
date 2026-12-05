@@ -1,0 +1,78 @@
+{
+ "slug": "tecido-adiposo",
+ "title": "Tecido adiposo unilocular",
+ "organ": "Tecido subcutâneo",
+ "category": "conjuntivo",
+ "system": "tegumentar",
+ "lead": "Células grandes com uma única gota de gordura — que o processamento dissolve, deixando a célula vazia no HE.",
+ "lookFor": [
+  "**Adipócitos** grandes, poligonais, com o citoplasma reduzido a um anel fino.",
+  "**Núcleo achatado na periferia**: o aspecto de **anel de sinete**.",
+  "**Septos** de conjuntivo com **vasos sanguíneos** dividindo o tecido em lóbulos."
+ ],
+ "recognize": "Uma rede de bolhas vazias, cada uma com o núcleo espremido na borda: é adiposo unilocular.",
+ "confuseWith": [
+  "**Pulmão**: os alvéolos também parecem espaços vazios, mas as paredes são septos com capilares, sem núcleo em sinete.",
+  "**Adiposo multilocular** (marrom): várias gotas pequenas por célula e núcleo central."
+ ],
+ "source": {
+  "collection": "GTEx",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "GTEx Consortium · NCI Imaging Data Commons"
+ },
+ "structures": [
+  {
+   "id": "adipocito",
+   "name": "Adipócito",
+   "aliases": [
+    "adipócitos",
+    "célula adiposa"
+   ],
+   "description": "Uma gota única de gordura, dissolvida: a célula parece vazia.",
+   "x": 8020,
+   "y": 3960,
+   "magnification": 20
+  },
+  {
+   "id": "sinete",
+   "name": "Núcleo em anel de sinete",
+   "aliases": [
+    "núcleo periférico",
+    "núcleo achatado",
+    "núcleo"
+   ],
+   "description": "O núcleo espremido contra a borda pela gota de gordura.",
+   "x": 8095,
+   "y": 3910,
+   "magnification": 40
+  },
+  {
+   "id": "septo",
+   "name": "Septo de conjuntivo",
+   "aliases": [
+    "septo",
+    "tecido conjuntivo",
+    "conjuntivo denso"
+   ],
+   "description": "Conjuntivo que divide o tecido em lóbulos.",
+   "x": 4033,
+   "y": 6911,
+   "magnification": 10
+  },
+  {
+   "id": "vaso",
+   "name": "Vaso sanguíneo",
+   "aliases": [
+    "vaso",
+    "capilar",
+    "vênula",
+    "arteríola"
+   ],
+   "description": "Um vaso correndo pelo septo.",
+   "x": 4826,
+   "y": 6880,
+   "magnification": 20
+  }
+ ]
+}

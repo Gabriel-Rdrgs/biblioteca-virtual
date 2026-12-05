@@ -1,0 +1,124 @@
+{
+ "slug": "pele",
+ "title": "Pele",
+ "organ": "Pele da perna",
+ "category": "epitelio",
+ "system": "tegumentar",
+ "lead": "Epiderme de epitélio estratificado pavimentoso queratinizado sobre a derme, com folículos e glândulas.",
+ "lookFor": [
+  "**Epiderme**: camadas basal, espinhosa, granulosa e a **camada córnea** sem núcleos na superfície.",
+  "**Derme papilar**: conjuntivo frouxo logo abaixo da epiderme, nas papilas.",
+  "**Derme reticular**: conjuntivo **denso não modelado** — feixes grossos de colágeno em todas as direções.",
+  "**Folículos pilosos**, **glândulas sebáceas** e **glândulas sudoríparas** na derme."
+ ],
+ "recognize": "Epitélio estratificado com camada córnea por cima e anexos (pelos, glândulas) embaixo: é pele.",
+ "confuseWith": [
+  "**Esôfago**: não queratinizado, superfície com células nucleadas.",
+  "**Tendão**: denso **modelado**, feixes paralelos — na derme, os feixes se cruzam."
+ ],
+ "body3d": {
+  "href": "/anatomia/regiao/perna-pe",
+  "label": "A perna no corpo 3D"
+ },
+ "source": {
+  "collection": "GTEx",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "GTEx Consortium · NCI Imaging Data Commons"
+ },
+ "structures": [
+  {
+   "id": "camada-cornea",
+   "name": "Camada córnea",
+   "aliases": [
+    "estrato córneo",
+    "queratina"
+   ],
+   "description": "Lâminas de queratina, sem núcleo, na superfície da epiderme.",
+   "x": 8080,
+   "y": 3195,
+   "magnification": 20
+  },
+  {
+   "id": "camada-espinhosa",
+   "name": "Camada espinhosa",
+   "aliases": [
+    "estrato espinhoso"
+   ],
+   "description": "Várias camadas de células poliédricas no meio da epiderme.",
+   "x": 8030,
+   "y": 3350,
+   "magnification": 40
+  },
+  {
+   "id": "camada-basal",
+   "name": "Camada basal",
+   "aliases": [
+    "estrato basal",
+    "estrato germinativo"
+   ],
+   "description": "Uma fileira de células cúbicas sobre a membrana basal.",
+   "x": 8027,
+   "y": 3647,
+   "magnification": 40
+  },
+  {
+   "id": "derme-papilar",
+   "name": "Derme papilar",
+   "aliases": [
+    "papila dérmica"
+   ],
+   "description": "Conjuntivo frouxo que sobe entre as cristas da epiderme.",
+   "x": 8160,
+   "y": 3533,
+   "magnification": 20
+  },
+  {
+   "id": "foliculo",
+   "name": "Folículo piloso",
+   "aliases": [
+    "pelo",
+    "folículo"
+   ],
+   "description": "A bainha epitelial em volta da haste do pelo.",
+   "x": 3450,
+   "y": 7190,
+   "magnification": 10
+  },
+  {
+   "id": "sebacea",
+   "name": "Glândula sebácea",
+   "aliases": [
+    "glândulas sebáceas"
+   ],
+   "description": "Células claras e espumosas, cheias de lipídio, junto ao folículo.",
+   "x": 3800,
+   "y": 7560,
+   "magnification": 10
+  },
+  {
+   "id": "sudoripara",
+   "name": "Glândula sudorípara",
+   "aliases": [
+    "glândulas sudoríparas",
+    "glândula sudorípara écrina"
+   ],
+   "description": "Túbulos de epitélio cúbico enovelados na derme profunda.",
+   "x": 4470,
+   "y": 7750,
+   "magnification": 20
+  },
+  {
+   "id": "derme-reticular",
+   "name": "Derme reticular",
+   "aliases": [
+    "conjuntivo denso não modelado",
+    "tecido conjuntivo denso não modelado"
+   ],
+   "description": "Feixes grossos de colágeno em todas as direções: denso não modelado.",
+   "x": 4600,
+   "y": 7400,
+   "magnification": 10
+  }
+ ]
+}

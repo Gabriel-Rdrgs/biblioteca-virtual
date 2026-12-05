@@ -74,7 +74,7 @@ export function useStructureDrill(items: readonly DrillItem[]) {
               x: current.structure.x,
               y: current.structure.y,
               // Com contorno, o nome vai na região; sem, na seta.
-              label: verdict && !current.structure.region ? current.structure.name : null,
+              label: verdict && !current.structure.pieces.length ? current.structure.name : null,
               active: true,
             },
           ]
@@ -86,11 +86,12 @@ export function useStructureDrill(items: readonly DrillItem[]) {
   // também ensinam.
   const regions = useMemo<readonly MicroscopeRegion[]>(
     () =>
-      verdict && current?.structure.region
+      verdict && current?.structure.pieces.length
         ? [
             {
               id: current.structure.id,
-              rings: current.structure.region,
+              pieces: current.structure.pieces,
+              anchor: [current.structure.x, current.structure.y] as const,
               tone: "ativa",
               label: current.structure.name,
             },
@@ -254,7 +255,7 @@ export function DrillPanel({
           </p>
           <p className="mt-1 font-medium">{current.structure.name}</p>
           <p className={cn("mt-0.5 text-sm", verdict === "errado" ? "text-white/80" : "text-ink-muted")}>
-            {current.structure.hint}
+            {current.structure.description}
           </p>
           <button
             ref={nextButton}

@@ -6,8 +6,10 @@ import {
   OBJECTIVES,
   imageZoomFor,
   magnificationOf,
+  pieceAt,
   scaleBar,
   tilesUrl,
+  type StructureRegion,
 } from "@/lib/domain/histology";
 import { cn } from "@/lib/utils";
 
@@ -60,10 +62,15 @@ export interface MicroscopeField {
   readonly span?: { readonly w: number; readonly h: number };
 }
 
-/** Uma região contornada: anéis em px da imagem (o 2º em diante são furos). */
+/**
+ * Uma estrutura contornada: as peças em px da imagem (em cada peça, o 1º anel
+ * é a borda e os seguintes são furos).
+ */
 export interface MicroscopeRegion {
   readonly id: string;
-  readonly rings: readonly (readonly (readonly [number, number])[])[];
+  readonly pieces: readonly StructureRegion[];
+  /** O ponto do rótulo: o nome vai em cima da peça que o contém. */
+  readonly anchor?: readonly [number, number];
   /** "ativa": preenchida e com o nome; "contorno": só a linha, discreta. */
   readonly tone: "ativa" | "contorno";
   readonly label?: string | null;
@@ -75,9 +82,10 @@ interface Transform {
   readonly ty: number;
 }
 
-function regionPath(rings: MicroscopeRegion["rings"]): string {
-  return rings
-    .map((ring) => `M${ring.map(([x, y]) => `${x} ${y}`).join("L")}Z`)
+/** Todas as peças num caminho só; o evenodd abre os furos. */
+function regionPath(pieces: MicroscopeRegion["pieces"]): string {
+  return pieces
+    .flatMap((rings) => rings.map((ring) => `M${ring.map(([x, y]) => `${x} ${y}`).join("L")}Z`))
     .join("");
 }
 
@@ -105,7 +113,7 @@ function RegionLayer({
             return (
               <path
                 key={r.id}
-                d={regionPath(r.rings)}
+                d={regionPath(r.pieces)}
                 fillRule="evenodd"
                 vectorEffect="non-scaling-stroke"
                 onClick={onSelect && !on ? () => onSelect(r.id) : undefined}
@@ -124,7 +132,8 @@ function RegionLayer({
       </svg>
       {labels.map((r) => {
         // O nome em cima da região, no ponto mais alto do contorno.
-        const outer = r.rings[0] ?? [];
+        const piece = r.anchor ? pieceAt(r.pieces, r.anchor[0], r.anchor[1]) : r.pieces[0];
+        const outer = piece?.[0] ?? [];
         const top = outer.reduce((best, p) => (p[1] < best[1] ? p : best), outer[0] ?? [0, 0]);
         const xs = outer.map((p) => p[0]);
         const cx = (Math.min(...xs) + Math.max(...xs)) / 2;

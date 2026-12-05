@@ -1,0 +1,69 @@
+import { describe, expect, it } from "vitest";
+import { getSlide, histologySlides } from "@/lib/data/histologia";
+import legado from "./fixtures/histologia-legado.json";
+
+/**
+ * A migração das marcações (dez/2026): estruturas.ts + regioes.json viraram
+ * um JSON por lâmina (laminas/ e contornos/). A foto em fixtures foi tirada
+ * do app antes da mudança; este teste prova que nada se perdeu — mesmas
+ * lâminas, mesmos textos, mesmas estruturas, e cada contorno antigo dentro
+ * das peças novas.
+ *
+ * Quando o pipeline de segmentação refizer os contornos de uma lâmina, as
+ * peças mudam (ficam mais e mais precisas): aí o que vale é o ponto do
+ * rótulo continuar dentro de alguma peça, que o teste de histology confere.
+ */
+
+type Ring = readonly (readonly [number, number])[];
+interface Old {
+  readonly slug: string;
+  readonly title: string;
+  readonly lead: string;
+  readonly lookFor: readonly string[];
+  readonly recognize: string;
+  readonly confuseWith: readonly string[];
+  readonly topic?: string;
+  readonly series: string;
+  readonly structures: readonly {
+    readonly id: string;
+    readonly name: string;
+    readonly aliases?: readonly string[];
+    readonly hint: string;
+    readonly x: number;
+    readonly y: number;
+    readonly magnification: number;
+    readonly region?: readonly Ring[];
+  }[];
+}
+
+const old = legado as unknown as readonly Old[];
+
+describe("a migração das marcações", () => {
+  it("tem as mesmas lâminas, na mesma ordem", () => {
+    expect(histologySlides.map((s) => s.slug)).toEqual(old.map((s) => s.slug));
+  });
+
+  for (const before of old) {
+    it(`${before.slug}: textos, estruturas e contornos sem perda`, () => {
+      const now = getSlide(before.slug)!;
+      expect(now.title).toBe(before.title);
+      expect(now.lead).toBe(before.lead);
+      expect(now.lookFor).toEqual(before.lookFor);
+      expect(now.recognize).toBe(before.recognize);
+      expect(now.confuseWith).toEqual(before.confuseWith);
+      expect(now.topic).toBe(before.topic);
+      expect(now.source.series).toBe(before.series);
+
+      expect(now.structures.map((s) => s.id)).toEqual(before.structures.map((s) => s.id));
+      for (const b of before.structures) {
+        const s = now.structures.find((x) => x.id === b.id)!;
+        expect(s.name, b.id).toBe(b.name);
+        expect(s.aliases ?? [], b.id).toEqual(b.aliases ?? []);
+        expect(s.description, b.id).toBe(b.hint);
+        expect([s.x, s.y, s.magnification], b.id).toEqual([b.x, b.y, b.magnification]);
+        // Enquanto o contorno for o migrado, ele é exatamente a 1ª peça.
+        if (b.region && s.method !== "segmentado") expect(s.pieces[0], b.id).toEqual(b.region);
+      }
+    });
+  }
+});

@@ -1,0 +1,86 @@
+{
+ "slug": "nervo-periferico",
+ "title": "Nervo periférico",
+ "organ": "Nervo tibial",
+ "category": "nervoso",
+ "system": "nervoso",
+ "lead": "Um nervo misto em corte transversal: vários fascículos, cada um envolto pelo perineuro, dentro de uma capa de conjuntivo denso.",
+ "lookFor": [
+  "**Epineuro**: o conjuntivo denso que envolve o nervo inteiro, com adipócitos e vasos entre os fascículos.",
+  "**Perineuro**: a bainha fina e bem delimitada em volta de cada fascículo.",
+  "**Endoneuro**: o conjuntivo delicado entre as fibras, dentro do fascículo.",
+  "**Fibras mielínicas**: o axônio no centro de um halo claro (a mielina, que o processamento dissolve).",
+  "**Núcleos de células de Schwann**: alongados, colados às fibras."
+ ],
+ "recognize": "Vários compartimentos arredondados, cada um com a própria bainha, cheios de pequenos círculos com halo claro: é nervo.",
+ "confuseWith": [
+  "**Músculo liso**: células fusiformes com núcleo no centro, sem fascículos com perineuro nem halos de mielina.",
+  "**Tendão**: feixes paralelos de colágeno com fibroblastos achatados, sem axônios."
+ ],
+ "topic": "histologia-nervo",
+ "body3d": {
+  "href": "/anatomia/regiao/perna-pe",
+  "label": "A perna no corpo 3D"
+ },
+ "source": {
+  "collection": "GTEx",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "GTEx Consortium · NCI Imaging Data Commons"
+ },
+ "structures": [
+  {
+   "id": "fasciculo",
+   "name": "Fascículo nervoso",
+   "aliases": [
+    "fascículo"
+   ],
+   "description": "Um feixe de fibras nervosas, com a própria bainha de perineuro.",
+   "x": 5150,
+   "y": 3150,
+   "magnification": 4
+  },
+  {
+   "id": "perineuro",
+   "name": "Perineuro",
+   "description": "A bainha em camadas concêntricas que delimita cada fascículo.",
+   "x": 4465,
+   "y": 3150,
+   "magnification": 20
+  },
+  {
+   "id": "epineuro",
+   "name": "Epineuro",
+   "description": "Conjuntivo denso por fora dos fascículos, envolvendo o nervo inteiro.",
+   "x": 4330,
+   "y": 3100,
+   "magnification": 20
+  },
+  {
+   "id": "fibras-mielinicas",
+   "name": "Fibras mielínicas",
+   "aliases": [
+    "fibra mielínica",
+    "fibras nervosas mielínicas",
+    "axônios mielínicos"
+   ],
+   "description": "O axônio no centro de um halo claro: a mielina dissolvida pelo processamento.",
+   "x": 4650,
+   "y": 3050,
+   "magnification": 40
+  },
+  {
+   "id": "adiposo-epineural",
+   "name": "Tecido adiposo do epineuro",
+   "aliases": [
+    "tecido adiposo",
+    "adipócitos",
+    "gordura"
+   ],
+   "description": "Adipócitos no epineuro, por fora dos fascículos.",
+   "x": 1100,
+   "y": 3300,
+   "magnification": 4
+  }
+ ]
+}
