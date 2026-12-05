@@ -2,13 +2,13 @@ import type { BankQuestion } from "@/lib/domain/exam-types";
 import type { Provenance } from "@/lib/domain/provenance";
 
 /**
- * Rascunhos de questões da N2 de MAC I (anatomia): artrologia, membro
- * superior, membro inferior e prática articular.
+ * Questões da N2 de MAC I (anatomia): artrologia, membro superior, membro
+ * inferior e prática articular.
  *
  * Escritas a partir dos mesmos trechos dos pontos-chave dos tópicos
  * (anatomia-pontos.json) — nenhuma afirmação aqui que não esteja na fonte
- * citada. Todas ficam "pendente" até a turma revisar: a correção mostra o
- * selo "Revisar" e a fonte, com link para a página do livro.
+ * citada. Revisadas pelo Gabriel em 05/12/2026: a correção mostra a fonte, com
+ * link para a página do livro.
  */
 
 const moore = (chapter: string, section: string, page: number, locator?: string): Provenance => ({
@@ -34,12 +34,12 @@ const lippert = (
   ...(locator ? { locator } : {}),
 });
 
-const draft = { areaId: "anatomia", reviewStatus: "pendente" } as const;
+const base = { areaId: "anatomia", reviewStatus: "ok" } as const;
 
 export const anatomiaN2Objetivas: BankQuestion[] = [
   // ------------------------------------------------------- artrologia geral
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o1",
     axisId: "artrologia-geral",
@@ -59,7 +59,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
     provenance: [moore("1", "Articulações — Classificação das articulações", 65, "Figura 1.16C")],
   },
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o2",
     axisId: "artrologia-geral",
@@ -79,7 +79,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
     provenance: [moore("1", "Articulações — tipos de articulação sinovial", 66, "Figura 1.17")],
   },
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o3",
     axisId: "artrologia-geral",
@@ -106,7 +106,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
 
   // ---------------------------------------------- esqueleto do membro superior
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o4",
     axisId: "esqueleto-ms",
@@ -133,7 +133,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
     ],
   },
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o5",
     axisId: "esqueleto-ms",
@@ -155,7 +155,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
     ],
   },
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o6",
     axisId: "esqueleto-ms",
@@ -184,7 +184,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
 
   // ---------------------------------------------- articulações do membro superior
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o7",
     axisId: "articulacoes-ms",
@@ -211,7 +211,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
     ],
   },
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o8",
     axisId: "articulacoes-ms",
@@ -234,7 +234,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
     ],
   },
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o9",
     axisId: "articulacoes-ms",
@@ -261,7 +261,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
 
   // ---------------------------------------------- miologia do membro superior
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o10",
     axisId: "miologia-ms",
@@ -276,7 +276,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
     provenance: [moore("3", "Braço — Músculos do braço", 302, "Quadro 3.9")],
   },
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o11",
     axisId: "miologia-ms",
@@ -296,7 +296,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
     provenance: [moore("3", "Antebraço — Músculos flexores–pronadores", 327, "Quadro 3.10")],
   },
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o12",
     axisId: "miologia-ms",
@@ -317,7 +317,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
 
   // ---------------------------------------------- plexo braquial e nervos
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o13",
     axisId: "plexo-braquial-nervos-ms",
@@ -334,7 +334,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
     ],
   },
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o14",
     axisId: "plexo-braquial-nervos-ms",
@@ -351,7 +351,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
     ],
   },
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o15",
     axisId: "plexo-braquial-nervos-ms",
@@ -377,7 +377,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
 
   // ---------------------------------------------- esqueleto do membro inferior
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o16",
     axisId: "esqueleto-mi",
@@ -392,7 +392,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
     provenance: [moore("7", "Ossos do pé — Tarso", 931, "Figura 7.12")],
   },
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o17",
     axisId: "esqueleto-mi",
@@ -420,7 +420,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
     ],
   },
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o18",
     axisId: "esqueleto-mi",
@@ -442,7 +442,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
 
   // ---------------------------------------------- articulações do membro inferior
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o19",
     axisId: "articulacoes-mi",
@@ -462,7 +462,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
     provenance: [moore("7", "Anatomia clínica: Articulações — Lesões do tornozelo", 1103)],
   },
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o20",
     axisId: "articulacoes-mi",
@@ -485,7 +485,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
     ],
   },
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o21",
     axisId: "articulacoes-mi",
@@ -514,7 +514,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
 
   // ---------------------------------------------- miologia do membro inferior
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o22",
     axisId: "miologia-mi",
@@ -541,7 +541,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
     ],
   },
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o23",
     axisId: "miologia-mi",
@@ -561,7 +561,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
     provenance: [moore("7", "Músculos anteriores da coxa", 966, "Quadro 7.3.II")],
   },
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o24",
     axisId: "miologia-mi",
@@ -586,7 +586,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
 
   // ---------------------------------------------- plexo lombossacral e nervos
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o25",
     axisId: "nervos-mi-plexo-lombossacral",
@@ -613,7 +613,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
     ],
   },
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o26",
     axisId: "nervos-mi-plexo-lombossacral",
@@ -635,7 +635,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
     ],
   },
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o27",
     axisId: "nervos-mi-plexo-lombossacral",
@@ -665,7 +665,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
 
   // ---------------------------------------------- prática articular
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o28",
     axisId: "pratica-articular",
@@ -685,7 +685,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
     provenance: [lippert("3", "Planos e eixos", 30, "23", "Tabela 3.3")],
   },
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o29",
     axisId: "pratica-articular",
@@ -705,7 +705,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
     provenance: [lippert("3", "Planos e eixos", 30, "23", "Tabela 3.3")],
   },
   {
-    ...draft,
+    ...base,
     kind: "objetiva",
     id: "anat-n2-o30",
     axisId: "pratica-articular",
@@ -728,7 +728,7 @@ export const anatomiaN2Objetivas: BankQuestion[] = [
 
 export const anatomiaN2Discursivas: BankQuestion[] = [
   {
-    ...draft,
+    ...base,
     kind: "discursiva",
     id: "anat-n2-d1",
     axisId: "artrologia-geral",
@@ -766,7 +766,7 @@ export const anatomiaN2Discursivas: BankQuestion[] = [
     ],
   },
   {
-    ...draft,
+    ...base,
     kind: "discursiva",
     id: "anat-n2-d2",
     axisId: "esqueleto-ms",
@@ -811,7 +811,7 @@ export const anatomiaN2Discursivas: BankQuestion[] = [
     ],
   },
   {
-    ...draft,
+    ...base,
     kind: "discursiva",
     id: "anat-n2-d3",
     axisId: "articulacoes-ms",
@@ -853,7 +853,7 @@ export const anatomiaN2Discursivas: BankQuestion[] = [
     ],
   },
   {
-    ...draft,
+    ...base,
     kind: "discursiva",
     id: "anat-n2-d4",
     axisId: "miologia-ms",
@@ -890,7 +890,7 @@ export const anatomiaN2Discursivas: BankQuestion[] = [
     ],
   },
   {
-    ...draft,
+    ...base,
     kind: "discursiva",
     id: "anat-n2-d5",
     axisId: "plexo-braquial-nervos-ms",
@@ -925,7 +925,7 @@ export const anatomiaN2Discursivas: BankQuestion[] = [
     ],
   },
   {
-    ...draft,
+    ...base,
     kind: "discursiva",
     id: "anat-n2-d6",
     axisId: "esqueleto-mi",
@@ -965,7 +965,7 @@ export const anatomiaN2Discursivas: BankQuestion[] = [
     ],
   },
   {
-    ...draft,
+    ...base,
     kind: "discursiva",
     id: "anat-n2-d7",
     axisId: "articulacoes-mi",
@@ -999,7 +999,7 @@ export const anatomiaN2Discursivas: BankQuestion[] = [
     ],
   },
   {
-    ...draft,
+    ...base,
     kind: "discursiva",
     id: "anat-n2-d8",
     axisId: "miologia-mi",
@@ -1036,7 +1036,7 @@ export const anatomiaN2Discursivas: BankQuestion[] = [
     ],
   },
   {
-    ...draft,
+    ...base,
     kind: "discursiva",
     id: "anat-n2-d9",
     axisId: "nervos-mi-plexo-lombossacral",
@@ -1074,7 +1074,7 @@ export const anatomiaN2Discursivas: BankQuestion[] = [
     ],
   },
   {
-    ...draft,
+    ...base,
     kind: "discursiva",
     id: "anat-n2-d10",
     axisId: "pratica-articular",

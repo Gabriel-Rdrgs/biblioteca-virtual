@@ -93,17 +93,17 @@ describe("os eixos da N2", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("cada eixo tem pontos-chave, todos com fonte e marcados para revisão", () => {
+  it("cada eixo tem pontos-chave, todos com fonte, e está revisado", () => {
     for (const id of N2_AXES) {
       const written = writtenPoints.find((w) => w.areaId === "anatomia" && w.axisId === id);
       expect(written, id).toBeDefined();
-      expect(written!.reviewStatus, id).toBe("pendente");
+      expect(written!.reviewStatus, id).toBe("ok");
       expect(written!.points.length, id).toBeGreaterThanOrEqual(5);
       written!.points.forEach((p, i) => expectValidSources(p.provenance, `${id} #${i + 1}`));
     }
   });
 
-  it("todo conteúdo marcado como pendente tem fonte em cada ponto", () => {
+  it("todo conteúdo com estado de revisão tem fonte em cada ponto", () => {
     for (const w of writtenPoints.filter((x) => x.reviewStatus)) {
       w.points.forEach((p, i) => expectValidSources(p.provenance, `${w.axisId} #${i + 1}`));
     }
@@ -116,9 +116,9 @@ describe("as questões da N2", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("são rascunhos com fonte, num eixo da N2", () => {
+  it("são revisadas, com fonte, num eixo da N2", () => {
     for (const q of N2_QUESTIONS) {
-      expect(q.reviewStatus, q.id).toBe("pendente");
+      expect(q.reviewStatus, q.id).toBe("ok");
       expect(N2_AXES as readonly string[], q.id).toContain(q.axisId);
       expect(q.areaId, q.id).toBe("anatomia");
       expectValidSources(q.provenance, q.id);
@@ -175,7 +175,7 @@ describe("a trilha de cada eixo da N2", () => {
     for (const id of N2_AXES) {
       const topic = getTopic(`anatomia-${id}`);
       expect(topic, id).toBeDefined();
-      expect(topic!.review, id).toBe("pendente");
+      expect(topic!.review, id).toBe("ok");
       expect(topic!.decks.length, id).toBeGreaterThan(0);
       for (const deckId of topic!.decks) {
         expect(deckId, id).toMatch(/^oficial:netter-/);

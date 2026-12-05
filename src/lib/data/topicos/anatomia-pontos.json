@@ -340,7 +340,7 @@
   "axisId": "artrologia-geral",
   "title": "Artrologia geral",
   "source": "Rascunho a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed., cap. 1 (Sistema esquelético: Articulações). Aguarda revisão da turma.",
-  "reviewStatus": "pendente",
+  "reviewStatus": "ok",
   "points": [
    {
     "q": "O que é uma **articulação** e quais são as três classes, pelo material que une os ossos?",
@@ -455,7 +455,7 @@
   "axisId": "esqueleto-ms",
   "title": "Esqueleto do membro superior",
   "source": "Rascunho a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed., cap. 3 (Ossos do membro superior e Anatomia clínica). Aguarda revisão da turma.",
-  "reviewStatus": "pendente",
+  "reviewStatus": "ok",
   "points": [
    {
     "q": "Onde fica a **cavidade glenoidal** e o que se prende no **processo coracoide**?",
@@ -550,7 +550,7 @@
   "axisId": "articulacoes-ms",
   "title": "Articulações do membro superior",
   "source": "Rascunho a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed., cap. 3 (Articulações do membro superior e Anatomia clínica). Aguarda revisão da turma.",
-  "reviewStatus": "pendente",
+  "reviewStatus": "ok",
   "points": [
    {
     "q": "Que tipo de articulação é o **ombro (glenoumeral)** e qual é o preço da sua mobilidade?",
@@ -678,7 +678,7 @@
   "axisId": "miologia-ms",
   "title": "Miologia do membro superior",
   "source": "Rascunho a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed., cap. 3 (Quadros 3.6, 3.9, 3.10, 3.11 e 3.14). Aguarda revisão da turma.",
-  "reviewStatus": "pendente",
+  "reviewStatus": "ok",
   "points": [
    {
     "q": "Qual a ação e a inervação do **supraespinal** e do **infraespinal**?",
@@ -784,7 +784,7 @@
   "axisId": "plexo-braquial-nervos-ms",
   "title": "Plexo braquial e nervos do membro superior",
   "source": "Rascunho a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed., cap. 3 (Plexo braquial, Quadro 3.8, e Anatomia clínica). Aguarda revisão da turma.",
-  "reviewStatus": "pendente",
+  "reviewStatus": "ok",
   "points": [
    {
     "q": "Como se forma o **plexo braquial**?",
@@ -891,7 +891,7 @@
   "axisId": "esqueleto-mi",
   "title": "Esqueleto do membro inferior",
   "source": "Rascunho a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed., cap. 7 (Ossos do membro inferior e Anatomia clínica). Aguarda revisão da turma.",
-  "reviewStatus": "pendente",
+  "reviewStatus": "ok",
   "points": [
    {
     "q": "Quais ossos formam o **osso do quadril** e quando se fundem?",
@@ -984,7 +984,7 @@
   "axisId": "articulacoes-mi",
   "title": "Articulações do membro inferior",
   "source": "Rascunho a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed., cap. 7 (Articulações do membro inferior e Anatomia clínica). Aguarda revisão da turma.",
-  "reviewStatus": "pendente",
+  "reviewStatus": "ok",
   "points": [
    {
     "q": "Que tipo de articulação é o **quadril** e por que é tão estável?",
@@ -1101,7 +1101,7 @@
   "axisId": "miologia-mi",
   "title": "Miologia do membro inferior",
   "source": "Rascunho a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed., cap. 7 (Quadros 7.3, 7.4, 7.6, 7.7, 7.10 e 7.13). Aguarda revisão da turma.",
-  "reviewStatus": "pendente",
+  "reviewStatus": "ok",
   "points": [
    {
     "q": "Quais são as quatro partes do **quadríceps femoral**, sua ação e sua inervação?",
@@ -1212,7 +1212,7 @@
   "axisId": "nervos-mi-plexo-lombossacral",
   "title": "Plexo lombossacral e nervos do membro inferior",
   "source": "Rascunho a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed., cap. 7 (Quadros 7.1, 7.8 e 7.11, e Anatomia clínica). Aguarda revisão da turma.",
-  "reviewStatus": "pendente",
+  "reviewStatus": "ok",
   "points": [
    {
     "q": "De onde vêm o **nervo femoral** e o **obturatório**, e o que suprem?",
@@ -1323,7 +1323,7 @@
   "axisId": "pratica-articular",
   "title": "Prática articular: planos, eixos, amplitude e lesões",
   "source": "Rascunho a partir de Lippert, Cinesiologia Clínica e Anatomia (5ª ed., tradução de 2013 — a edição do arquivo da biblioteca), caps. 3, 10, 11, 12, 18, 19 e 20. As amplitudes são as do Lippert; outros livros dão valores um pouco diferentes. Aguarda revisão da turma.",
-  "reviewStatus": "pendente",
+  "reviewStatus": "ok",
   "points": [
    {
     "q": "Em que **plano** e em torno de que **eixo** ocorre cada movimento?",

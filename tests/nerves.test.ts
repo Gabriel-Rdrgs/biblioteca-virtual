@@ -67,7 +67,7 @@ describe("os dados dos nervos", () => {
     expect(clinical.length).toBeGreaterThanOrEqual(20);
     for (const n of clinical) {
       expect(n.provenance?.length, n.id).toBeGreaterThan(0);
-      expect(n.reviewStatus, n.id).toBe("pendente");
+      expect(n.reviewStatus, n.id).toBe("ok");
       const sources = [...(n.provenance ?? []), ...(n.injuries ?? []).flatMap((i) => i.provenance)];
       for (const p of sources) {
         expect(bookIds.has(p.book), `${n.id}: ${p.book}`).toBe(true);

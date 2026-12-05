@@ -78,7 +78,7 @@
       "provenance": [
         { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 294 }
       ],
-      "reviewStatus": "pendente"
+      "reviewStatus": "ok"
     },
     {
       "id": "toracico-longo",
@@ -102,7 +102,7 @@
       "provenance": [
         { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 294 }
       ],
-      "reviewStatus": "pendente"
+      "reviewStatus": "ok"
     },
     {
       "id": "supraescapular",
@@ -116,7 +116,7 @@
       "provenance": [
         { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 294 }
       ],
-      "reviewStatus": "pendente"
+      "reviewStatus": "ok"
     },
     {
       "id": "subclavio",
@@ -130,7 +130,7 @@
       "provenance": [
         { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 294 }
       ],
-      "reviewStatus": "pendente"
+      "reviewStatus": "ok"
     },
     {
       "id": "peitoral-lateral",
@@ -145,7 +145,7 @@
       "provenance": [
         { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 294 }
       ],
-      "reviewStatus": "pendente"
+      "reviewStatus": "ok"
     },
     {
       "id": "peitoral-medial",
@@ -159,7 +159,7 @@
       "provenance": [
         { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 294 }
       ],
-      "reviewStatus": "pendente"
+      "reviewStatus": "ok"
     },
     {
       "id": "musculocutaneo",
@@ -174,7 +174,7 @@
       "provenance": [
         { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 294 }
       ],
-      "reviewStatus": "pendente"
+      "reviewStatus": "ok"
     },
     {
       "id": "mediano",
@@ -206,7 +206,7 @@
       "provenance": [
         { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 294 }
       ],
-      "reviewStatus": "pendente"
+      "reviewStatus": "ok"
     },
     {
       "id": "interosseo-anterior",
@@ -245,7 +245,7 @@
       "provenance": [
         { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 295 }
       ],
-      "reviewStatus": "pendente"
+      "reviewStatus": "ok"
     },
     {
       "id": "subescapular-superior",
@@ -260,7 +260,7 @@
       "provenance": [
         { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 295 }
       ],
-      "reviewStatus": "pendente"
+      "reviewStatus": "ok"
     },
     {
       "id": "subescapular-inferior",
@@ -274,7 +274,7 @@
       "provenance": [
         { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 295 }
       ],
-      "reviewStatus": "pendente"
+      "reviewStatus": "ok"
     },
     {
       "id": "toracodorsal",
@@ -297,7 +297,7 @@
       "provenance": [
         { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 295 }
       ],
-      "reviewStatus": "pendente"
+      "reviewStatus": "ok"
     },
     {
       "id": "axilar",
@@ -328,7 +328,7 @@
       "provenance": [
         { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 295 }
       ],
-      "reviewStatus": "pendente"
+      "reviewStatus": "ok"
     },
     {
       "id": "radial",
@@ -360,7 +360,7 @@
       "provenance": [
         { "book": "moore-anatomia-clinica", "chapter": "3", "section": "Plexo braquial e nervos do membro superior", "locator": "Quadro 3.8", "page": 295 }
       ],
-      "reviewStatus": "pendente"
+      "reviewStatus": "ok"
     },
     {
       "id": "interosseo-posterior",
@@ -407,7 +407,7 @@
         { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos periféricos do membro inferior", "page": 954 },
         { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Anatomia clínica: Visão geral dos vasos e nervos — bloqueio do nervo femoral", "page": 961 }
       ],
-      "reviewStatus": "pendente"
+      "reviewStatus": "ok"
     },
     {
       "id": "obturatorio",
@@ -422,7 +422,7 @@
         { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos periféricos do membro inferior", "page": 954 },
         { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Músculos mediais da coxa", "locator": "Quadro 7.4", "page": 967 }
       ],
-      "reviewStatus": "pendente"
+      "reviewStatus": "ok"
     },
     {
       "id": "gluteo-superior",
@@ -446,7 +446,7 @@
       "provenance": [
         { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos das regiões glútea e femoral posterior", "locator": "Quadro 7.8", "page": 998 }
       ],
-      "reviewStatus": "pendente"
+      "reviewStatus": "ok"
     },
     {
       "id": "gluteo-inferior",
@@ -460,7 +460,7 @@
       "provenance": [
         { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos das regiões glútea e femoral posterior", "locator": "Quadro 7.8", "page": 998 }
       ],
-      "reviewStatus": "pendente"
+      "reviewStatus": "ok"
     },
     {
       "id": "nervo-piriforme",
@@ -486,7 +486,7 @@
       "provenance": [
         { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos das regiões glútea e femoral posterior", "locator": "Quadro 7.8", "page": 998 }
       ],
-      "reviewStatus": "pendente"
+      "reviewStatus": "ok"
     },
     {
       "id": "isquiatico",
@@ -514,7 +514,7 @@
       "provenance": [
         { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos das regiões glútea e femoral posterior", "locator": "Quadro 7.8", "page": 998 }
       ],
-      "reviewStatus": "pendente"
+      "reviewStatus": "ok"
     },
     {
       "id": "tibial",
@@ -533,7 +533,7 @@
         { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos periféricos do membro inferior", "page": 954 },
         { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos periféricos do membro inferior — nervo sural", "page": 955 }
       ],
-      "reviewStatus": "pendente"
+      "reviewStatus": "ok"
     },
     {
       "id": "plantar-medial",
@@ -573,7 +573,7 @@
         { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos da perna", "locator": "Quadro 7.11", "page": 1020 },
         { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos periféricos do membro inferior", "page": 954 }
       ],
-      "reviewStatus": "pendente"
+      "reviewStatus": "ok"
     },
     {
       "id": "fibular-superficial",
@@ -588,7 +588,7 @@
       "provenance": [
         { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos da perna", "locator": "Quadro 7.11", "page": 1020 }
       ],
-      "reviewStatus": "pendente"
+      "reviewStatus": "ok"
     },
     {
       "id": "fibular-profundo",
@@ -604,7 +604,7 @@
         { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos da perna", "locator": "Quadro 7.11", "page": 1020 },
         { "book": "moore-anatomia-clinica", "chapter": "7", "section": "Nervos periféricos do membro inferior", "page": 955 }
       ],
-      "reviewStatus": "pendente"
+      "reviewStatus": "ok"
     }
   ]
 }

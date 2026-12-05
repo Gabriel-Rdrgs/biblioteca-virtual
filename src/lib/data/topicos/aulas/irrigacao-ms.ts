@@ -46,7 +46,7 @@ export const irrigacaoMs: Lesson = {
   areaId: "anatomia",
   axisId: "irrigacao-ms",
   lead: "Uma artéria que muda de nome três vezes: subclávia, axilar e braquial. Os marcos, a regra do 1-2-3, o anel da escápula e o nervo que anda com cada artéria.",
-  reviewStatus: "pendente",
+  reviewStatus: "ok",
   next: [
     {
       kind: "topico",

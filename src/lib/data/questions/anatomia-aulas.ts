@@ -4,7 +4,7 @@ import type { Provenance } from "@/lib/domain/provenance";
 /**
  * Questões dos eixos que têm aula escrita (data/topicos/aulas). Saem dos
  * mesmos trechos do Moore citados na aula — nada aqui que não esteja na
- * fonte. Ficam "pendente" até a turma revisar.
+ * fonte. Revisadas pelo Gabriel em 05/12/2026.
  */
 
 const moore = (chapter: string, section: string, page: number, locator?: string): Provenance => ({
@@ -15,8 +15,8 @@ const moore = (chapter: string, section: string, page: number, locator?: string)
   ...(locator ? { locator } : {}),
 });
 
-const draft = { areaId: "anatomia", reviewStatus: "pendente", kind: "objetiva", points: 1 } as const;
-const irrigacao = { ...draft, axisId: "irrigacao-ms", topic: "Irrigação do membro superior" } as const;
+const base = { areaId: "anatomia", reviewStatus: "ok", kind: "objetiva", points: 1 } as const;
+const irrigacao = { ...base, axisId: "irrigacao-ms", topic: "Irrigação do membro superior" } as const;
 
 export const anatomiaAulasObjetivas: BankQuestion[] = [
   {

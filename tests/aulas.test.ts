@@ -117,7 +117,7 @@ describe("a aula de irrigação do membro superior", () => {
     for (const q of anatomiaAulasObjetivas) {
       expect(ids.has(q.id), q.id).toBe(false);
       ids.add(q.id);
-      expect(q.reviewStatus, q.id).toBe("pendente");
+      expect(q.reviewStatus, q.id).toBe("ok");
       expect(q.provenance?.length, q.id).toBeGreaterThan(0);
       if (q.kind !== "objetiva") continue;
       expect(q.options[q.answer], q.id).toBeTruthy();
