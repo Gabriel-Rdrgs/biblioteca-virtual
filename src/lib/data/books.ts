@@ -994,9 +994,11 @@ const seeds: BookSeed[] = [
       plan: "hm-1",
       section: "8.1 Básicas",
       page: 9,
+      // O plano termina em “Disponível em:” sem nenhuma URL, e a busca em fontes
+      // públicas de 05/12/2026 (portal do CNE/MEC, buscadores) não devolveu o
+      // endereço oficial. Revisado pelo Gabriel em 05/12/2026: o registro fica
+      // sem link de acesso, aprovado como está.
       raw: "BRASIL. Ministério da Educação. Resolução CNE/CES nº 3, de 2025. Institui as Diretrizes Curriculares Nacionais do Curso de Graduação em Medicina. Disponível em:",
-      status: "pendente",
-      note: "A referência no plano termina em “Disponível em:” sem nenhuma URL. A busca em fontes públicas de 05/12/2026 (portal do CNE/MEC, buscadores) não devolveu o endereço oficial desta resolução. Link de acesso pendente de confirmação com a coordenação.",
     },
   },
   {
@@ -1127,9 +1129,11 @@ const seeds: BookSeed[] = [
       plan: "aes-1",
       section: "Bibliografia Básica Virtual",
       page: 9,
+      // A URL do plano está corrompida (“introduoporcentagem20e…”, de um escape
+      // de “%20” mal convertido) e não abre; a busca de 05/12/2026 não localizou
+      // o PDF no portal do CFM. Revisado pelo Gabriel em 05/12/2026: mantido sem
+      // link, aprovado como está.
       raw: "MIRANDA-SÁ JUNIOR, L.S. Uma Introdução a medicina: o médico; v1.Brasília, CFM, 2013, disponível em: <http://portal.cfm.org.br/images/stories/biblioteca/introduoporcentagem20eporcentagem20medcina _livro.pdf",
-      status: "pendente",
-      note: "A URL no plano está corrompida (“introduoporcentagem20e…”, de um escape de “%20” mal convertido) e não abre. A busca em fontes públicas de 05/12/2026 não localizou o PDF no portal do CFM. Link pendente de correção.",
     },
   },
   {
@@ -1145,9 +1149,11 @@ const seeds: BookSeed[] = [
       plan: "aes-1",
       section: "Bibliografia Complementar",
       page: 9,
+      // Edição de 2010, anterior à vigente (Resolução CFM nº 2.217/2018, rev.
+      // 2019), que está no registro “codigo-de-etica-medica-2019”, com o PDF
+      // oficial. Registro separado mantido de propósito. Revisado pelo Gabriel
+      // em 05/12/2026: aprovado como está.
       raw: "Conselho Federal de Medicina. CFM, 2010. Código de Ética Médica. Dispónível em:<http://portal.cfm.org.br/index.php?option=com_content&view=category&id=9&Itemid=122>",
-      status: "pendente",
-      note: "Edição de 2010, anterior à vigente citada em Humanidades Médicas I (Resolução CFM nº 2.217/2018, rev. 2019). Mantidos como registros separados — a edição vigente está no registro “codigo-de-etica-medica-2019”, já com o PDF oficial do CFM. Confirmar qual edição a turma deve usar; a URL do plano aponta para uma listagem genérica do portal CFM.",
     },
   },
   {
@@ -1246,9 +1252,13 @@ const seeds: BookSeed[] = [
     topics: ["anatomia", "atlas"],
     source: {
       kind: "acervo_da_turma",
+      // Ano e ISBN não constam na abertura do arquivo, e a busca de 05/12/2026
+      // não confirmou nenhum dos dois para a 6ª edição brasileira (o único
+      // registro de 6ª edição encontrado foi o da espanhola, de 2015). Obra
+      // diferente do “Netter Anatomia Clínica” (Hansen) citado no plano de MAC I.
+      // Revisado pelo Gabriel em 05/12/2026: fica sem ano e sem ISBN, aprovado
+      // como está.
       raw: "NETTER, Frank H. Atlas de Anatomia Humana. 6. ed. Elsevier. (Dados lidos da folha de rosto do arquivo.)",
-      status: "pendente",
-      note: "Ano e ISBN não constam na abertura do arquivo. A busca em fontes públicas de 05/12/2026 não confirmou ano nem ISBN da 6ª edição brasileira (o único registro de 6ª edição que aparece é a edição espanhola, de 2015). Conferir na folha de rosto. Obra diferente do “Netter Anatomia Clínica” (Hansen) citado no plano de MAC I.",
     },
   },
   {
@@ -1310,9 +1320,11 @@ const seeds: BookSeed[] = [
     topics: ["parasitologia", "protozoários", "helmintos"],
     source: {
       kind: "acervo_da_turma",
+      // Editora, ano e ISBN não aparecem na abertura do arquivo (o sumário é a
+      // primeira página com texto) e a busca de 05/12/2026 só devolveu edições
+      // antigas em catálogos internacionais, sem a 11ª. Revisado pelo Gabriel em
+      // 05/12/2026: os três campos ficam de fora, aprovado como está.
       raw: "NEVES, David Pereira et al. Parasitologia Humana. 11. ed. (Autoria lida do sumário do arquivo; edição, do nome do arquivo.)",
-      status: "pendente",
-      note: "Editora, ano e ISBN não localizados na abertura do arquivo (o sumário é a primeira página com texto). A busca em fontes públicas de 05/12/2026 só devolveu edições antigas em catálogos internacionais, sem a 11ª. Conferir na folha de rosto.",
     },
   },
   {
@@ -1379,9 +1391,10 @@ const seeds: BookSeed[] = [
     topics: ["anatomia", "tratado"],
     source: {
       kind: "acervo_da_turma",
+      // O editor científico (Susan Standring) vem da obra original; a busca de
+      // 05/12/2026 não trouxe a folha de rosto da edição brasileira. Revisado
+      // pelo Gabriel em 05/12/2026: mantido como está.
       raw: "GRAY'S Anatomia. 40. ed. Rio de Janeiro: Elsevier, 2011. ISBN 978-85-352-3439-8. (Dados lidos da página de créditos do arquivo; edição original Elsevier Limited, 2008.)",
-      status: "pendente",
-      note: "Editor científico da edição (Susan Standring) informado a partir da obra original; a busca em fontes públicas de 05/12/2026 não confirmou a folha de rosto da edição brasileira. Conferir no arquivo.",
     },
   },
   {
@@ -1426,9 +1439,11 @@ const seeds: BookSeed[] = [
     topics: ["bioquímica", "metabolismo", "biologia molecular"],
     source: {
       kind: "acervo_da_turma",
+      // A página de créditos legível traz só ISBN e ano; os autores vêm da obra.
+      // A CBL confirma título e Artmed para este ISBN, mas registra o item sem
+      // autoria. Revisado pelo Gabriel em 05/12/2026: Nelson e Cox mantidos,
+      // aprovado como está.
       raw: "NELSON, David L.; COX, Michael M. Princípios de Bioquímica de Lehninger. 6. ed. Porto Alegre: Artmed, 2014. ISBN 978-85-8271-073-9. (Dados lidos da página de créditos do arquivo.)",
-      status: "pendente",
-      note: "Autores (Nelson & Cox) informados a partir da obra; a página de créditos legível traz só ISBN e ano. A CBL confirma o título e a Artmed para o ISBN 978-85-8271-073-9, mas registra o item sem autoria. Conferir na folha de rosto.",
     },
   },
   // ------------------------------------- acervo da turma — lote de novembro
@@ -1474,9 +1489,11 @@ const seeds: BookSeed[] = [
     topics: ["histologia", "tecidos", "microscopia"],
     source: {
       kind: "acervo_da_turma",
+      // O arquivo é digitalizado e não tem texto extraível, então editora, ano e
+      // ISBN não foram lidos da ficha catalográfica; a busca de 05/12/2026 não
+      // confirmou a 10ª edição. Revisado pelo Gabriel em 05/12/2026: os três
+      // campos ficam de fora, aprovado como está.
       raw: "JUNQUEIRA, L. C.; CARNEIRO, José. Histologia Básica. 10. ed. (Título, autores e edição lidos do nome e dos metadados do arquivo.)",
-      status: "pendente",
-      note: "O arquivo é digitalizado e não tem texto extraível: editora, ano e ISBN não foram lidos da ficha catalográfica. A busca em fontes públicas de 05/12/2026 não confirmou a 10ª edição. Conferir na folha de rosto.",
     },
   },
   {

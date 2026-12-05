@@ -19,14 +19,23 @@ async function entryOf(id: string) {
   return toCatalogEntries([{ book, links }])[0]!;
 }
 
-/** Same, but as an admin sees it — review notes intact. */
-async function adminEntryOf(id: string) {
+/**
+ * Um seed como se ainda estivesse pendente de revisão. Desde 05/12/2026 não há
+ * nenhum registro pendente no catálogo, mas o selo continua existindo para
+ * registros futuros — o teste não pode depender de um seed que ficou "ok".
+ */
+async function pendingEntryOf(id: string, options: { admin?: boolean } = {}) {
   const book = books.find((b) => b.id === id);
   if (!book) throw new Error(`livro de teste ausente: ${id}`);
   const links = bookDisciplines
     .filter((l) => l.bookId === id)
     .map((l) => ({ ...l, discipline: disciplineById.get(l.disciplineId)! }));
-  return toCatalogEntries([{ book, links }], { admin: true })[0]!;
+  const provenance = {
+    ...book.provenance,
+    reviewStatus: "pendente",
+    reviewNote: "Exemplo de nota de revisão.",
+  } as const;
+  return toCatalogEntries([{ book: { ...book, provenance }, links }], options)[0]!;
 }
 
 describe("BookCover", () => {
@@ -59,12 +68,12 @@ describe("BookCard", () => {
   });
 
   it("flags records that still need review — for admins only", async () => {
-    render(<BookCard entry={await adminEntryOf("grays-anatomia")} />);
+    render(<BookCard entry={await pendingEntryOf("grays-anatomia", { admin: true })} />);
     expect(screen.getByText("Revisar")).toBeInTheDocument();
   });
 
   it("never shows a review flag or provenance to the class", async () => {
-    const entry = await entryOf("parasitologia-contemporanea");
+    const entry = await pendingEntryOf("parasitologia-contemporanea");
     render(<BookCard entry={entry} />);
     expect(screen.queryByText("Revisar")).toBeNull();
     expect(entry.book.provenance.rawCitation).toBe("");
