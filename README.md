@@ -52,6 +52,7 @@ npm run e2e          # end-to-end (npx playwright install chromium); com ATLAS_S
 npm run lint         # ESLint
 npm run typecheck    # tsc --noEmit
 npm run format       # Prettier
+npm run check        # typecheck + lint + testes (é o que roda antes de cada commit)
 npm run extract:planos  # re-extrai o texto dos PDFs em Downloads (pdfjs-dist)
 ```
 

@@ -1,0 +1,53 @@
+# Regras do Cline no projeto Atlas
+
+## No início de TODA sessão
+1. Leia `CLAUDE.md` (regras do projeto).
+2. Leia `docs/PLANO-DE-ACAO.md` (fluxo, divisão de trabalho, escalada).
+3. Leia `docs/TAREFA-ATUAL.md` (o que fazer agora e o registro de andamento).
+4. Responda em português do Brasil.
+
+## As 10 regras mais importantes
+
+1. Trabalhe numa branch. Nunca faça commit nem push na `main`.
+   - Faça: `git checkout -b feat/flashcards-caixa`
+   - Não faça: `git push origin main`
+
+2. Mostre um plano antes de mudar código: lista de arquivos e o que muda em cada um. Espere o
+   Gabriel aprovar.
+
+3. Dados passam por `src/lib/repository`. Em página ou componente novo, não importe `@/lib/data`.
+   - Faça: `import { getCatalog } from "@/lib/repository";` (é assíncrono: `await getCatalog()`)
+   - Não faça: `import { books } from "@/lib/data/books";`
+   (Arquivos antigos que já importam direto: não copie esse jeito.)
+
+4. Não leia, não mostre e não copie `.env`, `.env.local` ou qualquer `.env.*`. Só `.env.example`.
+   Não abra PDFs nem nada em `storage/`.
+
+5. Não mexa em: `src/lib/auth.ts`, `src/lib/audience.ts`, `src/middleware.ts`, `src/app/api/**`, algoritmos em
+   `src/lib/domain/{flashcard-review,study-plan,readiness,session-plan,topic-trail}.ts`,
+   `scripts/histologia/**`, `scripts/anatomia/**` e nos JSON de `src/lib/data/histologia/contornos/`.
+   Se a tarefa pedir isso, pare e escale.
+
+6. TypeScript sem `any`. Use os tipos de `src/lib/domain/`. Valide entrada externa com Zod.
+
+7. Estilo só com os tokens do Tailwind de `src/app/globals.css` (ex.: `bg-surface`, `text-ink`,
+   `border-line`, `text-gold`). Não invente cor `#hex` no componente.
+
+8. Não invente conteúdo médico. Todo fato novo precisa de fonte (livro e página) que o Gabriel
+   forneceu. Se tiver dúvida, use `reviewStatus: "pendente"` com o motivo. Não remova créditos de
+   licença. Não mude o brasão.
+
+9. Antes de cada commit rode, nesta ordem, e só siga se os três passarem:
+   `npm run typecheck` → `npm run lint` → `npm test` (atalho: `npm run check`, que roda os três).
+   Mudou tela ou rota? Rode também `npx playwright test e2e/<arquivo>.spec.ts`.
+
+10. Commit pequeno, em Conventional Commits, descrição em português:
+    `feat(agenda): mostra a próxima prova no topo`. Depois atualize o "Registro de andamento"
+    em `docs/TAREFA-ATUAL.md`.
+
+## Pare e escale para o Claude quando
+- falhou 2 vezes na mesma correção;
+- precisar mexer em senha, cookie, segredo, link assinado, login ou dados de aluno;
+- precisar mudar mais de 8 arquivos;
+- os testes passam mas o resultado parece errado.
+Use o "pacote de escalada" de `docs/PLANO-DE-ACAO.md` (seção d). Seja curto.

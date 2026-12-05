@@ -9,24 +9,21 @@ playwright-report/
 *.tsbuildinfo
 next-env.d.ts
 
+# Segredos: nenhum arquivo .env entra no Git; fica só o modelo com os nomes das variáveis.
 .env
-.env.local
-.env*.local
+.env.*
+!.env.example
 
 .DS_Store
 Thumbs.db
 
-# PDFs postados pela turma — nunca versionados
+# PDFs, figuras e blocos da turma — nunca versionados (ficam em storage/ e no R2).
+# Só entra o README que ensina a publicar um PDF. A pasta precisa ser reaberta antes do
+# arquivo, senão o Git nunca desce nela.
+storage/*
+!storage/livros/
 storage/livros/*
 !storage/livros/README.md
-storage/catalogo.json
-storage/catalogo.json.tmp
-storage/planos/
-storage/simulados/
-storage/resumos/
-storage/flashcards/
-storage/flashcards-turma.json
 
 # Python (scripts/anatomia)
 __pycache__/
-storage/histologia/
