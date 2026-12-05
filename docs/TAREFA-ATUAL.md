@@ -24,10 +24,14 @@ decidir um por um. Nenhum dado é alterado nesta tarefa.
   fechados com fonte pública (CBL), **8** continuam pendentes com o motivo atualizado, a editora do
   Goldman-Cecil corrigida de Artmed para GEN, nenhum erro de grafia no texto que é nosso, e os **82
   itens de anatomia** mantidos como estavam. Detalhe na seção 10 de `docs/pendentes.md`.
+- **Feito (05/12/2026):** o Gabriel revisou os **99 registros** e aprovou todos como estão. Na branch
+  `fix/fecha-pendentes`: os 8 livros restantes fecharam sem `status` (o motivo virou comentário
+  datado), os 24 nervos, os 10 eixos, as 47 questões e a aula de irrigação passaram de `"pendente"`
+  para `"ok"`, e os 6 testes que exigiam o marcador foram atualizados. **Nada mais está pendente.**
+  Detalhe na seção 11 de `docs/pendentes.md`.
 - **Pela metade:** nada.
-- **Falta:** juntar `docs/pendentes` e `fix/catalogo-fontes-web` na `main`; a coordenação confirmar os
-  8 livros que continuam pendentes e as duas URLs oficiais (Resolução CNE/CES nº 3/2025 e o PDF do
-  CFM).
+- **Falta:** juntar `docs/pendentes`, `fix/catalogo-fontes-web` e `fix/fecha-pendentes` na `main`
+  (o push publica na Vercel e depende do Gabriel, regra 1 do `.clinerules`).
 
 ### Fatos conferidos (não precisa explorar)
 
@@ -69,6 +73,8 @@ O comando para conferir que nada ficou de fora:
 - [x] Decisão aplicada: 9 livros fechados com fonte pública, 8 pendentes com motivo atualizado
 - [x] Grafias dos 99 registros conferidas (as do `raw` do plano seguem intactas, de propósito)
 - [x] `npm run check` verde depois da Etapa 1 (33 arquivos, 496 testes)
+- [x] Revisão do Gabriel aplicada: **0 registros pendentes** em `src/lib/data` (seção 11)
+- [x] `npm run check` verde depois do fechamento (33 arquivos, 496 testes)
 
 ## Armadilhas e pontos de atenção
 
@@ -101,3 +107,4 @@ O comando para conferir que nada ficou de fora:
 | 05/12/2026 | Claude   | Juntou `docs/planejamento` (`09f2ab8`, novo `docs/PLANEJAMENTO.md`) e `test/source-list` na `main` (`c997ea7`), com o aval do Gabriel; `npm run check` verde (33 arquivos, 496 testes); preparou esta tarefa (backlog 11)                                                                                                                                                                                                                                                                                                                                                       | DeepSeek: passos 1 a 4 desta tarefa                                                                                                    |
 | 05/12/2026 | Cline    | Backlog 11: criou `docs/pendentes.md` com os 99 pendentes (17 livros, 24 nervos, 10 eixos, 1 aula e 47 questões), cada um com id, fonte, motivo e a coluna "Decisão do Gabriel" vazia; ids conferidos contra os dados por script, nenhum arquivo de `src/` tocado, `prettier --check` e `npm run check` verdes                                                                                                                                                                                                                                                                  | Gabriel: decidir item por item e juntar `docs/pendentes` na `main`                                                                     |
 | 05/12/2026 | Cline    | Decisão do Gabriel aplicada (branch `fix/catalogo-fontes-web`): manteve os 99 registros; fechou **9 dos 17 livros** com a CBL/BrasilAPI como fonte, corrigiu a editora do Goldman-Cecil (Artmed → GEN), reescreveu o `note` dos **8** que continuam pendentes com o resultado da busca e a data, conferiu a grafia dos 99 registros (nenhum erro no texto próprio; os erros do `raw` do plano foram preservados) e manteve os **82 itens de anatomia**. Ajustou 1 teste (`components.test.tsx` passou a usar `grays-anatomia`); `npm run check` verde (33 arquivos, 496 testes) | Gabriel: revisar e juntar `docs/pendentes` + `fix/catalogo-fontes-web`; a coordenação confirmar os 8 pendentes e as duas URLs oficiais |
+| 05/12/2026 | Cline    | Fechou os **90 pendentes** que faltavam, com a revisão do Gabriel (branch `fix/fecha-pendentes`, 4 commits): 8 livros sem `status` (o motivo virou comentário datado), 24 nervos + 10 eixos + 47 questões + 1 aula de `"pendente"` para `"ok"`, `draft` → `base` nos dois bancos, 6 asserções de teste atualizadas, o teste do selo passou a montar o registro pendente na mão e 3 comentários velhos sobre o selo "Revisar" foram corrigidos; `docs/pendentes.md` ganhou a seção 11. `npm run check` verde depois de cada commit (33 arquivos, 496 testes)                     | Gabriel: juntar `docs/pendentes`, `fix/catalogo-fontes-web` e `fix/fecha-pendentes` na `main`; o push é dele (publica na Vercel)       |

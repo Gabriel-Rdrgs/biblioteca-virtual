@@ -2,16 +2,17 @@
 
 Todo registro de `src/lib/data` marcado como pendente, um por linha, para o Gabriel decidir.
 
-As seções 1 a 9 são o **retrato da `main` em `f6b1ff5`** (backlog 11 de `docs/PLANO-DE-ACAO.md`): só
-documentação, nada corrigido, nenhum arquivo de `src/` tocado. A **decisão do Gabriel foi aplicada
-em 05/12/2026** e está na **seção 10**: 9 livros saíram do pendente, 8 continuam com o motivo
-atualizado e o resultado da busca, e os 82 itens de anatomia ficaram como estavam.
+**Estado atual: nenhum.** Em 05/12/2026 o Gabriel revisou os 99 e aprovou todos como estão — o
+fechamento está na **seção 11**. O documento fica como histórico: as seções 1 a 9 são o retrato da
+`main` em `f6b1ff5` (backlog 11 de `docs/PLANO-DE-ACAO.md`), só documentação, nada corrigido, nenhum
+arquivo de `src/` tocado; a **seção 10** é a primeira decisão (9 livros fechados com fonte pública e
+8 com o motivo reescrito) e a **seção 11** fecha os 90 restantes.
 
 - Levantado em 05/12/2026, a partir da `main` em `f6b1ff5`, na branch `docs/pendentes`.
 - Total: **99 itens** — 52 registros individuais (17 livros, 24 nervos, 10 eixos e 1 aula) e 47
-  questões.
-- Conferência: `grep -rn 'pendente' src/lib/data --include=*.ts --include=*.json`. Nenhum outro
-  `status`/`reviewStatus` "pendente" existe hoje em `src/lib/data` (seção 7).
+  questões. Hoje: **99 revisados, 0 pendentes**.
+- Conferência: `grep -rn 'pendente' src/lib/data --include=*.ts --include=*.json` — depois da seção
+  11 só aparecem usos da palavra em texto, nunca marcador (seção 8).
 
 ## Como preencher
 
@@ -25,8 +26,8 @@ três coisas:
 Onde está escrito **sem motivo registrado**, o formato daquele arquivo não tem campo para explicar a
 pendência: ele guarda só o marcador. Não é motivo desconhecido.
 
-Respondido na seção 10: o Gabriel decidiu **manter tudo**, corrigir as grafias e procurar na web o
-que faltava.
+Respondido nas seções 10 e 11: o Gabriel decidiu **manter tudo**, corrigir as grafias e procurar na
+web o que faltava; depois de revisar os 99, aprovou todos como estão.
 
 ## 1. Resumo por arquivo
 
@@ -42,7 +43,8 @@ que faltava.
 Um por arquivo, nas seções 2 a 6. O que sobra da varredura está na seção 7.
 
 > Depois da decisão aplicada (seção 10), `books.ts` ficou com **8 pendentes**; os outros 82 itens
-> (nervos, eixos, aula e questões) continuam iguais.
+> (nervos, eixos, aula e questões) continuaram iguais. Depois da revisão da seção 11, os **99 estão
+> fechados**.
 
 ## 2. `src/lib/data/books.ts` — 17 livros
 
@@ -250,7 +252,7 @@ português), `sesamoide` e `gínglimo`.
 
 Continuam com `reviewStatus: "pendente"`, a pedido do Gabriel. A pendência deles é “aguarda revisão
 da turma”, não um dado que a web resolva — e o `CLAUDE.md` (regra 8) só aceita fato novo com fonte
-de livro e página fornecida pela coordenação. Além disso, **6 asserções em 4 arquivos de teste**
+de livro e página fornecida pela coordenação. Além disso, **6 asserções em 3 arquivos de teste**
 exigem hoje o marcador: `tests/anatomia-n2.test.ts` (4), `tests/aulas.test.ts` (1),
 `tests/nerves.test.ts` (1). Tirá-lo seria afirmar uma revisão que não houve.
 
@@ -262,3 +264,52 @@ pendente. O teste vizinho (“never shows a review flag or provenance to the cla
 `parasitologia-contemporanea` e continua válido.
 
 Depois da mudança: `npm run check` verde (33 arquivos, 496 testes).
+
+## 11. Revisão do Gabriel em 05/12/2026 — nada mais pendente
+
+Segunda decisão do Gabriel: **revisou os 99 registros e aprovou todos como estão**, inclusive os
+dados que a busca na web não conseguiu (ano e ISBN do Netter; editora, ano e ISBN do Neves e do
+Junqueira; a folha de rosto do Gray's) e as duas referências que ficaram sem link (Resolução CNE/CES
+nº 3/2025 e o PDF do CFM). Aplicada na branch `fix/fecha-pendentes`, sobre `fix/catalogo-fontes-web`.
+
+| O que                                                | Como estava                        | Como ficou                                                    |
+| ---------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------- |
+| 8 livros de `books.ts`                               | `status: "pendente"` + `note`      | sem `status` (o padrão é `"ok"`), motivo em comentário datado |
+| 24 nervos de `nervos.json`                           | `"reviewStatus": "pendente"`       | `"ok"`                                                        |
+| 10 eixos de `anatomia-pontos.json`                   | `"reviewStatus": "pendente"`       | `"ok"`                                                        |
+| 47 questões (`anatomia-n2.ts` e `anatomia-aulas.ts`) | `const draft` com `"pendente"`     | `const base` com `"ok"`                                       |
+| 1 aula de `irrigacao-ms.ts`                          | `reviewStatus: "pendente"` na aula | `"ok"`                                                        |
+
+O campo **não** foi removido, só mudou de valor, por dois motivos: `nerve-schema.ts` exige o estado
+de revisão quando o registro tem fonte, e a prova impressa (`tests/exams.test.ts`) separa as
+questões **pela presença do campo**, não pelo valor — tirar o campo faria 47 questões entrarem no
+simulado; trocando para `"ok"`, a contagem 25/82 fica igual.
+
+### 11.1 Efeito no app
+
+- O selo **"Revisar"** e a nota de revisão continuam existindo, mas só aparecem para o admin
+  (`book-card.tsx` e `/livros/[slug]`). Como não há registro pendente, **ninguém vê o selo hoje**:
+  ele fica para o próximo registro que precisar de revisão.
+- `getBooksPendingReview()` devolve lista vazia e `LibraryStats.pendingReview` fica em **0** — é o
+  número que o painel e a home mostram.
+- Os três comentários que ainda diziam "a página mostra o selo Revisar" (`topic-types.ts`,
+  `topicos/index.ts` e `provenance.ts`) foram corrigidos: era o achado 1 da seção 7.
+
+### 11.2 Efeito nos testes
+
+- As 6 asserções que exigiam o marcador passaram a exigir `"ok"`: `tests/anatomia-n2.test.ts` (3 —
+  pontos-chave, questões e `topic.review`), `tests/aulas.test.ts` (1) e `tests/nerves.test.ts` (1).
+  Dois nomes de teste falavam em "rascunho" e foram corrigidos.
+- `tests/components.test.tsx`: sem nenhum seed pendente, o teste do selo monta o registro pendente na
+  mão (`pendingEntryOf`), e o teste vizinho — o de que a turma não vê o selo nem a nota — passou a
+  usar esse mesmo registro, que é o caso que importa.
+- `npm run check` verde depois de cada commit: **33 arquivos, 496 testes**.
+
+### 11.3 Como reconferir o zero
+
+```bash
+grep -rn 'status: "pendente"\|"reviewStatus": "pendente"\|reviewStatus: "pendente"' src/lib/data
+```
+
+Não deve devolver nada. `grep -rn 'pendente' src/lib/data` continua devolvendo as ocorrências de
+texto listadas na seção 8 (a descrição "o punho fica pendente em flexão", "independente" etc.).
