@@ -29,6 +29,8 @@ def field_level(pieces, window=1000, max_fields=5):
     for p in pieces:
         xs = [x for x, _ in p[0]]
         ys = [y for _, y in p[0]]
+        if max(xs) - min(xs) > window or max(ys) - min(ys) > window:
+            return False  # uma peça maior que um campo: é tecido
         cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
         for b in boxes:
             if abs(cx - b[0]) <= window and abs(cy - b[1]) <= window:

@@ -46,8 +46,8 @@
     "estrato espinhoso"
    ],
    "description": "Várias camadas de células poliédricas no meio da epiderme.",
-   "x": 8030,
-   "y": 3350,
+   "x": 5618,
+   "y": 5114,
    "magnification": 40
   },
   {
@@ -58,8 +58,8 @@
     "estrato germinativo"
    ],
    "description": "Uma fileira de células cúbicas sobre a membrana basal.",
-   "x": 8027,
-   "y": 3647,
+   "x": 1354,
+   "y": 9626,
    "magnification": 40
   },
   {
@@ -69,8 +69,8 @@
     "papila dérmica"
    ],
    "description": "Conjuntivo frouxo que sobe entre as cristas da epiderme.",
-   "x": 8160,
-   "y": 3533,
+   "x": 6366,
+   "y": 4854,
    "magnification": 20
   },
   {
@@ -104,8 +104,8 @@
     "glândula sudorípara écrina"
    ],
    "description": "Túbulos de epitélio cúbico enovelados na derme profunda.",
-   "x": 4470,
-   "y": 7750,
+   "x": 3774,
+   "y": 7382,
    "magnification": 20
   },
   {
@@ -116,9 +116,10 @@
     "tecido conjuntivo denso não modelado"
    ],
    "description": "Feixes grossos de colágeno em todas as direções: denso não modelado.",
-   "x": 4600,
-   "y": 7400,
+   "x": 6462,
+   "y": 9130,
    "magnification": 10
   }
- ]
+ ],
+ "topic": "histologia-pele"
 }

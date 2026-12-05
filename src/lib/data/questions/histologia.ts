@@ -44,6 +44,42 @@ export const histologiaArea: QuestionArea = {
       group: "tecido muscular",
       remedy: "Sem estrias, célula fusiforme com núcleo central: compare na tabela dos três músculos.",
     },
+    {
+      id: "esofago",
+      label: "Epitélio estratificado pavimentoso não queratinizado",
+      group: "tecido epitelial",
+      remedy: "Superfície achatada e com núcleo: não queratinizado. Compare com a pele (córnea) e a bexiga (abóbada).",
+    },
+    {
+      id: "pele",
+      label: "Pele",
+      group: "tecido epitelial",
+      remedy: "Epiderme queratinizada sobre derme densa: revise as camadas de baixo para cima e o que cada uma tem.",
+    },
+    {
+      id: "bexiga",
+      label: "Epitélio de transição (urotélio)",
+      group: "tecido epitelial",
+      remedy: "Superfície de células grandes e abauladas, só no trato urinário: compare com os outros estratificados.",
+    },
+    {
+      id: "aorta",
+      label: "Artéria elástica",
+      group: "tecido conjuntivo",
+      remedy: "Uma média enorme de membranas elásticas fenestradas: revise as três túnicas e o que cada uma tem.",
+    },
+    {
+      id: "tecido-adiposo",
+      label: "Tecido adiposo unilocular",
+      group: "tecido conjuntivo",
+      remedy: "Uma gota, núcleo em sinete, septos: e a diferença para o pulmão.",
+    },
+    {
+      id: "pulmao",
+      label: "Pulmão",
+      group: "órgãos",
+      remedy: "Os dois pneumócitos, o macrófago e o septo com capilares.",
+    },
   ],
   figures: [],
 };

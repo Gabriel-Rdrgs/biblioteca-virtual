@@ -35,6 +35,12 @@ FIGURES = {
     "musculo-liso": [
         ("feixe-liso", 8960, 7040, 16),
     ],
+    "esofago": [("papila", 1120, 880, 2)],
+    "pele": [("camada-basal", 1120, 880, 2)],
+    "bexiga": [("urotelio", 4480, 3520, 8)],
+    "aorta": [("media", 4480, 3520, 8)],
+    "tecido-adiposo": [("septo", 4480, 3520, 8)],
+    "pulmao": [("vaso", 4480, 3520, 8)],
 }
 
 

@@ -30,8 +30,8 @@
     "célula adiposa"
    ],
    "description": "Uma gota única de gordura, dissolvida: a célula parece vazia.",
-   "x": 8020,
-   "y": 3960,
+   "x": 6150,
+   "y": 2186,
    "magnification": 20
   },
   {
@@ -43,8 +43,8 @@
     "núcleo"
    ],
    "description": "O núcleo espremido contra a borda pela gota de gordura.",
-   "x": 8095,
-   "y": 3910,
+   "x": 4120,
+   "y": 11273,
    "magnification": 40
   },
   {
@@ -56,8 +56,8 @@
     "conjuntivo denso"
    ],
    "description": "Conjuntivo que divide o tecido em lóbulos.",
-   "x": 4033,
-   "y": 6911,
+   "x": 3882,
+   "y": 6634,
    "magnification": 10
   },
   {
@@ -70,9 +70,10 @@
     "arteríola"
    ],
    "description": "Um vaso correndo pelo septo.",
-   "x": 4826,
-   "y": 6880,
+   "x": 3154,
+   "y": 6474,
    "magnification": 20
   }
- ]
+ ],
+ "topic": "histologia-tecido-adiposo"
 }

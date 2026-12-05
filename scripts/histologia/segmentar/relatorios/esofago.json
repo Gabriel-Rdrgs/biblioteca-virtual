@@ -1,0 +1,53 @@
+{
+ "slug": "esofago",
+ "nivel_um_por_px": 1.98,
+ "estruturas": {
+  "camada-basal": {
+   "pecas": 4,
+   "aderencia_borda_4um": {
+    "contorno": 0.849,
+    "controle": 0.832
+   }
+  },
+  "celulas-superficiais": {
+   "pecas": 3,
+   "aderencia_borda_4um": {
+    "contorno": 0.704,
+    "controle": 0.471
+   }
+  },
+  "epitelio": {
+   "pecas": 5,
+   "aderencia_borda_4um": {
+    "contorno": 0.771,
+    "controle": 0.912
+   },
+   "dice_entre_metodos": 0.993
+  },
+  "papila": {
+   "pecas": 30,
+   "aderencia_borda_4um": {
+    "contorno": 0.864,
+    "controle": 0.898
+   }
+  },
+  "muscular-mucosa": {
+   "pecas": 48,
+   "aderencia_borda_4um": {
+    "contorno": 0.859,
+    "controle": 0.648
+   }
+  },
+  "lamina-propria": {
+   "pecas": 10,
+   "aderencia_borda_4um": {
+    "contorno": 0.859,
+    "controle": 0.686
+   }
+  }
+ },
+ "campos_nucleos": {
+  "pecas": 356,
+  "dice_entre_metodos": 0.767
+ }
+}

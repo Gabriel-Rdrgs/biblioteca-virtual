@@ -32,8 +32,8 @@
     "epitélio"
    ],
    "description": "Muitas camadas de células, achatadas na superfície e ainda com núcleo.",
-   "x": 2467,
-   "y": 11571,
+   "x": 10106,
+   "y": 2722,
    "magnification": 10
   },
   {
@@ -44,8 +44,8 @@
     "estrato basal"
    ],
    "description": "Células cúbicas a cilíndricas, mais coradas, sobre a membrana basal.",
-   "x": 2964,
-   "y": 11440,
+   "x": 8322,
+   "y": 6994,
    "magnification": 40
   },
   {
@@ -57,8 +57,8 @@
     "células pavimentosas"
    ],
    "description": "Achatadas e ainda nucleadas: não há camada córnea.",
-   "x": 2202,
-   "y": 11804,
+   "x": 7746,
+   "y": 1134,
    "magnification": 40
   },
   {
@@ -69,8 +69,8 @@
     "papila conjuntiva"
    ],
    "description": "O conjuntivo da lâmina própria entrando no epitélio, com um capilar.",
-   "x": 2762,
-   "y": 11540,
+   "x": 9686,
+   "y": 3826,
    "magnification": 20
   },
   {
@@ -81,9 +81,22 @@
     "conjuntivo frouxo"
    ],
    "description": "O conjuntivo frouxo logo abaixo do epitélio.",
-   "x": 2778,
-   "y": 11011,
+   "x": 4630,
+   "y": 11358,
    "magnification": 20
+  },
+  {
+   "id": "muscular-mucosa",
+   "name": "Muscular da mucosa",
+   "aliases": [
+    "muscularis mucosae",
+    "músculo liso"
+   ],
+   "description": "Feixes de músculo liso logo abaixo da lâmina própria.",
+   "x": 1053,
+   "y": 10848,
+   "magnification": 10
   }
- ]
+ ],
+ "topic": "histologia-esofago"
 }

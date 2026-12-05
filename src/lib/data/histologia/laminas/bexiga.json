@@ -30,8 +30,8 @@
     "epitélio transicional"
    ],
    "description": "Epitélio estratificado que se estica, com células superficiais abauladas.",
-   "x": 620,
-   "y": 11560,
+   "x": 5782,
+   "y": 13174,
    "magnification": 20
   },
   {
@@ -43,8 +43,8 @@
     "células em cúpula"
    ],
    "description": "Grande e abaulada, na superfície do urotélio.",
-   "x": 575,
-   "y": 11450,
+   "x": 3110,
+   "y": 5598,
    "magnification": 40
   },
   {
@@ -55,8 +55,8 @@
     "tecido conjuntivo"
    ],
    "description": "O conjuntivo logo abaixo do urotélio.",
-   "x": 850,
-   "y": 11500,
+   "x": 9210,
+   "y": 12470,
    "magnification": 20
   },
   {
@@ -67,9 +67,10 @@
     "músculo liso"
    ],
    "description": "Feixes grossos de músculo liso, em várias direções.",
-   "x": 8200,
-   "y": 4914,
+   "x": 10294,
+   "y": 6250,
    "magnification": 10
   }
- ]
+ ],
+ "topic": "histologia-bexiga"
 }

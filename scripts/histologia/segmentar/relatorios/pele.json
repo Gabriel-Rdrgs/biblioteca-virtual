@@ -1,0 +1,46 @@
+{
+ "slug": "pele",
+ "nivel_um_por_px": 1.98,
+ "estruturas": {
+  "camada-basal": {
+   "pecas": 1,
+   "aderencia_borda_4um": {
+    "contorno": 0.81,
+    "controle": 0.649
+   }
+  },
+  "camada-espinhosa": {
+   "pecas": 6,
+   "aderencia_borda_4um": {
+    "contorno": 0.663,
+    "controle": 0.929
+   },
+   "dice_entre_metodos": 0.998
+  },
+  "sudoripara": {
+   "pecas": 79,
+   "aderencia_borda_4um": {
+    "contorno": 0.879,
+    "controle": 0.774
+   }
+  },
+  "derme-papilar": {
+   "pecas": 3,
+   "aderencia_borda_4um": {
+    "contorno": 0.882,
+    "controle": 0.614
+   }
+  },
+  "derme-reticular": {
+   "pecas": 3,
+   "aderencia_borda_4um": {
+    "contorno": 0.902,
+    "controle": 0.532
+   }
+  }
+ },
+ "campos_nucleos": {
+  "pecas": 393,
+  "dice_entre_metodos": 0.784
+ }
+}

@@ -310,5 +310,326 @@
    }
   ],
   "images": []
+ },
+ {
+  "id": "oficial:histo-esofago",
+  "slug": "histo-esofago",
+  "origin": "oficial",
+  "title": "Epitélio estratificado pavimentoso não queratinizado",
+  "description": "Superfície achatada e com núcleo: não queratinizado. Compare com a pele (córnea) e a bexiga (abóbada).",
+  "disciplineId": "mac-1",
+  "areaId": "histologia",
+  "collection": "Histologia",
+  "color": "#7c3aed",
+  "sourceNote": "Escrito a partir de Gartner, Tratado de Histologia em Cores, cap. 5 (p. 71–72) e cap. 17 (p. 313) impressas; a lâmina é do GTEx (CC BY 4.0).",
+  "cards": [
+   {
+    "id": "histo-esofago-01",
+    "kind": "texto",
+    "front": "Estratificado pavimentoso **não queratinizado**: a superfície.",
+    "back": "Células **achatadas com núcleo**.",
+    "axisId": "esofago"
+   },
+   {
+    "id": "histo-esofago-02",
+    "kind": "texto",
+    "front": "Qual camada toca a lâmina basal?",
+    "back": "Só a **mais profunda** (basal, cúbica).",
+    "axisId": "esofago"
+   },
+   {
+    "id": "histo-esofago-03",
+    "kind": "texto",
+    "front": "Onde há estratificado pavimentoso não queratinizado?",
+    "back": "Boca, faringe oral, **esôfago**, cordas vocais verdadeiras, **vagina**.",
+    "axisId": "esofago"
+   },
+   {
+    "id": "histo-esofago-04",
+    "kind": "texto",
+    "front": "Espessura do epitélio do esôfago.",
+    "back": "Cerca de **0,5 mm**.",
+    "axisId": "esofago"
+   },
+   {
+    "id": "histo-esofago-05",
+    "kind": "texto",
+    "front": "Células apresentadoras de antígeno do epitélio do esôfago.",
+    "back": "**Células de Langerhans**.",
+    "axisId": "esofago"
+   },
+   {
+    "id": "histo-esofago-06",
+    "kind": "texto",
+    "front": "Esôfago × pele na lâmina.",
+    "back": "Esôfago: superfície **com núcleo**. Pele: camada **córnea**, sem núcleo.",
+    "axisId": "esofago"
+   }
+  ],
+  "images": []
+ },
+ {
+  "id": "oficial:histo-pele",
+  "slug": "histo-pele",
+  "origin": "oficial",
+  "title": "Pele",
+  "description": "Epiderme queratinizada sobre derme densa: revise as camadas de baixo para cima e o que cada uma tem.",
+  "disciplineId": "mac-1",
+  "areaId": "histologia",
+  "collection": "Histologia",
+  "color": "#7c3aed",
+  "sourceNote": "Escrito a partir de Gartner, Tratado de Histologia em Cores, cap. 5 (p. 72) e cap. 14 (p. 265–267) impressas; a lâmina é do GTEx (CC BY 4.0).",
+  "cards": [
+   {
+    "id": "histo-pele-01",
+    "kind": "texto",
+    "front": "Epiderme e derme: de que são feitas?",
+    "back": "Epiderme: estratificado pavimentoso **queratinizado** (ectoderma). Derme: conjuntivo **denso não modelado** (mesoderma).",
+    "axisId": "pele"
+   },
+   {
+    "id": "histo-pele-02",
+    "kind": "texto",
+    "front": "Camadas da epiderme, de baixo para cima.",
+    "back": "**Basal → espinhosa → granulosa → (lúcida) → córnea**.",
+    "axisId": "pele"
+   },
+   {
+    "id": "histo-pele-03",
+    "kind": "texto",
+    "front": "Camada **córnea**.",
+    "back": "Células **mortas, sem núcleo**, que descamam.",
+    "axisId": "pele"
+   },
+   {
+    "id": "histo-pele-04",
+    "kind": "texto",
+    "front": "Camada **espinhosa**.",
+    "back": "A **mais espessa**; células unidas por **desmossomos**; ainda se dividem.",
+    "axisId": "pele"
+   },
+   {
+    "id": "histo-pele-05",
+    "kind": "texto",
+    "front": "Camada **basal**.",
+    "back": "Uma camada de células **cúbicas a colunares baixas**, que se dividem, sobre a **membrana basal**.",
+    "axisId": "pele"
+   },
+   {
+    "id": "histo-pele-06",
+    "kind": "texto",
+    "front": "A hipoderme é pele?",
+    "back": "**Não**: conjuntivo frouxo com gordura, logo abaixo da pele.",
+    "axisId": "pele"
+   }
+  ],
+  "images": []
+ },
+ {
+  "id": "oficial:histo-bexiga",
+  "slug": "histo-bexiga",
+  "origin": "oficial",
+  "title": "Epitélio de transição (urotélio)",
+  "description": "Superfície de células grandes e abauladas, só no trato urinário: compare com os outros estratificados.",
+  "disciplineId": "mac-1",
+  "areaId": "histologia",
+  "collection": "Histologia",
+  "color": "#7c3aed",
+  "sourceNote": "Escrito a partir de Gartner, Tratado de Histologia em Cores, cap. 5 (p. 71–72) impressas; a lâmina é do GTEx (CC BY 4.0).",
+  "cards": [
+   {
+    "id": "histo-bexiga-01",
+    "kind": "texto",
+    "front": "Epitélio de **transição**: a superfície.",
+    "back": "Células **grandes, em abóbada**, às vezes **binucleadas**.",
+    "axisId": "bexiga"
+   },
+   {
+    "id": "histo-bexiga-02",
+    "kind": "texto",
+    "front": "Onde existe epitélio de transição?",
+    "back": "**Só no trato urinário**: cálices renais à uretra.",
+    "axisId": "bexiga"
+   },
+   {
+    "id": "histo-bexiga-03",
+    "kind": "texto",
+    "front": "Células basais do epitélio de transição.",
+    "back": "**Colunares baixas ou cúbicas**, com camadas poliédricas acima.",
+    "axisId": "bexiga"
+   },
+   {
+    "id": "histo-bexiga-04",
+    "kind": "texto",
+    "front": "De onde vem o nome 'de transição'?",
+    "back": "De uma ideia **errada** (transição entre epitélios); é um tipo próprio.",
+    "axisId": "bexiga"
+   },
+   {
+    "id": "histo-bexiga-05",
+    "kind": "texto",
+    "front": "De transição × pavimentoso estratificado.",
+    "back": "Transição: superfície **abaulada**. Pavimentoso: superfície **achatada**.",
+    "axisId": "bexiga"
+   }
+  ],
+  "images": []
+ },
+ {
+  "id": "oficial:histo-aorta",
+  "slug": "histo-aorta",
+  "origin": "oficial",
+  "title": "Artéria elástica",
+  "description": "Uma média enorme de membranas elásticas fenestradas: revise as três túnicas e o que cada uma tem.",
+  "disciplineId": "mac-1",
+  "areaId": "histologia",
+  "collection": "Histologia",
+  "color": "#7c3aed",
+  "sourceNote": "Escrito a partir de Gartner, Tratado de Histologia em Cores, cap. 11 (p. 206–208) impressas; a lâmina é do GTEx (CC BY 4.0).",
+  "cards": [
+   {
+    "id": "histo-aorta-01",
+    "kind": "texto",
+    "front": "As três túnicas da artéria.",
+    "back": "**Íntima** (endotélio), **média** e **adventícia**.",
+    "axisId": "aorta"
+   },
+   {
+    "id": "histo-aorta-02",
+    "kind": "texto",
+    "front": "Média da artéria **elástica**.",
+    "back": "**Membranas elásticas fenestradas** concêntricas.",
+    "axisId": "aorta"
+   },
+   {
+    "id": "histo-aorta-03",
+    "kind": "texto",
+    "front": "Íntima da artéria elástica.",
+    "back": "Endotélio + conjuntivo estreito + **limitante elástica interna**.",
+    "axisId": "aorta"
+   },
+   {
+    "id": "histo-aorta-04",
+    "kind": "texto",
+    "front": "Artérias elásticas.",
+    "back": "**Aorta**, carótida comum, subclávia, ilíacas comuns, **tronco pulmonar**.",
+    "axisId": "aorta"
+   },
+   {
+    "id": "histo-aorta-05",
+    "kind": "texto",
+    "front": "O que são **vasa vasorum**?",
+    "back": "Vasos da **adventícia** que nutrem a parede dos grandes vasos.",
+    "axisId": "aorta"
+   },
+   {
+    "id": "histo-aorta-06",
+    "kind": "texto",
+    "front": "Por que a aorta a fresco é amarelada?",
+    "back": "Pela abundância de **elastina**.",
+    "axisId": "aorta"
+   }
+  ],
+  "images": []
+ },
+ {
+  "id": "oficial:histo-tecido-adiposo",
+  "slug": "histo-tecido-adiposo",
+  "origin": "oficial",
+  "title": "Tecido adiposo unilocular",
+  "description": "Uma gota, núcleo em sinete, septos: e a diferença para o pulmão.",
+  "disciplineId": "mac-1",
+  "areaId": "histologia",
+  "collection": "Histologia",
+  "color": "#7c3aed",
+  "sourceNote": "Escrito a partir de Gartner, Tratado de Histologia em Cores, cap. 6 (p. 93) impressas; a lâmina é do GTEx (CC BY 4.0).",
+  "cards": [
+   {
+    "id": "histo-tecido-adiposo-01",
+    "kind": "texto",
+    "front": "Adipócito **unilocular**: quantas gotas?",
+    "back": "**Uma**, que empurra núcleo e citoplasma para a borda.",
+    "axisId": "tecido-adiposo"
+   },
+   {
+    "id": "histo-tecido-adiposo-02",
+    "kind": "texto",
+    "front": "O que é o **anel de sinete**?",
+    "back": "O perfil do adipócito com o **núcleo achatado na borda**.",
+    "axisId": "tecido-adiposo"
+   },
+   {
+    "id": "histo-tecido-adiposo-03",
+    "kind": "texto",
+    "front": "Por que o adipócito aparece vazio?",
+    "back": "O **lipídio é extraído** no processamento.",
+    "axisId": "tecido-adiposo"
+   },
+   {
+    "id": "histo-tecido-adiposo-04",
+    "kind": "texto",
+    "front": "O que divide o tecido adiposo em lóbulos?",
+    "back": "**Septos** de conjuntivo.",
+    "axisId": "tecido-adiposo"
+   },
+   {
+    "id": "histo-tecido-adiposo-05",
+    "kind": "texto",
+    "front": "Adiposo × pulmão na lâmina.",
+    "back": "Adiposo: cada espaço é **uma célula** (núcleo em sinete). Pulmão: espaços de **ar**, septos com capilares.",
+    "axisId": "tecido-adiposo"
+   }
+  ],
+  "images": []
+ },
+ {
+  "id": "oficial:histo-pulmao",
+  "slug": "histo-pulmao",
+  "origin": "oficial",
+  "title": "Pulmão",
+  "description": "Os dois pneumócitos, o macrófago e o septo com capilares.",
+  "disciplineId": "mac-1",
+  "areaId": "histologia",
+  "collection": "Histologia",
+  "color": "#7c3aed",
+  "sourceNote": "Escrito a partir de Gartner, Tratado de Histologia em Cores, cap. 15 (p. 292–295) impressas; a lâmina é do GTEx (CC BY 4.0).",
+  "cards": [
+   {
+    "id": "histo-pulmao-01",
+    "kind": "texto",
+    "front": "Pneumócito **tipo I**.",
+    "back": "Pavimentoso simples; cobre ~**95%** da superfície alveolar; citoplasma de até ~80 nm.",
+    "axisId": "pulmao"
+   },
+   {
+    "id": "histo-pulmao-02",
+    "kind": "texto",
+    "front": "Pneumócito **tipo II**.",
+    "back": "**Cúbico**; mais numeroso, cobre ~**5%**; **corpos lamelares** com surfactante.",
+    "axisId": "pulmao"
+   },
+   {
+    "id": "histo-pulmao-03",
+    "kind": "texto",
+    "front": "O que é a **célula da poeira**?",
+    "back": "O **macrófago alveolar**: vem do monócito e fagocita poeira e bactérias.",
+    "axisId": "pulmao"
+   },
+   {
+    "id": "histo-pulmao-04",
+    "kind": "texto",
+    "front": "O que há no **septo interalveolar**?",
+    "back": "Um extenso **leito capilar**.",
+    "axisId": "pulmao"
+   },
+   {
+    "id": "histo-pulmao-05",
+    "kind": "texto",
+    "front": "Como os pneumócitos I se unem?",
+    "back": "Por **junções de oclusão**, que impedem o líquido de passar para o alvéolo.",
+    "axisId": "pulmao"
+   }
+  ],
+  "images": []
  }
 ]

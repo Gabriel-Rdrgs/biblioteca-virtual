@@ -95,7 +95,14 @@ export const deckUnits: Readonly<Record<string, readonly DeckUnit[]>> = {
     {
       title: "Histologia · tecidos básicos",
       note: "Gartner, Tratado de Histologia em Cores — um baralho por lâmina do microscópio.",
-      slugs: ["histo-nervo-periferico", "histo-musculo-esqueletico", "histo-musculo-cardiaco", "histo-musculo-liso"],
+      slugs: ["histo-nervo-periferico", "histo-musculo-esqueletico", "histo-musculo-cardiaco", "histo-musculo-liso",
+        "histo-esofago",
+        "histo-pele",
+        "histo-bexiga",
+        "histo-aorta",
+        "histo-tecido-adiposo",
+        "histo-pulmao",
+      ],
     },
     {
       title: "Parasitologia · protozoários",

@@ -1,0 +1,25 @@
+{
+ "slug": "tecido-adiposo",
+ "nivel_um_por_px": 1.98,
+ "estruturas": {
+  "septo": {
+   "pecas": 25,
+   "aderencia_borda_4um": {
+    "contorno": 0.868,
+    "controle": 0.533
+   }
+  },
+  "vaso": {
+   "pecas": 14
+  },
+  "adipocito": {
+   "pecas": 40,
+   "campos": 3,
+   "dice_entre_metodos": 0.615
+  },
+  "sinete": {
+   "pecas": 2,
+   "campos": 3
+  }
+ }
+}

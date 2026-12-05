@@ -23,6 +23,7 @@ export const gartner = (
 
 const NERVOSO = "9 — Tecido nervoso";
 const MUSCULO = "8 — Músculo";
+const EPITELIO = "5 — Epitélio e glândulas";
 
 export const GARTNER = {
   membranaLipidios: gartner("2 — Citoplasma", "Plasmalema", 15, 11),
@@ -40,4 +41,16 @@ export const GARTNER = {
   lisoCorposDensos: gartner(MUSCULO, "Músculo liso — corpos densos", 146, 145),
   cardiacoRegeneracao: gartner(MUSCULO, "Regeneração do músculo cardíaco", 148, 147),
   quadroMusculos: gartner(MUSCULO, "Comparação entre os três tipos de músculo", 149, 148, "Quadro 8.3"),
+  epitelioNaoQueratinizado: gartner(EPITELIO, "Epitélio pavimentoso estratificado (não queratinizado)", 72, 71, "Fig. 5.1"),
+  epitelioQueratinizadoTransicao: gartner(EPITELIO, "Epitélio queratinizado; epitélio de transição", 73, 72),
+  pele: gartner("14 — Tegumento", "Pele: epiderme, derme e hipoderme", 264, 265),
+  peleQuadro: gartner("14 — Tegumento", "Camadas da pele espessa", 266, 267, "Quadro 14.1"),
+  esofago: gartner("17 — Canal alimentar", "Esôfago", 310, 313),
+  arteriaElastica: gartner("11 — Sistema circulatório", "Artérias elásticas", 209, 208),
+  adventiciaVasa: gartner("11 — Sistema circulatório", "Túnica adventícia; vasa vasorum", 207, 206),
+  adiposo: gartner("6 — Tecido conjuntivo", "Tecido adiposo unilocular", 94, 93, "Fig. 6.6"),
+  alveolo: gartner("15 — Sistema respiratório", "Alvéolos — pneumócitos do tipo I", 291, 293),
+  septoInteralveolar: gartner("15 — Sistema respiratório", "Septo interalveolar", 290, 292),
+  pneumocitoII: gartner("15 — Sistema respiratório", "Pneumócitos do tipo II", 292, 294),
+  macrofagoAlveolar: gartner("15 — Sistema respiratório", "Macrófagos alveolares", 293, 295),
 } as const;

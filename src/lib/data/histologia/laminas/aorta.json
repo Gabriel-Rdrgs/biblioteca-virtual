@@ -29,8 +29,8 @@
     "íntima"
    ],
    "description": "O endotélio e a camada subendotelial, voltados para a luz.",
-   "x": 6278,
-   "y": 10194,
+   "x": 7522,
+   "y": 7242,
    "magnification": 10
   },
   {
@@ -40,8 +40,8 @@
     "média"
    ],
    "description": "Lâminas elásticas onduladas alternadas com músculo liso — a camada mais grossa.",
-   "x": 5200,
-   "y": 10400,
+   "x": 2158,
+   "y": 14410,
    "magnification": 20
   },
   {
@@ -51,9 +51,22 @@
     "adventícia"
    ],
    "description": "Conjuntivo por fora da média, com vasa vasorum e adipócitos.",
-   "x": 3500,
-   "y": 10200,
+   "x": 4082,
+   "y": 9514,
+   "magnification": 10
+  },
+  {
+   "id": "vasa-vasorum",
+   "name": "Vasa vasorum",
+   "aliases": [
+    "vasos da parede",
+    "vaso"
+   ],
+   "description": "Os pequenos vasos da adventícia que nutrem a própria parede da aorta.",
+   "x": 4488,
+   "y": 7619,
    "magnification": 10
   }
- ]
+ ],
+ "topic": "histologia-aorta"
 }

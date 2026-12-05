@@ -1,0 +1,39 @@
+{
+ "slug": "bexiga",
+ "nivel_um_por_px": 1.98,
+ "estruturas": {
+  "guarda-chuva": {
+   "pecas": 16,
+   "aderencia_borda_4um": {
+    "contorno": 0.628,
+    "controle": 0.456
+   }
+  },
+  "urotelio": {
+   "pecas": 1,
+   "aderencia_borda_4um": {
+    "contorno": 0.784,
+    "controle": 0.838
+   },
+   "dice_entre_metodos": 0.98
+  },
+  "detrusor": {
+   "pecas": 37,
+   "aderencia_borda_4um": {
+    "contorno": 0.831,
+    "controle": 0.677
+   }
+  },
+  "lamina-propria": {
+   "pecas": 7,
+   "aderencia_borda_4um": {
+    "contorno": 0.89,
+    "controle": 0.768
+   }
+  }
+ },
+ "campos_nucleos": {
+  "pecas": 417,
+  "dice_entre_metodos": 0.953
+ }
+}

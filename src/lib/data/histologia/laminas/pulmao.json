@@ -33,8 +33,8 @@
     "espaço alveolar"
    ],
    "description": "O espaço de ar onde acontece a troca gasosa.",
-   "x": 10250,
-   "y": 7800,
+   "x": 3434,
+   "y": 11922,
    "magnification": 10
   },
   {
@@ -45,8 +45,8 @@
     "septo alveolar"
    ],
    "description": "A parede finíssima entre dois alvéolos, cheia de capilares.",
-   "x": 10393,
-   "y": 7833,
+   "x": 13854,
+   "y": 15178,
    "magnification": 20
   },
   {
@@ -58,9 +58,10 @@
     "vênula"
    ],
    "description": "Um vaso com hemácias no conjuntivo entre os alvéolos.",
-   "x": 11933,
-   "y": 7450,
+   "x": 6066,
+   "y": 14374,
    "magnification": 20
   }
- ]
+ ],
+ "topic": "histologia-pulmao"
 }

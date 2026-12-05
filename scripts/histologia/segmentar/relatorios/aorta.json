@@ -1,0 +1,34 @@
+{
+ "slug": "aorta",
+ "nivel_um_por_px": 1.98,
+ "estruturas": {
+  "media": {
+   "pecas": 3,
+   "dice_entre_metodos": 0.877,
+   "aderencia_borda_4um": {
+    "contorno": 0.872,
+    "controle": 0.685
+   }
+  },
+  "intima": {
+   "pecas": 2,
+   "aderencia_borda_4um": {
+    "contorno": 0.796,
+    "controle": 0.655
+   }
+  },
+  "adventicia": {
+   "pecas": 3,
+   "aderencia_borda_4um": {
+    "contorno": 0.885,
+    "controle": 0.601
+   }
+  },
+  "vasa-vasorum": {
+   "pecas": 21
+  },
+  "adiposo": {
+   "pecas": 0
+  }
+ }
+}
