@@ -91,7 +91,14 @@ export interface MicroscopeRegion {
   readonly label?: string | null;
   /** Escurece o resto da lâmina: só esta estrutura fica com a luz. */
   readonly dim?: boolean;
+  /** No modo prova: verde no acerto, vermelho onde a pessoa tocou errado. */
+  readonly accent?: "certo" | "errado";
 }
+
+const ACCENTS = {
+  certo: { fill: "rgb(74 190 130 / 0.26)", stroke: "#4abe82", label: "bg-[#4abe82] text-[#062b17]" },
+  errado: { fill: "rgb(232 92 92 / 0.28)", stroke: "#e85c5c", label: "bg-[#e85c5c] text-white" },
+} as const;
 
 interface Transform {
   readonly s: number;
@@ -110,6 +117,16 @@ function transformOf(v: Viewer): Transform {
 const TOUCH_SLOP = 16;
 const MOUSE_SLOP = 6;
 
+/**
+ * O centro do nome (que é centrado com translate -50%), empurrado para dentro
+ * do visor: a largura sai de uma estimativa por caractere (texto xs).
+ */
+function labelLeft(x: number, label: string, width: number): number {
+  const half = (label.length * 6.6 + 24) / 2;
+  if (!width || width < half * 2 + 16) return x;
+  return Math.min(Math.max(x, half + 8), width - half - 8);
+}
+
 /** Um retângulo muito maior que qualquer lâmina, para a máscara que escurece. */
 const OUTSIDE = 1_000_000;
 
@@ -121,7 +138,16 @@ function regionPath(pieces: MicroscopeRegion["pieces"]): string {
 }
 
 /** As regiões, num SVG que cobre o visor e segue a lâmina pela transformação. */
-function RegionLayer({ regions, xf }: { regions: readonly MicroscopeRegion[]; xf: Transform }) {
+function RegionLayer({
+  regions,
+  xf,
+  width,
+}: {
+  regions: readonly MicroscopeRegion[];
+  xf: Transform;
+  /** Largura do visor em px, para o nome não sair pela borda. */
+  width: number;
+}) {
   // A ativa por cima das outras.
   const ordered = [...regions].sort(
     (a, b) => Number(a.tone === "ativa") - Number(b.tone === "ativa"),
@@ -149,8 +175,14 @@ function RegionLayer({ regions, xf }: { regions: readonly MicroscopeRegion[]; xf
                 vectorEffect="non-scaling-stroke"
                 data-estrutura={r.id}
                 style={{
-                  fill: on ? (r.dim ? "rgb(255 236 180 / 0.12)" : "rgb(226 181 82 / 0.30)") : "rgb(255 244 214 / 0.10)",
-                  stroke: on ? "#e2b552" : "rgb(255 244 214 / 0.95)",
+                  fill: r.accent
+                    ? ACCENTS[r.accent].fill
+                    : on
+                      ? r.dim
+                        ? "rgb(255 236 180 / 0.12)"
+                        : "rgb(226 181 82 / 0.30)"
+                      : "rgb(255 244 214 / 0.10)",
+                  stroke: r.accent ? ACCENTS[r.accent].stroke : on ? "#e2b552" : "rgb(255 244 214 / 0.95)",
                   strokeWidth: on ? 2.5 : 2,
                   strokeDasharray: on ? undefined : "7 5",
                   filter: "drop-shadow(0 0 1px rgb(0 0 0 / 0.9)) drop-shadow(0 0 3px rgb(0 0 0 / 0.5))",
@@ -170,10 +202,13 @@ function RegionLayer({ regions, xf }: { regions: readonly MicroscopeRegion[]; xf
         return (
           <span
             key={r.id}
-            className="bg-gold pointer-events-none absolute rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap text-[#241703] shadow-lg"
+            className={cn(
+              "pointer-events-none absolute rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap shadow-lg",
+              r.accent ? ACCENTS[r.accent].label : "bg-gold text-[#241703]",
+            )}
             style={{
               // Dentro do visor: uma peça grande pode ter o topo fora da tela.
-              left: `clamp(4.5rem, ${xf.tx + cx * xf.s}px, calc(100% - 4.5rem))`,
+              left: labelLeft(xf.tx + cx * xf.s, r.label ?? "", width),
               top: `clamp(5.25rem, ${xf.ty + top[1] * xf.s}px, calc(100% - 1rem))`,
               transform: "translate(-50%, calc(-100% - 8px))",
             }}
@@ -452,7 +487,9 @@ export function Microscope({
 
       {ready && xf && (regions?.length || markers?.length) ? (
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          {regions?.length ? <RegionLayer regions={regions} xf={xf} /> : null}
+          {regions?.length ? (
+            <RegionLayer regions={regions} xf={xf} width={host.current?.clientWidth ?? 0} />
+          ) : null}
           {/* A seta ativa por último, para ficar por cima das outras. */}
           {[...(markers ?? [])]
             .sort((a, b) => Number(Boolean(a.active)) - Number(Boolean(b.active)))

@@ -326,6 +326,60 @@ export function randomField(
 }
 
 /**
+ * A correção do modo prova: a pessoa tocou em (x, y) procurando `target`.
+ * Certo se o toque cai numa peça dela, ou a até `tolerance` da borda — vale
+ * mesmo que caia numa estrutura menor por cima (tocar numa fibra dentro do
+ * fascículo é tocar no fascículo). `hit` diz o que havia ali, para o retorno.
+ */
+export function tapVerdict(
+  target: Pick<SlideStructure, "id" | "pieces">,
+  structures: readonly Pick<SlideStructure, "id" | "pieces">[],
+  x: number,
+  y: number,
+  tolerance: number,
+): { readonly ok: boolean; readonly hit: string | null } {
+  const ok = target.pieces.some((p) => distanceToPiece(p, x, y) <= tolerance);
+  const hit = ok ? target.id : (structureAt(structures, x, y, tolerance)?.id ?? null);
+  return { ok, hit };
+}
+
+/**
+ * O campo de uma pergunta do modo prova: perto da estrutura, mas não
+ * centrado nela (centrar entregaria a resposta) e com metade do aumento,
+ * para caberem as vizinhas. A pessoa pode mover e aproximar à vontade.
+ */
+export function examField(
+  slide: Pick<HistologySlide, "width" | "height">,
+  structure: Pick<SlideStructure, "x" | "y" | "magnification" | "pieces">,
+  random: () => number = Math.random,
+): { readonly x: number; readonly y: number; readonly magnification: number } {
+  const piece = pieceAt(structure.pieces, structure.x, structure.y);
+  const box = piece ? regionBounds(piece) : null;
+  const cx = box ? (box.x0 + box.x1) / 2 : structure.x;
+  const cy = box ? (box.y0 + box.y1) / 2 : structure.y;
+  const magnification = Math.max(4, structure.magnification / 2);
+  // Até ~1/4 do campo visível para o lado (o campo a 20× tem ~1000 px de imagem).
+  const reach = (250 * SCAN_MAGNIFICATION) / magnification;
+  const clamp = (v: number) => Math.min(0.97, Math.max(0.03, v));
+  return {
+    x: clamp((cx + (random() * 2 - 1) * reach) / slide.width),
+    y: clamp((cy + (random() * 2 - 1) * reach) / slide.height),
+    magnification,
+  };
+}
+
+/** As estruturas que a pessoa errou da última vez que respondeu (o "refazer"). */
+export function missedStructures(
+  events: readonly { readonly ref: string; readonly ok: boolean }[],
+  slug: string,
+): Set<string> {
+  const prefix = `histologia:${slug}:`;
+  const last = new Map<string, boolean>();
+  for (const e of events) if (e.ref.startsWith(prefix)) last.set(e.ref.slice(prefix.length), e.ok);
+  return new Set([...last].filter(([, ok]) => !ok).map(([id]) => id));
+}
+
+/**
  * As estruturas de uma lâmina que a pessoa domina: as que, no treino de
  * nomear, tiveram a última resposta certa. Lê os eventos do histórico
  * (ref "histologia:<lâmina>:<estrutura>"), em ordem.

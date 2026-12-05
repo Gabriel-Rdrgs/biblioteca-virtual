@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState, type ReactNode } from "react";
-import { Crosshair, Eye, EyeOff, Lightbulb, LocateFixed, PenLine, X } from "lucide-react";
+import { Crosshair, Eye, EyeOff, Hand, Lightbulb, LocateFixed, PenLine, X } from "lucide-react";
 import {
   Microscope,
   type MicroscopeField,
@@ -14,6 +14,7 @@ import {
   type DrillItem,
   type DrillSlide,
 } from "@/components/histologia/structure-drill";
+import { ExamPanel, useStructureExam } from "@/components/histologia/structure-exam";
 import { structureAt, structureField, type SlideStructure } from "@/lib/domain/histology";
 import { cn } from "@/lib/utils";
 
@@ -27,11 +28,14 @@ import { cn } from "@/lib/utils";
  * A lista de nomes faz o caminho inverso: tocar num nome leva até ele.
  * "Contornar todas" mostra o contorno de todas de uma vez.
  *
- * Treinar: só a seta, sem nome — o "apontar e nomear" da prova prática. Ao
+ * Prova: os nomes somem e o app pede "toque no perineuro"; a correção vem na
+ * hora (structure-exam).
+ *
+ * Nomear: só a seta, sem nome — o "apontar e nomear" da prova prática. Ao
  * responder, a região acende.
  */
 
-type Mode = "explorar" | "treinar";
+type Mode = "explorar" | "prova" | "treinar";
 
 export function SlideExplorer({
   slide,
@@ -62,7 +66,9 @@ export function SlideExplorer({
     [slide, structures],
   );
   const training = mode === "treinar";
+  const testing = mode === "prova";
   const drill = useStructureDrill(training ? items : EMPTY);
+  const exam = useStructureExam(slide, structures, testing);
 
   // Em destaque: a prévia, se houver; senão, a escolhida.
   const lit = hover ?? slideHover ?? active;
@@ -132,19 +138,19 @@ export function SlideExplorer({
           width={slide.width}
           height={slide.height}
           mpp={slide.mpp}
-          field={training ? drill.field : field}
-          markers={training ? drill.markers : exploreMarkers}
-          regions={training ? drill.regions : exploreRegions}
-          onMarkerSelect={training ? undefined : pick}
-          onTap={training ? undefined : tap}
+          field={training ? drill.field : testing ? exam.field : field}
+          markers={training ? drill.markers : testing ? EMPTY_MARKERS : exploreMarkers}
+          regions={training ? drill.regions : testing ? exam.regions : exploreRegions}
+          onMarkerSelect={training || testing ? undefined : pick}
+          onTap={training ? undefined : testing ? exam.tap : tap}
           onHover={
-            training
+            training || testing
               ? undefined
               : (p) => setSlideHover(p ? (structureAt(structures, p.x, p.y, p.tolerance)?.id ?? null) : null)
           }
           className="h-[62vh] min-h-[420px] lg:h-[74vh]"
         />
-        {training ? null : (
+        {training || testing ? null : (
           <StructureCard
             structure={chosen}
             onCenter={chosen ? () => show(chosen) : undefined}
@@ -160,15 +166,16 @@ export function SlideExplorer({
       <aside className="space-y-4">
         {structures.length > 0 ? (
           <section className="glass rounded-panel p-5" aria-labelledby="estruturas">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 id="estruturas" className="text-lg font-medium">
                 Estruturas
               </h2>
               <div className="bg-surface-sunken flex rounded-full p-0.5 text-sm" role="group" aria-label="Modo">
                 {(
                   [
-                    ["explorar", "Explorar", Crosshair],
-                    ["treinar", "Treinar", PenLine],
+                    ["explorar", "Estudo", Crosshair],
+                    ["prova", "Prova", Hand],
+                    ["treinar", "Nomear", PenLine],
                   ] as const
                 ).map(([value, label, Icon]) => (
                   <button
@@ -180,7 +187,7 @@ export function SlideExplorer({
                       setHover(null);
                     }}
                     className={cn(
-                      "inline-flex min-h-9 items-center gap-1.5 rounded-full px-3",
+                      "inline-flex min-h-9 items-center gap-1.5 rounded-full px-2.5",
                       mode === value ? "seg-on font-medium" : "text-ink-muted hover:text-ink",
                     )}
                   >
@@ -194,6 +201,10 @@ export function SlideExplorer({
             {training ? (
               <div className="mt-4">
                 <DrillPanel drill={drill} />
+              </div>
+            ) : testing ? (
+              <div className="mt-4">
+                <ExamPanel exam={exam} />
               </div>
             ) : (
               <>
@@ -259,6 +270,7 @@ export function SlideExplorer({
 }
 
 const EMPTY: readonly DrillItem[] = [];
+const EMPTY_MARKERS: readonly MicroscopeMarker[] = [];
 
 /**
  * O cartão da estrutura escolhida, logo abaixo do microscópio: no celular

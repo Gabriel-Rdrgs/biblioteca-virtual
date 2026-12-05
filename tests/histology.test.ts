@@ -17,6 +17,8 @@ import {
   arrowField,
   masteredStructures,
   distanceToPiece,
+  examField,
+  missedStructures,
   pieceArea,
   pieceAt,
   piecesContain,
@@ -25,6 +27,7 @@ import {
   structureAnswer,
   structureAt,
   structureField,
+  tapVerdict,
   tilesUrl,
 } from "@/lib/domain/histology";
 import { checkAnswer } from "@/lib/domain/typed-answer";
@@ -256,6 +259,37 @@ describe("o toque na lâmina", () => {
 
   it("devolve a peça tocada, para o nome ir em cima dela", () => {
     expect(structureAt(all, 75, 75)?.piece).toBe(fibra.pieces[1]);
+  });
+
+  it("na prova, tocar numa estrutura menor por cima da pedida ainda é acerto", () => {
+    expect(tapVerdict(fasciculo, all, 45, 45, 0)).toEqual({ ok: true, hit: "fasciculo" });
+    expect(tapVerdict(fibra, all, 20, 20, 0)).toEqual({ ok: false, hit: "fasciculo" });
+    expect(tapVerdict(camada, all, 150, 10, 4)).toEqual({ ok: false, hit: null });
+    // Perto da borda, dentro da folga do dedo, conta.
+    expect(tapVerdict(camada, all, 196, 10, 6).ok).toBe(true);
+  });
+
+  it("o campo da prova fica perto da estrutura, sem centrar nela, com metade do aumento", () => {
+    const slide = { width: 10_000, height: 10_000 };
+    const s = { x: 5000, y: 5000, magnification: 20, pieces: [square(4900, 4900, 200)] };
+    const field = examField(slide, s, () => 1);
+    expect(field.magnification).toBe(10);
+    expect(field.x).toBeGreaterThan(0.5);
+    expect(Math.abs(field.x * 10_000 - 5000)).toBeLessThanOrEqual(500);
+    expect(examField(slide, { ...s, magnification: 4 }, () => 0.5)).toEqual({ x: 0.5, y: 0.5, magnification: 4 });
+    // Nunca sai da lâmina.
+    const edge = examField(slide, { ...s, x: 10, y: 10, pieces: [square(0, 0, 20)] }, () => 0);
+    expect(edge.x).toBeGreaterThanOrEqual(0.03);
+  });
+
+  it("refazer: volta o que foi errado da última vez, não o que já foi corrigido", () => {
+    const events = [
+      { ref: "histologia:pele:camada-basal", ok: false },
+      { ref: "histologia:pele:foliculo", ok: false },
+      { ref: "histologia:pele:foliculo", ok: true },
+      { ref: "histologia:aorta:media", ok: false },
+    ];
+    expect([...missedStructures(events, "pele")]).toEqual(["camada-basal"]);
   });
 
   it("nas lâminas, tocar no ponto do rótulo escolhe a própria estrutura", () => {

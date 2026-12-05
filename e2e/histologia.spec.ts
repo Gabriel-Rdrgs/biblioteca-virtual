@@ -44,3 +44,25 @@ test("na lâmina, a estrutura escolhida acende, o resto escurece e o cartão exp
   await expect(card.getByRole("heading", { name: "Fibras mielínicas" })).toBeVisible();
   await expect(page.locator("[data-mascara]")).toHaveCount(1);
 });
+
+test("no modo prova, os nomes somem, o toque é corrigido na hora e o fim mostra o placar", async ({
+  page,
+}) => {
+  await page.goto("/histologia/nervo-periferico");
+  await expect(page.getByText("Preparando a lâmina…")).toBeHidden({ timeout: 20_000 });
+  await page.getByRole("button", { name: "Prova" }).click();
+  await expect(page.getByText(/^1 de \d+$/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Toque:/ })).toBeVisible();
+  // O cartão do estudo some: nada de nome à vista.
+  await expect(page.getByRole("region", { name: "Estrutura escolhida" })).toHaveCount(0);
+
+  const slide = page.locator('[aria-label="Lâmina no microscópio"]');
+  const total = Number((await page.getByText(/^1 de \d+$/).innerText()).split(" de ")[1]);
+  for (let i = 0; i < total; i++) {
+    await slide.click();
+    await expect(page.getByRole("status").filter({ hasText: /Isso\.|Não/ })).toBeVisible();
+    await page.getByRole("button", { name: i + 1 < total ? "Próxima" : "Ver o resultado" }).click();
+  }
+  await expect(page.getByText("Fim da prova")).toBeVisible();
+  await expect(page.getByText(new RegExp(`de ${total}`))).toBeVisible();
+});
