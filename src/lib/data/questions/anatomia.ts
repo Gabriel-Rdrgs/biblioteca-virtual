@@ -290,7 +290,7 @@ export const anatomiaArea: QuestionArea = {
 export const anatomiaQuestions: readonly BankQuestion[] = [
   ...anatomiaDiscursivas,
   ...anatomiaObjetivas,
-  // N2: rascunhos escritos da bibliografia, "pendente" até a turma revisar.
+  // N2: escritas da bibliografia, revisadas pelo Gabriel em 05/12/2026.
   ...anatomiaN2Discursivas,
   ...anatomiaN2Objetivas,
   // As questões dos eixos com aula escrita (data/topicos/aulas).
