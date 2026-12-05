@@ -1,8 +1,11 @@
 # Registros pendentes de revisão
 
-Todo registro de `src/lib/data` marcado como pendente, um por linha, para o Gabriel decidir. **Só
-documentação:** nada foi corrigido e nenhum arquivo de `src/` foi alterado nesta tarefa (backlog 11
-de `docs/PLANO-DE-ACAO.md`).
+Todo registro de `src/lib/data` marcado como pendente, um por linha, para o Gabriel decidir.
+
+As seções 1 a 9 são o **retrato da `main` em `f6b1ff5`** (backlog 11 de `docs/PLANO-DE-ACAO.md`): só
+documentação, nada corrigido, nenhum arquivo de `src/` tocado. A **decisão do Gabriel foi aplicada
+em 05/12/2026** e está na **seção 10**: 9 livros saíram do pendente, 8 continuam com o motivo
+atualizado e o resultado da busca, e os 82 itens de anatomia ficaram como estavam.
 
 - Levantado em 05/12/2026, a partir da `main` em `f6b1ff5`, na branch `docs/pendentes`.
 - Total: **99 itens** — 52 registros individuais (17 livros, 24 nervos, 10 eixos e 1 aula) e 47
@@ -22,6 +25,9 @@ três coisas:
 Onde está escrito **sem motivo registrado**, o formato daquele arquivo não tem campo para explicar a
 pendência: ele guarda só o marcador. Não é motivo desconhecido.
 
+Respondido na seção 10: o Gabriel decidiu **manter tudo**, corrigir as grafias e procurar na web o
+que faltava.
+
 ## 1. Resumo por arquivo
 
 | Arquivo                                      | Como o pendente aparece                      | Itens                                     | Tem motivo escrito?                  |
@@ -34,6 +40,9 @@ pendência: ele guarda só o marcador. Não é motivo desconhecido.
 | `src/lib/data/topicos/aulas/irrigacao-ms.ts` | `reviewStatus: "pendente"` na aula           | **1** aula                                | não (o tipo `Lesson` não tem `note`) |
 
 Um por arquivo, nas seções 2 a 6. O que sobra da varredura está na seção 7.
+
+> Depois da decisão aplicada (seção 10), `books.ts` ficou com **8 pendentes**; os outros 82 itens
+> (nervos, eixos, aula e questões) continuam iguais.
 
 ## 2. `src/lib/data/books.ts` — 17 livros
 
@@ -175,3 +184,81 @@ grep -rn 'pendente' src/lib/data --include=*.ts --include=*.json
 Para os totais, conte só as linhas de marcador (`status: "pendente"` ou `"reviewStatus": "pendente"`)
 e ignore as de texto. Se algum pendente novo aparecer, ele entra aqui na próxima revisão — não se
 corrige dado nesta tarefa.
+
+## 10. Decisão aplicada em 05/12/2026
+
+Decisão do Gabriel: **manter todos os registros, corrigir as grafias e procurar na web o que estava
+pendente.** Aplicada na branch `fix/catalogo-fontes-web`, sobre `docs/pendentes`.
+
+- Os **99 registros continuam no catálogo** — nenhum foi removido.
+- **9 dos 17 livros** saíram do pendente, com a fonte pública anotada (10.1).
+- **8 dos 17 livros** continuam pendentes, cada um com o motivo atualizado e o resultado da busca
+  escrito no `note` (10.2).
+- **Os 82 itens de anatomia** (24 nervos, 10 eixos, 1 aula e 47 questões) ficaram como estavam, a
+  pedido do Gabriel (10.4).
+
+As fontes públicas usadas foram a **CBL** (Câmara Brasileira do Livro, via
+`https://brasilapi.com.br/api/isbn/v1/<isbn>`), o portal do **CNE/MEC**, o **Open Library** e
+buscadores. O Google Books respondeu `HTTP 429` e o DuckDuckGo pediu captcha: não entraram como
+fonte.
+
+### 10.1 Livros que saíram do pendente (9 de 17)
+
+| #   | `id`                                        | O que fechou a pendência                                                                                                                                                           | Fonte (05/12/2026)              |
+| --- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| 1   | `moore-anatomia-clinica`                    | A CBL registra esta edição digital só como “Arthur F. Dalley II” e “Anne M. R. Agur” — a mesma autoria incompleta que o plano copiou. Mantidos Moore, Dalley e Agur, como na obra. | CBL · ISBN 9788527740128        |
+| 2   | `parasitologia-contemporanea`               | A grafia correta do sobrenome é **FERREIRA** (a CBL registra “Urbano Ferreira”; o autor é Marcelo Urbano Ferreira). O ano de 2020 é o do plano; a CBL dá 2021 para o e-book.       | CBL · ISBN 9788527737166        |
+| 3   | `cinesiologia-clinica-e-anatomia`           | O “AL,” do plano é resto de um “et al.”; a CBL confirma Lippert como primeira autora da 7ª edição (Guanabara Koogan, 2024).                                                        | CBL · ISBN 9788527740357        |
+| 4   | `atencao-a-saude-de-populacoes-vulneraveis` | O plano cita o título duas vezes (“Bibliografia Complementar” e “Outras Referências”): registrado uma vez. Editora confirmada.                                                     | CBL · ISBN 9788520455265        |
+| 5   | `medicina-ambulatorial`                     | Os itens 5 e 6 da Bibliografia Básica Virtual são uma referência só, partida ao meio: unificada na ordem do plano.                                                                 | — (decisão editorial, sem ISBN) |
+| 7   | `principios-de-anatomia-e-fisiologia`       | O plano cita o título duas vezes (“Bibliografia Básica” e “Bibliografia Básica Virtual”): registrado uma vez.                                                                      | — (decisão editorial, sem ISBN) |
+| 15  | `imunologia-basica-abbas`                   | A CBL confirma os três autores (Abbas, Lichtman e Pillai) e a edição de 2021 para este ISBN.                                                                                       | CBL · ISBN 9788595158672        |
+| 16  | `imunologia-celular-e-molecular-abbas`      | A CBL registra a obra com Abbas e Lichtman (sem Pillai, que vem da ficha do arquivo) e ano 2023. Mantidos os autores da ficha.                                                     | CBL · ISBN 9788595158924        |
+| 17  | `goldman-cecil-medicina`                    | **Editora corrigida: “Artmed” → “GEN”.** A CBL devolve “Grupo Gen” para o ISBN, como a nota suspeitava.                                                                            | CBL · ISBN 9788595159297        |
+
+Nos nove, o `status: "pendente"` saiu do `source` e o motivo virou comentário no `books.ts`, com a
+data da conferência — o histórico não se perdeu.
+
+### 10.2 Livros que continuam pendentes (8 de 17)
+
+| #   | `id`                                    | Por que continua pendente                                         | O que a busca na web mostrou                                                                                                                  |
+| --- | --------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| 6   | `resolucao-cne-ces-3-2025-dcn-medicina` | Falta a URL oficial: o plano termina em “Disponível em:”.         | O portal do CNE/MEC tem a página “Resoluções do CNE”, mas ela não expõe o item de 2025 na busca; nenhum endereço oficial confirmado.          |
+| 8   | `uma-introducao-a-medicina-o-medico`    | A URL do plano está corrompida (`introduoporcentagem20e…`).       | O PDF não foi localizado no portal do CFM.                                                                                                    |
+| 9   | `codigo-de-etica-medica-2010`           | Depende de escolha da coordenação: qual edição a turma usa.       | Nada a buscar: a edição vigente já está no registro `codigo-de-etica-medica-2019`, com o PDF oficial do CFM. Nota atualizada para dizer isso. |
+| 10  | `netter-atlas-de-anatomia-humana`       | Faltam ano e ISBN.                                                | O único registro de “6ª edição” que aparece é o da edição espanhola, de 2015; nada confirma a brasileira.                                     |
+| 11  | `parasitologia-humana-neves`            | Faltam editora, ano e ISBN.                                       | O Open Library só devolve edições antigas (1995, 2011), sem a 11ª.                                                                            |
+| 12  | `grays-anatomia`                        | O editor científico (Susan Standring) não foi conferido na fonte. | A busca não trouxe a folha de rosto da edição brasileira.                                                                                     |
+| 13  | `lehninger-principios-de-bioquimica`    | Faltam os autores na fonte.                                       | A CBL confirma título e editora (Artmed) para o ISBN 978-85-8271-073-9, mas registra o item **sem autoria**.                                  |
+| 14  | `histologia-basica-junqueira`           | Faltam editora, ano e ISBN (o PDF é só imagem).                   | A busca não confirmou a 10ª edição; o Open Library lista a obra sem a edição do arquivo.                                                      |
+
+Todos os oito continuam com `status: "pendente"` e com o motivo escrito — agora com o resultado da
+busca e a data. Nenhum ficou sem explicação: é o que `tests/catalog.test.ts` exige.
+
+### 10.3 Grafias
+
+Revisão linha a linha dos 99 registros: **não há erro de grafia no texto que é nosso.** Os erros
+estão todos dentro de `source.raw`, que é a citação literal do plano de ensino — `“Clinica”`,
+`“FEREIRA”`, `“Dispónível”`, `“medcina”`, `“Uma Introdução a medicina”`. O `raw` é a prova do que o
+plano dizia e não foi reescrito; cada um desses registros já traz o motivo registrado.
+
+Também foram conferidas e estão corretas as formas que costumam ser corrigidas por engano:
+`cominutivo` (concorda com “fragmento distal”), `espirala-se`, `radiulnar` (grafia do Moore em
+português), `sesamoide` e `gínglimo`.
+
+### 10.4 Os 82 itens de anatomia
+
+Continuam com `reviewStatus: "pendente"`, a pedido do Gabriel. A pendência deles é “aguarda revisão
+da turma”, não um dado que a web resolva — e o `CLAUDE.md` (regra 8) só aceita fato novo com fonte
+de livro e página fornecida pela coordenação. Além disso, **6 asserções em 4 arquivos de teste**
+exigem hoje o marcador: `tests/anatomia-n2.test.ts` (4), `tests/aulas.test.ts` (1),
+`tests/nerves.test.ts` (1). Tirá-lo seria afirmar uma revisão que não houve.
+
+### 10.5 Efeito nos testes
+
+`tests/components.test.tsx` usava `parasitologia-contemporanea` como exemplo de registro pendente
+para o admin; como ela saiu do pendente, o teste passou a usar `grays-anatomia`, que continua
+pendente. O teste vizinho (“never shows a review flag or provenance to the class”) segue com
+`parasitologia-contemporanea` e continua válido.
+
+Depois da mudança: `npm run check` verde (33 arquivos, 496 testes).
