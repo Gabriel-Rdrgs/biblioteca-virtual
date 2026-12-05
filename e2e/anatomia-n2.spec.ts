@@ -16,13 +16,12 @@ test.beforeEach(async ({ page }) => {
   expect(response.status()).toBe(303);
 });
 
-test("o tópico da N2 avisa que é rascunho e mostra a fonte de cada ponto", async ({ page }) => {
+test("o tópico da N2 mostra a fonte de cada ponto, sem selo de revisão", async ({ page }) => {
   await page.goto("/topicos/anatomia-miologia-ms");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Miologia do membro superior",
   );
-  await expect(page.getByText("Revisar").first()).toBeVisible();
-  await expect(page.getByText(/ainda não revisado pela turma/)).toBeVisible();
+  await expect(page.getByText(/não revisad/)).toHaveCount(0);
 
   // Abre o primeiro ponto-chave: a resposta traz a fonte, que abre o Moore na página.
   const first = page.locator("#perguntas details").first();
@@ -36,14 +35,14 @@ test("o tópico da N2 avisa que é rascunho e mostra a fonte de cada ponto", asy
   );
 });
 
-test("a correção de uma questão nova mostra a fonte e o selo", async ({ page }) => {
+test("a correção de uma questão nova mostra a fonte", async ({ page }) => {
   await page.goto("/estudar/rapido?eixos=plexo-braquial-nervos-ms&n=3");
   await expect(page.getByText("Plexo braquial e nervos do membro superior").first()).toBeVisible();
-  await expect(page.getByText("Revisar").first()).toBeVisible();
 
   // Responde qualquer alternativa: a correção aparece com a fonte.
   await page.locator("article ul button").first().click();
-  await expect(page.getByText(/ainda não revisada pela turma/)).toBeVisible();
+  await expect(page.getByRole("link", { name: /Moore, 9ª ed\./ }).first()).toBeVisible();
+  await expect(page.getByText(/não revisad/)).toHaveCount(0);
   await expect(page.getByRole("link", { name: /Moore, 9ª ed\./ }).first()).toHaveAttribute(
     "href",
     /^\/livros\/moore-anatomia-clinica\/ler\?pagina=\d+$/,

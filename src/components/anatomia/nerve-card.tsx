@@ -3,7 +3,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, Cable, GitBranch, Route, TriangleAlert } from "lucide-react";
-import { ReviewBadge } from "@/components/book/book-badge";
 import { SourceList } from "@/components/ui/source-list";
 import type { AnatomyStructure } from "@/lib/domain/anatomy-types";
 import { NERVE_GROUP_LABELS, type AtlasNerve } from "@/lib/domain/nerves";
@@ -84,8 +83,6 @@ export function NerveCard({
           ))}
         </div>
       ) : null}
-
-      {nerve.review === "pendente" ? <ReviewBadge /> : null}
 
       {nerve.course || nerve.motor || nerve.sensory ? (
         <dl className="space-y-4">

@@ -14,7 +14,6 @@ import {
   type ReactNode,
 } from "react";
 import { ArrowLeft, ArrowRight, Cable, PersonStanding, TriangleAlert, X } from "lucide-react";
-import { ReviewBadge } from "@/components/book/book-badge";
 import { SourceList } from "@/components/ui/source-list";
 import type { EntitySummary } from "@/lib/entity-summary";
 import { cn } from "@/lib/utils";
@@ -172,7 +171,6 @@ function SummaryBody({ summary, onRelated }: { summary: EntitySummary; onRelated
           {summary.title}
         </h2>
         {summary.subtitle ? <p className="text-ink-muted mt-1 text-sm italic">{summary.subtitle}</p> : null}
-        {summary.review === "pendente" ? <ReviewBadge className="mt-2" /> : null}
       </header>
 
       <div className="grid grid-cols-2 gap-2">

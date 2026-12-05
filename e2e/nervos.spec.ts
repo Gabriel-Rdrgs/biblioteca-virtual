@@ -23,7 +23,7 @@ test("a lista de nervos leva à ficha, com fonte, lesão e músculos", async ({ 
   await page.getByRole("link", { name: /^Nervo radial/ }).click();
   await expect(page).toHaveURL(/\/anatomia\/nervo\/radial$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nervo radial");
-  await expect(page.getByText("Revisar").first()).toBeVisible();
+  await expect(page.getByText(/não revisad/)).toHaveCount(0);
 
   // A lesão clássica, com o sinal e a fonte que abre o Moore na página.
   await expect(page.getByText("Queda do punho")).toBeVisible();

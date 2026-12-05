@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { ArrowRight, Cable, GitBranch, PenLine, Route, TriangleAlert } from "lucide-react";
-import { ReviewBadge } from "@/components/book/book-badge";
 import { Topic3D } from "@/components/topics/topic-3d";
 import { Breadcrumbs } from "@/components/ui/primitives";
 import { SourceList } from "@/components/ui/source-list";
@@ -125,15 +124,6 @@ export default async function NervePage({ params }: { params: Promise<{ id: stri
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="space-y-6">
-          {nerve.reviewStatus === "pendente" ? (
-            <div className="bg-danger-soft rounded-xl px-4 py-3 text-sm">
-              <ReviewBadge />
-              <p className="text-ink mt-2 leading-relaxed">
-                Ficha escrita a partir da bibliografia e ainda não revisada pela turma. Cada parte
-                traz a fonte, com link para o livro aberto na página.
-              </p>
-            </div>
-          ) : null}
 
           {clinical ? (
             <article className="glass rounded-panel space-y-5 p-5 sm:p-6">

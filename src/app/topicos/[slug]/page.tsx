@@ -5,7 +5,6 @@ import type { ReactNode } from "react";
 import { ArrowRight, Layers, PenLine, Stethoscope } from "lucide-react";
 import { QuickRunner } from "@/components/exam/quick-runner";
 import { FlashcardSession } from "@/components/flashcards/flashcard-session";
-import { ReviewBadge } from "@/components/book/book-badge";
 import { Breadcrumbs } from "@/components/ui/primitives";
 import { KeyPointQuiz } from "@/components/topics/key-point-quiz";
 import { LinkCard, SummaryView } from "@/components/topics/summary-view";
@@ -97,16 +96,6 @@ export default async function TopicPage({
   // ------------------------------------------------------ os passos
   const resumo = (
     <div id="resumo">
-      {topic.review === "pendente" ? (
-        <div className="bg-danger-soft mb-4 rounded-xl px-4 py-3 text-sm print:hidden">
-          <ReviewBadge />
-          <p className="text-ink mt-2 leading-relaxed">
-            Conteúdo novo, escrito a partir da bibliografia e ainda não revisado pela turma. Cada
-            ponto-chave traz a fonte — livro, capítulo e página, com link para o livro aberto no
-            trecho. Confira antes de decorar e avise se achar algo errado.
-          </p>
-        </div>
-      ) : null}
       {topic.draft ? (
         <p className="bg-accent-soft text-accent mb-6 flex items-start gap-2 rounded-xl px-4 py-3 text-sm print:hidden">
           <PenLine className="mt-0.5 size-4 shrink-0" aria-hidden="true" />

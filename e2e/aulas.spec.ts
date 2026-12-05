@@ -55,7 +55,7 @@ test("a aula de irrigação liga o texto às fichas e volta pela ficha do nervo"
 test("as questões da aula entram no banco do eixo", async ({ page }) => {
   await page.goto("/estudar/rapido?questoes=anat-irr-o2");
   await page.getByRole("button", { name: /Alternativa B/ }).click();
-  await expect(page.getByText("Revisar").first()).toBeVisible();
+  await expect(page.getByText(/não revisad/)).toHaveCount(0);
   await expect(
     page.locator('a[href="/livros/moore-anatomia-clinica/ler?pagina=287"]').first(),
   ).toBeAttached();
