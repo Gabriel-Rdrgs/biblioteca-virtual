@@ -127,9 +127,11 @@ const seeds: BookSeed[] = [
       plan: "mac-1",
       section: "Bibliografia Básica",
       page: 11,
+      // A CBL registra esta edição digital apenas como “Arthur F. Dalley II” e
+      // “Anne M. R. Agur” — a mesma autoria incompleta que o plano copiou.
+      // A ficha da obra (9ª ed.) traz Moore, Dalley e Agur; mantidos os três,
+      // que é o que o leitor procura. Conferido em 05/12/2026.
       raw: "II, Arthur F D.; AGUR, Anne M R. Moore Anatomia Orientada Para a Clinica. 9. ed. Rio de Janeiro: Guanabara Koogan, 2024. E-book. p.409. ISBN 9788527740128.",
-      status: "pendente",
-      note: "O plano registra a autoria como “II, Arthur F D.; AGUR, Anne M R.” — citação automática quebrada, que perdeu o autor principal. Autoria exibida reconstruída a partir do ISBN; confirmar com a coordenação.",
     },
   },
   {
@@ -179,9 +181,10 @@ const seeds: BookSeed[] = [
       plan: "mac-1",
       section: "Bibliografia Básica",
       page: 11,
+      // O plano grafava “FEREIRA”; a CBL devolve o sobrenome como “Urbano
+      // Ferreira” para este ISBN (Guanabara Koogan, 2021 no e-book).
+      // Mantidos FERREIRA e o ano de 2020 do plano. Conferido em 05/12/2026.
       raw: "FEREIRA, Marcelo U. Parasitologia Contemporânea. 2. ed. Rio de Janeiro: Guanabara Koogan, 2020. E-book. p.i. ISBN 9788527737166.",
-      status: "pendente",
-      note: "O plano grafa “FEREIRA”; a grafia correta do sobrenome é FERREIRA. Confirmar antes de publicar.",
     },
   },
   {
@@ -223,9 +226,10 @@ const seeds: BookSeed[] = [
       plan: "mac-1",
       section: "Bibliografia Complementar",
       page: 11,
+      // O “AL,” do plano é o resto de um “et al.”; a CBL confirma Lippert como
+      // primeira autora desta 7ª edição (Guanabara Koogan, 2024). Os outros dois
+      // vêm da ficha da obra. Conferido em 05/12/2026.
       raw: "AL, Lynn S. Lippert, Mary Alice Duesterhaus Minor, Christopher D. Towler, E. Cinesiologia Clínica e Anatomia. 7. ed. Rio de Janeiro: Guanabara Koogan, 2024. E-book. p.180. ISBN 9788527740357.",
-      status: "pendente",
-      note: "Citação automática quebrada no plano: o campo de autoria começa com “AL,” (resto de “et al.”). Autoria exibida reconstruída a partir do ISBN; confirmar.",
     },
   },
   {
@@ -773,9 +777,10 @@ const seeds: BookSeed[] = [
       plan: "iescg-1",
       section: "Bibliografia Complementar",
       page: 7,
+      // O plano cita o título duas vezes — em “Bibliografia Complementar” e em
+      // “Outras Referências”. Registrado uma única vez; a CBL confirma a
+      // Editora Manole para este ISBN. Conferido em 05/12/2026.
       raw: "BARROS, Sônia. Atenção à saúde de populações vulneráveis. São Paulo: Editora Manole, 2014.",
-      status: "pendente",
-      note: "Consta duas vezes no mesmo plano — em “Bibliografia Complementar” e em “Outras Referências”. Registrado uma única vez.",
     },
   },
   {
@@ -905,9 +910,11 @@ const seeds: BookSeed[] = [
       plan: "iescg-1",
       section: "Bibliografia Básica Virtual",
       page: 7,
+      // No plano, os itens 5 e 6 da Bibliografia Básica Virtual são uma única
+      // referência partida ao meio: o item 5 tem só os organizadores e o item 6
+      // só o título. Unificados aqui, com a ordem de citação do plano
+      // (organizadores antes do título).
       raw: "5. DUNCAN BB; SCHMIDT MI; GIUGLIANI ERJ; DUNCAN MS; GIUGLIANI C, organizadores. | 6. MedicinaAmbulatorial: Condutas de Atenção Primária Baseadas em Evidências. 4 ed. Porto Alegre: Artmed, 2013.",
-      status: "pendente",
-      note: "No plano, os itens 5 e 6 da Bibliografia Básica Virtual são uma única referência partida ao meio: o item 5 tem só os organizadores e o item 6 só o título. Unificados aqui; confirmar com a coordenação.",
     },
   },
 
@@ -989,7 +996,7 @@ const seeds: BookSeed[] = [
       page: 9,
       raw: "BRASIL. Ministério da Educação. Resolução CNE/CES nº 3, de 2025. Institui as Diretrizes Curriculares Nacionais do Curso de Graduação em Medicina. Disponível em:",
       status: "pendente",
-      note: "A referência no plano termina em “Disponível em:” sem nenhuma URL. Link de acesso pendente de confirmação.",
+      note: "A referência no plano termina em “Disponível em:” sem nenhuma URL. A busca em fontes públicas de 05/12/2026 (portal do CNE/MEC, buscadores) não devolveu o endereço oficial desta resolução. Link de acesso pendente de confirmação com a coordenação.",
     },
   },
   {
@@ -1087,9 +1094,9 @@ const seeds: BookSeed[] = [
       plan: "aes-1",
       section: "Bibliografia Básica",
       page: 9,
+      // O plano cita o título duas vezes — em “Bibliografia Básica” e, idêntica,
+      // em “Bibliografia Básica Virtual”. Registrado uma única vez.
       raw: "TORTORA, G.J. e DERRICKSON B. Princípios de Anatomia e Fisiologia. Guanabara Koogan, 14ª. ed. 2019.",
-      status: "pendente",
-      note: "Consta duas vezes no mesmo plano — em “Bibliografia Básica” e, idêntica, em “Bibliografia Básica Virtual”. Registrado uma única vez.",
     },
   },
   {
@@ -1122,7 +1129,7 @@ const seeds: BookSeed[] = [
       page: 9,
       raw: "MIRANDA-SÁ JUNIOR, L.S. Uma Introdução a medicina: o médico; v1.Brasília, CFM, 2013, disponível em: <http://portal.cfm.org.br/images/stories/biblioteca/introduoporcentagem20eporcentagem20medcina _livro.pdf",
       status: "pendente",
-      note: "A URL no plano está corrompida (“introduoporcentagem20e…”, de um escape de “%20” mal convertido) e não abre. Link pendente de correção.",
+      note: "A URL no plano está corrompida (“introduoporcentagem20e…”, de um escape de “%20” mal convertido) e não abre. A busca em fontes públicas de 05/12/2026 não localizou o PDF no portal do CFM. Link pendente de correção.",
     },
   },
   {
@@ -1140,7 +1147,7 @@ const seeds: BookSeed[] = [
       page: 9,
       raw: "Conselho Federal de Medicina. CFM, 2010. Código de Ética Médica. Dispónível em:<http://portal.cfm.org.br/index.php?option=com_content&view=category&id=9&Itemid=122>",
       status: "pendente",
-      note: "Edição de 2010, anterior à vigente citada em Humanidades Médicas I (Resolução CFM nº 2.217/2018, rev. 2019). Mantidos como registros separados — confirmar qual edição a turma deve usar. A URL do plano aponta para uma listagem genérica do portal CFM.",
+      note: "Edição de 2010, anterior à vigente citada em Humanidades Médicas I (Resolução CFM nº 2.217/2018, rev. 2019). Mantidos como registros separados — a edição vigente está no registro “codigo-de-etica-medica-2019”, já com o PDF oficial do CFM. Confirmar qual edição a turma deve usar; a URL do plano aponta para uma listagem genérica do portal CFM.",
     },
   },
   {
@@ -1241,7 +1248,7 @@ const seeds: BookSeed[] = [
       kind: "acervo_da_turma",
       raw: "NETTER, Frank H. Atlas de Anatomia Humana. 6. ed. Elsevier. (Dados lidos da folha de rosto do arquivo.)",
       status: "pendente",
-      note: "Ano e ISBN não constam na abertura do arquivo. Obra diferente do “Netter Anatomia Clínica” (Hansen) citado no plano de MAC I.",
+      note: "Ano e ISBN não constam na abertura do arquivo. A busca em fontes públicas de 05/12/2026 não confirmou ano nem ISBN da 6ª edição brasileira (o único registro de 6ª edição que aparece é a edição espanhola, de 2015). Conferir na folha de rosto. Obra diferente do “Netter Anatomia Clínica” (Hansen) citado no plano de MAC I.",
     },
   },
   {
@@ -1305,7 +1312,7 @@ const seeds: BookSeed[] = [
       kind: "acervo_da_turma",
       raw: "NEVES, David Pereira et al. Parasitologia Humana. 11. ed. (Autoria lida do sumário do arquivo; edição, do nome do arquivo.)",
       status: "pendente",
-      note: "Editora, ano e ISBN não localizados na abertura do arquivo (o sumário é a primeira página com texto).",
+      note: "Editora, ano e ISBN não localizados na abertura do arquivo (o sumário é a primeira página com texto). A busca em fontes públicas de 05/12/2026 só devolveu edições antigas em catálogos internacionais, sem a 11ª. Conferir na folha de rosto.",
     },
   },
   {
@@ -1374,7 +1381,7 @@ const seeds: BookSeed[] = [
       kind: "acervo_da_turma",
       raw: "GRAY'S Anatomia. 40. ed. Rio de Janeiro: Elsevier, 2011. ISBN 978-85-352-3439-8. (Dados lidos da página de créditos do arquivo; edição original Elsevier Limited, 2008.)",
       status: "pendente",
-      note: "Editor científico da edição (Susan Standring) informado a partir da obra original; conferir na folha de rosto da edição brasileira.",
+      note: "Editor científico da edição (Susan Standring) informado a partir da obra original; a busca em fontes públicas de 05/12/2026 não confirmou a folha de rosto da edição brasileira. Conferir no arquivo.",
     },
   },
   {
@@ -1421,7 +1428,7 @@ const seeds: BookSeed[] = [
       kind: "acervo_da_turma",
       raw: "NELSON, David L.; COX, Michael M. Princípios de Bioquímica de Lehninger. 6. ed. Porto Alegre: Artmed, 2014. ISBN 978-85-8271-073-9. (Dados lidos da página de créditos do arquivo.)",
       status: "pendente",
-      note: "Autores (Nelson & Cox) informados a partir da obra; a página de créditos legível traz só ISBN e ano — conferir.",
+      note: "Autores (Nelson & Cox) informados a partir da obra; a página de créditos legível traz só ISBN e ano. A CBL confirma o título e a Artmed para o ISBN 978-85-8271-073-9, mas registra o item sem autoria. Conferir na folha de rosto.",
     },
   },
   // ------------------------------------- acervo da turma — lote de novembro
@@ -1469,7 +1476,7 @@ const seeds: BookSeed[] = [
       kind: "acervo_da_turma",
       raw: "JUNQUEIRA, L. C.; CARNEIRO, José. Histologia Básica. 10. ed. (Título, autores e edição lidos do nome e dos metadados do arquivo.)",
       status: "pendente",
-      note: "O arquivo é digitalizado e não tem texto extraível: editora, ano e ISBN não foram lidos da ficha catalográfica. Conferir na folha de rosto.",
+      note: "O arquivo é digitalizado e não tem texto extraível: editora, ano e ISBN não foram lidos da ficha catalográfica. A busca em fontes públicas de 05/12/2026 não confirmou a 10ª edição. Conferir na folha de rosto.",
     },
   },
   {
@@ -1495,9 +1502,10 @@ const seeds: BookSeed[] = [
       plan: "aes-3",
       section: "Bibliografia Complementar",
       page: 10,
+      // O plano cita só o primeiro autor e a edição de 2021; Lichtman e Pillai
+      // vêm da ficha catalográfica do arquivo. A CBL confirma os três para o
+      // ISBN 9788595158672 (Grupo GEN, 2021). Conferido em 05/12/2026.
       raw: "ABBAS, Abul K. Imunologia Básica - Funções e Distúrbios do Sistema Imunológico. Rio de Janeiro, Guanabara Koogan, 2021. Disponível em: https://integrada.minhabiblioteca.com.br/#/books/9788595158672/. Acesso em: 01 jul. 2024.",
-      status: "pendente",
-      note: "O plano cita só o primeiro autor e a edição de 2021 (Guanabara Koogan); Lichtman e Pillai vêm da ficha catalográfica do arquivo, que é a 4ª edição (Elsevier, 2014).",
     },
   },
   {
@@ -1523,9 +1531,10 @@ const seeds: BookSeed[] = [
       plan: "aes-3",
       section: "Bibliografia Básica",
       page: 10,
+      // O plano cita só o primeiro autor; Lichtman e Pillai vêm da ficha
+      // catalográfica do arquivo. A CBL registra esta edição com Abbas,
+      // Lichtman e um revisor (sem Pillai) e ano 2023. Conferido em 05/12/2026.
       raw: "ABBAS, Abul K. Imunologia Celular e Molecular. Rio de Janeiro, Guanabara Koogan, 2022. Disponível em: https://integrada.minhabiblioteca.com.br/#/books/9788595158924/. Acesso em: 01 jul. 2024.",
-      status: "pendente",
-      note: "O plano cita só o primeiro autor; Lichtman e Pillai vêm da ficha catalográfica do arquivo.",
     },
   },
   {
@@ -1637,7 +1646,7 @@ const seeds: BookSeed[] = [
     addedAt: "2026-11-20",
     title: "Goldman-Cecil Medicina",
     authors: ["GOLDMAN, Lee", "SCHAFER, Andrew I."],
-    publisher: "Artmed",
+    publisher: "GEN",
     publicationYear: 2022,
     isbn: "9788595159297",
     motif: "semiologia",
@@ -1646,9 +1655,10 @@ const seeds: BookSeed[] = [
       plan: "aes-3",
       section: "Bibliografia Complementar",
       page: 10,
+      // O plano dá a editora como Artmed, mas a CBL devolve “Grupo Gen” para
+      // este ISBN (o prefixo 978-85-9515 é do GEN). Corrigida a editora e
+      // mantida a citação do plano intacta. Conferido em 05/12/2026.
       raw: "GOLDMAN, Lee; SCHAFER, Andrew I. Goldman-Cecil Medicina. Porto Alegre: Artmed, 2022. Disponível em: https://integrada.minhabiblioteca.com.br/#/books/9788595159297/. Acesso em: 01 jul. 2024.",
-      status: "pendente",
-      note: "O plano dá a editora como Artmed, mas o prefixo do ISBN (978-85-9515) é do GEN (Guanabara Koogan/Elsevier). Conferir a edição citada.",
     },
   },
   {
