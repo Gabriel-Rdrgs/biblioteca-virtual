@@ -1,0 +1,48 @@
+# O que o Cline não deve ler (sintaxe de .gitignore).
+
+# Segredos — só o .env.example pode ser lido
+.env
+.env.*
+!.env.example
+
+# Arquivos da turma, PDFs e figuras (fora do Git, atrás da senha)
+storage/
+*.pdf
+public/planos/
+
+# Dependências, build e saídas de teste
+node_modules/
+.next/
+out/
+build/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+next-env.d.ts
+package-lock.json
+
+# Binários e mídia pesada
+public/anatomia/
+public/sons/
+public/home/
+public/brasao/
+*.glb
+*.dcm
+*.webp
+*.jpg
+*.jpeg
+*.png
+*.mp3
+*.ogg
+*.wav
+
+# Dados gerados por script e muito grandes (gastam contexto e nunca se editam à mão)
+src/lib/data/histologia/contornos/
+src/lib/data/histologia/medidas.json
+src/lib/data/flashcards/netter.json
+tests/fixtures/histologia-legado.json
+scripts/histologia/segmentar/relatorios/
+
+# Python
+__pycache__/
