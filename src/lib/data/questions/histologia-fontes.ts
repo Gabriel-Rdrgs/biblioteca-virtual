@@ -53,4 +53,13 @@ export const GARTNER = {
   septoInteralveolar: gartner("15 — Sistema respiratório", "Septo interalveolar", 290, 292),
   pneumocitoII: gartner("15 — Sistema respiratório", "Pneumócitos do tipo II", 292, 294),
   macrofagoAlveolar: gartner("15 — Sistema respiratório", "Macrófagos alveolares", 293, 295),
+  cortexCerebral: gartner(NERVOSO, "Córtex cerebral", 176, 175),
+  cerebelo: gartner(NERVOSO, "Córtex cerebelar", 177, 176),
+  arteriaMuscular: gartner("11 — Sistema circulatório", "Túnicas da parede; limitante elástica interna; média", 207, 206),
+  tireoide: gartner("13 — Sistema endócrino", "Tireoide — folículos", 252, 252),
+  salivarSecretora: gartner("18 — Glândulas do sistema digestivo", "Glândulas salivares — porção secretora", 334, 337),
+  salivarMioepitelial: gartner("18 — Glândulas do sistema digestivo", "Glândulas salivares — células mioepiteliais", 335, 338, "Fig. 18.1"),
+  muscularExterna: gartner("17 — Canal alimentar", "Muscular externa", 308, 311),
+  colon: gartner("17 — Canal alimentar", "Intestino grosso — cólon", 330, 333),
+  colonMuco: gartner("17 — Canal alimentar", "Cólon — muco e HCO3-", 331, 334),
 } as const;

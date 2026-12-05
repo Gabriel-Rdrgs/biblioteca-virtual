@@ -1,0 +1,27 @@
+{
+ "slug": "colon",
+ "nivel_um_por_px": 1.98,
+ "estruturas": {
+  "mucosa": {
+   "pecas": 1,
+   "aderencia_borda_4um": {
+    "contorno": 0.837,
+    "controle": 0.544
+   }
+  },
+  "submucosa": {
+   "pecas": 6,
+   "aderencia_borda_4um": {
+    "contorno": 0.894,
+    "controle": 0.633
+   }
+  },
+  "muscular-externa": {
+   "pecas": 1,
+   "aderencia_borda_4um": {
+    "contorno": 0.849,
+    "controle": 0.773
+   }
+  }
+ }
+}

@@ -300,6 +300,18 @@ def write_contours(slug, contours):
     """contornos/<lâmina>.json: uma estrutura por linha."""
     path = os.path.join(OUT_DATA, "contornos", f"{slug}.json")
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    # Nenhum ponto fora da lâmina (o arredondamento da escala pode passar 1 px).
+    w, h = size(slug)
+    contours = {
+        k: {
+            **v,
+            "pieces": [
+                [[[min(max(x, 0), w), min(max(y, 0), h)] for x, y in ring] for ring in piece]
+                for piece in v["pieces"]
+            ],
+        }
+        for k, v in contours.items()
+    }
     lines = [f" {json.dumps(k)}: {json.dumps(v, separators=(',', ':'))}" for k, v in contours.items()]
     with open(path, "w", encoding="utf8", newline="\n") as fh:
         fh.write("{\n" + ",\n".join(lines) + "\n}\n")

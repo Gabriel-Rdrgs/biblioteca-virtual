@@ -216,8 +216,8 @@ describe("duas áreas na mesma unidade curricular", () => {
     // Quatro cadernos de 60, mais os 40 rascunhos da N2 de anatomia e as 7 da
     // aula de irrigação — nenhuma questão duplicada entre eles.
     // 287 da turma + as de histologia (nervo periférico e músculos).
-    expect(bankQuestions).toHaveLength(332);
-    expect(new Set(bankQuestions.map((q) => q.id)).size).toBe(332);
+    expect(bankQuestions).toHaveLength(350);
+    expect(new Set(bankQuestions.map((q) => q.id)).size).toBe(350);
   });
 
   it("the combined N1 draws from both áreas and reports each separately", () => {

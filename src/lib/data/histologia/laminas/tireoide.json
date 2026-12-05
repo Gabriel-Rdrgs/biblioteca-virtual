@@ -1,0 +1,62 @@
+{
+ "slug": "tireoide",
+ "title": "Tireoide",
+ "organ": "Glândula tireoide",
+ "category": "orgao",
+ "system": "endocrino",
+ "lead": "Folículos de epitélio cúbico simples em volta de uma luz cheia de coloide, onde o hormônio fica guardado.",
+ "lookFor": [
+  "**Coloide**: a massa rosa-avermelhada e lisa dentro de cada folículo.",
+  "**Epitélio folicular**: a camada única de células cúbicas em volta do coloide.",
+  "**Conjuntivo**: o tecido entre os folículos, com capilares."
+ ],
+ "recognize": "Muitos anéis de epitélio em volta de um coloide rosa: é tireoide.",
+ "confuseWith": [
+  "**Glândula salivar**: ácinos sem coloide, com ductos.",
+  "**Rim (túbulos)**: luzes sem coloide, com glomérulos."
+ ],
+ "topic": "histologia-tireoide",
+ "source": {
+  "collection": "GTEx",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "GTEx Consortium · NCI Imaging Data Commons"
+ },
+ "structures": [
+  {
+   "id": "coloide",
+   "name": "Coloide",
+   "aliases": [
+    "colóide"
+   ],
+   "description": "O conteúdo da luz do folículo: tireoglobulina com os hormônios.",
+   "x": 17274,
+   "y": 10062,
+   "magnification": 4
+  },
+  {
+   "id": "epitelio-folicular",
+   "name": "Epitélio folicular",
+   "aliases": [
+    "epitélio",
+    "folículo"
+   ],
+   "description": "As células cúbicas que formam a parede do folículo.",
+   "x": 8098,
+   "y": 17946,
+   "magnification": 20
+  },
+  {
+   "id": "conjuntivo",
+   "name": "Conjuntivo entre os folículos",
+   "aliases": [
+    "estroma",
+    "septo"
+   ],
+   "description": "O tecido entre os folículos, com capilares.",
+   "x": 16226,
+   "y": 15946,
+   "magnification": 10
+  }
+ ]
+}

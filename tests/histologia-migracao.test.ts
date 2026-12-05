@@ -39,8 +39,10 @@ interface Old {
 const old = legado as unknown as readonly Old[];
 
 describe("a migração das marcações", () => {
-  it("tem as mesmas lâminas, na mesma ordem", () => {
-    expect(histologySlides.map((s) => s.slug)).toEqual(old.map((s) => s.slug));
+  it("tem as mesmas lâminas, na mesma ordem (lâminas novas podem entrar entre elas)", () => {
+    const now = histologySlides.map((s) => s.slug);
+    const kept = now.filter((slug) => old.some((s) => s.slug === slug));
+    expect(kept).toEqual(old.map((s) => s.slug));
   });
 
   for (const before of old) {

@@ -1,0 +1,35 @@
+{
+ "slug": "arteria-muscular",
+ "nivel_um_por_px": 1.98,
+ "estruturas": {
+  "media": {
+   "dice_entre_metodos": 0.875,
+   "pecas": 1,
+   "aderencia_borda_4um": {
+    "contorno": 0.84,
+    "controle": 0.806
+   }
+  },
+  "luz": {
+   "pecas": 1,
+   "aderencia_borda_4um": {
+    "contorno": 0.967,
+    "controle": 0.228
+   }
+  },
+  "intima": {
+   "pecas": 3,
+   "aderencia_borda_4um": {
+    "contorno": 0.87,
+    "controle": 0.634
+   }
+  },
+  "adventicia": {
+   "pecas": 2,
+   "aderencia_borda_4um": {
+    "contorno": 0.914,
+    "controle": 0.412
+   }
+  }
+ }
+}

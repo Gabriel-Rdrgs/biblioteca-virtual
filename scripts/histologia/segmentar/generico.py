@@ -72,7 +72,7 @@ def tissue(f, white_l=82):
     return ~white, white
 
 
-def adipose(f, um, exclude=None, cell_um2=(300, 80000), lobule_um2=40000):
+def adipose(f, um, exclude=None, cell_um2=(300, 80000), lobule_um2=40000, solidity=0.8, eccentricity=0.9):
     white = f["Lraw"] > 82
     env = ndi.binary_fill_holes(closing(remove_small_objects(~white, max_size=30), disk(int(60 / um))))
     cells, n = ndi.label(white & env)
@@ -83,7 +83,7 @@ def adipose(f, um, exclude=None, cell_um2=(300, 80000), lobule_um2=40000):
     good = [
         r.label
         for r in regionprops(cells)
-        if cell_um2[0] <= r.area * um * um <= cell_um2[1] and r.solidity >= 0.8 and r.eccentricity <= 0.9
+        if cell_um2[0] <= r.area * um * um <= cell_um2[1] and r.solidity >= solidity and r.eccentricity <= eccentricity
     ]
     ok = np.isin(cells, good)
     region = closing(ok, disk(max(2, int(8 / um))))

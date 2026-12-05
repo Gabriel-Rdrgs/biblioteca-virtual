@@ -1,0 +1,74 @@
+{
+ "slug": "glandula-salivar",
+ "title": "Glândula salivar",
+ "organ": "Glândula salivar menor",
+ "category": "epitelio",
+ "system": "digestorio",
+ "lead": "Uma glândula exócrina: lóbulos de ácinos e túbulos secretores, ductos que levam a saliva e septos de conjuntivo entre os lóbulos.",
+ "lookFor": [
+  "**Lóbulos**: grupos de ácinos (roxos), cada um com células serosas e/ou mucosas.",
+  "**Ductos**: luzes revestidas por epitélio, dentro dos lóbulos e nos septos.",
+  "**Septos**: conjuntivo entre os lóbulos, com vasos.",
+  "**Tecido adiposo**: adipócitos junto aos lóbulos."
+ ],
+ "recognize": "Lóbulos roxos de ácinos com ductos entre eles: é glândula salivar.",
+ "confuseWith": [
+  "**Pâncreas exócrino**: ácinos parecidos, mas com as ilhotas de Langerhans claras.",
+  "**Tireoide**: folículos com coloide, sem ductos."
+ ],
+ "topic": "histologia-glandula-salivar",
+ "source": {
+  "collection": "GTEx",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "GTEx Consortium · NCI Imaging Data Commons"
+ },
+ "structures": [
+  {
+   "id": "lobulo",
+   "name": "Lóbulo glandular",
+   "aliases": [
+    "ácinos",
+    "parênquima"
+   ],
+   "description": "Um grupo de ácinos e túbulos secretores, delimitado por septos.",
+   "x": 6282,
+   "y": 1870,
+   "magnification": 4
+  },
+  {
+   "id": "ducto",
+   "name": "Ducto",
+   "aliases": [
+    "ducto excretor"
+   ],
+   "description": "Uma luz revestida por epitélio, que leva a secreção.",
+   "x": 4070,
+   "y": 3326,
+   "magnification": 20
+  },
+  {
+   "id": "septo",
+   "name": "Septo de conjuntivo",
+   "aliases": [
+    "septo",
+    "conjuntivo"
+   ],
+   "description": "O conjuntivo entre os lóbulos.",
+   "x": 7526,
+   "y": 838,
+   "magnification": 4
+  },
+  {
+   "id": "adiposo",
+   "name": "Tecido adiposo",
+   "aliases": [
+    "gordura"
+   ],
+   "description": "Adipócitos junto aos lóbulos.",
+   "x": 6482,
+   "y": 710,
+   "magnification": 4
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+  "slug": "arteria-muscular",
+  "title": "Artéria muscular",
+  "organ": "Artéria tibial",
+  "category": "conjuntivo",
+  "system": "cardiovascular",
+  "lead": "Uma média espessa de músculo liso em camadas, entre a íntima junto à luz e a adventícia por fora.",
+  "lookFor": [
+    "**Íntima**: a camada junto à luz. Nesta lâmina ela está muito espessada e ocupa boa parte da luz; a limitante elástica interna ondulada marca o seu limite com a média (aproxime).",
+    "**Média**: o anel de músculo liso, com núcleos alongados em camadas — a túnica mais espessa.",
+    "**Adventícia**: conjuntivo por fora da média.",
+    "**Luz**: o espaço central, branco."
+  ],
+  "recognize": "Um anel de parede grossa e muscular, com a íntima ondulada: é artéria muscular.",
+  "confuseWith": [
+    "**Aorta (artéria elástica)**: média de membranas elásticas, não de músculo liso.",
+    "**Veia**: média fina e adventícia mais grossa que a média."
+  ],
+  "topic": "histologia-arteria-muscular",
+  "source": {
+    "collection": "GTEx",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "GTEx Consortium · NCI Imaging Data Commons"
+  },
+  "structures": [
+    {
+      "id": "luz",
+      "name": "Luz",
+      "aliases": [
+        "lúmen"
+      ],
+      "description": "O espaço central da artéria.",
+      "x": 5198,
+      "y": 3994,
+      "magnification": 4
+    },
+    {
+      "id": "intima",
+      "name": "Túnica íntima",
+      "aliases": [
+        "íntima"
+      ],
+      "description": "A camada junto à luz: endotélio e a limitante elástica interna.",
+      "x": 4762,
+      "y": 8854,
+      "magnification": 4
+    },
+    {
+      "id": "media",
+      "name": "Túnica média",
+      "aliases": [
+        "média"
+      ],
+      "description": "Camadas de músculo liso: a túnica mais espessa.",
+      "x": 7846,
+      "y": 2490,
+      "magnification": 4
+    },
+    {
+      "id": "adventicia",
+      "name": "Túnica adventícia",
+      "aliases": [
+        "adventícia"
+      ],
+      "description": "O conjuntivo por fora da média.",
+      "x": 7734,
+      "y": 990,
+      "magnification": 4
+    }
+  ]
+}

@@ -41,6 +41,12 @@ FIGURES = {
     "aorta": [("media", 4480, 3520, 8)],
     "tecido-adiposo": [("septo", 4480, 3520, 8)],
     "pulmao": [("vaso", 4480, 3520, 8)],
+    "cerebelo": [("camada-granulosa", 4480, 3520, 8)],
+    "cortex-cerebral": [("substancia-cinzenta", 4480, 3520, 8)],
+    "glandula-salivar": [("lobulo", 4480, 3520, 8)],
+    "tireoide": [("coloide", 4480, 3520, 8)],
+    "arteria-muscular": [("media", 4480, 3520, 8)],
+    "colon": [("mucosa", 4480, 3520, 8)],
 }
 
 

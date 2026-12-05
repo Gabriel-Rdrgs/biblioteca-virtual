@@ -1,0 +1,59 @@
+{
+ "slug": "colon",
+ "title": "Cólon",
+ "organ": "Cólon transverso",
+ "category": "orgao",
+ "system": "digestorio",
+ "lead": "Uma mucosa sem vilosidades, cheia de criptas retas com células caliciformes, sobre a submucosa e a muscular externa.",
+ "lookFor": [
+  "**Mucosa**: as criptas de Lieberkühn, retas e paralelas, com muitas células caliciformes (claras).",
+  "**Submucosa**: conjuntivo frouxo, com vasos.",
+  "**Muscular externa**: músculo liso, em camada circular interna e longitudinal externa."
+ ],
+ "recognize": "Criptas retas, sem vilosidades, cheias de caliciformes: é cólon.",
+ "confuseWith": [
+  "**Intestino delgado**: tem vilosidades e células de Paneth.",
+  "**Estômago**: fossetas e glândulas, sem caliciformes na superfície."
+ ],
+ "topic": "histologia-colon",
+ "source": {
+  "collection": "GTEx",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "GTEx Consortium · NCI Imaging Data Commons"
+ },
+ "structures": [
+  {
+   "id": "mucosa",
+   "name": "Mucosa (criptas)",
+   "aliases": [
+    "criptas",
+    "criptas de lieberkühn"
+   ],
+   "description": "A mucosa com as criptas de Lieberkühn e as células caliciformes.",
+   "x": 5986,
+   "y": 3378,
+   "magnification": 4
+  },
+  {
+   "id": "submucosa",
+   "name": "Submucosa",
+   "description": "O conjuntivo frouxo sob a mucosa.",
+   "x": 9010,
+   "y": 1322,
+   "magnification": 4
+  },
+  {
+   "id": "muscular-externa",
+   "name": "Muscular externa",
+   "aliases": [
+    "muscular",
+    "camada muscular"
+   ],
+   "description": "As camadas de músculo liso que movem o conteúdo.",
+   "x": 2402,
+   "y": 9486,
+   "magnification": 4
+  }
+ ]
+}

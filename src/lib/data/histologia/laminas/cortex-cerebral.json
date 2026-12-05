@@ -1,0 +1,66 @@
+{
+ "slug": "cortex-cerebral",
+ "title": "Córtex cerebral",
+ "organ": "Córtex cerebral (lobo frontal)",
+ "category": "nervoso",
+ "system": "nervoso",
+ "lead": "A substância cinzenta dos hemisférios: seis camadas de neurônios, com vasos finos que a atravessam.",
+ "lookFor": [
+  "**Substância cinzenta**: neurônios (núcleos maiores, alguns piramidais) e glia num neurópilo rosa.",
+  "**Vasos**: pequenas luzes redondas, com parede, atravessando o córtex.",
+  "**Camadas**: são seis, mas no HE os limites são sutis — compare a densidade de células da superfície para dentro.",
+  "**Meninges**: na borda, o conjuntivo fino com vasos de parede espessa que fica sobre o córtex."
+ ],
+ "recognize": "Um tecido rosa e fino, salpicado de núcleos, sem as faixas do cerebelo: é córtex cerebral.",
+ "confuseWith": [
+  "**Cerebelo**: três camadas, com a granulosa roxa e densa.",
+  "**Músculo liso**: células fusiformes em feixes, não neurônios num neurópilo."
+ ],
+ "topic": "histologia-cortex-cerebral",
+ "source": {
+  "collection": "GTEx",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "GTEx Consortium · NCI Imaging Data Commons"
+ },
+ "structures": [
+  {
+   "id": "substancia-cinzenta",
+   "name": "Substância cinzenta",
+   "aliases": [
+    "córtex",
+    "cinzenta"
+   ],
+   "description": "O córtex: neurônios, glia e o neurópilo entre eles.",
+   "x": 12234,
+   "y": 6950,
+   "magnification": 10
+  },
+  {
+   "id": "vaso",
+   "name": "Vaso sanguíneo",
+   "aliases": [
+    "vaso",
+    "capilar"
+   ],
+   "description": "Um vaso fino que atravessa o córtex.",
+   "x": 3114,
+   "y": 6122,
+   "magnification": 20
+  },
+  {
+   "id": "meninges",
+   "name": "Meninges",
+   "aliases": [
+    "pia-máter",
+    "aracnoide",
+    "vasos das meninges"
+   ],
+   "description": "O tecido fino na superfície do córtex: as meninges, com os vasos que correm sobre ele.",
+   "hint": "Fora do córtex, colado à borda: paredes de vasos e conjuntivo fino.",
+   "x": 1146,
+   "y": 7514,
+   "magnification": 10
+  }
+ ]
+}

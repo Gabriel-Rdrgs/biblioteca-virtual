@@ -1,0 +1,61 @@
+{
+ "slug": "cerebelo",
+ "title": "Cerebelo",
+ "organ": "Córtex cerebelar",
+ "category": "nervoso",
+ "system": "nervoso",
+ "lead": "Folhas de substância cinzenta em três camadas — molecular, de Purkinje e granulosa. Neste corte, a substância branca do eixo das folhas não aparece: a faixa rosa dos dois lados de cada faixa granulosa é a molecular de folhas vizinhas.",
+ "lookFor": [
+  "**Camada molecular**: a mais externa, rosa e pobre em núcleos.",
+  "**Camada de Purkinje**: uma fileira de células grandes, em frasco, na fronteira entre a molecular e a granulosa (aproxime a 40×).",
+  "**Camada granulosa**: roxa e densa — muitas células granulosas pequenas."
+ ],
+ "recognize": "Folhas com uma faixa roxa densa (granulosa) e uma rosa por fora (molecular): é cerebelo.",
+ "confuseWith": [
+  "**Córtex cerebral**: seis camadas, sem a faixa granulosa roxa e densa nem as folhas.",
+  "**Linfonodo**: os folículos roxos não formam faixas ao longo de folhas."
+ ],
+ "topic": "histologia-cerebelo",
+ "source": {
+  "collection": "GTEx",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "GTEx Consortium · NCI Imaging Data Commons"
+ },
+ "structures": [
+  {
+   "id": "camada-molecular",
+   "name": "Camada molecular",
+   "aliases": [
+    "molecular"
+   ],
+   "description": "A camada mais superficial do córtex cerebelar, pobre em núcleos.",
+   "x": 10654,
+   "y": 5354,
+   "magnification": 10
+  },
+  {
+   "id": "camada-purkinje",
+   "name": "Camada de células de Purkinje",
+   "aliases": [
+    "purkinje",
+    "células de purkinje"
+   ],
+   "description": "A fileira das grandes células de Purkinje, entre a molecular e a granulosa.",
+   "x": 3222,
+   "y": 8498,
+   "magnification": 40
+  },
+  {
+   "id": "camada-granulosa",
+   "name": "Camada granulosa",
+   "aliases": [
+    "granulosa"
+   ],
+   "description": "A camada mais profunda: muitas células granulosas pequenas e os glomérulos.",
+   "x": 9846,
+   "y": 2826,
+   "magnification": 10
+  }
+ ]
+}

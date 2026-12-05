@@ -1,0 +1,34 @@
+{
+ "slug": "glandula-salivar",
+ "nivel_um_por_px": 1.98,
+ "estruturas": {
+  "lobulo": {
+   "pecas": 6,
+   "aderencia_borda_4um": {
+    "contorno": 0.714,
+    "controle": 0.731
+   }
+  },
+  "ducto": {
+   "pecas": 187,
+   "aderencia_borda_4um": {
+    "contorno": 0.502,
+    "controle": 0.785
+   }
+  },
+  "septo": {
+   "pecas": 7,
+   "aderencia_borda_4um": {
+    "contorno": 0.809,
+    "controle": 0.542
+   }
+  },
+  "adiposo": {
+   "pecas": 11,
+   "aderencia_borda_4um": {
+    "contorno": 0.93,
+    "controle": 0.478
+   }
+  }
+ }
+}

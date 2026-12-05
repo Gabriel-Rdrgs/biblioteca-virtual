@@ -31,6 +31,7 @@ const COMMON = new Set([
   "introducao",
   "musculos",
   "musculo",
+  "muscular",
   "ossos",
   "nervos",
   "geral",

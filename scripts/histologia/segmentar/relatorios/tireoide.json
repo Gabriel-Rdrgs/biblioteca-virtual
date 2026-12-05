@@ -1,0 +1,27 @@
+{
+ "slug": "tireoide",
+ "nivel_um_por_px": 1.98,
+ "estruturas": {
+  "coloide": {
+   "pecas": 2240,
+   "aderencia_borda_4um": {
+    "contorno": 0.596,
+    "controle": 0.784
+   }
+  },
+  "epitelio-folicular": {
+   "pecas": 32,
+   "aderencia_borda_4um": {
+    "contorno": 0.784,
+    "controle": 0.485
+   }
+  },
+  "conjuntivo": {
+   "pecas": 84,
+   "aderencia_borda_4um": {
+    "contorno": 0.863,
+    "controle": 0.48
+   }
+  }
+ }
+}

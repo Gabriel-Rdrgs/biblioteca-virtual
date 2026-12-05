@@ -80,6 +80,42 @@ export const histologiaArea: QuestionArea = {
       group: "órgãos",
       remedy: "Os dois pneumócitos, o macrófago e o septo com capilares.",
     },
+    {
+      id: "cortex-cerebral",
+      label: "Córtex cerebral",
+      group: "tecido nervoso",
+      remedy: "Seis camadas de substância cinzenta sobre a branca: compare com o cerebelo.",
+    },
+    {
+      id: "cerebelo",
+      label: "Cerebelo",
+      group: "tecido nervoso",
+      remedy: "Molecular, Purkinje e granulosa, de fora para dentro: ache cada uma na folha.",
+    },
+    {
+      id: "arteria-muscular",
+      label: "Artéria muscular",
+      group: "tecido conjuntivo",
+      remedy: "Média de músculo liso entre as limitantes elásticas: compare com a aorta.",
+    },
+    {
+      id: "glandula-salivar",
+      label: "Glândula salivar",
+      group: "tecido epitelial",
+      remedy: "Ácinos serosos e mucosos, mioepiteliais e ductos: o caminho da saliva.",
+    },
+    {
+      id: "tireoide",
+      label: "Tireoide",
+      group: "órgãos",
+      remedy: "Folículo = epitélio cúbico + coloide: o hormônio guardado fora da célula.",
+    },
+    {
+      id: "colon",
+      label: "Cólon",
+      group: "órgãos",
+      remedy: "Sem vilosidades, criptas com caliciformes, muscular externa com o plexo de Auerbach.",
+    },
   ],
   figures: [],
 };

@@ -1,0 +1,28 @@
+{
+ "slug": "cerebelo",
+ "nivel_um_por_px": 1.98,
+ "estruturas": {
+  "camada-granulosa": {
+   "dice_entre_metodos": 0.982,
+   "pecas": 5,
+   "aderencia_borda_4um": {
+    "contorno": 0.879,
+    "controle": 0.809
+   }
+  },
+  "camada-molecular": {
+   "pecas": 8,
+   "aderencia_borda_4um": {
+    "contorno": 0.905,
+    "controle": 0.582
+   }
+  },
+  "camada-purkinje": {
+   "pecas": 7,
+   "aderencia_borda_4um": {
+    "contorno": 0.864,
+    "controle": 0.823
+   }
+  }
+ }
+}

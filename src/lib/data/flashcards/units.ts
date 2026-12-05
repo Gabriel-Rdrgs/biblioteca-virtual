@@ -102,6 +102,12 @@ export const deckUnits: Readonly<Record<string, readonly DeckUnit[]>> = {
         "histo-aorta",
         "histo-tecido-adiposo",
         "histo-pulmao",
+        "histo-cortex-cerebral",
+        "histo-cerebelo",
+        "histo-arteria-muscular",
+        "histo-glandula-salivar",
+        "histo-tireoide",
+        "histo-colon",
       ],
     },
     {

@@ -1,0 +1,27 @@
+{
+ "slug": "cortex-cerebral",
+ "nivel_um_por_px": 1.98,
+ "estruturas": {
+  "substancia-cinzenta": {
+   "pecas": 1,
+   "aderencia_borda_4um": {
+    "contorno": 0.883,
+    "controle": 0.121
+   }
+  },
+  "vaso": {
+   "pecas": 88,
+   "aderencia_borda_4um": {
+    "contorno": 0.89,
+    "controle": 0.627
+   }
+  },
+  "meninges": {
+   "pecas": 5,
+   "aderencia_borda_4um": {
+    "contorno": 0.918,
+    "controle": 0.234
+   }
+  }
+ }
+}

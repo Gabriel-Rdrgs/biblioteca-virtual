@@ -631,5 +631,305 @@
    }
   ],
   "images": []
+ },
+ {
+  "id": "oficial:histo-cerebelo",
+  "slug": "histo-cerebelo",
+  "origin": "oficial",
+  "title": "Cerebelo",
+  "description": "Molecular, Purkinje e granulosa, de fora para dentro: ache cada uma na folha.",
+  "disciplineId": "mac-1",
+  "areaId": "histologia",
+  "collection": "Histologia",
+  "color": "#7c3aed",
+  "sourceNote": "Escrito a partir de Gartner, Tratado de Histologia em Cores, cap. 9 (p. 176) impressas; a lâmina é do GTEx (CC BY 4.0).",
+  "cards": [
+   {
+    "id": "histo-cerebelo-01",
+    "kind": "texto",
+    "front": "As três camadas do córtex cerebelar, de fora para dentro.",
+    "back": "**Molecular → de Purkinje → granulosa**.",
+    "axisId": "cerebelo"
+   },
+   {
+    "id": "histo-cerebelo-02",
+    "kind": "texto",
+    "front": "Camada **molecular**.",
+    "back": "A mais superficial: poucas células (estreladas, em cesto), dendritos de Purkinje, axônios.",
+    "axisId": "cerebelo"
+   },
+   {
+    "id": "histo-cerebelo-03",
+    "kind": "texto",
+    "front": "Célula de **Purkinje**.",
+    "back": "Grande, em **frasco**; só existe no **cerebelo**.",
+    "axisId": "cerebelo"
+   },
+   {
+    "id": "histo-cerebelo-04",
+    "kind": "texto",
+    "front": "Camada **granulosa**.",
+    "back": "Muitas **células granulosas** pequenas e os **glomérulos** cerebelares.",
+    "axisId": "cerebelo"
+   },
+   {
+    "id": "histo-cerebelo-05",
+    "kind": "texto",
+    "front": "Função do córtex cerebelar.",
+    "back": "**Harmonia dos movimentos**, equilíbrio, tônus e coordenação.",
+    "axisId": "cerebelo"
+   }
+  ],
+  "images": []
+ },
+ {
+  "id": "oficial:histo-cortex-cerebral",
+  "slug": "histo-cortex-cerebral",
+  "origin": "oficial",
+  "title": "Córtex cerebral",
+  "description": "Seis camadas de substância cinzenta sobre a branca: compare com o cerebelo.",
+  "disciplineId": "mac-1",
+  "areaId": "histologia",
+  "collection": "Histologia",
+  "color": "#7c3aed",
+  "sourceNote": "Escrito a partir de Gartner, Tratado de Histologia em Cores, cap. 9 (p. 175) impressas; a lâmina é do GTEx (CC BY 4.0).",
+  "cards": [
+   {
+    "id": "histo-cortex-cerebral-01",
+    "kind": "texto",
+    "front": "Quantas camadas tem o córtex cerebral?",
+    "back": "**Seis**.",
+    "axisId": "cortex-cerebral"
+   },
+   {
+    "id": "histo-cortex-cerebral-02",
+    "kind": "texto",
+    "front": "A 1ª e a 6ª camadas do córtex.",
+    "back": "1ª: sob a **pia-máter**. 6ª: na fronteira com a **substância branca**.",
+    "axisId": "cortex-cerebral"
+   },
+   {
+    "id": "histo-cortex-cerebral-03",
+    "kind": "texto",
+    "front": "O córtex é substância cinzenta ou branca?",
+    "back": "**Cinzenta**, dobrada em giros e sulcos.",
+    "axisId": "cortex-cerebral"
+   },
+   {
+    "id": "histo-cortex-cerebral-04",
+    "kind": "texto",
+    "front": "Funções do córtex cerebral.",
+    "back": "Aprendizado, **memória**, análise, início da resposta **motora**, integração **sensorial**.",
+    "axisId": "cortex-cerebral"
+   },
+   {
+    "id": "histo-cortex-cerebral-05",
+    "kind": "texto",
+    "front": "Córtex cerebral × cerebelar.",
+    "back": "Cerebral: **6** camadas. Cerebelar: **3**.",
+    "axisId": "cortex-cerebral"
+   }
+  ],
+  "images": []
+ },
+ {
+  "id": "oficial:histo-arteria-muscular",
+  "slug": "histo-arteria-muscular",
+  "origin": "oficial",
+  "title": "Artéria muscular",
+  "description": "Média de músculo liso entre as limitantes elásticas: compare com a aorta.",
+  "disciplineId": "mac-1",
+  "areaId": "histologia",
+  "collection": "Histologia",
+  "color": "#7c3aed",
+  "sourceNote": "Escrito a partir de Gartner, Tratado de Histologia em Cores, cap. 11 (p. 206–208) impressas; a lâmina é do GTEx (CC BY 4.0).",
+  "cards": [
+   {
+    "id": "histo-arteria-muscular-01",
+    "kind": "texto",
+    "front": "A média da artéria **muscular**.",
+    "back": "Camadas concêntricas de **músculo liso**, em hélice — a túnica mais espessa.",
+    "axisId": "arteria-muscular"
+   },
+   {
+    "id": "histo-arteria-muscular-02",
+    "kind": "texto",
+    "front": "**Limitante elástica interna**.",
+    "back": "Lâmina fenestrada de elastina entre a **íntima e a média**.",
+    "axisId": "arteria-muscular"
+   },
+   {
+    "id": "histo-arteria-muscular-03",
+    "kind": "texto",
+    "front": "Para que servem as fenestras da limitante interna?",
+    "back": "Deixam substâncias **difundirem** para nutrir a parede.",
+    "axisId": "arteria-muscular"
+   },
+   {
+    "id": "histo-arteria-muscular-04",
+    "kind": "texto",
+    "front": "Onde fica a **limitante elástica externa**?",
+    "back": "Na **média**, junto à adventícia.",
+    "axisId": "arteria-muscular"
+   },
+   {
+    "id": "histo-arteria-muscular-05",
+    "kind": "texto",
+    "front": "Elástica × muscular: a média.",
+    "back": "Elástica: **membranas elásticas**. Muscular: **músculo liso**.",
+    "axisId": "arteria-muscular"
+   }
+  ],
+  "images": []
+ },
+ {
+  "id": "oficial:histo-glandula-salivar",
+  "slug": "histo-glandula-salivar",
+  "origin": "oficial",
+  "title": "Glândula salivar",
+  "description": "Ácinos serosos e mucosos, mioepiteliais e ductos: o caminho da saliva.",
+  "disciplineId": "mac-1",
+  "areaId": "histologia",
+  "collection": "Histologia",
+  "color": "#7c3aed",
+  "sourceNote": "Escrito a partir de Gartner, Tratado de Histologia em Cores, cap. 18 (p. 337–338) impressas; a lâmina é do GTEx (CC BY 4.0).",
+  "cards": [
+   {
+    "id": "histo-glandula-salivar-01",
+    "kind": "texto",
+    "front": "Porção secretora da glândula salivar.",
+    "back": "Células **serosas e/ou mucosas**, em **ácinos** ou túbulos, sobre mioepiteliais.",
+    "axisId": "glandula-salivar"
+   },
+   {
+    "id": "histo-glandula-salivar-02",
+    "kind": "texto",
+    "front": "A célula **serosa**.",
+    "back": "Pirâmide truncada; **núcleo redondo, basal**.",
+    "axisId": "glandula-salivar"
+   },
+   {
+    "id": "histo-glandula-salivar-03",
+    "kind": "texto",
+    "front": "Células **mioepiteliais**.",
+    "back": "Prolongamentos com **actina e miosina**; ao contrair, espremem os ácinos.",
+    "axisId": "glandula-salivar"
+   },
+   {
+    "id": "histo-glandula-salivar-04",
+    "kind": "texto",
+    "front": "Onde ficam as mioepiteliais?",
+    "back": "Em volta dos **ácinos** e dos **ductos intercalares**.",
+    "axisId": "glandula-salivar"
+   },
+   {
+    "id": "histo-glandula-salivar-05",
+    "kind": "texto",
+    "front": "Glândula exócrina × endócrina.",
+    "back": "Exócrina: secreção num **ducto**. Endócrina: no **sangue**.",
+    "axisId": "glandula-salivar"
+   }
+  ],
+  "images": []
+ },
+ {
+  "id": "oficial:histo-tireoide",
+  "slug": "histo-tireoide",
+  "origin": "oficial",
+  "title": "Tireoide",
+  "description": "Folículo = epitélio cúbico + coloide: o hormônio guardado fora da célula.",
+  "disciplineId": "mac-1",
+  "areaId": "histologia",
+  "collection": "Histologia",
+  "color": "#7c3aed",
+  "sourceNote": "Escrito a partir de Gartner, Tratado de Histologia em Cores, cap. 13 (p. 252) impressas; a lâmina é do GTEx (CC BY 4.0).",
+  "cards": [
+   {
+    "id": "histo-tireoide-01",
+    "kind": "texto",
+    "front": "O **folículo** tireoidiano.",
+    "back": "Epitélio **cúbico simples** em volta de uma luz com **coloide**.",
+    "axisId": "tireoide"
+   },
+   {
+    "id": "histo-tireoide-02",
+    "kind": "texto",
+    "front": "Onde a tireoide guarda o hormônio?",
+    "back": "**Fora das células**, no coloide.",
+    "axisId": "tireoide"
+   },
+   {
+    "id": "histo-tireoide-03",
+    "kind": "texto",
+    "front": "A que T4 e T3 estão ligados no coloide?",
+    "back": "À **tireoglobulina**.",
+    "axisId": "tireoide"
+   },
+   {
+    "id": "histo-tireoide-04",
+    "kind": "texto",
+    "front": "Diâmetro do folículo.",
+    "back": "De **0,2 a 0,9 mm**.",
+    "axisId": "tireoide"
+   },
+   {
+    "id": "histo-tireoide-05",
+    "kind": "texto",
+    "front": "Quanto hormônio um folículo guarda?",
+    "back": "Para **várias semanas**.",
+    "axisId": "tireoide"
+   }
+  ],
+  "images": []
+ },
+ {
+  "id": "oficial:histo-colon",
+  "slug": "histo-colon",
+  "origin": "oficial",
+  "title": "Cólon",
+  "description": "Sem vilosidades, criptas com caliciformes, muscular externa com o plexo de Auerbach.",
+  "disciplineId": "mac-1",
+  "areaId": "histologia",
+  "collection": "Histologia",
+  "color": "#7c3aed",
+  "sourceNote": "Escrito a partir de Gartner, Tratado de Histologia em Cores, cap. 17 (p. 311–334) impressas; a lâmina é do GTEx (CC BY 4.0).",
+  "cards": [
+   {
+    "id": "histo-colon-01",
+    "kind": "texto",
+    "front": "O cólon tem vilosidades?",
+    "back": "**Não**: tem muitas **criptas de Lieberkühn**.",
+    "axisId": "colon"
+   },
+   {
+    "id": "histo-colon-02",
+    "kind": "texto",
+    "front": "O que falta nas criptas do cólon?",
+    "back": "As **células de Paneth**.",
+    "axisId": "colon"
+   },
+   {
+    "id": "histo-colon-03",
+    "kind": "texto",
+    "front": "Célula mais numerosa do epitélio do cólon.",
+    "back": "A **absortiva** superficial; as **caliciformes** aumentam até o sigmoide.",
+    "axisId": "colon"
+   },
+   {
+    "id": "histo-colon-04",
+    "kind": "texto",
+    "front": "Funções do muco do cólon.",
+    "back": "**Proteger** a mucosa e **compactar** as fezes.",
+    "axisId": "colon"
+   },
+   {
+    "id": "histo-colon-05",
+    "kind": "texto",
+    "front": "Onde fica o plexo de **Auerbach**?",
+    "back": "Entre a camada **circular interna** e a **longitudinal externa** da muscular externa.",
+    "axisId": "colon"
+   }
+  ],
+  "images": []
  }
 ]

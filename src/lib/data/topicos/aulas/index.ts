@@ -8,6 +8,14 @@ import {
 } from "./histologia-musculos";
 import { histologiaNervoPeriferico } from "./histologia-nervo-periferico";
 import {
+  histologiaArteriaMuscular,
+  histologiaCerebelo,
+  histologiaColon,
+  histologiaCortexCerebral,
+  histologiaGlandulaSalivar,
+  histologiaTireoide,
+} from "./histologia-orgaos";
+import {
   histologiaAorta,
   histologiaBexiga,
   histologiaEsofago,
@@ -33,6 +41,12 @@ export const lessons: readonly Lesson[] = [
   histologiaAorta,
   histologiaTecidoAdiposo,
   histologiaPulmao,
+  histologiaCortexCerebral,
+  histologiaCerebelo,
+  histologiaArteriaMuscular,
+  histologiaGlandulaSalivar,
+  histologiaTireoide,
+  histologiaColon,
 ];
 
 const BY_AXIS = new Map(lessons.map((l) => [`${l.areaId}/${l.axisId}`, l]));
