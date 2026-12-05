@@ -508,7 +508,7 @@ em duas linhas) para o cookie de sessão ser aceito fora de `localhost`.
 
 ## Próximos passos previstos
 
-1. Publicar na Vercel + R2 (seção acima).
-2. Contas individuais (Supabase Auth) no lugar das senhas compartilhadas, com favoritos e histórico persistidos.
-3. Edição de ficha (título, autores, temas) pela área administrativa.
-4. Importação de novos planos de ensino com tela de revisão humana antes de salvar.
+O planejamento completo — visão, o que já existe, features novas, melhorias, correções de UI/UX e
+a ordem de prioridade — está em [`docs/PLANEJAMENTO.md`](docs/PLANEJAMENTO.md). O processo de
+trabalho e as etapas técnicas (Supabase, contas, deploy) estão em
+[`docs/PLANO-DE-ACAO.md`](docs/PLANO-DE-ACAO.md).

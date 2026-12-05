@@ -1,7 +1,8 @@
 # Atlas — regras do projeto (humanos e agentes)
 
-Fonte única de regras. O Cline lê também `.clinerules`; o plano está em `docs/PLANO-DE-ACAO.md`
-e a tarefa em andamento em `docs/TAREFA-ATUAL.md`.
+Fonte única de regras. O Cline lê também `.clinerules`. O planejamento do produto (visão, features,
+melhorias, UI/UX, prioridades) está em `docs/PLANEJAMENTO.md`; o processo e as etapas técnicas, em
+`docs/PLANO-DE-ACAO.md`; a tarefa em andamento, em `docs/TAREFA-ATUAL.md`.
 
 ## O projeto
 
