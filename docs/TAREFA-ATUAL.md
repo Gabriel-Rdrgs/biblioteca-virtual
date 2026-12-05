@@ -17,10 +17,11 @@ testes numa ordem só, e o `.gitignore` cobre todo `.env*` (menos o `.env.exampl
 ## Estado atual
 
 - **Feito:** histologia, revisão e 3D documentados no README (commit `3900b20`); script `check` e
-  `.gitignore` fechados (commit `b0eab73`); as duas branches juntadas na `main` local com o aval do
-  Gabriel, e `npm run check` verde na `main` juntada (490 testes em 05/12/2026).
+  `.gitignore` fechados (commit `b0eab73`); as duas branches juntadas na `main`, `.clineignore` e os
+  docs do plano versionados (`1274c55`) e tudo publicado (`git push origin main`); `npm run check`
+  verde na `main` juntada (490 testes em 05/12/2026).
 - **Pela metade:** nada.
-- **Falta:** o `git push origin main` (publica na Vercel — só o Gabriel dispara).
+- **Falta:** escolher a próxima tarefa do backlog (11 ou 12).
 
 ### Fatos conferidos (não precisa explorar)
 
@@ -41,19 +42,21 @@ testes numa ordem só, e o `.gitignore` cobre todo `.env*` (menos o `.env.exampl
 
 ## Próximos passos
 
-Tarefa fechada. As duas branches já estão juntadas na `main` local:
+Tarefa fechada e publicada em 05/12/2026.
 
-1. ~~Juntar as duas branches~~ **feito em 05/12/2026**, com o Gabriel autorizando: `main` saiu de
-   `c1298c0` para `b0eab73`, histórico linear (`3900b20` do README da histologia e depois
-   `b0eab73`, o `chore(check)` rebasado por cima). `npm run check` na `main` juntada: exit 0,
-   32 arquivos / 490 testes.
-2. **Falta o push.** A `main` local está 2 commits à frente do `origin/main`; `git push origin main`
-   publica na Vercel, então só o Gabriel dispara.
-3. Decidir os dois pontos que sobraram: a linha "Próximas etapas" da seção do atlas 3D no
-   `README.md` (fala em nervos, tendões e ligamentos como se o modelo ainda não fosse o
-   Z-Anatomy — o crédito do Z-Anatomy está na mesma página) e se `.clineignore`,
-   `docs/PLANO-DE-ACAO.md` e este arquivo passam a ser versionados.
-4. Escolher a próxima tarefa do backlog para o DeepSeek: **11** (lista de pendentes em
+1. **Juntar as duas branches** — feito com o Gabriel autorizando: `main` saiu de `c1298c0` para
+   `b0eab73`, histórico linear (`3900b20`, o README da histologia, e depois `b0eab73`, o
+   `chore(check)` rebasado por cima). `npm run check` na `main` juntada: exit 0, 32 arquivos e
+   490 testes.
+2. **Versionar o `.clineignore` e os docs do plano** — feito em `1274c55` (o `CLAUDE.md` cita os
+   dois documentos, então eles passaram a ir junto).
+3. **Publicar** — feito: `git push origin main` levou `c1298c0..1274c55` (a Vercel republica a
+   partir daí).
+4. Decidir o que sobrou: a linha "Próximas etapas" da seção do atlas 3D no `README.md` (fala em
+   nervos, tendões e ligamentos como se o modelo ainda não fosse o Z-Anatomy — o crédito do
+   Z-Anatomy está na mesma página) e marcar ou não os itens 9 e 10 como feitos em
+   `docs/PLANO-DE-ACAO.md`.
+5. Escolher a próxima tarefa do backlog para o DeepSeek: **11** (lista de pendentes em
    `docs/pendentes.md`) ou **12** (teste do `SourceList`).
 
 ## Critérios de aceite
@@ -82,9 +85,10 @@ Tarefa fechada. As duas branches já estão juntadas na `main` local:
 
 ## Registro de andamento
 
-| Data       | Quem     | O que foi feito                                                                                                                                                                                                                                                                                                                                                                        | Próximo passo                                                                   |
-| ---------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| 05/12/2026 | Claude   | Fechou a histologia (26 lâminas; commit `c1298c0`); criou CLAUDE.md, .clinerules, .clineignore e os docs do plano                                                                                                                                                                                                                                                                      | DeepSeek: passos 1 a 5 desta tarefa                                             |
-| 05/12/2026 | DeepSeek | Passo 1: typecheck, lint e test passam (32 arquivos, 490 testes). Passos 2 a 4: README em dia — histologia (dados, licenças das 26 lâminas, segmentação, modos Estudo/Prova/Nomear), revisão (selo "Revisar" saiu do app) e crédito do Z-Anatomy; `prettier --check README.md` passa                                                                                                   | Gabriel: revisar o diff e juntar na `main`                                      |
-| 05/12/2026 | DeepSeek | Backlog 9 e 10: script `check` no `package.json`; `.gitignore` com `.env.*` + `!.env.example` e `storage/*` com a pasta `storage/livros/` reaberta; `npm run check` citado no `CLAUDE.md`, no `.clinerules` e no `README.md`; typecheck, lint e 490 testes passando                                                                                                                    | Gabriel: revisar e juntar as duas branches                                      |
-| 05/12/2026 | Claude   | Juntou as duas branches na `main` local, com o aval do Gabriel: fast-forward de `3900b20` e rebase do `chore/check-e-gitignore` por cima, em `b0eab73` (histórico linear). `npm run check` na `main` juntada: exit 0, 32 arquivos e 490 testes; `.gitignore` conferido com `git check-ignore` (`.env.production` ignorado, `.env.example` versionável, `storage/` fora menos o README) | Gabriel: `git push origin main` (publica na Vercel) e escolher a próxima tarefa |
+| Data       | Quem     | O que foi feito                                                                                                                                                                                                                                                                                                                                                                        | Próximo passo                                                                                         |
+| ---------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| 05/12/2026 | Claude   | Fechou a histologia (26 lâminas; commit `c1298c0`); criou CLAUDE.md, .clinerules, .clineignore e os docs do plano                                                                                                                                                                                                                                                                      | DeepSeek: passos 1 a 5 desta tarefa                                                                   |
+| 05/12/2026 | DeepSeek | Passo 1: typecheck, lint e test passam (32 arquivos, 490 testes). Passos 2 a 4: README em dia — histologia (dados, licenças das 26 lâminas, segmentação, modos Estudo/Prova/Nomear), revisão (selo "Revisar" saiu do app) e crédito do Z-Anatomy; `prettier --check README.md` passa                                                                                                   | Gabriel: revisar o diff e juntar na `main`                                                            |
+| 05/12/2026 | DeepSeek | Backlog 9 e 10: script `check` no `package.json`; `.gitignore` com `.env.*` + `!.env.example` e `storage/*` com a pasta `storage/livros/` reaberta; `npm run check` citado no `CLAUDE.md`, no `.clinerules` e no `README.md`; typecheck, lint e 490 testes passando                                                                                                                    | Gabriel: revisar e juntar as duas branches                                                            |
+| 05/12/2026 | Claude   | Juntou as duas branches na `main` local, com o aval do Gabriel: fast-forward de `3900b20` e rebase do `chore/check-e-gitignore` por cima, em `b0eab73` (histórico linear). `npm run check` na `main` juntada: exit 0, 32 arquivos e 490 testes; `.gitignore` conferido com `git check-ignore` (`.env.production` ignorado, `.env.example` versionável, `storage/` fora menos o README) | Gabriel: `git push origin main` (publica na Vercel) e escolher a próxima tarefa                       |
+| 05/12/2026 | Claude   | Versionou `.clineignore`, `docs/PLANO-DE-ACAO.md` e este arquivo (`1274c55`), corrigiu as células que ainda diziam "falta o push" e publicou a `main` (`git push origin main`, `c1298c0..1274c55`); `npm run check` verde antes do commit                                                                                                                                              | Gabriel: escolher a próxima tarefa (backlog 11 ou 12) e decidir a linha "Próximas etapas" do atlas 3D |
