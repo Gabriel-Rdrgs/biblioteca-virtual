@@ -51,7 +51,9 @@ describe("a migração das marcações", () => {
       expect(now.lookFor).toEqual(before.lookFor);
       expect(now.recognize).toBe(before.recognize);
       expect(now.confuseWith).toEqual(before.confuseWith);
-      expect(now.topic).toBe(before.topic);
+      // O tópico pode ter sido trocado de propósito (o da prova prática foi
+      // absorvido pelo tema da histologia); o que não pode é sumir.
+      expect(Boolean(now.topic)).toBe(Boolean(before.topic));
       expect(now.source.series).toBe(before.series);
 
       expect(now.structures.map((s) => s.id)).toEqual(before.structures.map((s) => s.id));

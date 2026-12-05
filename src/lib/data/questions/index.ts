@@ -1,6 +1,7 @@
 import type { BankQuestion, QuestionArea } from "@/lib/domain/exam-types";
 import { aesArea, aesQuestions } from "./aes-2";
 import { anatomiaArea, anatomiaQuestions } from "./anatomia";
+import { histologiaArea, histologiaQuestions } from "./histologia";
 import { icArea, icQuestions } from "./ic-1";
 import { parasitologiaArea, parasitologiaQuestions } from "./parasitologia";
 
@@ -15,6 +16,7 @@ import { parasitologiaArea, parasitologiaQuestions } from "./parasitologia";
 
 export const questionAreas: readonly QuestionArea[] = [
   anatomiaArea,
+  histologiaArea,
   parasitologiaArea,
   icArea,
   aesArea,
@@ -22,6 +24,7 @@ export const questionAreas: readonly QuestionArea[] = [
 
 export const bankQuestions: readonly BankQuestion[] = [
   ...anatomiaQuestions,
+  ...histologiaQuestions,
   ...parasitologiaQuestions,
   ...icQuestions,
   ...aesQuestions,

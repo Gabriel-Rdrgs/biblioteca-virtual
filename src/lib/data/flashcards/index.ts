@@ -1,5 +1,6 @@
 import type { FlashDeck } from "@/lib/domain/flashcard-types";
 import curados from "./curados.json";
+import histologia from "./histologia.json";
 import netter from "./netter.json";
 import pele from "./pele.json";
 import pressaoArterial from "./pressao-arterial.json";
@@ -39,4 +40,5 @@ export const seedDecks: readonly FlashDeck[] = [
   ...(pele as unknown as FlashDeck[]),
   ...(virus as unknown as FlashDeck[]),
   ...(curados as unknown as FlashDeck[]),
+  ...(histologia as unknown as FlashDeck[]),
 ];

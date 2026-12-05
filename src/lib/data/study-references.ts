@@ -382,6 +382,15 @@ export const studyReferences: readonly StudyReference[] = [
     page: 30,
     chapter: "3",
   },
+  // ------------------------------------------------------- histologia
+  {
+    axisId: "nervo-periferico",
+    areaId: "histologia",
+    bookId: "gartner-tratado-de-histologia",
+    section: "Nervos periféricos",
+    page: 166,
+    chapter: "9",
+  },
   // ------------------------------------------------------- parasitologia
   {
     axisId: "introducao",

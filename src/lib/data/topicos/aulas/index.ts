@@ -1,13 +1,14 @@
 import type { EntityKind } from "@/lib/domain/entity-text";
 import { entityRefs } from "@/lib/domain/entity-text";
 import type { Lesson, SummaryBlock } from "@/lib/domain/topic-types";
+import { histologiaNervoPeriferico } from "./histologia-nervo-periferico";
 import { irrigacaoMs } from "./irrigacao-ms";
 
 /**
  * As aulas escritas. Cada uma é o resumo de um eixo do banco
  * (`areaId/axisId`): o tópico daquele eixo passa a abrir com a aula.
  */
-export const lessons: readonly Lesson[] = [irrigacaoMs];
+export const lessons: readonly Lesson[] = [irrigacaoMs, histologiaNervoPeriferico];
 
 const BY_AXIS = new Map(lessons.map((l) => [`${l.areaId}/${l.axisId}`, l]));
 

@@ -66,3 +66,19 @@ test("no modo prova, os nomes somem, o toque é corrigido na hora e o fim mostra
   await expect(page.getByText("Fim da prova")).toBeVisible();
   await expect(page.getByText(new RegExp(`de ${total}`))).toBeVisible();
 });
+
+test("o tema de histologia segue resumo → cartões → questões → lâmina, com o crédito das imagens", async ({
+  page,
+}) => {
+  await page.goto("/topicos/histologia-nervo-periferico");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nervo periférico");
+  await expect(page.getByRole("heading", { name: "Um feixe de feixes" })).toBeVisible();
+  // Toda figura de fora diz de onde veio, com a licença.
+  await expect(page.getByText(/Imagem: .*GTEx Consortium/).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "CC BY 4.0" }).first()).toBeVisible();
+  // A trilha tem o passo da lâmina, que abre o microscópio no modo prova.
+  const steps = page.getByRole("list", { name: "Passos" });
+  await expect(steps.getByRole("button")).toHaveCount(5);
+  await steps.getByRole("button", { name: /Lâmina/ }).click();
+  await expect(page.getByRole("heading", { name: /^Toque:/ })).toBeVisible({ timeout: 20_000 });
+});

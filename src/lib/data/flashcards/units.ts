@@ -93,6 +93,11 @@ export const deckUnits: Readonly<Record<string, readonly DeckUnit[]>> = {
       ],
     },
     {
+      title: "Histologia · tecidos básicos",
+      note: "Gartner, Tratado de Histologia em Cores — um baralho por lâmina do microscópio.",
+      slugs: ["histo-nervo-periferico"],
+    },
+    {
       title: "Parasitologia · protozoários",
       note: "Da introdução às espécies que caem em prova.",
       slugs: [

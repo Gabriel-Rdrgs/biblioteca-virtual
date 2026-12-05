@@ -215,8 +215,9 @@ describe("duas áreas na mesma unidade curricular", () => {
     expect(countAreaQuestions("biologia-celular")).toEqual({ discursivas: 15, objetivas: 45 });
     // Quatro cadernos de 60, mais os 40 rascunhos da N2 de anatomia e as 7 da
     // aula de irrigação — nenhuma questão duplicada entre eles.
-    expect(bankQuestions).toHaveLength(287);
-    expect(new Set(bankQuestions.map((q) => q.id)).size).toBe(287);
+    // 287 da turma + 10 de histologia (nervo periférico).
+    expect(bankQuestions).toHaveLength(297);
+    expect(new Set(bankQuestions.map((q) => q.id)).size).toBe(297);
   });
 
   it("the combined N1 draws from both áreas and reports each separately", () => {

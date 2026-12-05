@@ -1,0 +1,101 @@
+[
+ {
+  "id": "oficial:histo-nervo-periferico",
+  "slug": "histo-nervo-periferico",
+  "origin": "oficial",
+  "title": "Nervo periférico",
+  "description": "As três bainhas, a fibra mielínica e como o nervo aparece no HE.",
+  "disciplineId": "mac-1",
+  "areaId": "histologia",
+  "collection": "Histologia",
+  "color": "#7c3aed",
+  "sourceNote": "Escrito a partir de Gartner, Tratado de Histologia em Cores, cap. 9 (Tecido nervoso), p. 158–167 impressas; a lâmina é do GTEx (CC BY 4.0).",
+  "cards": [
+   {
+    "id": "histo-nervo-01",
+    "kind": "texto",
+    "front": "As três bainhas de conjuntivo do nervo periférico, **de fora para dentro**.",
+    "back": "**Epineuro** (o nervo inteiro) → **perineuro** (cada fascículo) → **endoneuro** (cada fibra).",
+    "axisId": "nervo-periferico"
+   },
+   {
+    "id": "histo-nervo-02",
+    "kind": "texto",
+    "front": "De que é feito o **epineuro**?",
+    "back": "Conjuntivo **colagenoso denso não modelado**, com algumas **fibras elásticas grossas**; as fibras colágenas protegem o nervo contra o **estiramento**.",
+    "axisId": "nervo-periferico"
+   },
+   {
+    "id": "histo-nervo-03",
+    "kind": "texto",
+    "front": "Onde o epineuro é **mais espesso** e onde ele **some**?",
+    "back": "Mais espesso onde continua com a **dura-máter** (saída dos nervos); vai **afinando** à medida que o nervo se ramifica, até desaparecer.",
+    "axisId": "nervo-periferico"
+   },
+   {
+    "id": "histo-nervo-04",
+    "kind": "texto",
+    "front": "O que reveste a face interna do **perineuro**, e para quê?",
+    "back": "Várias camadas de **células epitelioides** achatadas, unidas por **zônulas de oclusão** e com **lâmina basal**: isolam o **ambiente neural**.",
+    "axisId": "nervo-periferico"
+   },
+   {
+    "id": "histo-nervo-05",
+    "kind": "texto",
+    "front": "De que é feito o **endoneuro**?",
+    "back": "Conjuntivo **frouxo**: fibras **reticulares** (feitas pelas células de Schwann), fibroblastos, macrófagos fixos, capilares e mastócitos perivasculares.",
+    "axisId": "nervo-periferico"
+   },
+   {
+    "id": "histo-nervo-06",
+    "kind": "texto",
+    "front": "Quem forma a mielina no **SNP** × no **SNC**?",
+    "back": "SNP: **célula de Schwann**. SNC: **oligodendrócito**. A mielina é o **plasmalema** dessa célula enrolado em volta do axônio.",
+    "axisId": "nervo-periferico"
+   },
+   {
+    "id": "histo-nervo-07",
+    "kind": "texto",
+    "front": "O que é o **nódulo de Ranvier**?",
+    "back": "A interrupção regular da mielina, onde o axônio fica exposto: o limite entre a bainha de **duas células de Schwann**.",
+    "axisId": "nervo-periferico"
+   },
+   {
+    "id": "histo-nervo-08",
+    "kind": "texto",
+    "front": "Quanto mede o **segmento internodal**?",
+    "back": "De **200 a 1.000 µm**: o trecho de axônio mielinizado por uma única célula de Schwann, entre dois nódulos.",
+    "axisId": "nervo-periferico"
+   },
+   {
+    "id": "histo-nervo-09",
+    "kind": "texto",
+    "front": "Por que a fibra mielínica conduz mais rápido? (**condução saltatória**)",
+    "back": "Os canais de **Na⁺** ficam agrupados nos **nódulos**, e a mielina impede a saída de íons no internódulo: a despolarização **salta de nódulo em nódulo**.",
+    "axisId": "nervo-periferico"
+   },
+   {
+    "id": "histo-nervo-10",
+    "kind": "texto",
+    "front": "Velocidade de condução: amielínica fina × fortemente mielinizada.",
+    "back": "Amielínica fina: **0,5–2 m/s** (condução contínua). Fortemente mielinizada: **15–120 m/s**.",
+    "axisId": "nervo-periferico"
+   },
+   {
+    "id": "histo-nervo-11",
+    "kind": "texto",
+    "front": "Por que a mielina aparece **pálida** no HE?",
+    "back": "É muito rica em **lipídio** (cerca de 4:1 sobre a proteína), e o processamento de rotina **extrai lipídio** — o mesmo motivo de o adipócito aparecer vazio.",
+    "axisId": "nervo-periferico"
+   },
+   {
+    "id": "histo-nervo-12",
+    "kind": "texto",
+    "front": "Como reconhecer o **nervo em corte transversal** na lâmina?",
+    "back": "Compartimentos arredondados (**fascículos**), cada um com a **própria bainha** (perineuro), num conjuntivo rosa (epineuro); dentro, pequenos círculos **claros com um ponto no centro** (fibras mielínicas).",
+    "axisId": "nervo-periferico"
+   }
+  ],
+  "images": []
+ }
+]

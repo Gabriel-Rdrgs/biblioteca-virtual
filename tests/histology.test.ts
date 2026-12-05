@@ -84,7 +84,7 @@ describe("as lâminas", () => {
   });
 
   it("o tópico de nervo da prova prática abre a lâmina do nervo", () => {
-    expect(getSlide("nervo-periferico")?.topic).toBe("histologia-nervo");
+    expect(getSlide("nervo-periferico")?.topic).toBe("histologia-nervo-periferico");
     expect(resolveLink({ kind: "ferramenta", tool: "histologia", ref: "nervo" })?.href).toBe(
       "/histologia/nervo-periferico",
     );
