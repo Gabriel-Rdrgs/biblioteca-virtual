@@ -1080,5 +1080,69 @@
    }
   ],
   "images": []
+ },
+ {
+  "id": "oficial:histo-medula-espinal",
+  "slug": "histo-medula-espinal",
+  "origin": "oficial",
+  "title": "Medula espinal e gânglio sensitivo",
+  "description": "Na medula, a cinzenta é o H por dentro; no gânglio, corpos pseudounipolares com células capsulares.",
+  "disciplineId": "mac-1",
+  "areaId": "histologia",
+  "collection": "Histologia",
+  "color": "#7c3aed",
+  "sourceNote": "Escrito a partir de Gartner, Tratado de Histologia em Cores, cap. 9 (p. 170–172) impressas; as lâminas são fotos do Wikimedia Commons (CC BY-SA 3.0).",
+  "cards": [
+   {
+    "id": "histo-medula-espinal-01",
+    "kind": "texto",
+    "front": "Branca × cinzenta.",
+    "back": "Branca: **fibras mielínicas** e glia. Cinzenta: **corpos** de neurônios, dendritos e glia.",
+    "axisId": "medula-espinal"
+   },
+   {
+    "id": "histo-medula-espinal-02",
+    "kind": "texto",
+    "front": "Onde fica a cinzenta na **medula**?",
+    "back": "**Por dentro**, em **H**; a branca na periferia (o inverso do córtex).",
+    "axisId": "medula-espinal"
+   },
+   {
+    "id": "histo-medula-espinal-03",
+    "kind": "texto",
+    "front": "**Corno ventral** da medula.",
+    "back": "Corpos dos **neurônios motores multipolares**; axônios saem pelas raízes ventrais.",
+    "axisId": "medula-espinal"
+   },
+   {
+    "id": "histo-medula-espinal-04",
+    "kind": "texto",
+    "front": "**Corno dorsal** da medula.",
+    "back": "Recebe os prolongamentos centrais dos neurônios **sensitivos**.",
+    "axisId": "medula-espinal"
+   },
+   {
+    "id": "histo-medula-espinal-05",
+    "kind": "texto",
+    "front": "**Canal central**.",
+    "back": "No meio da barra do H, revestido por **epêndima**: a luz do tubo neural.",
+    "axisId": "medula-espinal"
+   },
+   {
+    "id": "histo-medula-espinal-06",
+    "kind": "texto",
+    "front": "**Gânglio da raiz dorsal**.",
+    "back": "Corpos de neurônios **pseudounipolares**, envoltos por **células capsulares** cúbicas.",
+    "axisId": "medula-espinal"
+   },
+   {
+    "id": "histo-medula-espinal-07",
+    "kind": "texto",
+    "front": "Há sinapse no gânglio sensitivo?",
+    "back": "**Não**: os prolongamentos centrais seguem direto para o SNC.",
+    "axisId": "medula-espinal"
+   }
+  ],
+  "images": []
  }
 ]

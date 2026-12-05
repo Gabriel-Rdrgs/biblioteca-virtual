@@ -18,6 +18,7 @@ import os
 import random
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -31,11 +32,17 @@ QUALITY = 85
 OUT = os.path.join(REPO, "storage", "histologia")
 DATA = os.path.join(REPO, "src", "lib", "data", "histologia", "medidas.json")
 UA = {"User-Agent": "atlas-study-app"}
-FREE = ("CC BY", "CC BY-SA", "Public domain", "CC0", "PD")
+FREE = ("CC BY", "CC BY-SA", "Public domain", "CC0", "PD", "Public Domain")
 
 # lâmina → (arquivo no Commons, recorte (x0, y0, x1, y1) ou None)
 SLIDES = {
     "cerebelo-prata": ("Brain tissue (Silver staining).jpg", None),
+    # o campo redondo da ocular: fica o quadrado de dentro
+    "osso-compacto": ("Compact Bone.jpg", (374, 374, 2074, 2074)),
+    "ganglio-espinal": ("SFEC-2012-EXP-DOG-SPINAL GANGLION-H&E008.JPG", None),
+    "medula-espinal": ("Spinal cord (26 2 16) Rat; cross-section.jpg", None),
+    "tendao": ("Dense connective tissue-400x.jpg", None),
+    "fibrocartilagem": ("Connective Tissue Fibrocartilage (27988652098).jpg", None),
 }
 
 
@@ -54,8 +61,7 @@ def figure(name, title, crop):
         raise SystemExit(f"{name}: licença {lic!r} não serve")
     path = os.path.join(CACHE, title.replace(" ", "_"))
     if not os.path.exists(path):
-        with urllib.request.urlopen(urllib.request.Request(info["url"], headers=UA), timeout=300) as r:
-            open(path, "wb").write(r.read())
+        open(path, "wb").write(fetch(info["url"]))
     img = Image.open(path).convert("RGB").crop(crop)
     img.thumbnail((1000, 1000))
     out = os.path.join(OUT, "figuras", f"{name}.webp")
@@ -63,12 +69,26 @@ def figure(name, title, crop):
     print(name, img.size, "·", info["author"], "·", lic, "·", info["page"])
 
 
+def fetch(url, timeout=300):
+    """GET com paciência: o Commons responde 429 quando chegam pedidos demais."""
+    import time
+
+    for wait in (0, 15, 30, 60, 120):
+        time.sleep(wait)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code != 429:
+                raise
+    raise SystemExit(f"o Commons continua recusando: {url}")
+
+
 def api(title):
     q = urllib.parse.urlencode(
         {"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|extmetadata|size", "titles": f"File:{title}"}
     )
-    with urllib.request.urlopen(urllib.request.Request(f"https://commons.wikimedia.org/w/api.php?{q}", headers=UA), timeout=60) as r:
-        page = next(iter(json.load(r)["query"]["pages"].values()))
+    page = next(iter(json.loads(fetch(f"https://commons.wikimedia.org/w/api.php?{q}", 60))["query"]["pages"].values()))
     info = page["imageinfo"][0]
     meta = info["extmetadata"]
     text = lambda k: re.sub("<[^>]+>", "", meta.get(k, {}).get("value", "")).strip()  # noqa: E731
@@ -89,8 +109,7 @@ def build(slug, title, crop):
     os.makedirs(CACHE, exist_ok=True)
     path = os.path.join(CACHE, title.replace(" ", "_"))
     if not os.path.exists(path):
-        with urllib.request.urlopen(urllib.request.Request(info["url"], headers=UA), timeout=300) as r:
-            open(path, "wb").write(r.read())
+        open(path, "wb").write(fetch(info["url"]))
     img = Image.open(path).convert("RGB")
     if crop:
         img = img.crop(crop)
@@ -121,7 +140,12 @@ def build(slug, title, crop):
     # Pontos de tecido: onde a imagem não é fundo claro.
     small = img.resize((64, max(1, 64 * h // w)))
     px = small.load()
-    pts = [(x / small.width, y / small.height) for y in range(small.height) for x in range(small.width) if sum(px[x, y]) / 3 < 215]
+    # fundo = quase branco e sem cor; o resto (mesmo o azul claro de uma
+    # coloração de colágeno) é tecido
+    def is_tissue(c):
+        return not (min(c) > 215 and max(c) - min(c) < 25)
+
+    pts = [(x / small.width, y / small.height) for y in range(small.height) for x in range(small.width) if is_tissue(px[x, y])]
     random.Random(slug).shuffle(pts)
     print(slug, w, h, "·", info["author"], "·", lic, "·", info["page"])
     return {

@@ -1,0 +1,51 @@
+{
+ "slug": "tendao",
+ "title": "Tendão",
+ "organ": "Tecido conjuntivo denso modelado — tendão (imagem estática)",
+ "category": "conjuntivo",
+ "system": "locomotor",
+ "lead": "Tecido conjuntivo denso modelado (foto de microscópio, sem escala): feixes grossos de colágeno, todos paralelos, com os fibroblastos alongados em fileiras entre eles.",
+ "lookFor": [
+  "**Feixes de colágeno**: grossos, compactos e paralelos — resistem à tração numa direção só.",
+  "**Fibroblastos**: núcleos achatados e alongados, com o eixo maior paralelo aos feixes.",
+  "**Onde há**: tendões, ligamentos e aponeuroses são conjuntivo denso modelado."
+ ],
+ "recognize": "Fibras rosadas todas na mesma direção, com núcleos alongados em fileira: é tendão (conjuntivo denso modelado).",
+ "confuseWith": [
+  "**Músculo liso**: células fusiformes com núcleo central e citoplasma próprio, não feixes de colágeno.",
+  "**Conjuntivo denso não modelado (derme)**: feixes em todas as direções."
+ ],
+ "topic": "histologia-denso",
+ "source": {
+  "collection": "Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "credit": "Foto: J Jana · Wikimedia Commons · adaptada (blocos e contornos), sob a mesma licença",
+  "url": "https://commons.wikimedia.org/wiki/File:Dense_connective_tissue-400x.jpg"
+ },
+ "structures": [
+  {
+   "id": "feixe-colageno",
+   "name": "Feixes de colágeno",
+   "aliases": [
+    "fibras colágenas"
+   ],
+   "description": "Feixes grossos e paralelos de colágeno, todos na mesma direção.",
+   "x": 643,
+   "y": 582,
+   "magnification": 10
+  },
+  {
+   "id": "nucleo-fibroblasto",
+   "name": "Núcleo de fibroblasto",
+   "aliases": [
+    "fibroblasto",
+    "tenócito"
+   ],
+   "description": "Os núcleos alongados, em fileiras entre os feixes.",
+   "x": 766,
+   "y": 1059,
+   "magnification": 40
+  }
+ ]
+}

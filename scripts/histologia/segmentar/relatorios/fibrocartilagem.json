@@ -1,0 +1,20 @@
+{
+ "slug": "fibrocartilagem",
+ "escala": "desconhecida (px)",
+ "estruturas": {
+  "condrocito": {
+   "pecas": 46,
+   "aderencia_borda_2px": {
+    "contorno": 0.756,
+    "controle": 0.658
+   }
+  },
+  "fibras-colageno": {
+   "pecas": 1,
+   "aderencia_borda_2px": {
+    "contorno": 0.684,
+    "controle": 0.787
+   }
+  }
+ }
+}

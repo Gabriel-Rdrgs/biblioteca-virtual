@@ -51,8 +51,10 @@ def chosen(contours, x, y):
     return best
 
 
-def deep_points(piece, k=6):
-    """Os pontos mais fundos da peça (longe da borda), do mais fundo para o menos."""
+def deep_points(piece, k=60):
+    """Pontos fundos da peça (longe da borda), do mais fundo para o menos — muitos,
+    porque os mais fundos podem cair numa estrutura menor por cima (o corno
+    sobre a substância cinzenta)."""
     xs = [q[0] for q in piece[0]]
     ys = [q[1] for q in piece[0]]
     x0, y0, x1, y1 = min(xs), min(ys), max(xs), max(ys)
@@ -63,7 +65,7 @@ def deep_points(piece, k=6):
     for hole in piece[1:]:
         cv2.fillPoly(m, [((np.array(hole) - [x0, y0]) // s + 1).astype(np.int32)], 0)
     dist = ndi.distance_transform_edt(m)
-    order = np.argsort(dist.ravel())[::-1][: k * 50 : 50]
+    order = np.argsort(dist.ravel())[::-1][: k * 20 : 20]
     out = []
     for i in order:
         yy, xx = divmod(int(i), w)

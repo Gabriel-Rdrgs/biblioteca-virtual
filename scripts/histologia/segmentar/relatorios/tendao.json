@@ -1,0 +1,20 @@
+{
+ "slug": "tendao",
+ "escala": "desconhecida (px)",
+ "estruturas": {
+  "feixe-colageno": {
+   "pecas": 1,
+   "aderencia_borda_2px": {
+    "contorno": 0.954,
+    "controle": 0.361
+   }
+  },
+  "nucleo-fibroblasto": {
+   "pecas": 602,
+   "aderencia_borda_2px": {
+    "contorno": 0.906,
+    "controle": 0.56
+   }
+  }
+ }
+}

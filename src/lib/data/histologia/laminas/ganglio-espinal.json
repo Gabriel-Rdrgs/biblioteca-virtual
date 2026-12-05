@@ -1,0 +1,64 @@
+{
+ "slug": "ganglio-espinal",
+ "title": "Gânglio espinal",
+ "organ": "Gânglio sensitivo da raiz dorsal — cão (imagem estática)",
+ "category": "nervoso",
+ "system": "nervoso",
+ "lead": "Gânglio sensitivo da raiz dorsal de cão (foto de microscópio, sem escala, HE): corpos grandes e redondos de neurônios, cada um cercado por células capsulares, e feixes de fibras passando.",
+ "lookFor": [
+  "**Corpos dos neurônios**: grandes, redondos, com núcleo central claro — os neurônios sensitivos pseudounipolares.",
+  "**Células capsulares**: os núcleos pequenos que formam um anel em volta de cada corpo.",
+  "**Feixes de fibras**: os prolongamentos, ondulados, que atravessam o gânglio."
+ ],
+ "recognize": "Corpos neuronais grandes e redondos, cada um com um anel de núcleos pequenos, entre feixes de fibras: é gânglio sensitivo.",
+ "confuseWith": [
+  "**Medula espinal**: os corpos ficam na cinzenta em H, sem o anel de células capsulares.",
+  "**Gânglio autônomo**: os neurônios são multipolares (motores), não pseudounipolares."
+ ],
+ "topic": "histologia-medula-espinal",
+ "source": {
+  "collection": "Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "credit": "Foto: Merlin-UK · Wikimedia Commons · adaptada (blocos e contornos), sob a mesma licença",
+  "url": "https://commons.wikimedia.org/wiki/File:SFEC-2012-EXP-DOG-SPINAL_GANGLION-H%26E008.JPG"
+ },
+ "structures": [
+  {
+   "id": "corpo-neuronio",
+   "name": "Corpo do neurônio",
+   "aliases": [
+    "neurônio pseudounipolar",
+    "soma"
+   ],
+   "description": "Os corpos grandes e redondos dos neurônios sensitivos.",
+   "x": 2103,
+   "y": 2049,
+   "magnification": 20
+  },
+  {
+   "id": "zona-neuronios",
+   "name": "Região dos corpos neuronais",
+   "aliases": [
+    "células capsulares",
+    "células satélites"
+   ],
+   "description": "Onde ficam os corpos, cada um cercado por células capsulares (os núcleos pequenos em volta).",
+   "x": 3159,
+   "y": 1285,
+   "magnification": 10
+  },
+  {
+   "id": "feixes-fibras",
+   "name": "Feixes de fibras nervosas",
+   "aliases": [
+    "fibras",
+    "axônios"
+   ],
+   "description": "Os prolongamentos dos neurônios, em feixes ondulados.",
+   "x": 817,
+   "y": 793,
+   "magnification": 4
+  }
+ ]
+}

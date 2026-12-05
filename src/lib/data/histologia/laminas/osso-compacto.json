@@ -1,0 +1,64 @@
+{
+ "slug": "osso-compacto",
+ "title": "Osso compacto",
+ "organ": "Osso compacto em corte transversal (imagem estática)",
+ "category": "conjuntivo",
+ "system": "locomotor",
+ "lead": "Osso compacto em corte transversal (foto de microscópio, sem escala): ósteons — anéis de lamelas em volta de um canal de Havers — e canais de Volkmann que os ligam.",
+ "lookFor": [
+  "**Canal de Havers**: o canal no centro de cada ósteon, com o feixe de vasos e nervo.",
+  "**Lamelas concêntricas**: os anéis de matriz em volta do canal; entre elas, os osteócitos nas lacunas (pontos escuros).",
+  "**Canal de Volkmann**: canal que corre de través e liga canais de Havers vizinhos.",
+  "**Lamelas intersticiais**: as lamelas que ficam entre os ósteons."
+ ],
+ "recognize": "Muitos anéis concêntricos em volta de um canal, como cortes de troncos de árvore: é osso compacto.",
+ "confuseWith": [
+  "**Osso esponjoso**: trabéculas com medula entre elas, sem sistemas de Havers.",
+  "**Cartilagem hialina**: células em lacunas, mas sem canais nem anéis de lamelas, e sem vasos."
+ ],
+ "topic": "histologia-compacto",
+ "source": {
+  "collection": "Wikimedia Commons",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "Foto: Elchiaru · Wikimedia Commons · adaptada (blocos e contornos)",
+  "url": "https://commons.wikimedia.org/wiki/File:Compact_Bone.jpg"
+ },
+ "structures": [
+  {
+   "id": "canal-havers",
+   "name": "Canal de Havers",
+   "aliases": [
+    "canal central",
+    "canal haversiano"
+   ],
+   "description": "O canal no centro de cada ósteon, com vasos e nervos.",
+   "x": 1240,
+   "y": 140,
+   "magnification": 10
+  },
+  {
+   "id": "canal-volkmann",
+   "name": "Canal de Volkmann",
+   "aliases": [
+    "canal perfurante"
+   ],
+   "description": "Canal que corre de través e liga os canais de Havers entre si e à superfície.",
+   "x": 46,
+   "y": 867,
+   "magnification": 4
+  },
+  {
+   "id": "matriz-ossea",
+   "name": "Matriz óssea lamelar",
+   "aliases": [
+    "lamelas",
+    "ósteons"
+   ],
+   "description": "As lamelas de matriz em anéis em volta dos canais (os ósteons), com os osteócitos nas lacunas.",
+   "x": 252,
+   "y": 1263,
+   "magnification": 4
+  }
+ ]
+}

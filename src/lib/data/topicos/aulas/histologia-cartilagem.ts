@@ -47,6 +47,12 @@ export const histologiaCartilagem: Lesson = {
     fontes(G.cartilagemTipos),
     {
       type: "texto",
+      text: "Na **fibrocartilagem**, o colágeno é do **tipo I**, em feixes grossos, e os condrócitos ficam **em fileiras** entre eles; ela não tem pericôndrio e está sempre junto de conjuntivo denso ou de cartilagem hialina — nos discos intervertebrais, na sínfise púbica e na inserção de tendões.",
+    },
+    fontes(G.cartilagemTipos),
+    { type: "ligacao", link: { kind: "ferramenta", tool: "histologia", ref: "fibrocartilagem" } },
+    {
+      type: "texto",
       text: "A lâmina abaixo é de uma peça da **laringe ou da faringe**. No HE, a hialina e a elástica se parecem; para ver as fibras elásticas, é preciso uma coloração própria — por isso a lâmina não diz o tipo.",
     },
     { type: "ligacao", link: { kind: "ferramenta", tool: "histologia", ref: "cartilagem" } },

@@ -1,0 +1,27 @@
+{
+ "slug": "ganglio-espinal",
+ "escala": "desconhecida (px)",
+ "estruturas": {
+  "corpo-neuronio": {
+   "pecas": 82,
+   "aderencia_borda_2px": {
+    "contorno": 0.499,
+    "controle": 0.859
+   }
+  },
+  "zona-neuronios": {
+   "pecas": 3,
+   "aderencia_borda_2px": {
+    "contorno": 0.638,
+    "controle": 0.73
+   }
+  },
+  "feixes-fibras": {
+   "pecas": 3,
+   "aderencia_borda_2px": {
+    "contorno": 0.757,
+    "controle": 0.76
+   }
+  }
+ }
+}

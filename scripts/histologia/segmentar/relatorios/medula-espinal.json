@@ -1,0 +1,41 @@
+{
+ "slug": "medula-espinal",
+ "escala": "desconhecida (px)",
+ "estruturas": {
+  "substancia-cinzenta": {
+   "pecas": 1,
+   "aderencia_borda_2px": {
+    "contorno": 0.988,
+    "controle": 0.99
+   }
+  },
+  "substancia-branca": {
+   "pecas": 2,
+   "aderencia_borda_2px": {
+    "contorno": 0.977,
+    "controle": 0.98
+   }
+  },
+  "corno-anterior": {
+   "pecas": 1,
+   "aderencia_borda_2px": {
+    "contorno": 0.992,
+    "controle": 0.99
+   }
+  },
+  "corno-posterior": {
+   "pecas": 2,
+   "aderencia_borda_2px": {
+    "contorno": 0.987,
+    "controle": 0.991
+   }
+  },
+  "canal-central": {
+   "pecas": 1,
+   "aderencia_borda_2px": {
+    "contorno": 0.979,
+    "controle": 0.989
+   }
+  }
+ }
+}

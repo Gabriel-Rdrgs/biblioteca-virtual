@@ -45,6 +45,8 @@ interface Tool {
 /** Tema da prova prática → lâmina do microscópio (data/histologia). */
 const HISTOLOGY_SLIDES: Record<string, string> = {
   nervo: "nervo-periferico",
+  compacto: "osso-compacto",
+  denso: "tendao",
 };
 
 /** A lâmina pelo tema da prova prática ou pelo próprio nome dela. */
@@ -58,7 +60,7 @@ export const TOOLS: Record<string, Tool> = {
     title: "Microscópio virtual",
     hint: "Lâmina inteira, com zoom e o que procurar",
     // Tema da prova prática → lâmina do microscópio. Os que ainda não têm
-    // lâmina (osso, tendão) ficam como "em construção".
+    // lâmina (osso esponjoso) ficam como "em construção".
     href: (ref) => {
       const slug = slideFor(ref);
       return slug ? `/histologia/${slug}` : null;

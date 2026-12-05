@@ -1,0 +1,27 @@
+{
+ "slug": "osso-compacto",
+ "escala": "desconhecida (px)",
+ "estruturas": {
+  "canal-havers": {
+   "pecas": 37,
+   "aderencia_borda_2px": {
+    "contorno": 0.789,
+    "controle": 0.781
+   }
+  },
+  "canal-volkmann": {
+   "pecas": 3,
+   "aderencia_borda_2px": {
+    "contorno": 0.864,
+    "controle": 0.862
+   }
+  },
+  "matriz-ossea": {
+   "pecas": 1,
+   "aderencia_borda_2px": {
+    "contorno": 0.82,
+    "controle": 0.75
+   }
+  }
+ }
+}

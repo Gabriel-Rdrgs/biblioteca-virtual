@@ -170,8 +170,8 @@ test("the result points at the chapter that fixes the weak axis", async ({ page 
 test("IC I e AES 2 têm caderno próprio, cada um com seus eixos", async ({ page }) => {
   await page.goto("/simulados");
   // Os quatro cadernos (240), os 40 rascunhos da N2 de anatomia, as 7 da aula de irrigação
-  // e as 75 objetivas de histologia.
-  await expect(page.getByText("362 questões no banco da turma")).toBeVisible();
+  // e as 79 objetivas de histologia.
+  await expect(page.getByText("366 questões no banco da turma")).toBeVisible();
 
   const liso = (t: string) => t.replace(/\s+/g, " ");
   // Cada matéria é um grupo; os de IC I e AES 2 começam recolhidos.

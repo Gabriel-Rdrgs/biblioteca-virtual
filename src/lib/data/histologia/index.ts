@@ -18,6 +18,11 @@ import cartilagemC from "./contornos/cartilagem.json";
 import bronquioloC from "./contornos/bronquiolo.json";
 import mucosaOralC from "./contornos/mucosa-oral.json";
 import cerebeloPrataC from "./contornos/cerebelo-prata.json";
+import ossoCompactoC from "./contornos/osso-compacto.json";
+import ganglioEspinalC from "./contornos/ganglio-espinal.json";
+import medulaEspinalC from "./contornos/medula-espinal.json";
+import tendaoC from "./contornos/tendao.json";
+import fibrocartilagemC from "./contornos/fibrocartilagem.json";
 import bexigaC from "./contornos/bexiga.json";
 import esofagoC from "./contornos/esofago.json";
 import musculoCardiacoC from "./contornos/musculo-cardiaco.json";
@@ -39,6 +44,11 @@ import cartilagem from "./laminas/cartilagem.json";
 import bronquiolo from "./laminas/bronquiolo.json";
 import mucosaOral from "./laminas/mucosa-oral.json";
 import cerebeloPrata from "./laminas/cerebelo-prata.json";
+import ossoCompacto from "./laminas/osso-compacto.json";
+import ganglioEspinal from "./laminas/ganglio-espinal.json";
+import medulaEspinal from "./laminas/medula-espinal.json";
+import tendao from "./laminas/tendao.json";
+import fibrocartilagem from "./laminas/fibrocartilagem.json";
 import bexiga from "./laminas/bexiga.json";
 import esofago from "./laminas/esofago.json";
 import musculoCardiaco from "./laminas/musculo-cardiaco.json";
@@ -93,6 +103,8 @@ const AUTHORED = [
   cortexCerebral,
   cerebelo,
   cerebeloPrata,
+  medulaEspinal,
+  ganglioEspinal,
   musculoEsqueletico,
   musculoCardiaco,
   musculoLiso,
@@ -105,6 +117,9 @@ const AUTHORED = [
   tecidoAdiposo,
   esfregacoSangue,
   cartilagem,
+  fibrocartilagem,
+  ossoCompacto,
+  tendao,
   pulmao,
   bronquiolo,
   glandulaSalivar,
@@ -134,6 +149,11 @@ const CONTOURS: Record<string, Contours> = {
   bronquiolo: bronquioloC,
   "mucosa-oral": mucosaOralC,
   "cerebelo-prata": cerebeloPrataC,
+  "osso-compacto": ossoCompactoC,
+  "ganglio-espinal": ganglioEspinalC,
+  "medula-espinal": medulaEspinalC,
+  tendao: tendaoC,
+  fibrocartilagem: fibrocartilagemC,
 } as unknown as Record<string, Contours>;
 
 export const CATEGORY_LABELS: Record<SlideCategory, string> = {
@@ -196,4 +216,4 @@ export const GTEX_CREDIT =
 
 /** O crédito do acervo inteiro, para as páginas que misturam lâminas. */
 export const SLIDES_CREDIT =
-  "GTEx Consortium, Cancer Moonshot Biobank e TCGA (NCI), pelo NCI Imaging Data Commons · CC BY 4.0 e 3.0; fotos do Wikimedia Commons · CC BY-SA 4.0";
+  "GTEx Consortium, Cancer Moonshot Biobank e TCGA (NCI), pelo NCI Imaging Data Commons · CC BY 4.0 e 3.0; fotos do Wikimedia Commons · CC BY 4.0, CC BY-SA 3.0 e 4.0, CC0";

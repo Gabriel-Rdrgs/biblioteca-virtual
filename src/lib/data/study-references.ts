@@ -511,6 +511,14 @@ export const studyReferences: readonly StudyReference[] = [
     page: 106,
     chapter: "7",
   },
+  {
+    axisId: "medula-espinal",
+    areaId: "histologia",
+    bookId: "gartner-tratado-de-histologia",
+    section: "Medula espinhal e gânglios sensitivos",
+    page: 171,
+    chapter: "9",
+  },
   // ------------------------------------------------------- parasitologia
   {
     axisId: "introducao",

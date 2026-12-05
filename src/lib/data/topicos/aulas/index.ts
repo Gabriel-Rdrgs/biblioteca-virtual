@@ -17,6 +17,7 @@ import {
 } from "./histologia-orgaos";
 import { histologiaEsfregacoSangue } from "./histologia-sangue";
 import { histologiaCartilagem } from "./histologia-cartilagem";
+import { histologiaMedulaEspinal } from "./histologia-medula";
 import {
   histologiaAorta,
   histologiaBexiga,
@@ -51,6 +52,7 @@ export const lessons: readonly Lesson[] = [
   histologiaColon,
   histologiaEsfregacoSangue,
   histologiaCartilagem,
+  histologiaMedulaEspinal,
 ];
 
 const BY_AXIS = new Map(lessons.map((l) => [`${l.areaId}/${l.axisId}`, l]));

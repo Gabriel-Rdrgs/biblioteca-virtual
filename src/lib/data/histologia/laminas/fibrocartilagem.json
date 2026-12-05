@@ -1,0 +1,52 @@
+{
+ "slug": "fibrocartilagem",
+ "title": "Fibrocartilagem",
+ "organ": "Fibrocartilagem — colágeno corado de azul (imagem estática)",
+ "category": "conjuntivo",
+ "system": "locomotor",
+ "lead": "Fibrocartilagem com o colágeno corado de azul (foto de microscópio, sem escala): condrócitos isolados ou em fileiras entre feixes grossos de colágeno.",
+ "lookFor": [
+  "**Condrócitos**: os núcleos roxos, isolados ou em fileiras paralelas aos feixes.",
+  "**Feixes de colágeno (tipo I)**: a matriz azul, ondulada, que domina o campo.",
+  "**Sem pericôndrio**: a fibrocartilagem não tem pericôndrio e fica sempre junto de conjuntivo denso modelado ou de cartilagem hialina."
+ ],
+ "recognize": "Muito colágeno em feixes, com condrócitos em fileiras entre eles: é fibrocartilagem.",
+ "confuseWith": [
+  "**Tendão**: os núcleos são de fibroblastos, achatados e sem lacuna.",
+  "**Cartilagem hialina**: matriz homogênea e grupos isógenos, sem feixes de colágeno visíveis."
+ ],
+ "topic": "histologia-cartilagem",
+ "source": {
+  "collection": "Wikimedia Commons",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "credit": "Foto: Berkshire Community College Bioscience Image Library · Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Connective_Tissue_Fibrocartilage_(27988652098).jpg"
+ },
+ "structures": [
+  {
+   "id": "condrocito",
+   "name": "Condrócito",
+   "aliases": [
+    "condrócitos",
+    "lacuna"
+   ],
+   "description": "As células da cartilagem, isoladas ou em fileiras entre os feixes de colágeno.",
+   "x": 1592,
+   "y": 284,
+   "magnification": 40
+  },
+  {
+   "id": "fibras-colageno",
+   "name": "Feixes de colágeno",
+   "aliases": [
+    "colágeno tipo I",
+    "matriz"
+   ],
+   "description": "A matriz cheia de feixes de colágeno (corados de azul).",
+   "x": 832,
+   "y": 1216,
+   "magnification": 10
+  }
+ ]
+}

@@ -128,6 +128,12 @@ export const histologiaArea: QuestionArea = {
       group: "tecido conjuntivo",
       remedy: "Lacuna, grupo isógeno, pericôndrio: ache cada um na placa e lembre que a cartilagem não tem vasos.",
     },
+    {
+      id: "medula-espinal",
+      label: "Medula espinal e gânglio sensitivo",
+      group: "tecido nervoso",
+      remedy: "Na medula, a cinzenta é o H por dentro; no gânglio, corpos pseudounipolares com células capsulares.",
+    },
   ],
   figures: [],
 };

@@ -100,19 +100,24 @@ describe("as lâminas", () => {
     }
   });
 
-  it("o tópico de nervo da prova prática abre a lâmina do nervo", () => {
+  it("os temas da prova prática abrem a sua lâmina (e o que não tem lâmina fica sem link)", () => {
     expect(getSlide("nervo-periferico")?.topic).toBe("histologia-nervo-periferico");
     expect(resolveLink({ kind: "ferramenta", tool: "histologia", ref: "nervo" })?.href).toBe(
       "/histologia/nervo-periferico",
     );
-    expect(resolveLink({ kind: "ferramenta", tool: "histologia", ref: "compacto" })?.href).toBeNull();
+    expect(resolveLink({ kind: "ferramenta", tool: "histologia", ref: "compacto" })?.href).toBe(
+      "/histologia/osso-compacto",
+    );
+    expect(resolveLink({ kind: "ferramenta", tool: "histologia", ref: "denso" })?.href).toBe("/histologia/tendao");
+    expect(resolveLink({ kind: "ferramenta", tool: "histologia", ref: "esponjoso" })?.href).toBeNull();
   });
 });
 
 describe("as estruturas marcadas", () => {
   it("toda lâmina tem estruturas, com ids únicos, dentro da peça e numa objetiva do revólver", () => {
     for (const slide of histologySlides) {
-      expect(slide.structures.length, slide.slug).toBeGreaterThanOrEqual(3);
+      // Uma foto do Commons (sem escala) mostra um campo só: bastam duas.
+      expect(slide.structures.length, slide.slug).toBeGreaterThanOrEqual(scaleKnown(slide.mpp) ? 3 : 2);
       const ids = slide.structures.map((s) => s.id);
       expect(new Set(ids).size, slide.slug).toBe(ids.length);
       for (const s of slide.structures) {

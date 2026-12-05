@@ -1,0 +1,87 @@
+{
+ "slug": "medula-espinal",
+ "title": "Medula espinal",
+ "organ": "Medula espinal em corte transversal — rato (imagem estática)",
+ "category": "nervoso",
+ "system": "nervoso",
+ "lead": "Medula espinal de rato em corte transversal (foto de microscópio; a barra da foto mede 1 mm): a substância cinzenta em H no centro e a branca em volta.",
+ "lookFor": [
+  "**Substância cinzenta**: o H central, com corpos de neurônios, dendritos e glia.",
+  "**Cornos anteriores (ventrais)**: os braços largos de baixo, com os neurônios motores.",
+  "**Cornos posteriores (dorsais)**: os braços estreitos de cima, que recebem as fibras sensitivas.",
+  "**Canal central**: o furo pequeno no meio da barra do H.",
+  "**Substância branca**: a periferia, de fibras."
+ ],
+ "recognize": "Um disco com um H mais escuro no meio e um canal pequeno no centro: é medula espinal.",
+ "confuseWith": [
+  "**Encéfalo (córtex)**: a cinzenta fica por fora e a branca por dentro — o inverso da medula.",
+  "**Gânglio sensitivo**: corpos neuronais grandes e redondos agrupados, sem a forma de H."
+ ],
+ "topic": "histologia-medula-espinal",
+ "source": {
+  "collection": "Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "credit": "Foto: Doc. RNDr. Josef Reischig, CSc. · Wikimedia Commons · adaptada (blocos e contornos), sob a mesma licença",
+  "url": "https://commons.wikimedia.org/wiki/File:Spinal_cord_(26_2_16)_Rat;_cross-section.jpg"
+ },
+ "structures": [
+  {
+   "id": "substancia-cinzenta",
+   "name": "Substância cinzenta",
+   "aliases": [
+    "cinzenta",
+    "H medular"
+   ],
+   "description": "A parte central, em forma de H ou borboleta: corpos de neurônios, dendritos e glia.",
+   "x": 683,
+   "y": 823,
+   "magnification": 4
+  },
+  {
+   "id": "corno-anterior",
+   "name": "Corno anterior",
+   "aliases": [
+    "corno ventral"
+   ],
+   "description": "Os braços largos da cinzenta, voltados para a frente.",
+   "x": 1765,
+   "y": 1145,
+   "magnification": 4
+  },
+  {
+   "id": "corno-posterior",
+   "name": "Corno posterior",
+   "aliases": [
+    "corno dorsal"
+   ],
+   "description": "Os braços estreitos da cinzenta, voltados para trás.",
+   "x": 907,
+   "y": 577,
+   "magnification": 4
+  },
+  {
+   "id": "canal-central",
+   "name": "Canal central",
+   "aliases": [
+    "canal ependimário"
+   ],
+   "description": "O canal estreito no meio da cinzenta.",
+   "x": 1479,
+   "y": 823,
+   "magnification": 20
+  },
+  {
+   "id": "substancia-branca",
+   "name": "Substância branca",
+   "aliases": [
+    "branca",
+    "funículos"
+   ],
+   "description": "A periferia: feixes de fibras nervosas.",
+   "x": 2281,
+   "y": 313,
+   "magnification": 4
+  }
+ ]
+}
