@@ -495,6 +495,14 @@ export const studyReferences: readonly StudyReference[] = [
     page: 330,
     chapter: "17",
   },
+  {
+    axisId: "esfregaco-sangue",
+    areaId: "histologia",
+    bookId: "gartner-tratado-de-histologia",
+    section: "Sangue: hemácias, leucócitos e plaquetas",
+    page: 181,
+    chapter: "10",
+  },
   // ------------------------------------------------------- parasitologia
   {
     axisId: "introducao",

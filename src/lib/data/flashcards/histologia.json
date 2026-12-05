@@ -931,5 +931,90 @@
    }
   ],
   "images": []
+ },
+ {
+  "id": "oficial:histo-esfregaco-sangue",
+  "slug": "histo-esfregaco-sangue",
+  "origin": "oficial",
+  "title": "Esfregaço de sangue",
+  "description": "Olhe o núcleo do leucócito: lóbulos, dois lóbulos com grânulos rosa-escuros, redondo e denso, ou grande em rim.",
+  "disciplineId": "mac-1",
+  "areaId": "histologia",
+  "collection": "Histologia",
+  "color": "#7c3aed",
+  "sourceNote": "Escrito a partir de Gartner, Tratado de Histologia em Cores, cap. 10 (p. 179–190) impressas; a lâmina é do Cancer Moonshot Biobank, no NCI Imaging Data Commons (CC BY 4.0).",
+  "cards": [
+   {
+    "id": "histo-esfregaco-sangue-01",
+    "kind": "texto",
+    "front": "O sangue é que tipo de tecido?",
+    "back": "Um **tecido conjuntivo especializado**: elementos figurados num fluido, o **plasma**.",
+    "axisId": "esfregaco-sangue"
+   },
+   {
+    "id": "histo-esfregaco-sangue-02",
+    "kind": "texto",
+    "front": "Corantes do esfregaço de sangue.",
+    "back": "Derivados de **Romanovsky**: **Wright** ou **Giemsa** (azul de metileno + eosina).",
+    "axisId": "esfregaco-sangue"
+   },
+   {
+    "id": "histo-esfregaco-sangue-03",
+    "kind": "texto",
+    "front": "A **hemácia** no esfregaço.",
+    "back": "Disco **bicôncavo** de **7,5 µm**, **sem núcleo**, **rosa-salmão**; vive ~**120 dias**.",
+    "axisId": "esfregaco-sangue"
+   },
+   {
+    "id": "histo-esfregaco-sangue-04",
+    "kind": "texto",
+    "front": "O **neutrófilo**.",
+    "back": "9–12 µm; núcleo de **3–4 lóbulos**; grânulos pequenos rosa-claros; **60–70%** dos leucócitos.",
+    "axisId": "esfregaco-sangue"
+   },
+   {
+    "id": "histo-esfregaco-sangue-05",
+    "kind": "texto",
+    "front": "O **eosinófilo**.",
+    "back": "10–14 µm; núcleo **bilobulado**; grânulos **grandes, rosa-escuros**; 2–4%.",
+    "axisId": "esfregaco-sangue"
+   },
+   {
+    "id": "histo-esfregaco-sangue-06",
+    "kind": "texto",
+    "front": "O **basófilo**.",
+    "back": "8–10 µm; núcleo em **S**, escondido por grânulos **escuros a pretos**; < 1%.",
+    "axisId": "esfregaco-sangue"
+   },
+   {
+    "id": "histo-esfregaco-sangue-07",
+    "kind": "texto",
+    "front": "O **linfócito**.",
+    "back": "8–10 µm (pequeno); núcleo **redondo e denso** que quase enche a célula; citoplasma **azul-claro**; 20–25%.",
+    "axisId": "esfregaco-sangue"
+   },
+   {
+    "id": "histo-esfregaco-sangue-08",
+    "kind": "texto",
+    "front": "O **monócito**.",
+    "back": "O **maior** (12–15 µm); núcleo **em rim**, excêntrico; citoplasma **cinza-azulado**; vira **macrófago**.",
+    "axisId": "esfregaco-sangue"
+   },
+   {
+    "id": "histo-esfregaco-sangue-09",
+    "kind": "texto",
+    "front": "A **plaqueta**.",
+    "back": "Fragmento **sem núcleo**, **2–4 µm**; borda clara (**hialômero**) e centro granuloso (**granulômero**).",
+    "axisId": "esfregaco-sangue"
+   },
+   {
+    "id": "histo-esfregaco-sangue-10",
+    "kind": "texto",
+    "front": "Granulócitos × agranulócitos.",
+    "back": "Granulócitos: **neutrófilo, eosinófilo, basófilo**. Agranulócitos: **linfócito, monócito**.",
+    "axisId": "esfregaco-sangue"
+   }
+  ],
+  "images": []
  }
 ]

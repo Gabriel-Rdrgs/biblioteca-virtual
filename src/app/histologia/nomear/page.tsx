@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { NameDrill } from "@/components/histologia/name-drill";
 import { Breadcrumbs } from "@/components/ui/primitives";
-import { GTEX_CREDIT, histologySlides } from "@/lib/data/histologia";
+import { SLIDES_CREDIT, histologySlides } from "@/lib/data/histologia";
 
 export const metadata: Metadata = {
   title: "Nomeie a estrutura · Histologia",
@@ -26,7 +26,7 @@ export default function NameDrillPage() {
         </p>
       </header>
       <NameDrill items={items} />
-      <p className="text-ink-faint mt-6 text-xs">Lâminas: {GTEX_CREDIT}.</p>
+      <p className="text-ink-faint mt-6 text-xs">Lâminas: {SLIDES_CREDIT}.</p>
     </div>
   );
 }

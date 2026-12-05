@@ -1,0 +1,101 @@
+{
+ "slug": "esfregaco-sangue",
+ "title": "Esfregaço de sangue",
+ "organ": "Sangue periférico (Giemsa/Wright)",
+ "category": "conjuntivo",
+ "system": "cardiovascular",
+ "lead": "Uma gota de sangue espalhada e corada: hemácias sem núcleo, leucócitos e plaquetas soltos sobre o fundo claro. Aqui, a objetiva de imersão (100×) está disponível.",
+ "lookFor": [
+  "**Hemácias**: discos rosa-salmão, sem núcleo, com o centro mais claro — quase todas as células.",
+  "**Plaquetas**: pontos roxos pequenos (2–4 µm) entre as hemácias.",
+  "**Neutrófilo**: núcleo de 3 a 4 lóbulos e citoplasma rosa-claro.",
+  "**Eosinófilo**: núcleo de 2 lóbulos e grânulos grandes, rosa-escuros.",
+  "**Linfócito**: núcleo redondo e denso que quase enche a célula, com uma faixa azul-clara.",
+  "**Monócito**: a maior célula, com núcleo grande em forma de rim e citoplasma cinza-azulado."
+ ],
+ "recognize": "Células soltas, sem tecido em volta: quase todas hemácias sem núcleo, com um leucócito roxo aqui e ali — é esfregaço de sangue.",
+ "confuseWith": [
+  "**Hemácias num corte de tecido**: ficam dentro da luz dos vasos; no esfregaço, cobrem a lâmina inteira, soltas.",
+  "**Linfócito × monócito**: o linfócito pequeno é pouco maior que uma hemácia e o núcleo redondo quase o enche; o monócito é bem maior, com núcleo em rim e citoplasma abundante."
+ ],
+ "topic": "histologia-esfregaco-sangue",
+ "source": {
+  "collection": "CMB-MML (Cancer Moonshot Biobank)",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "Cancer Moonshot Biobank (NCI) · NCI Imaging Data Commons",
+  "series": "1.3.6.1.4.1.5962.99.1.1224933031.419367712.1714916916903.4.0"
+ },
+ "structures": [
+  {
+   "id": "hemacia",
+   "name": "Hemácia",
+   "aliases": [
+    "eritrócito",
+    "glóbulo vermelho",
+    "hemácias"
+   ],
+   "description": "Disco bicôncavo de 7,5 µm, sem núcleo: o centro mais claro é a parte mais fina.",
+   "x": 3091,
+   "y": 3161,
+   "magnification": 40
+  },
+  {
+   "id": "plaqueta",
+   "name": "Plaqueta",
+   "aliases": [
+    "plaquetas",
+    "trombócito"
+   ],
+   "description": "Fragmento de megacariócito, sem núcleo, de 2 a 4 µm: borda clara (hialômero) e centro granuloso (granulômero).",
+   "x": 3216,
+   "y": 3201,
+   "magnification": 100
+  },
+  {
+   "id": "neutrofilo",
+   "name": "Neutrófilo",
+   "aliases": [
+    "polimorfonuclear",
+    "segmentado"
+   ],
+   "description": "O leucócito mais numeroso (60–70%): núcleo de 3 a 4 lóbulos e grânulos pequenos, rosa-claros.",
+   "x": 3884,
+   "y": 102,
+   "magnification": 100
+  },
+  {
+   "id": "eosinofilo",
+   "name": "Eosinófilo",
+   "aliases": [
+    "eosinófilos"
+   ],
+   "description": "Núcleo bilobulado e grânulos grandes, rosa-escuros; 2–4% dos leucócitos.",
+   "x": 7359,
+   "y": 4640,
+   "magnification": 100
+  },
+  {
+   "id": "linfocito",
+   "name": "Linfócito",
+   "aliases": [
+    "linfócitos"
+   ],
+   "description": "Núcleo redondo e denso que quase enche a célula, com uma faixa fina de citoplasma azul-claro; 20–25% dos leucócitos.",
+   "x": 11870,
+   "y": 184,
+   "magnification": 100
+  },
+  {
+   "id": "monocito",
+   "name": "Monócito",
+   "aliases": [
+    "monócitos"
+   ],
+   "description": "A maior célula do sangue (12–15 µm): núcleo grande, em rim, e citoplasma cinza-azulado; vira macrófago no conjuntivo.",
+   "x": 13561,
+   "y": 851,
+   "magnification": 100
+  }
+ ]
+}

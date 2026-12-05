@@ -9,9 +9,9 @@ import {
 } from "react";
 import { Circle, Expand, Home, Minimize } from "lucide-react";
 import {
-  OBJECTIVES,
   imageZoomFor,
   magnificationOf,
+  objectivesFor,
   pieceAt,
   scaleBar,
   tilesUrl,
@@ -370,7 +370,7 @@ export function Microscope({
     (f: MicroscopeField, immediately = false) => {
       const v = viewer.current;
       if (!v) return;
-      let imageZoom = imageZoomFor(f.magnification);
+      let imageZoom = imageZoomFor(f.magnification, mpp);
       // Uma região grande pede menos aumento para caber inteira na tela.
       if (f.span && host.current) {
         const fit = Math.min(
@@ -382,7 +382,7 @@ export function Microscope({
       v.viewport.zoomTo(v.viewport.imageToViewportZoom(imageZoom), null, immediately);
       v.viewport.panTo(v.viewport.imageToViewportCoordinates(f.x * width, f.y * height), immediately);
     },
-    [width, height],
+    [width, height, mpp],
   );
 
   // Monta o visualizador uma vez por lâmina.
@@ -407,7 +407,7 @@ export function Microscope({
         navigatorBorderColor: "#b8862a",
         navigatorDisplayRegionColor: "#b8862a",
         animationTime: 0.7,
-        maxZoomPixelRatio: 2.2,
+        maxZoomPixelRatio: Math.max(2.2, imageZoomFor(Math.max(...objectivesFor(mpp)), mpp) * 1.1),
         minZoomImageRatio: 0.7,
         visibilityRatio: 0.5,
         gestureSettingsMouse: { clickToZoom: false, dblClickToZoom: true },
@@ -455,7 +455,7 @@ export function Microscope({
       viewer.current = null;
       setReady(false);
     };
-  }, [slug, width, height, project]);
+  }, [slug, width, height, mpp, project]);
 
   // O campo pedido (quiz, estrutura), assim que a lâmina abre ou quando muda.
   // Travado (o quiz), salta; solto, voa até lá — dá para ver de onde veio.
@@ -469,7 +469,7 @@ export function Microscope({
     viewer.current?.setMouseNavEnabled(!locked);
   }, [locked, ready]);
 
-  const magnification = magnificationOf(zoom);
+  const magnification = magnificationOf(zoom, mpp);
   const bar = scaleBar(mpp, zoom || 0.01);
 
   return (
@@ -526,7 +526,7 @@ export function Microscope({
           >
             <Home className="size-4" aria-hidden="true" />
           </button>
-          {OBJECTIVES.map((m) => {
+          {objectivesFor(mpp).map((m) => {
             const on = Math.abs(magnification - m) < m * 0.12;
             return (
               <button
@@ -534,7 +534,7 @@ export function Microscope({
                 type="button"
                 onClick={() => {
                   const v = viewer.current;
-                  if (v) v.viewport.zoomTo(v.viewport.imageToViewportZoom(imageZoomFor(m)));
+                  if (v) v.viewport.zoomTo(v.viewport.imageToViewportZoom(imageZoomFor(m, mpp)));
                 }}
                 aria-pressed={on}
                 aria-label={`Objetiva de ${m} vezes`}

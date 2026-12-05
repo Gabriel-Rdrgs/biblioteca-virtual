@@ -18,7 +18,8 @@ import comum as C  # noqa: E402
 
 OUT = os.path.join(C.STORAGE, "figuras")
 
-# lâmina → [(estrutura do centro ou None para a lâmina inteira, largura, altura em px cheios, d)]
+# lâmina → [(estrutura do centro — ou um ponto (x, y), ou None para a lâmina
+# inteira —, largura, altura em px cheios, d)]
 FIGURES = {
     "nervo-periferico": [
         (None, 0, 0, 16),
@@ -47,10 +48,14 @@ FIGURES = {
     "tireoide": [("coloide", 4480, 3520, 8)],
     "arteria-muscular": [("media", 4480, 3520, 8)],
     "colon": [("mucosa", 4480, 3520, 8)],
+    # um neutrófilo e um linfócito no mesmo campo, a ~40× (1 px = 0,25 µm)
+    "esfregaco-sangue": [((8600, 6450), 800, 600, 1)],
 }
 
 
 def label_point(slug, sid):
+    if isinstance(sid, tuple):
+        return sid
     data = json.load(open(os.path.join(C.DATA, "laminas", f"{slug}.json"), encoding="utf8"))
     s = next(s for s in data["structures"] if s["id"] == sid)
     return s["x"], s["y"]

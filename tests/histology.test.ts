@@ -12,6 +12,7 @@ import generated from "@/lib/data/histologia/medidas.json";
 import {
   imageZoomFor,
   magnificationOf,
+  objectivesFor,
   randomField,
   scaleBar,
   arrowField,
@@ -38,6 +39,13 @@ describe("o microscópio", () => {
     expect(imageZoomFor(40)).toBe(2);
     expect(imageZoomFor(4)).toBe(0.2);
     expect(magnificationOf(0.5)).toBe(10);
+  });
+
+  it("numa lâmina escaneada mais fina, a mesma objetiva pede menos zoom e ganha a de imersão", () => {
+    // 0,252 µm/px: o pixel a pixel equivale a ~39×.
+    expect(imageZoomFor(40, 0.252)).toBeCloseTo(1.02, 2);
+    expect(objectivesFor(0.252)).toEqual([4, 10, 20, 40, 100]);
+    expect(objectivesFor(0.4942)).toEqual([4, 10, 20, 40]);
   });
 
   it("a barra de escala é sempre um número redondo que cabe na tela", () => {
@@ -73,7 +81,8 @@ describe("as lâminas", () => {
   it("têm medidas e pontos de tecido válidos para o quiz", () => {
     for (const slide of histologySlides) {
       expect(slide.width, slide.slug).toBeGreaterThan(1000);
-      expect(slide.mpp, slide.slug).toBeCloseTo(0.4942, 3);
+      // GTEx a 0,49 µm/px; o esfregaço de sangue (IDC), a 0,25.
+      expect([0.4942, 0.252], slide.slug).toContain(slide.mpp);
       expect(slide.tissuePoints.length, slide.slug).toBeGreaterThan(20);
       for (const [x, y] of slide.tissuePoints) {
         expect(x >= 0 && x <= 1 && y >= 0 && y <= 1, slide.slug).toBe(true);
@@ -103,7 +112,7 @@ describe("as estruturas marcadas", () => {
         expect(s.x, `${slide.slug}/${s.id}`).toBeLessThan(slide.width);
         expect(s.y, `${slide.slug}/${s.id}`).toBeGreaterThan(0);
         expect(s.y, `${slide.slug}/${s.id}`).toBeLessThan(slide.height);
-        expect([4, 10, 20, 40], `${slide.slug}/${s.id}`).toContain(s.magnification);
+        expect(objectivesFor(slide.mpp), `${slide.slug}/${s.id}`).toContain(s.magnification);
         expect(s.description.length, `${slide.slug}/${s.id}`).toBeGreaterThan(10);
       }
     }

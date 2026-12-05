@@ -1,0 +1,54 @@
+{
+ "slug": "esfregaco-sangue",
+ "nivel_um_por_px": 0.252,
+ "estruturas": {
+  "neutrofilo": {
+   "pecas": 15,
+   "celulas_classificadas": 15
+  },
+  "linfocito": {
+   "pecas": 40,
+   "celulas_classificadas": 40
+  },
+  "monocito": {
+   "pecas": 7,
+   "celulas_classificadas": 7
+  },
+  "eosinofilo": {
+   "pecas": 2,
+   "celulas_classificadas": 2
+  },
+  "hemacia": {
+   "pecas": 391
+  },
+  "plaqueta": {
+   "pecas": 6
+  }
+ },
+ "campos_100um": [
+  [
+   12850,
+   1183,
+   13246,
+   1579
+  ],
+  [
+   2996,
+   2920,
+   3392,
+   3316
+  ],
+  [
+   3026,
+   9408,
+   3422,
+   9804
+  ],
+  [
+   13750,
+   6890,
+   14146,
+   7286
+  ]
+ ]
+}

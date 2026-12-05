@@ -13,6 +13,7 @@ import glandulaSalivarC from "./contornos/glandula-salivar.json";
 import tireoideC from "./contornos/tireoide.json";
 import arteriaMuscularC from "./contornos/arteria-muscular.json";
 import colonC from "./contornos/colon.json";
+import esfregacoSangueC from "./contornos/esfregaco-sangue.json";
 import bexigaC from "./contornos/bexiga.json";
 import esofagoC from "./contornos/esofago.json";
 import musculoCardiacoC from "./contornos/musculo-cardiaco.json";
@@ -29,6 +30,7 @@ import glandulaSalivar from "./laminas/glandula-salivar.json";
 import tireoide from "./laminas/tireoide.json";
 import arteriaMuscular from "./laminas/arteria-muscular.json";
 import colon from "./laminas/colon.json";
+import esfregacoSangue from "./laminas/esfregaco-sangue.json";
 import bexiga from "./laminas/bexiga.json";
 import esofago from "./laminas/esofago.json";
 import musculoCardiaco from "./laminas/musculo-cardiaco.json";
@@ -91,6 +93,7 @@ const AUTHORED = [
   aorta,
   arteriaMuscular,
   tecidoAdiposo,
+  esfregacoSangue,
   pulmao,
   glandulaSalivar,
   tireoide,
@@ -114,6 +117,7 @@ const CONTOURS: Record<string, Contours> = {
   tireoide: tireoideC,
   "arteria-muscular": arteriaMuscularC,
   colon: colonC,
+  "esfregaco-sangue": esfregacoSangueC,
 } as unknown as Record<string, Contours>;
 
 export const CATEGORY_LABELS: Record<SlideCategory, string> = {
@@ -170,5 +174,10 @@ export function getSlide(slug: string): HistologySlide | undefined {
   return histologySlides.find((s) => s.slug === slug);
 }
 
+/** O crédito das lâminas do GTEx (as outras trazem o seu em `source`). */
 export const GTEX_CREDIT =
   "GTEx Consortium · NCI Imaging Data Commons · CC BY 4.0";
+
+/** O crédito do acervo inteiro, para as páginas que misturam lâminas. */
+export const SLIDES_CREDIT =
+  "GTEx Consortium e Cancer Moonshot Biobank (NCI), pelo NCI Imaging Data Commons · CC BY 4.0";

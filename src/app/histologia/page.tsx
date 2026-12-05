@@ -97,7 +97,9 @@ export default function HistologyPage() {
 
       <p className="text-ink-faint mt-12 text-xs leading-relaxed">
         Lâminas de tecidos humanos normais do {GTEX_CREDIT}. Corte em HE, escaneado a 0,49 µm por
-        pixel; cada lâmina mostra a maior peça do corte.
+        pixel; cada lâmina mostra a maior peça do corte. O esfregaço de sangue é do Cancer Moonshot
+        Biobank (NCI), pelo mesmo acervo, CC BY 4.0: Giemsa/Wright a 0,25 µm por pixel, recortado
+        na faixa em que as células ficam numa camada só.
       </p>
     </div>
   );

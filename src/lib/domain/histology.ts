@@ -278,21 +278,34 @@ export function thumbnailUrl(slug: string): string {
 }
 
 /**
- * As objetivas. A lâmina foi escaneada a 0,49 µm/px, o equivalente a uma
- * objetiva de 20×: nela, 1 pixel da imagem = 1 pixel da tela. As outras são
- * frações ou múltiplos disso.
+ * As objetivas. As lâminas do GTEx foram escaneadas a 0,49 µm/px, o
+ * equivalente a uma objetiva de 20×: nela, 1 pixel da imagem = 1 pixel da
+ * tela. As outras são frações ou múltiplos disso. Uma lâmina escaneada mais
+ * fina (o esfregaço de sangue, a 0,25 µm/px) chega a 20× com menos zoom de
+ * imagem — a ampliação sai da escala de cada lâmina.
  */
 export const SCAN_MAGNIFICATION = 20;
+export const GTEX_MPP = 0.4942;
 export const OBJECTIVES = [4, 10, 20, 40] as const;
 
+/** A objetiva equivalente a 1 pixel da imagem = 1 pixel da tela. */
+export function scanMagnification(mpp: number = GTEX_MPP): number {
+  return SCAN_MAGNIFICATION * (GTEX_MPP / mpp);
+}
+
+/** As objetivas do revólver: a de imersão (100×) só onde há resolução para ela. */
+export function objectivesFor(mpp: number = GTEX_MPP): readonly number[] {
+  return scanMagnification(mpp) >= 35 ? [...OBJECTIVES, 100] : OBJECTIVES;
+}
+
 /** Pixels de tela por pixel de imagem para uma objetiva. */
-export function imageZoomFor(magnification: number): number {
-  return magnification / SCAN_MAGNIFICATION;
+export function imageZoomFor(magnification: number, mpp: number = GTEX_MPP): number {
+  return magnification / scanMagnification(mpp);
 }
 
 /** A ampliação equivalente a um zoom de imagem. */
-export function magnificationOf(imageZoom: number): number {
-  return imageZoom * SCAN_MAGNIFICATION;
+export function magnificationOf(imageZoom: number, mpp: number = GTEX_MPP): number {
+  return imageZoom * scanMagnification(mpp);
 }
 
 const NICE = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000, 10000];
@@ -349,7 +362,7 @@ export function tapVerdict(
  * para caberem as vizinhas. A pessoa pode mover e aproximar à vontade.
  */
 export function examField(
-  slide: Pick<HistologySlide, "width" | "height">,
+  slide: Pick<HistologySlide, "width" | "height"> & { readonly mpp?: number },
   structure: Pick<SlideStructure, "x" | "y" | "magnification" | "pieces">,
   random: () => number = Math.random,
 ): { readonly x: number; readonly y: number; readonly magnification: number } {
@@ -359,7 +372,7 @@ export function examField(
   const cy = box ? (box.y0 + box.y1) / 2 : structure.y;
   const magnification = Math.max(4, structure.magnification / 2);
   // Até ~1/4 do campo visível para o lado (o campo a 20× tem ~1000 px de imagem).
-  const reach = (250 * SCAN_MAGNIFICATION) / magnification;
+  const reach = (250 * scanMagnification(slide.mpp)) / magnification;
   const clamp = (v: number) => Math.min(0.97, Math.max(0.03, v));
   return {
     x: clamp((cx + (random() * 2 - 1) * reach) / slide.width),

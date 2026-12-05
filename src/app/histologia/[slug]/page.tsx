@@ -5,7 +5,7 @@ import { ArrowRight, PersonStanding, Route, TriangleAlert } from "lucide-react";
 import { RichText } from "@/components/flashcards/rich-text";
 import { SlideExplorer } from "@/components/histologia/slide-explorer";
 import { Breadcrumbs } from "@/components/ui/primitives";
-import { CATEGORY_LABELS, GTEX_CREDIT, getSlide } from "@/lib/data/histologia";
+import { CATEGORY_LABELS, getSlide } from "@/lib/data/histologia";
 import { getTopic } from "@/lib/repository/topics";
 
 export async function generateMetadata({
@@ -57,7 +57,7 @@ export default async function SlidePage({ params }: { params: Promise<{ slug: st
         caption={
           <p className="text-ink-faint mt-2 text-xs">
             Arraste para mover · role ou pince para o zoom · duplo clique aproxima. Lâmina:{" "}
-            {GTEX_CREDIT}.
+            {slide.source.credit} · {slide.source.license}.
           </p>
         }
       >

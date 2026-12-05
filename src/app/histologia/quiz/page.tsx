@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { TissueQuiz } from "@/components/histologia/tissue-quiz";
 import { Breadcrumbs } from "@/components/ui/primitives";
-import { GTEX_CREDIT, histologySlides } from "@/lib/data/histologia";
+import { SLIDES_CREDIT, histologySlides } from "@/lib/data/histologia";
 
 export const metadata: Metadata = {
   title: "Que tecido é esse? · Histologia",
@@ -24,7 +24,7 @@ export default function TissueQuizPage() {
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       <Breadcrumbs trail={[{ label: "Histologia", href: "/histologia" }, { label: "Que tecido é esse?" }]} />
       <TissueQuiz slides={slides} />
-      <p className="text-ink-faint mt-6 text-xs">Lâminas: {GTEX_CREDIT}.</p>
+      <p className="text-ink-faint mt-6 text-xs">Lâminas: {SLIDES_CREDIT}.</p>
     </div>
   );
 }

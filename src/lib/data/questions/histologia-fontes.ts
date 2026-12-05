@@ -24,8 +24,19 @@ export const gartner = (
 const NERVOSO = "9 — Tecido nervoso";
 const MUSCULO = "8 — Músculo";
 const EPITELIO = "5 — Epitélio e glândulas";
+const SANGUE = "10 — Sangue e hematopoese";
 
 export const GARTNER = {
+  sangueTecido: gartner(SANGUE, "Sangue — tecido conjuntivo especializado", 180, 179, "Fig. 10.1"),
+  sangueEsfregaco: gartner(SANGUE, "Sangue — o esfregaço e os corantes", 181, 180),
+  hemacias: gartner(SANGUE, "Hemácias", 182, 181, "Fig. 10.3"),
+  hemaciasCor: gartner(SANGUE, "Hemácias — sem núcleo; cor no Giemsa e no Wright; 120 dias", 183, 182),
+  leucocitos: gartner(SANGUE, "Leucócitos; neutrófilos", 185, 184),
+  quadroLeucocitos: gartner(SANGUE, "Leucócitos", 186, 185, "Quadro 10.3"),
+  eosinofilos: gartner(SANGUE, "Eosinófilos", 188, 187),
+  basofilos: gartner(SANGUE, "Basófilos", 189, 188),
+  monocitosLinfocitos: gartner(SANGUE, "Monócitos e linfócitos", 190, 189),
+  plaquetas: gartner(SANGUE, "Plaquetas", 191, 190),
   membranaLipidios: gartner("2 — Citoplasma", "Plasmalema", 15, 11),
   adiposoExtraido: gartner("6 — Tecido conjuntivo", "Tecido adiposo", 94, 93, "Fig. 6.6"),
   schwann: gartner(NERVOSO, "Células de Schwann", 159, 158),

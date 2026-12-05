@@ -116,6 +116,12 @@ export const histologiaArea: QuestionArea = {
       group: "órgãos",
       remedy: "Sem vilosidades, criptas com caliciformes, muscular externa com o plexo de Auerbach.",
     },
+    {
+      id: "esfregaco-sangue",
+      label: "Esfregaço de sangue",
+      group: "tecido conjuntivo",
+      remedy: "Olhe o núcleo do leucócito: lóbulos, dois lóbulos com grânulos rosa-escuros, redondo e denso, ou grande em rim.",
+    },
   ],
   figures: [],
 };
