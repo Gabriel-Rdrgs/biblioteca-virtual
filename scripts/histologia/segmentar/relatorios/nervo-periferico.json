@@ -1,0 +1,41 @@
+{
+ "slug": "nervo-periferico",
+ "nivel_um_por_px": 1.98,
+ "estruturas": {
+  "fasciculo": {
+   "pecas": 17,
+   "dice_entre_metodos": 0.882,
+   "aderencia_borda_4um": {
+    "contorno": 0.882,
+    "controle": 0.55
+   }
+  },
+  "perineuro": {
+   "pecas": 22,
+   "metodo": "faixa de 14 µm por fora do fascículo"
+  },
+  "epineuro": {
+   "pecas": 2,
+   "aderencia_borda_4um": {
+    "contorno": 0.893,
+    "controle": 0.429
+   }
+  },
+  "adiposo-epineural": {
+   "pecas": 5,
+   "aderencia_borda_4um": {
+    "contorno": 0.852,
+    "controle": 0.546
+   }
+  },
+  "fibras-mielinicas": {
+   "pecas": 1215,
+   "campos": 3,
+   "dice_entre_metodos": 0.624,
+   "aderencia_borda_1um": {
+    "contorno": 0.985,
+    "controle": 0.979
+   }
+  }
+ }
+}

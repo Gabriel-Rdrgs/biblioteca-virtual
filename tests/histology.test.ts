@@ -23,7 +23,6 @@ import {
   pieceAt,
   piecesContain,
   regionBounds,
-  regionContains,
   structureAnswer,
   structureAt,
   structureField,
@@ -191,9 +190,10 @@ describe("os contornos das estruturas", () => {
     const nerve = getSlide("nervo-periferico")!;
     const perineuro = nerve.structures.find((s) => s.id === "perineuro")!;
     const fasciculo = nerve.structures.find((s) => s.id === "fasciculo")!;
-    expect(perineuro.pieces[0]!.length).toBe(2);
+    // Há anéis fechados (borda + furo), e o miolo do fascículo não é perineuro.
+    expect(perineuro.pieces.some((p) => p.length >= 2)).toBe(true);
     expect(piecesContain(perineuro.pieces, fasciculo.x, fasciculo.y)).toBe(false);
-    expect(regionContains(perineuro.pieces[0]!, perineuro.x, perineuro.y)).toBe(true);
+    expect(piecesContain(perineuro.pieces, perineuro.x, perineuro.y)).toBe(true);
   });
 
   it("com contorno, o campo centra na região e diz o tamanho; o treino centra na seta", () => {

@@ -60,9 +60,16 @@ describe("a migração das marcações", () => {
         expect(s.name, b.id).toBe(b.name);
         expect(s.aliases ?? [], b.id).toEqual(b.aliases ?? []);
         expect(s.description, b.id).toBe(b.hint);
-        expect([s.x, s.y, s.magnification], b.id).toEqual([b.x, b.y, b.magnification]);
-        // Enquanto o contorno for o migrado, ele é exatamente a 1ª peça.
-        if (b.region && s.method !== "segmentado") expect(s.pieces[0], b.id).toEqual(b.region);
+        expect(s.magnification, b.id).toBe(b.magnification);
+        if (s.method === "segmentado") {
+          // Contorno refeito pelo pipeline: as peças e o ponto do rótulo
+          // mudam (o teste de histology confere que o rótulo cai numa peça).
+          expect(s.pieces.length, b.id).toBeGreaterThan(0);
+        } else {
+          // Enquanto o contorno for o migrado, ele é exatamente a 1ª peça.
+          expect([s.x, s.y], b.id).toEqual([b.x, b.y]);
+          if (b.region) expect(s.pieces[0], b.id).toEqual(b.region);
+        }
       }
     });
   }
