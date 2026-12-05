@@ -4,6 +4,7 @@ import { studyTopics } from "@/lib/data/topicos";
 import { practiceData } from "@/lib/data/pratica";
 import {
   currentStep,
+  trailOrder,
   trailSteps,
   trailTargets,
   type TrailEvent,
@@ -97,6 +98,30 @@ describe("a trilha de um tópico", () => {
     expect(currentStep(trailSteps(scope, { ...read, manual: ["concluir"] }, events))).toBeNull();
   });
 
+  it("na histologia, a lâmina entra antes de concluir e fecha com as respostas no microscópio", () => {
+    const withSlide: TrailScope = { ...scope, slide: { slug: "nervo-periferico", target: 2 } };
+    expect(trailOrder(withSlide)).toEqual(["resumo", "cartoes", "questoes", "lamina", "concluir"]);
+    expect(trailOrder(scope)).not.toContain("lamina");
+    const run = { startedAt: t0, readAt: t0 + 1, manual: ["cartoes", "questoes"] as const };
+    const events: TrailEvent[] = [
+      { t: t0 + 5, mode: "histologia", ref: "histologia:nervo-periferico:perineuro" },
+      { t: t0 + 6, mode: "histologia", ref: "histologia:pele:foliculo" }, // outra lâmina
+    ];
+    let steps = trailSteps(withSlide, run, events);
+    expect(steps.find((s) => s.id === "lamina")).toMatchObject({ done: false, count: 1, target: 2 });
+    expect(currentStep(steps)).toBe("lamina");
+    events.push({ t: t0 + 7, mode: "histologia", ref: "histologia:nervo-periferico:epineuro" });
+    steps = trailSteps(withSlide, run, events);
+    expect(currentStep(steps)).toBe("concluir");
+  });
+
+  it("o tema de histologia com lâmina absorve o da prova prática, sem tópico duplicado", () => {
+    const nerve = studyTopics.filter((t) => t.practiceTopic === "nervo");
+    expect(nerve.map((t) => t.slug)).toEqual(["histologia-nervo-periferico"]);
+    expect(nerve[0]!.links).toContainEqual({ kind: "ferramenta", tool: "histologia", ref: "nervo-periferico" });
+    expect(nerve[0]!.questionAxes).toEqual([{ areaId: "histologia", axisId: "nervo-periferico" }]);
+  });
+
   it("sem baralho ou sem banco, o passo fecha com o “fiz”", () => {
     const practice: TrailScope = { decks: [], cardTarget: 0, axes: [], questionTarget: 0, practiceTopic: "gastr" };
     const steps = trailSteps(practice, { startedAt: t0, readAt: t0, manual: ["cartoes"] }, []);
@@ -127,7 +152,7 @@ describe("do texto da agenda para a trilha", () => {
   it("uma linha ampla do plano vira a sequência dos tópicos dela", () => {
     expect(
       matchTopics("Estudar: Histologia: epitelial, conjuntivo, ósseo e cartilaginoso, muscular e nervoso.", all),
-    ).toEqual(["histologia-compacto", "histologia-esponjoso", "histologia-denso", "histologia-nervo"]);
+    ).toEqual(["histologia-compacto", "histologia-esponjoso", "histologia-denso", "histologia-nervo-periferico"]);
     expect(
       matchTopics("Estudar: Embriologia: gametogênese e as quatro primeiras semanas do desenvolvimento.", all),
     ).toHaveLength(5);

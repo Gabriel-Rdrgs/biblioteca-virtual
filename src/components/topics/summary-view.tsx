@@ -338,9 +338,29 @@ function Block({ block }: { block: SummaryBlock }) {
               className="mx-auto h-auto max-h-[28rem] w-auto max-w-full object-contain"
             />
           </a>
-          {block.caption ? (
+          {block.caption || block.credit ? (
             <figcaption className="text-ink-muted mt-1.5 text-xs leading-snug">
-              <Inline line={block.caption} k="fc" />
+              {block.caption ? <Inline line={block.caption} k="fc" /> : null}
+              {block.credit ? (
+                <span className="text-ink-faint mt-0.5 block">
+                  Imagem:{" "}
+                  {block.credit.url ? (
+                    <a href={block.credit.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                      {block.credit.author}
+                    </a>
+                  ) : (
+                    block.credit.author
+                  )}{" "}
+                  ·{" "}
+                  {block.credit.licenseUrl ? (
+                    <a href={block.credit.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                      {block.credit.license}
+                    </a>
+                  ) : (
+                    block.credit.license
+                  )}
+                </span>
+              ) : null}
             </figcaption>
           ) : null}
         </figure>

@@ -1,6 +1,7 @@
 import { seedDecks } from "@/lib/data/flashcards";
 import { getRegion } from "@/lib/data/anatomia";
 import { getNerve } from "@/lib/data/anatomia/nervos";
+import { histologySlides } from "@/lib/data/histologia";
 import { practiceData } from "@/lib/data/pratica";
 import { bankQuestions, questionAreas } from "@/lib/data/questions";
 import type { TopicLink } from "@/lib/domain/topic-types";
@@ -46,13 +47,22 @@ const HISTOLOGY_SLIDES: Record<string, string> = {
   nervo: "nervo-periferico",
 };
 
+/** A lâmina pelo tema da prova prática ou pelo próprio nome dela. */
+function slideFor(ref: string): string | null {
+  const slug = HISTOLOGY_SLIDES[ref] ?? ref;
+  return histologySlides.some((s) => s.slug === slug) ? slug : null;
+}
+
 export const TOOLS: Record<string, Tool> = {
   histologia: {
     title: "Microscópio virtual",
     hint: "Lâmina inteira, com zoom e o que procurar",
     // Tema da prova prática → lâmina do microscópio. Os que ainda não têm
     // lâmina (osso, tendão) ficam como "em construção".
-    href: (ref) => (HISTOLOGY_SLIDES[ref] ? `/histologia/${HISTOLOGY_SLIDES[ref]}` : null),
+    href: (ref) => {
+      const slug = slideFor(ref);
+      return slug ? `/histologia/${slug}` : null;
+    },
   },
   embriologia: {
     title: "Linha do tempo do desenvolvimento",

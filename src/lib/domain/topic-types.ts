@@ -30,6 +30,16 @@ export type Rich = string;
 /** Uma cor de destaque vinda do resumo original (o laranja da parasitologia, o azul da anatomia). */
 export type Accent = string | null | undefined;
 
+/** O crédito de uma figura de fora: autor, licença e de onde veio. */
+export interface FigureCredit {
+  readonly author: string;
+  /** "CC BY 4.0", "CC BY-SA 4.0", "Domínio público". */
+  readonly license: string;
+  readonly licenseUrl?: string;
+  /** A página da imagem no acervo de origem. */
+  readonly url?: string;
+}
+
 export type SummaryBlock =
   | {
       readonly type: "secao";
@@ -114,6 +124,11 @@ export type SummaryBlock =
       readonly width: number;
       readonly height: number;
       readonly caption?: Rich;
+      /**
+       * Quem fez a imagem e sob que licença: várias licenças (CC BY, CC BY-SA)
+       * exigem a atribuição junto da imagem.
+       */
+      readonly credit?: FigureCredit;
     }
   /** A nota de rodapé: o crédito das figuras. */
   | { readonly type: "rodape"; readonly text: Rich }

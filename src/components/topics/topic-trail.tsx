@@ -12,11 +12,13 @@ import {
   Home,
   Layers,
   ListChecks,
+  Microscope,
   type LucideIcon,
 } from "lucide-react";
 import { dayKey } from "@/lib/domain/study-stats";
 import {
   currentStep,
+  trailOrder,
   trailSteps,
   type TrailScope,
   type TrailStep,
@@ -63,9 +65,9 @@ const STEPS: Record<TrailStepId, { label: string; icon: LucideIcon }> = {
   resumo: { label: "Resumo", icon: BookOpenText },
   cartoes: { label: "Cartões", icon: Layers },
   questoes: { label: "Questões", icon: ListChecks },
+  lamina: { label: "Lâmina", icon: Microscope },
   concluir: { label: "Concluir", icon: Flag },
 };
-const ORDER: readonly TrailStepId[] = ["resumo", "cartoes", "questoes", "concluir"];
 
 function shortDate(key: string): string {
   const [, m, d] = key.split("-");
@@ -80,6 +82,7 @@ export function TopicTrail({
   resumo,
   cards,
   questions,
+  slide,
   side,
 }: {
   slug: string;
@@ -89,8 +92,11 @@ export function TopicTrail({
   resumo: ReactNode;
   cards: ReactNode;
   questions: ReactNode;
+  /** O passo da lâmina (histologia): o microscópio no modo prova. */
+  slide?: ReactNode;
   side: ReactNode;
 }) {
+  const ORDER = trailOrder(scope);
   const [progress, setProgress] = useState<TopicProgress | null>(null);
   const [steps, setSteps] = useState<TrailStep[]>([]);
   const [view, setView] = useState<TrailStepId>("resumo");
@@ -219,7 +225,7 @@ export function TopicTrail({
             </ol>
           </div>
         ) : null}
-        <ol className="grid grid-cols-4 gap-1.5" aria-label="Passos">
+        <ol className={cn("grid gap-1.5", ORDER.length === 5 ? "grid-cols-5" : "grid-cols-4")} aria-label="Passos">
           {ORDER.map((id, i) => {
             const meta = STEPS[id];
             const step = steps.find((s) => s.id === id);
@@ -274,7 +280,7 @@ export function TopicTrail({
           })}
         </ol>
         <p className="text-ink-faint mt-2 text-center text-xs">
-          {doneCount} de 4 passos
+          {doneCount} de {ORDER.length} passos
           {progress.completions ? ` · tópico concluído ${progress.completions}×` : ""}
         </p>
       </section>
@@ -322,6 +328,8 @@ export function TopicTrail({
           cards
         ) : view === "questoes" ? (
           questions
+        ) : view === "lamina" ? (
+          slide
         ) : (
           <div className="glass rounded-panel p-6 sm:p-8">
             <p className="text-xl font-medium">Fechar o tópico</p>

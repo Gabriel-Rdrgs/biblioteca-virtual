@@ -17,7 +17,12 @@ import { signedFileUrl, storageMode } from "@/lib/storage";
  */
 const STORAGE_DIR = resolve(process.cwd(), "storage", "histologia");
 const SEGMENT = /^[a-z0-9][a-z0-9_.-]{0,80}$/;
-const TYPES: Record<string, string> = { ".jpg": "image/jpeg", ".dzi": "application/xml" };
+const TYPES: Record<string, string> = {
+  ".jpg": "image/jpeg",
+  ".dzi": "application/xml",
+  // As figuras dos resumos de histologia (recortes das lâminas): /api/histologia/figuras/<nome>.webp
+  ".webp": "image/webp",
+};
 
 export async function GET(
   _request: NextRequest,

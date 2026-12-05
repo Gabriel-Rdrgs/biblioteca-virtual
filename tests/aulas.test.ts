@@ -57,7 +57,9 @@ describe("cada aula", () => {
 
     it(`${where}: toda ligação do texto leva a algum lugar`, () => {
       const refs = lesson.blocks.flatMap(blockTexts).flatMap(entityRefs);
-      expect(refs.length).toBeGreaterThan(5);
+      // Na anatomia, a aula liga os nomes às fichas (nervos, músculos); na
+      // histologia, a ligação é com a lâmina.
+      if (lesson.areaId === "anatomia") expect(refs.length).toBeGreaterThan(5);
       for (const ref of refs) expect(entityHref(ref), `${ref.kind}:${ref.id}`).not.toBeNull();
       for (const link of lesson.next) expect(resolveLink(link), link.slug).not.toBeNull();
     });

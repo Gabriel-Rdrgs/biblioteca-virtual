@@ -41,16 +41,19 @@ export function SlideExplorer({
   slide,
   structures,
   caption,
+  initialMode = "explorar",
   children,
 }: {
   slide: DrillSlide;
   structures: readonly SlideStructure[];
   /** A linha de ajuda e crédito sob o microscópio. */
   caption: ReactNode;
+  /** Começar no estudo (a página da lâmina) ou na prova (o passo da trilha). */
+  initialMode?: Mode;
   /** O resto da coluna lateral (o que procurar, como reconhecer…). */
-  children: ReactNode;
+  children?: ReactNode;
 }) {
-  const [mode, setMode] = useState<Mode>("explorar");
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [active, setActive] = useState<string | null>(null);
   // Onde a pessoa tocou: o nome vai em cima da peça tocada, não da primeira.
   const [anchor, setAnchor] = useState<readonly [number, number] | null>(null);

@@ -269,6 +269,17 @@ export const writtenPoints = anatomyPoints as unknown as readonly WrittenPoints[
 const POINTS = new Map(writtenPoints.map((p) => [`${p.areaId}/${p.axisId}`, p]));
 
 /** Como cada tema da prova prática aparece num texto ("membro superior"). */
+/**
+ * Tema da prova prática que ganhou tema próprio na histologia (lâmina, aula,
+ * cartões e questões): o tópico da histologia absorve o da prática — leva as
+ * palavras-chave e o passo das estações —, para não haver dois tópicos do
+ * mesmo assunto.
+ */
+const PRACTICE_TO_HISTOLOGY: Record<string, string> = { nervo: "nervo-periferico" };
+const HISTOLOGY_TO_PRACTICE: Record<string, string> = Object.fromEntries(
+  Object.entries(PRACTICE_TO_HISTOLOGY).map(([practice, axis]) => [axis, practice]),
+);
+
 const PRACTICE_KEYWORDS: Record<string, readonly string[]> = {
   umero: ["membro superior", "braço", "artrologia"],
   radial: ["membro superior", "plexo braquial"],
@@ -500,8 +511,11 @@ function skeleton(
   return out;
 }
 
-const LESSON_SOURCE =
-  "Aula escrita a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed.; cada trecho traz as páginas. Aguarda revisão da turma.";
+const LESSON_SOURCE: Record<string, string> = {
+  anatomia: "Aula escrita a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed.; cada trecho traz as páginas.",
+  histologia:
+    "Aula escrita a partir de Gartner, Tratado de Histologia em Cores; cada trecho traz as páginas. Figuras: recortes das lâminas do GTEx (CC BY 4.0).",
+};
 
 function fromAxes(): StudyTopic[] {
   const out: StudyTopic[] = [];
@@ -525,6 +539,8 @@ function fromAxes(): StudyTopic[] {
         (q) => q.areaId === area.id && q.axisId === axis.id && q.kind === "objetiva",
       ).length;
       const extra = area.id === "anatomia" ? ANATOMY_AXES[axis.id] : undefined;
+      // Histologia: o tema é uma lâmina; herda o tema da prova prática que absorveu.
+      const practice = area.id === "histologia" ? HISTOLOGY_TO_PRACTICE[axis.id] : undefined;
       const decks = [...(deck ? [deck.id] : []), ...existing((extra?.netter ?? []).map(official))];
 
       const summary: SummaryBlock[] = [];
@@ -568,6 +584,7 @@ function fromAxes(): StudyTopic[] {
         ...(area.id === "anatomia" && ANATOMY_KEYWORDS[axis.id]
           ? { keywords: ANATOMY_KEYWORDS[axis.id] }
           : {}),
+        ...(practice ? { keywords: PRACTICE_KEYWORDS[practice] ?? [], practiceTopic: practice } : {}),
         summary,
         decks,
         questionAxes: objetivas > 0 ? [{ areaId: area.id, axisId: axis.id }] : [],
@@ -581,10 +598,20 @@ function fromAxes(): StudyTopic[] {
             kind: "nervo" as const,
             nerveId,
           })),
+          ...(area.id === "histologia"
+            ? [
+                { kind: "ferramenta" as const, tool: "histologia", ref: axis.id },
+                ...(practice ? [{ kind: "pratica" as const, topicId: practice }] : []),
+                ...(practice ? (PRACTICE_NERVES[practice] ?? []) : []).map((nerveId) => ({
+                  kind: "nervo" as const,
+                  nerveId,
+                })),
+              ]
+            : []),
           ...(lesson?.next ?? []),
         ],
         sources: lesson
-          ? [LESSON_SOURCE]
+          ? [LESSON_SOURCE[area.id] ?? "Aula escrita a partir da bibliografia da unidade; cada trecho traz as páginas."]
           : [written?.source ?? deck?.sourceNote ?? area.sourceNote].filter(
               (x): x is string => Boolean(x),
             ),
@@ -601,6 +628,8 @@ function fromAxes(): StudyTopic[] {
 }
 
 export const studyTopics: readonly StudyTopic[] = [
-  ...practiceData.topics.map(fromPractice),
+  ...practiceData.topics
+    .filter((t) => !(t.area === "histologia" && PRACTICE_TO_HISTOLOGY[t.id]))
+    .map(fromPractice),
   ...fromAxes(),
 ];

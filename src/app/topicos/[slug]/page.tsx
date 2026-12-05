@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { ArrowRight, Layers, PenLine, Stethoscope } from "lucide-react";
 import { QuickRunner } from "@/components/exam/quick-runner";
+import { SlideExplorer } from "@/components/histologia/slide-explorer";
 import { FlashcardSession } from "@/components/flashcards/flashcard-session";
 import { Breadcrumbs } from "@/components/ui/primitives";
 import { KeyPointQuiz } from "@/components/topics/key-point-quiz";
@@ -11,6 +12,7 @@ import { LinkCard, SummaryView } from "@/components/topics/summary-view";
 import { TopicTrail, type TrailContext } from "@/components/topics/topic-trail";
 import { PrintButton, ReadSentinel } from "@/components/topics/topic-tools";
 import { seedDecks } from "@/lib/data/flashcards";
+import { getSlide } from "@/lib/data/histologia";
 import { bankQuestions } from "@/lib/data/questions";
 import { trailTargets, type TrailScope } from "@/lib/domain/topic-trail";
 import { getDisciplines } from "@/lib/repository";
@@ -78,12 +80,18 @@ export default async function TopicPage({
       topic.questionAxes.some((a) => a.areaId === q.areaId && a.axisId === q.axisId),
   ).length;
   const targets = trailTargets(cardCount, questionCount);
+  // Histologia: o tema é uma lâmina, e a trilha ganha o passo do microscópio.
+  const slideRef = topic.links.find((l) => l.kind === "ferramenta" && l.tool === "histologia");
+  const slideHref = slideRef ? resolveLink(slideRef)?.href : null;
+  const slide = slideHref?.startsWith("/histologia/") ? getSlide(slideHref.slice("/histologia/".length)) : undefined;
+  const slideStructures = slide ? slide.structures.filter((s) => s.pieces.length).length : 0;
   const scope: TrailScope = {
     decks: decks.map((d) => d.id),
     cardTarget: targets.cardTarget,
     axes: topic.questionAxes.map((a) => a.axisId),
     questionTarget: targets.questionTarget,
     ...(topic.practiceTopic ? { practiceTopic: topic.practiceTopic } : {}),
+    ...(slide && slideStructures ? { slide: { slug: slide.slug, target: Math.min(5, slideStructures) } } : {}),
   };
   const links = topic.links.map(resolveLink).filter((l): l is ResolvedLink => l !== null);
   // O quiz dos pontos-chave roda no navegador: vai sem a marcação das ligações.
@@ -229,6 +237,23 @@ export default async function TopicPage({
         resumo={resumo}
         cards={cards}
         questions={questions}
+        slide={
+          slide ? (
+            <SlideExplorer
+              slide={{ slug: slide.slug, title: slide.title, width: slide.width, height: slide.height, mpp: slide.mpp }}
+              structures={slide.structures}
+              initialMode="prova"
+              caption={
+                <p className="text-ink-faint mt-2 text-xs">
+                  Ache cada estrutura e toque nela. Lâmina: {slide.source.credit} · {slide.source.license}.{" "}
+                  <Link href={`/histologia/${slide.slug}`} className="underline underline-offset-2">
+                    Abrir a lâmina inteira
+                  </Link>
+                </p>
+              }
+            />
+          ) : undefined
+        }
         side={side}
       />
     </div>

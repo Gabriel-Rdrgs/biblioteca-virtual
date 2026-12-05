@@ -1,6 +1,6 @@
 /**
  * A trilha de um tópico: resumo → cartões → questões no estilo da prova →
- * concluir (e agendar as revisões). Sempre nessa ordem, porque é a ordem
+ * (a lâmina, nos tópicos de histologia) → concluir (e agendar as revisões). Sempre nessa ordem, porque é a ordem
  * em que se aprende: entender, lembrar, aplicar.
  *
  * O progresso de cartões e questões é lido do diário de estudo desde que a
@@ -11,7 +11,7 @@
  * Puro: o estado entra, os passos saem.
  */
 
-export type TrailStepId = "resumo" | "cartoes" | "questoes" | "concluir";
+export type TrailStepId = "resumo" | "cartoes" | "questoes" | "lamina" | "concluir";
 
 export interface TrailRun {
   readonly startedAt: number;
@@ -34,6 +34,8 @@ export interface TrailScope {
   readonly questionTarget: number;
   /** Tema da prova prática, quando as questões são de lá. */
   readonly practiceTopic?: string;
+  /** A lâmina do tema (histologia): o passo fecha com `target` respostas no microscópio. */
+  readonly slide?: { readonly slug: string; readonly target: number };
 }
 
 export interface TrailEvent {
@@ -70,6 +72,12 @@ export function trailSteps(scope: TrailScope, run: TrailRun, events: readonly Tr
   const cardTarget = scope.cardTarget;
   const questionTarget = scope.questionTarget;
 
+  const slidePrefix = scope.slide ? `histologia:${scope.slide.slug}:` : null;
+  const slideAnswers = slidePrefix
+    ? recent.filter((e) => e.mode === "histologia" && e.ref.startsWith(slidePrefix)).length
+    : 0;
+  const slideTarget = scope.slide?.target ?? 0;
+
   const resumo = Boolean(run.readAt) || manual.has("resumo");
   const cartoes = manual.has("cartoes") || (cardTarget > 0 && cards >= cardTarget);
   const questoes =
@@ -89,8 +97,24 @@ export function trailSteps(scope: TrailScope, run: TrailRun, events: readonly Tr
         ? { count: Math.min(questions, questionTarget), target: questionTarget }
         : {}),
     },
+    ...(scope.slide
+      ? [
+          {
+            id: "lamina" as const,
+            done: manual.has("lamina") || (slideTarget > 0 && slideAnswers >= slideTarget),
+            ...(slideTarget > 0 ? { count: Math.min(slideAnswers, slideTarget), target: slideTarget } : {}),
+          },
+        ]
+      : []),
     { id: "concluir", done: manual.has("concluir") },
   ];
+}
+
+/** A ordem dos passos de uma trilha (a lâmina só quando o tópico tem uma). */
+export function trailOrder(scope: Pick<TrailScope, "slide">): readonly TrailStepId[] {
+  return scope.slide
+    ? ["resumo", "cartoes", "questoes", "lamina", "concluir"]
+    : ["resumo", "cartoes", "questoes", "concluir"];
 }
 
 /** O passo em que a pessoa está: o primeiro que falta. */
