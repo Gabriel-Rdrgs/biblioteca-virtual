@@ -83,10 +83,11 @@ tools/                    extrator de texto dos PDFs
 ## Dados e revisão
 
 Os registros carregam `provenance` com plano de origem, seção, página e citação literal.
-Nove estão marcados `reviewStatus: "pendente"` por erros presentes nos próprios planos
-(citações automáticas quebradas, grafia, links ausentes ou corrompidos). Eles aparecem com o
-selo **Revisar** no catálogo e a nota explicativa na página do livro — nada foi corrigido em
-silêncio.
+Alguns estão marcados `reviewStatus: "pendente"` por erros presentes nos próprios planos
+(citações automáticas quebradas, grafia, links ausentes ou corrompidos). O selo **Revisar**
+saiu do app (commit `481aa8e`): o aluno não vê selo no catálogo, e o aviso de pendente
+aparece só para o administrador, com a nota explicativa na página do livro — nada foi
+corrigido em silêncio. A contagem exata de pendentes fica para a etapa 4 do roadmap.
 
 Capas: todas são placeholders editoriais gerados (`coverSource: "placeholder"`), com uma
 linguagem visual por área. A página do livro deixa isso explícito.
@@ -192,34 +193,64 @@ escritos pela turma (resumo marcado como rascunho até ganhar o texto corrido).
 ## Histologia: o microscópio
 
 `/histologia` é um microscópio virtual com **lâminas inteiras** e zoom contínuo
-(OpenSeadragon, blocos Deep Zoom): revólver de objetivas (4×, 10×, 20×, 40×),
-barra de escala que acompanha o zoom, mapa da lâmina e ocular redonda. Ao
-lado de cada lâmina, o que procurar, como reconhecer e com o que não
-confundir. "Que tecido é esse?" sorteia um campo de uma lâmina num aumento
-sorteado; as respostas entram no diário de estudo (modo `histologia`).
+(OpenSeadragon, blocos Deep Zoom): revólver de objetivas (4×, 10×, 20×, 40× e,
+nas lâminas escaneadas a ~0,25 µm/px, a de imersão de 100×), barra de escala que
+acompanha o zoom, mapa da lâmina e ocular redonda. Nas fotos sem escala o visor
+não mostra objetivas nem barra de escala. Ao lado de cada lâmina, o que procurar,
+como reconhecer e com o que não confundir. "Que tecido é esse?" sorteia um campo
+de uma lâmina num aumento sorteado; as respostas entram no diário de estudo
+(modo `histologia`).
 
-As lâminas são do **GTEx Consortium**, distribuídas pelo NCI Imaging Data
-Commons sob **CC BY 4.0** (tecidos humanos normais, HE, 0,49 µm/px): nervo
-periférico, músculos esquelético, cardíaco e liso, esôfago, pele, bexiga, aorta,
-tecido adiposo e pulmão. `scripts/histologia/laminas.py` recorta a maior peça
-de cada lâmina DICOM e monta a pirâmide (pulando o fundo) em
-`storage/histologia/`; `scripts/histologia/enviar.py` envia ao R2; a rota
-`/api/histologia/...` serve os blocos atrás da senha. O texto de cada lâmina
-fica em `src/lib/data/histologia/index.ts`.
+**Onde moram os dados.** Três JSON por lâmina, versionados no repositório, são a
+fonte da verdade: `src/lib/data/histologia/laminas/<lâmina>.json` (os textos, a
+fonte da imagem e as estruturas — nome, sinônimos, descrição, ponto da seta e
+objetiva), `src/lib/data/histologia/contornos/<lâmina>.json` (as peças que
+acendem e o método que as gerou) e `src/lib/data/histologia/medidas.json`
+(tamanho, escala e os pontos de tecido do "Que tecido é esse?"). O registro das
+lâminas fica em `src/lib/data/histologia/index.ts`.
 
-**Estruturas destacadas.** Cada lâmina tem estruturas com contorno (região que
-acende, em dourado, como num atlas) e um ponto de seta. Em "Explorar", passar
-sobre o nome mostra a região e tocar leva o microscópio até ela, no tamanho
-que cabe na tela; "Contornar todas" traceja as demais. Em "Treinar", só a
-seta: a pessoa escreve o nome (aceita sinônimos, sem acento e com erro de
-digitação) e, depois, a região acende. `/histologia/nomear` faz o mesmo com
-todas as lâminas. Os nomes, dicas e pontos ficam em
-`src/lib/data/histologia/estruturas.ts`; a forma de cada região (elipse, anel,
-faixa ao longo de uma linha, polígono ou núcleo achado pela cor da
-hematoxilina) em `scripts/histologia/estruturas_spec.json`, e
-`scripts/histologia/contornos.py` gera `regioes.json` — com `--ver` sobrepõe o
-contorno à lâmina para conferir. O teste garante que toda estrutura tem
-contorno e que a seta cai dentro dele.
+**As 26 lâminas e as licenças.**
+
+- **GTEx Consortium**, pelo NCI Imaging Data Commons, **CC BY 4.0** — 16 lâminas
+  de tecido humano normal em HE, a 0,49 µm/px: nervo periférico, músculos
+  esquelético, cardíaco e liso, esôfago, pele, bexiga, aorta, artéria muscular,
+  tecido adiposo, pulmão, cerebelo, córtex cerebral, glândula salivar, tireoide e
+  cólon.
+- **Cancer Moonshot Biobank**, **CC BY 4.0** — 1: o esfregaço de sangue
+  (Giemsa/Wright, 0,25 µm/px).
+- **TCGA**, **CC BY 3.0** — 3: cartilagem, mucosa oral e bronquíolo.
+- **Wikimedia Commons**, 6 fotos sem escala: cerebelo na prata e tendão
+  (**CC BY-SA 4.0**), medula espinal e gânglio espinal (**CC BY-SA 3.0**), osso
+  compacto (**CC BY 4.0**) e fibrocartilagem (**CC0**).
+
+O crédito de cada lâmina fica no campo `source` do JSON dela e aparece embaixo da
+lâmina.
+
+**Como o acervo é montado.** `scripts/histologia/laminas.py` recorta a maior peça
+de cada lâmina do GTEx e do TCGA, monta a pirâmide de blocos (pulando o fundo) em
+`storage/histologia/` e mede a escala; `esfregaco.py` monta o esfregaço de
+sangue; `estaticas.py` traz as fotos do Commons, conferindo a licença de cada
+uma; `figuras.py` prepara as figuras das aulas. `enviar-laminas.mjs` e
+`enviar-figuras.mjs` enviam ao R2, e a rota `/api/histologia/...` serve os blocos
+atrás da senha. `contornos.py`, `estruturas_spec.json`, `migrar.py` e `enviar.py`
+são da primeira versão (legado).
+
+**Estruturas destacadas.** Cada lâmina tem estruturas com contorno (a região que
+acende, em dourado, como num atlas) e um ponto de seta, em três modos. Em
+**Estudo**, tocar na lâmina escolhe a estrutura que está ali: ela acende inteira
+e o resto escurece, com o nome, o que é e como reconhecer; tocar num nome da
+lista leva o microscópio até a estrutura, no tamanho que cabe na tela, e
+"Contornar todas" traceja as demais. Em **Prova**, os nomes somem: o app pede
+"toque no perineuro" e corrige na hora. Em **Nomear**, só a seta — a pessoa
+escreve o nome (aceita sinônimos, sem acento e com erro de digitação) e, depois,
+a região acende. `/histologia/nomear` faz o mesmo com todas as lâminas.
+
+**Como os contornos são feitos.** Por segmentação automática, em
+`scripts/histologia/segmentar/*.py` (cor, textura e morfologia), com o relatório
+de qualidade em `scripts/histologia/segmentar/relatorios/`. Ninguém desenha à mão:
+em algumas lâminas os centros das estruturas foram marcados de olho e o contorno
+cresce a partir deles, como está escrito no script de cada peça. O teste garante
+que toda estrutura tem contorno e que a seta cai dentro dele.
 
 **O acervo** (`/histologia`) busca por lâmina, órgão ou estrutura e agrupa por
 tecido ou por sistema; cada cartão mostra quantas estruturas a pessoa já
@@ -365,10 +396,9 @@ Organizado como um atlas: primeiro achar, depois estudar.
 Tudo entra no diário de estudo como "Anatomia 3D"; o progresso fica no
 aparelho (`atlas:anatomia:v1`).
 
-- Modelo: `public/anatomia/ecorche.meshopt.glb` (6 MB, compressão meshopt).
-  "Ecorche" de Charleeh, **CC BY-SA 4.0**, a partir do BodyParts3D (CC BY 4.0)
-  e do Z-Anatomy (CC BY-SA 4.0). O crédito aparece no rodapé das páginas e
-  num canto do treino, e não pode sair.
+- Modelo: `public/anatomia/z-anatomy.meshopt.glb` (compressão meshopt), o
+  **Z-Anatomy**, **CC BY-SA 4.0**, sobre a BodyParts3D (**CC BY 4.0**). O crédito
+  aparece no rodapé das páginas e num canto do treino, e não pode sair.
 - Fichas: `src/lib/data/anatomia/miolab.json` — 146 estruturas (141 músculos)
   em 8 regiões, mais `musculos-atlas.json` com o que o MioLab deixou de fora
   (o oponente do dedo mínimo do pé, inconstante), cada uma com a camada (superficial/profunda) lida do modelo.
