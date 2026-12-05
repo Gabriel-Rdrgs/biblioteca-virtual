@@ -16,9 +16,10 @@ decidir um por um. Nenhum dado é alterado nesta tarefa.
 
 ## Estado atual
 
-- **Feito:** nada desta tarefa.
+- **Feito:** os quatro passos abaixo — `docs/pendentes.md` criado com os 99 pendentes, totais e ids
+  conferidos contra os dados, nenhum arquivo de `src/` alterado.
 - **Pela metade:** nada.
-- **Falta:** os passos abaixo.
+- **Falta:** a decisão do Gabriel item por item (coluna "Decisão do Gabriel") e o merge da branch.
 
 ### Fatos conferidos (não precisa explorar)
 
@@ -53,10 +54,10 @@ O comando para conferir que nada ficou de fora:
 
 ## Critérios de aceite
 
-- [ ] `npm run check` passa
-- [ ] `docs/pendentes.md` cobre os cinco arquivos da tabela, com totais que batem com o `grep`
-- [ ] Nenhum arquivo em `src/` alterado
-- [ ] `npx prettier --check docs/pendentes.md` passa
+- [x] `npm run check` passa
+- [x] `docs/pendentes.md` cobre os cinco arquivos da tabela, com totais que batem com o `grep`
+- [x] Nenhum arquivo em `src/` alterado
+- [x] `npx prettier --check docs/pendentes.md` passa
 
 ## Armadilhas e pontos de atenção
 
@@ -87,3 +88,4 @@ O comando para conferir que nada ficou de fora:
 | 05/12/2026 | Claude   | Versionou `.clineignore`, `docs/PLANO-DE-ACAO.md` e este arquivo (`1274c55`), corrigiu as células que ainda diziam "falta o push" e publicou a `main` (`git push origin main`, `c1298c0..1274c55`); `npm run check` verde antes do commit                                                                                                                                              | Gabriel: escolher a próxima tarefa (backlog 11 ou 12) e decidir a linha "Próximas etapas" do atlas 3D |
 | 05/12/2026 | DeepSeek | Backlog 12: `tests/source-list.test.tsx` com 6 testes (rótulo do Moore com a página do PDF, página impressa do Lippert sem perder o link, ficha do livro sem página, id codificado, lista vazia, várias fontes com classe extra). Antes disso conferi que os itens 9 e 10 já estavam na `main` (`b0eab73`) e não havia branch pendente; typecheck, lint e 496 testes passando          | Gabriel: revisar e juntar `test/source-list` na `main`; depois o backlog 11                           |
 | 05/12/2026 | Claude   | Juntou `docs/planejamento` (`09f2ab8`, novo `docs/PLANEJAMENTO.md`) e `test/source-list` na `main` (`c997ea7`), com o aval do Gabriel; `npm run check` verde (33 arquivos, 496 testes); preparou esta tarefa (backlog 11)                                                                                                                                                              | DeepSeek: passos 1 a 4 desta tarefa                                                                   |
+| 05/12/2026 | Cline    | Backlog 11: criou `docs/pendentes.md` com os 99 pendentes (17 livros, 24 nervos, 10 eixos, 1 aula e 47 questões), cada um com id, fonte, motivo e a coluna "Decisão do Gabriel" vazia; ids conferidos contra os dados por script, nenhum arquivo de `src/` tocado, `prettier --check` e `npm run check` verdes                                                                         | Gabriel: decidir item por item e juntar `docs/pendentes` na `main`                                    |
