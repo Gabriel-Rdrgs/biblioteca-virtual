@@ -37,6 +37,8 @@ from skimage.filters import gaussian
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 STORAGE = os.path.join(REPO, "storage", "histologia")
 DATA = os.path.join(REPO, "src", "lib", "data", "histologia")
+# Para experimentar sem mexer no app (ex.: durante um build): HISTO_OUT=<pasta>.
+OUT_DATA = os.environ.get("HISTO_OUT", DATA)
 TILE = 512
 MPP = 0.4942
 
@@ -174,6 +176,20 @@ def to_pieces(mask, d, offset=(0, 0), min_area_um2=0.0, eps_px=0.8):
     return pieces
 
 
+def fit(mask, d, budget=2500, offset=(0, 0), min_area_um2=0.0, max_dev_um=4.0):
+    """Polígonos que cabem num orçamento de pontos (o arquivo vai ao celular):
+    a tolerância da simplificação sobe aos poucos até caber, sem passar de
+    `max_dev_um` de desvio da borda."""
+    pieces = []
+    for eps in (1.0, 1.5, 2.0, 3.0, 4.0, 6.0, 8.0):
+        if eps * d * MPP > max_dev_um and pieces:
+            break
+        pieces = to_pieces(mask, d, offset=offset, min_area_um2=min_area_um2, eps_px=eps)
+        if sum(len(r) for p in pieces for r in p) <= budget:
+            break
+    return pieces
+
+
 def inner_point(mask, d, offset=(0, 0)):
     """O ponto mais fundo da maior região (longe das bordas): bom para o rótulo."""
     lbl, n = ndi.label(mask)
@@ -282,7 +298,8 @@ def audit_sheet(slug, structures, out, n=12, seed=7):
 
 def write_contours(slug, contours):
     """contornos/<lâmina>.json: uma estrutura por linha."""
-    path = os.path.join(DATA, "contornos", f"{slug}.json")
+    path = os.path.join(OUT_DATA, "contornos", f"{slug}.json")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     lines = [f" {json.dumps(k)}: {json.dumps(v, separators=(',', ':'))}" for k, v in contours.items()]
     with open(path, "w", encoding="utf8", newline="\n") as fh:
         fh.write("{\n" + ",\n".join(lines) + "\n}\n")
@@ -292,6 +309,8 @@ def update_labels(slug, points):
     """Leva o ponto do rótulo de cada estrutura para dentro das peças novas."""
     path = os.path.join(DATA, "laminas", f"{slug}.json")
     data = json.load(open(path, encoding="utf8"))
+    path = os.path.join(OUT_DATA, "laminas", f"{slug}.json")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     for s in data["structures"]:
         if s["id"] in points and points[s["id"]]:
             s["x"], s["y"] = points[s["id"]]

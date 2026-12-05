@@ -32,8 +32,8 @@
     "leiomiócitos"
    ],
    "description": "Células fusiformes, bem juntas, sem estrias.",
-   "x": 5747,
-   "y": 7004,
+   "x": 6738,
+   "y": 4270,
    "magnification": 10
   },
   {
@@ -45,8 +45,8 @@
     "núcleo"
    ],
    "description": "Central e alongado, no meio da célula fusiforme.",
-   "x": 5752,
-   "y": 7072,
+   "x": 6517,
+   "y": 10306,
    "magnification": 40
   },
   {
@@ -58,9 +58,10 @@
     "septo conjuntivo"
    ],
    "description": "Conjuntivo frouxo separando os feixes de músculo liso.",
-   "x": 5529,
-   "y": 7113,
+   "x": 5094,
+   "y": 10518,
    "magnification": 20
   }
- ]
+ ],
+ "topic": "histologia-musculo-liso"
 }

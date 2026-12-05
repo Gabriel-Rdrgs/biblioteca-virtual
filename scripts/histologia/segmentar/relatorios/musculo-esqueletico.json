@@ -1,0 +1,46 @@
+{
+ "slug": "musculo-esqueletico",
+ "nivel_um_por_px": 1.98,
+ "estruturas": {
+  "fasciculo-muscular": {
+   "pecas": 20,
+   "dice_entre_metodos": 0.951,
+   "aderencia_borda_4um": {
+    "contorno": 0.404,
+    "controle": 0.846
+   }
+  },
+  "perimisio": {
+   "pecas": 120,
+   "aderencia_borda_4um": {
+    "contorno": 0.689,
+    "controle": 0.489
+   }
+  },
+  "nota": "Fendas estreitas entre fascículos: a linha de controle cai na borda do vizinho, então a aderência não discrimina aqui; valem o Dice e a auditoria visual.",
+  "adiposo": {
+   "pecas": 14,
+   "aderencia_borda_4um": {
+    "contorno": 0.867,
+    "controle": 0.285
+   }
+  },
+  "vaso": {
+   "pecas": 7
+  },
+  "fibra": {
+   "pecas": 37,
+   "campos": 3,
+   "dice_entre_metodos": 0.728
+  },
+  "endomisio": {
+   "pecas": 84,
+   "campos": 3
+  },
+  "nucleos-perifericos": {
+   "pecas": 69,
+   "campos": 3,
+   "dice_entre_metodos": 0.88
+  }
+ }
+}

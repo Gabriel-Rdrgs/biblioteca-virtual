@@ -28,6 +28,33 @@
  },
  "structures": [
   {
+   "id": "fasciculo-muscular",
+   "name": "Fascículo muscular",
+   "aliases": [
+    "fascículo"
+   ],
+   "description": "Um feixe de fibras musculares, envolto pelo perimísio.",
+   "x": 1686,
+   "y": 12922,
+   "magnification": 4
+  },
+  {
+   "id": "perimisio",
+   "name": "Perimísio",
+   "description": "O septo de conjuntivo entre os fascículos, por onde correm os vasos.",
+   "x": 12070,
+   "y": 12522,
+   "magnification": 10
+  },
+  {
+   "id": "endomisio",
+   "name": "Endomísio",
+   "description": "A camada delicada (fibras reticulares e lâmina basal) que envolve cada fibra muscular.",
+   "x": 9359,
+   "y": 14778,
+   "magnification": 20
+  },
+  {
    "id": "fibra",
    "name": "Fibra muscular esquelética",
    "aliases": [
@@ -36,8 +63,8 @@
     "rabdomiócito"
    ],
    "description": "Uma célula longa e cilíndrica, multinucleada, sem ramificação.",
-   "x": 3960,
-   "y": 10600,
+   "x": 1886,
+   "y": 12837,
    "magnification": 10
   },
   {
@@ -48,17 +75,9 @@
     "núcleos"
    ],
    "description": "Achatados, logo abaixo do sarcolema, na borda da fibra.",
-   "x": 3885,
-   "y": 10690,
+   "x": 1773,
+   "y": 12747,
    "magnification": 40
-  },
-  {
-   "id": "perimisio",
-   "name": "Perimísio",
-   "description": "O septo de conjuntivo entre os fascículos, por onde correm os vasos.",
-   "x": 4360,
-   "y": 10460,
-   "magnification": 10
   },
   {
    "id": "vaso",
@@ -68,9 +87,22 @@
     "vaso"
    ],
    "description": "Um vaso correndo no perimísio, entre os fascículos.",
-   "x": 4264,
-   "y": 10704,
+   "x": 10406,
+   "y": 8502,
    "magnification": 20
+  },
+  {
+   "id": "adiposo",
+   "name": "Tecido adiposo",
+   "aliases": [
+    "adipócitos",
+    "gordura"
+   ],
+   "description": "Adipócitos — espaços vazios com o núcleo na borda — no conjuntivo entre os fascículos.",
+   "x": 12618,
+   "y": 3858,
+   "magnification": 4
   }
- ]
+ ],
+ "topic": "histologia-musculo-esqueletico"
 }

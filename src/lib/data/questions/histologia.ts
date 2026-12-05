@@ -26,6 +26,24 @@ export const histologiaArea: QuestionArea = {
       remedy:
         "Volte à lâmina: do nervo inteiro (epineuro) ao fascículo (perineuro) e à fibra (endoneuro, mielina). Diga em voz alta o que cada bainha envolve.",
     },
+    {
+      id: "musculo-esqueletico",
+      label: "Músculo estriado esquelético",
+      group: "tecido muscular",
+      remedy: "Núcleo na borda e estrias: esquelético. Revise as três bainhas — epimísio, perimísio, endomísio — e o que cada uma envolve.",
+    },
+    {
+      id: "musculo-cardiaco",
+      label: "Músculo estriado cardíaco",
+      group: "tecido muscular",
+      remedy: "Núcleo central, células que se ramificam e discos intercalares: revise as duas partes do disco e por que o coração cicatriza.",
+    },
+    {
+      id: "musculo-liso",
+      label: "Músculo liso",
+      group: "tecido muscular",
+      remedy: "Sem estrias, célula fusiforme com núcleo central: compare na tabela dos três músculos.",
+    },
   ],
   figures: [],
 };

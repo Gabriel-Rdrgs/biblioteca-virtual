@@ -32,8 +32,8 @@
     "célula muscular cardíaca"
    ],
    "description": "A célula do músculo cardíaco, que se ramifica e se une às vizinhas.",
-   "x": 6410,
-   "y": 9335,
+   "x": 8446,
+   "y": 8804,
    "magnification": 20
   },
   {
@@ -43,21 +43,37 @@
     "núcleo"
    ],
    "description": "Um (ou dois) por célula, no centro — não na borda, como no esquelético.",
-   "x": 6450,
-   "y": 9385,
+   "x": 13141,
+   "y": 1803,
    "magnification": 40
   },
   {
    "id": "endomisio",
-   "name": "Endomísio",
+   "name": "Endomísio e conjuntivo intersticial",
    "aliases": [
+    "conjuntivo",
     "conjuntivo frouxo",
+    "endomísio",
+    "interstício",
     "tecido conjuntivo"
    ],
-   "description": "O conjuntivo frouxo entre as células, cheio de capilares.",
-   "x": 6455,
-   "y": 9260,
+   "description": "O conjuntivo entre os cardiomiócitos (endomísio) e as bainhas entre os feixes de células.",
+   "x": 2878,
+   "y": 3846,
    "magnification": 40
+  },
+  {
+   "id": "adiposo",
+   "name": "Tecido adiposo",
+   "aliases": [
+    "adipócitos",
+    "gordura"
+   ],
+   "description": "Adipócitos — espaços vazios com o núcleo na borda — no conjuntivo junto ao músculo.",
+   "x": 9742,
+   "y": 13830,
+   "magnification": 4
   }
- ]
+ ],
+ "topic": "histologia-musculo-cardiaco"
 }

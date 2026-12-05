@@ -391,6 +391,14 @@ export const studyReferences: readonly StudyReference[] = [
     page: 166,
     chapter: "9",
   },
+  ...(["musculo-esqueletico", "musculo-cardiaco", "musculo-liso"] as const).map((axisId) => ({
+    axisId,
+    areaId: "histologia",
+    bookId: "gartner-tratado-de-histologia",
+    section: "Comparação entre os três tipos de músculo (Quadro 8.3)",
+    page: 149,
+    chapter: "8",
+  })),
   // ------------------------------------------------------- parasitologia
   {
     axisId: "introducao",

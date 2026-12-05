@@ -25,6 +25,16 @@ FIGURES = {
         ("perineuro", 1300, 950, 2),
         ("fibras-mielinicas", 420, 300, 1),
     ],
+    "musculo-esqueletico": [
+        ("adiposo", 4800, 3600, 8),
+        ("nucleos-perifericos", 500, 400, 1),
+    ],
+    "musculo-cardiaco": [
+        ("nucleo-central", 1040, 840, 2),
+    ],
+    "musculo-liso": [
+        ("feixe-liso", 8960, 7040, 16),
+    ],
 }
 
 

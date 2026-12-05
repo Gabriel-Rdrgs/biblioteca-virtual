@@ -22,6 +22,7 @@ export const gartner = (
 });
 
 const NERVOSO = "9 — Tecido nervoso";
+const MUSCULO = "8 — Músculo";
 
 export const GARTNER = {
   membranaLipidios: gartner("2 — Citoplasma", "Plasmalema", 15, 11),
@@ -31,4 +32,12 @@ export const GARTNER = {
   nervosPerifericos: gartner(NERVOSO, "Nervos periféricos — envoltório de tecido conjuntivo", 166, 165),
   endoneuro: gartner(NERVOSO, "Nervos periféricos — endoneuro; classificação funcional", 167, 166, "Fig. 9.22"),
   conducao: gartner(NERVOSO, "Velocidade de condução", 168, 167),
+  musculoEnvoltorios: gartner(MUSCULO, "Músculo esquelético — envoltórios; microscopia óptica", 129, 128),
+  musculoCorteTransversal: gartner(MUSCULO, "Músculo esquelético — microscopia óptica", 131, 130, "Fig. 8.3"),
+  cardiacoDiscos: gartner(MUSCULO, "Músculo cardíaco — discos intercalares", 143, 142, "Figs. 8.17 e 8.18"),
+  cardiacoDiagrama: gartner(MUSCULO, "Músculo cardíaco", 144, 143, "Fig. 8.19"),
+  liso: gartner(MUSCULO, "Músculo liso", 145, 144),
+  lisoCorposDensos: gartner(MUSCULO, "Músculo liso — corpos densos", 146, 145),
+  cardiacoRegeneracao: gartner(MUSCULO, "Regeneração do músculo cardíaco", 148, 147),
+  quadroMusculos: gartner(MUSCULO, "Comparação entre os três tipos de músculo", 149, 148, "Quadro 8.3"),
 } as const;

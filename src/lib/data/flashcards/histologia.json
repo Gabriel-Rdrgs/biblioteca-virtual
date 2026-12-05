@@ -97,5 +97,218 @@
    }
   ],
   "images": []
+ },
+ {
+  "id": "oficial:histo-musculo-esqueletico",
+  "slug": "histo-musculo-esqueletico",
+  "origin": "oficial",
+  "title": "Músculo estriado esquelético",
+  "description": "Os envoltórios, a fibra multinucleada e a regeneração.",
+  "disciplineId": "mac-1",
+  "areaId": "histologia",
+  "collection": "Histologia",
+  "color": "#7c3aed",
+  "sourceNote": "Escrito a partir de Gartner, Tratado de Histologia em Cores, cap. 8 (Músculo), p. 128–148 impressas; a lâmina é do GTEx (CC BY 4.0).",
+  "cards": [
+   {
+    "id": "histo-musculo-esqueletico-01",
+    "kind": "texto",
+    "front": "As três bainhas do músculo esquelético, de fora para dentro.",
+    "back": "**Epimísio** (o músculo) → **perimísio** (cada fascículo) → **endomísio** (cada fibra).",
+    "axisId": "musculo-esqueletico"
+   },
+   {
+    "id": "histo-musculo-esqueletico-02",
+    "kind": "texto",
+    "front": "De que é feito o **epimísio**? E o **perimísio**?",
+    "back": "Epimísio: conjuntivo **denso não modelado**. Perimísio: conjuntivo **menos denso**, derivado do epimísio.",
+    "axisId": "musculo-esqueletico"
+   },
+   {
+    "id": "histo-musculo-esqueletico-03",
+    "kind": "texto",
+    "front": "De que é feito o **endomísio**?",
+    "back": "**Fibras reticulares** e uma **lâmina externa** (basal).",
+    "axisId": "musculo-esqueletico"
+   },
+   {
+    "id": "histo-musculo-esqueletico-04",
+    "kind": "texto",
+    "front": "A fibra esquelética: forma e núcleos.",
+    "back": "Célula **longa, cilíndrica, multinucleada**, com núcleos **periféricos**, logo abaixo da membrana.",
+    "axisId": "musculo-esqueletico"
+   },
+   {
+    "id": "histo-musculo-esqueletico-05",
+    "kind": "texto",
+    "front": "Quem regenera o músculo esquelético?",
+    "back": "As **células satélites**: núcleo único, em depressões da superfície da fibra.",
+    "axisId": "musculo-esqueletico"
+   },
+   {
+    "id": "histo-musculo-esqueletico-06",
+    "kind": "texto",
+    "front": "Por que a força da fibra chega ao osso?",
+    "back": "As bainhas são **contínuas** entre si e com **tendões e aponeuroses**.",
+    "axisId": "musculo-esqueletico"
+   },
+   {
+    "id": "histo-musculo-esqueletico-07",
+    "kind": "texto",
+    "front": "Controle e inervação do esquelético.",
+    "back": "**Voluntário**, contração tudo ou nada; inervação **motora somática**.",
+    "axisId": "musculo-esqueletico"
+   },
+   {
+    "id": "histo-musculo-esqueletico-08",
+    "kind": "texto",
+    "front": "Como reconhecer o esquelético na lâmina?",
+    "back": "Estrias transversais + **núcleos na borda** da fibra; fibras longas, sem ramificação.",
+    "axisId": "musculo-esqueletico"
+   }
+  ],
+  "images": []
+ },
+ {
+  "id": "oficial:histo-musculo-cardiaco",
+  "slug": "histo-musculo-cardiaco",
+  "origin": "oficial",
+  "title": "Músculo estriado cardíaco",
+  "description": "O cardiomiócito ramificado, o disco intercalar e por que o coração cicatriza.",
+  "disciplineId": "mac-1",
+  "areaId": "histologia",
+  "collection": "Histologia",
+  "color": "#7c3aed",
+  "sourceNote": "Escrito a partir de Gartner, Tratado de Histologia em Cores, cap. 8 (Músculo), p. 128–148 impressas; a lâmina é do GTEx (CC BY 4.0).",
+  "cards": [
+   {
+    "id": "histo-musculo-cardiaco-01",
+    "kind": "texto",
+    "front": "O cardiomiócito: forma e núcleo.",
+    "back": "Célula **ramificada**, estriada, com **um (ou dois) núcleo central**.",
+    "axisId": "musculo-cardiaco"
+   },
+   {
+    "id": "histo-musculo-cardiaco-02",
+    "kind": "texto",
+    "front": "O que é o **disco intercalar**?",
+    "back": "A junção **ponta a ponta** entre cardiomiócitos.",
+    "axisId": "musculo-cardiaco"
+   },
+   {
+    "id": "histo-musculo-cardiaco-03",
+    "kind": "texto",
+    "front": "Partes **transversais** do disco intercalar.",
+    "back": "Ricas em **zônulas de aderência** e **desmossomos**; os filamentos finos se ancoram ali (análogas ao disco Z).",
+    "axisId": "musculo-cardiaco"
+   },
+   {
+    "id": "histo-musculo-cardiaco-04",
+    "kind": "texto",
+    "front": "Partes **laterais** do disco intercalar.",
+    "back": "Ricas em **junções comunicantes**: passam a excitação de célula a célula.",
+    "axisId": "musculo-cardiaco"
+   },
+   {
+    "id": "histo-musculo-cardiaco-05",
+    "kind": "texto",
+    "front": "As estrias do cardíaco × do esquelético.",
+    "back": "**Idênticas**: bandas A e I, o mesmo sarcômero.",
+    "axisId": "musculo-cardiaco"
+   },
+   {
+    "id": "histo-musculo-cardiaco-06",
+    "kind": "texto",
+    "front": "O músculo cardíaco regenera?",
+    "back": "**Não**: sem células satélites, sem mitose. A lesão vira **tecido conjuntivo fibroso** (cicatriz).",
+    "axisId": "musculo-cardiaco"
+   },
+   {
+    "id": "histo-musculo-cardiaco-07",
+    "kind": "texto",
+    "front": "Controle do músculo cardíaco.",
+    "back": "**Involuntário**, rítmico e espontâneo; inervação **autônoma**.",
+    "axisId": "musculo-cardiaco"
+   },
+   {
+    "id": "histo-musculo-cardiaco-08",
+    "kind": "texto",
+    "front": "Como reconhecer o cardíaco na lâmina?",
+    "back": "Estrias + **núcleo central** + células **ramificadas** + **discos intercalares**.",
+    "axisId": "musculo-cardiaco"
+   }
+  ],
+  "images": []
+ },
+ {
+  "id": "oficial:histo-musculo-liso",
+  "slug": "histo-musculo-liso",
+  "origin": "oficial",
+  "title": "Músculo liso",
+  "description": "Sem estrias, fusiforme, involuntário — e onde fica no corpo.",
+  "disciplineId": "mac-1",
+  "areaId": "histologia",
+  "collection": "Histologia",
+  "color": "#7c3aed",
+  "sourceNote": "Escrito a partir de Gartner, Tratado de Histologia em Cores, cap. 8 (Músculo), p. 128–148 impressas; a lâmina é do GTEx (CC BY 4.0).",
+  "cards": [
+   {
+    "id": "histo-musculo-liso-01",
+    "kind": "texto",
+    "front": "O que falta ao músculo liso?",
+    "back": "**Estrias** e **túbulos T**.",
+    "axisId": "musculo-liso"
+   },
+   {
+    "id": "histo-musculo-liso-02",
+    "kind": "texto",
+    "front": "A célula muscular lisa: forma e núcleo.",
+    "back": "**Fusiforme**, com **um núcleo central**.",
+    "axisId": "musculo-liso"
+   },
+   {
+    "id": "histo-musculo-liso-03",
+    "kind": "texto",
+    "front": "Onde há músculo liso?",
+    "back": "Vísceras ocas, **vasos**, vias respiratórias, grandes ductos de glândulas, feixes na **derme**.",
+    "axisId": "musculo-liso"
+   },
+   {
+    "id": "histo-musculo-liso-04",
+    "kind": "texto",
+    "front": "Quem controla o músculo liso?",
+    "back": "O **SNA**, **hormônios** e condições locais: é **involuntário**.",
+    "axisId": "musculo-liso"
+   },
+   {
+    "id": "histo-musculo-liso-05",
+    "kind": "texto",
+    "front": "Músculo liso **multiunitário**.",
+    "back": "Cada célula tem a **sua inervação** e se contrai **independente**.",
+    "axisId": "musculo-liso"
+   },
+   {
+    "id": "histo-musculo-liso-06",
+    "kind": "texto",
+    "front": "Músculo liso **unitário**.",
+    "back": "Células unidas por **junções comunicantes**, que se contraem **juntas**.",
+    "axisId": "musculo-liso"
+   },
+   {
+    "id": "histo-musculo-liso-07",
+    "kind": "texto",
+    "front": "Como é a contração do liso?",
+    "back": "**Lenta e vigorosa**; não é tudo ou nada.",
+    "axisId": "musculo-liso"
+   },
+   {
+    "id": "histo-musculo-liso-08",
+    "kind": "texto",
+    "front": "O músculo liso regenera?",
+    "back": "**Sim**: as células fazem **mitose**.",
+    "axisId": "musculo-liso"
+   }
+  ],
+  "images": []
  }
 ]

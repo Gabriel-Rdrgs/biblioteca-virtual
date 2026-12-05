@@ -1,0 +1,33 @@
+{
+ "slug": "musculo-cardiaco",
+ "nivel_um_por_px": 1.98,
+ "estruturas": {
+  "cardiomiocito": {
+   "pecas": 85,
+   "dice_entre_metodos": 0.779,
+   "aderencia_borda_4um": {
+    "contorno": 0.893,
+    "controle": 0.633
+   }
+  },
+  "endomisio": {
+   "pecas": 97,
+   "aderencia_borda_4um": {
+    "contorno": 0.89,
+    "controle": 0.483
+   }
+  },
+  "adiposo": {
+   "pecas": 1,
+   "aderencia_borda_4um": {
+    "contorno": 0.932,
+    "controle": 0.573
+   }
+  },
+  "nucleo-central": {
+   "pecas": 85,
+   "campos": 3,
+   "dice_entre_metodos": 0.859
+  }
+ }
+}

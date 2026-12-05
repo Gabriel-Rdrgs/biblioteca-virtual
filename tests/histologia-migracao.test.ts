@@ -53,15 +53,26 @@ describe("a migração das marcações", () => {
       expect(now.confuseWith).toEqual(before.confuseWith);
       // O tópico pode ter sido trocado de propósito (o da prova prática foi
       // absorvido pelo tema da histologia); o que não pode é sumir.
-      expect(Boolean(now.topic)).toBe(Boolean(before.topic));
+      if (before.topic) expect(now.topic).toBeTruthy();
       expect(now.source.series).toBe(before.series);
 
-      expect(now.structures.map((s) => s.id)).toEqual(before.structures.map((s) => s.id));
+      // Nenhuma estrutura antiga some; o pipeline pode acrescentar as que o
+      // Gartner nomeia naquele nível (o fascículo, o endomísio...).
+      const ids = new Set(now.structures.map((s) => s.id));
+      for (const b of before.structures) expect(ids.has(b.id), b.id).toBe(true);
       for (const b of before.structures) {
         const s = now.structures.find((x) => x.id === b.id)!;
-        expect(s.name, b.id).toBe(b.name);
-        expect(s.aliases ?? [], b.id).toEqual(b.aliases ?? []);
-        expect(s.description, b.id).toBe(b.hint);
+        if (s.method === "segmentado") {
+          // Refeita: o nome pode passar à nomenclatura do Gartner, mas o
+          // antigo continua aceito como resposta no treino.
+          const accepted = [s.name, ...(s.aliases ?? [])].map((n) => n.toLowerCase());
+          expect(accepted, b.id).toContain(b.name.toLowerCase());
+          expect(s.description.length, b.id).toBeGreaterThan(10);
+        } else {
+          expect(s.name, b.id).toBe(b.name);
+          expect(s.aliases ?? [], b.id).toEqual(b.aliases ?? []);
+          expect(s.description, b.id).toBe(b.hint);
+        }
         expect(s.magnification, b.id).toBe(b.magnification);
         if (s.method === "segmentado") {
           // Contorno refeito pelo pipeline: as peças e o ponto do rótulo
