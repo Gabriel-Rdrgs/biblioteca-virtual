@@ -59,7 +59,7 @@ describe("BookCard", () => {
   });
 
   it("flags records that still need review — for admins only", async () => {
-    render(<BookCard entry={await adminEntryOf("parasitologia-contemporanea")} />);
+    render(<BookCard entry={await adminEntryOf("grays-anatomia")} />);
     expect(screen.getByText("Revisar")).toBeInTheDocument();
   });
 
