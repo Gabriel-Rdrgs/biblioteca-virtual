@@ -99,7 +99,9 @@ export default function HistologyPage() {
         Lâminas de tecidos humanos normais do {GTEX_CREDIT}. Corte em HE, escaneado a 0,49 µm por
         pixel; cada lâmina mostra a maior peça do corte. O esfregaço de sangue é do Cancer Moonshot
         Biobank (NCI), pelo mesmo acervo, CC BY 4.0: Giemsa/Wright a 0,25 µm por pixel, recortado
-        na faixa em que as células ficam numa camada só.
+        na faixa em que as células ficam numa camada só. Cartilagem, mucosa oral e bronquíolo são
+        tecido normal do TCGA (CC BY 3.0). As lâminas na prata são fotos do Wikimedia Commons
+        (CC BY-SA 4.0), sem escala; os blocos e os contornos seguem a mesma licença.
       </p>
     </div>
   );

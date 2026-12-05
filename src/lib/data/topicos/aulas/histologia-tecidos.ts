@@ -255,6 +255,13 @@ export const histologiaPulmao: Lesson = {
     fig("pulmao", 561, 441, "A ~4×: os **alvéolos** (espaços claros), os **septos** finos e um **vaso** maior."),
     fontes(G.septoInteralveolar, G.alveolo, G.pneumocitoII, G.macrofagoAlveolar),
     lamina("pulmao"),
+    { type: "secao", title: "O bronquíolo" },
+    {
+      type: "texto",
+      text: "Os brônquios se ramificam até virar **bronquíolos**, que **não têm cartilagem** na parede. O epitélio vai de **colunar simples ciliado** (com caliciformes ocasionais), nos maiores, a **cúbico simples**, com **células de Clara** e sem caliciformes, nos menores. A lâmina própria **não tem glândulas** e é envolvida por camadas em hélice de **músculo liso**; fibras elásticas em volta ajudam a manter a luz aberta na inspiração.",
+    },
+    fontes(G.bronquiolo, G.bronquioloParede),
+    lamina("bronquiolo"),
     { type: "secao", title: "Para revisar" },
     {
       type: "perguntas",

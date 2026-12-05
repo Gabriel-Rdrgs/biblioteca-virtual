@@ -1,0 +1,62 @@
+{
+ "slug": "cartilagem",
+ "title": "Cartilagem",
+ "organ": "Cartilagem da laringe ou faringe (TCGA-CV-7101, tecido normal)",
+ "category": "conjuntivo",
+ "system": "respiratorio",
+ "lead": "Uma placa de cartilagem: condrócitos em lacunas numa matriz sem vasos, envolvida pelo pericôndrio. Peça da laringe ou da faringe — no HE não dá para dizer se é hialina ou elástica (a elástica pede coloração para fibras elásticas).",
+ "lookFor": [
+  "**Lacunas**: os espaços claros na matriz, cada um com um condrócito (ou um grupo isógeno, de 2 a 4 células).",
+  "**Matriz**: lilás-acinzentada, sem vasos; mais escura em volta das lacunas (a matriz territorial).",
+  "**Pericôndrio**: a faixa rosa e fibrosa na borda da placa, com núcleos alongados.",
+  "**Conjuntivo frouxo**: o tecido rendado fora da cartilagem, com vasos e glândulas."
+ ],
+ "recognize": "Uma placa sem vasos, cheia de espaços com células dentro e com uma capa fibrosa na borda: é cartilagem.",
+ "confuseWith": [
+  "**Osso**: matriz rosa e dura, com lamelas e canais (de Havers); a cartilagem não tem vasos na matriz.",
+  "**Tecido conjuntivo denso**: fibras rosa e núcleos achatados, sem lacunas."
+ ],
+ "topic": "histologia-cartilagem",
+ "source": {
+  "collection": "TCGA (The Cancer Genome Atlas)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "credit": "The Cancer Genome Atlas (NCI/NHGRI) · NCI Imaging Data Commons"
+ },
+ "structures": [
+  {
+   "id": "cartilagem",
+   "name": "Cartilagem",
+   "aliases": [
+    "matriz cartilaginosa",
+    "condrócitos"
+   ],
+   "description": "A placa de cartilagem: condrócitos em lacunas numa matriz sem vasos.",
+   "x": 4396,
+   "y": 4804,
+   "magnification": 4
+  },
+  {
+   "id": "pericondrio",
+   "name": "Pericôndrio",
+   "aliases": [
+    "pericôndrio"
+   ],
+   "description": "O conjuntivo denso que envolve a cartilagem.",
+   "x": 8028,
+   "y": 6620,
+   "magnification": 10
+  },
+  {
+   "id": "conjuntivo-frouxo",
+   "name": "Tecido conjuntivo frouxo",
+   "aliases": [
+    "conjuntivo"
+   ],
+   "description": "O conjuntivo em volta, fora do pericôndrio.",
+   "x": 6476,
+   "y": 8444,
+   "magnification": 4
+  }
+ ]
+}

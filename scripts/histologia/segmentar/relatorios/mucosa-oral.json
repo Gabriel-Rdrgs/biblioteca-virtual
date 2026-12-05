@@ -1,0 +1,57 @@
+{
+ "slug": "mucosa-oral",
+ "nivel_um_por_px": 2.02,
+ "estruturas": {
+  "epitelio": {
+   "pecas": 2,
+   "aderencia_borda_4um": {
+    "contorno": 0.789,
+    "controle": 0.706
+   }
+  },
+  "lamina-propria": {
+   "pecas": 3,
+   "aderencia_borda_4um": {
+    "contorno": 0.872,
+    "controle": 0.508
+   }
+  },
+  "musculo-esqueletico": {
+   "pecas": 2,
+   "aderencia_borda_4um": {
+    "contorno": 0.727,
+    "controle": 0.64
+   }
+  }
+ },
+ "grupos": {
+  "0": {
+   "L": 45.66,
+   "A": 29.73,
+   "H": 4.57
+  },
+  "1": {
+   "L": 61.6,
+   "A": 29.86,
+   "H": 1.33
+  },
+  "2": {
+   "L": 72.26,
+   "A": 20.33,
+   "H": 1.26
+  },
+  "3": {
+   "L": 50.22,
+   "A": 38.98,
+   "H": 1.37
+  }
+ },
+ "grupos_papel": {
+  "epitelio": 0,
+  "musculo": [
+   1,
+   3
+  ],
+  "conjuntivo": 2
+ }
+}

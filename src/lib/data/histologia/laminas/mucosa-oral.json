@@ -1,0 +1,60 @@
+{
+ "slug": "mucosa-oral",
+ "title": "Mucosa oral e músculo esquelético",
+ "organ": "Cabeça e pescoço — boca (TCGA-CV-7250, tecido normal)",
+ "category": "orgao",
+ "system": "digestorio",
+ "lead": "Um pedaço da boca: o epitélio estratificado pavimentoso na superfície, a lâmina própria de conjuntivo logo abaixo e muito músculo esquelético, com fibras cortadas em vários sentidos.",
+ "lookFor": [
+  "**Epitélio estratificado pavimentoso**: a faixa roxa de várias camadas na superfície.",
+  "**Lâmina própria**: o conjuntivo claro sob o epitélio, com vasos.",
+  "**Músculo esquelético**: os feixes vermelhos — uns cortados de través (pontos), outros de comprido (faixas)."
+ ],
+ "recognize": "Epitélio de várias camadas por cima e muito músculo esquelético por baixo: é a parede da boca.",
+ "confuseWith": [
+  "**Esôfago**: o epitélio é igual, mas há muscular da mucosa e submucosa com glândulas antes da muscular externa.",
+  "**Pele**: tem camada córnea grossa e anexos (pelos, glândulas sebáceas)."
+ ],
+ "topic": "histologia-musculo-esqueletico",
+ "source": {
+  "collection": "TCGA (The Cancer Genome Atlas)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "credit": "The Cancer Genome Atlas (NCI/NHGRI) · NCI Imaging Data Commons"
+ },
+ "structures": [
+  {
+   "id": "epitelio",
+   "name": "Epitélio estratificado pavimentoso",
+   "aliases": [
+    "epitélio"
+   ],
+   "description": "O epitélio de várias camadas que reveste a boca.",
+   "x": 6516,
+   "y": 13604,
+   "magnification": 10
+  },
+  {
+   "id": "lamina-propria",
+   "name": "Lâmina própria",
+   "aliases": [
+    "conjuntivo"
+   ],
+   "description": "O conjuntivo sob o epitélio.",
+   "x": 7308,
+   "y": 11244,
+   "magnification": 10
+  },
+  {
+   "id": "musculo-esqueletico",
+   "name": "Músculo esquelético",
+   "aliases": [
+    "músculo"
+   ],
+   "description": "Fibras musculares esqueléticas cortadas em vários sentidos.",
+   "x": 8628,
+   "y": 4564,
+   "magnification": 4
+  }
+ ]
+}

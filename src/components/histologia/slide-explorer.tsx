@@ -15,7 +15,7 @@ import {
   type DrillSlide,
 } from "@/components/histologia/structure-drill";
 import { ExamPanel, useStructureExam } from "@/components/histologia/structure-exam";
-import { structureAt, structureField, type SlideStructure } from "@/lib/domain/histology";
+import { scaleKnown, structureAt, structureField, type SlideStructure } from "@/lib/domain/histology";
 import { cn } from "@/lib/utils";
 
 /**
@@ -156,6 +156,7 @@ export function SlideExplorer({
         {training || testing ? null : (
           <StructureCard
             structure={chosen}
+            withScale={scaleKnown(slide.mpp)}
             onCenter={chosen ? () => show(chosen) : undefined}
             onClose={() => {
               setActive(null);
@@ -240,9 +241,11 @@ export function SlideExplorer({
                             )}
                           />
                           <span className="min-w-0 flex-1 font-medium">{s.name}</span>
-                          <span className={cn("font-mono text-xs", on ? "text-gold" : "text-ink-faint")}>
-                            {s.magnification}×
-                          </span>
+                          {scaleKnown(slide.mpp) ? (
+                            <span className={cn("font-mono text-xs", on ? "text-gold" : "text-ink-faint")}>
+                              {s.magnification}×
+                            </span>
+                          ) : null}
                         </button>
                       </li>
                     );
@@ -283,11 +286,15 @@ function StructureCard({
   structure,
   onCenter,
   onClose,
+  withScale = true,
 }: {
   structure: SlideStructure | null;
   onCenter?: () => void;
   onClose: () => void;
+  /** Sem escala (imagem estática), o botão não fala em objetiva. */
+  withScale?: boolean;
 }) {
+  const zoomLabel = structure && withScale ? `Ver a ${structure.magnification}×` : "Ver de perto";
   return (
     <section
       aria-live="polite"
@@ -308,7 +315,7 @@ function StructureCard({
                 className="text-ink-muted hover:text-ink hover:bg-surface-sunken inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm"
               >
                 <LocateFixed className="size-4" aria-hidden="true" />
-                Ver a {structure.magnification}×
+                {zoomLabel}
               </button>
             ) : null}
             <button

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Check, RotateCcw, X } from "lucide-react";
 import { Microscope, type MicroscopeField } from "@/components/histologia/microscope";
-import { randomField, type HistologySlide } from "@/lib/domain/histology";
+import { randomField, scaleKnown, type HistologySlide } from "@/lib/domain/histology";
 import { recordAnswer } from "@/lib/study-log";
 import { cn } from "@/lib/utils";
 
@@ -100,7 +100,7 @@ export function TissueQuiz({ slides }: { slides: readonly Slide[] }) {
         <p className="text-ink-faint mt-2 text-xs">
           {answered
             ? "A lâmina está solta: explore o que você viu."
-            : `Campo sorteado a ≈ ${round.field.magnification}×. Sem mexer: reconheça pelo que está na tela.`}
+            : `Campo sorteado${scaleKnown(round.slide.mpp) ? ` a ≈ ${round.field.magnification}×` : ""}. Sem mexer: reconheça pelo que está na tela.`}
         </p>
       </div>
 

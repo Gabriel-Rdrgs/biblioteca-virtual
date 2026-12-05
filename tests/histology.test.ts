@@ -13,6 +13,7 @@ import {
   imageZoomFor,
   magnificationOf,
   objectivesFor,
+  scaleKnown,
   randomField,
   scaleBar,
   arrowField,
@@ -48,6 +49,12 @@ describe("o microscópio", () => {
     expect(objectivesFor(0.4942)).toEqual([4, 10, 20, 40]);
   });
 
+  it("uma foto sem escala não tem objetivas, mas o zoom continua a funcionar", () => {
+    expect(scaleKnown(0)).toBe(false);
+    expect(objectivesFor(0)).toEqual([]);
+    expect(imageZoomFor(20, 0)).toBe(1);
+  });
+
   it("a barra de escala é sempre um número redondo que cabe na tela", () => {
     const at20 = scaleBar(0.4942, 1, 140);
     expect(at20).toMatchObject({ microns: 50, label: "50 µm" });
@@ -81,8 +88,9 @@ describe("as lâminas", () => {
   it("têm medidas e pontos de tecido válidos para o quiz", () => {
     for (const slide of histologySlides) {
       expect(slide.width, slide.slug).toBeGreaterThan(1000);
-      // GTEx a 0,49 µm/px; o esfregaço de sangue (IDC), a 0,25.
-      expect([0.4942, 0.252], slide.slug).toContain(slide.mpp);
+      // GTEx a 0,49 µm/px; o esfregaço (IDC) e o TCGA a ~0,25; as fotos do
+      // Commons, sem escala (0).
+      expect([0.4942, 0.252, 0.2457, 0], slide.slug).toContain(slide.mpp);
       expect(slide.tissuePoints.length, slide.slug).toBeGreaterThan(20);
       for (const [x, y] of slide.tissuePoints) {
         expect(x >= 0 && x <= 1 && y >= 0 && y <= 1, slide.slug).toBe(true);
@@ -112,7 +120,10 @@ describe("as estruturas marcadas", () => {
         expect(s.x, `${slide.slug}/${s.id}`).toBeLessThan(slide.width);
         expect(s.y, `${slide.slug}/${s.id}`).toBeGreaterThan(0);
         expect(s.y, `${slide.slug}/${s.id}`).toBeLessThan(slide.height);
-        expect(objectivesFor(slide.mpp), `${slide.slug}/${s.id}`).toContain(s.magnification);
+        // Sem escala, a "objetiva" é só o zoom relativo de referência.
+        expect(scaleKnown(slide.mpp) ? objectivesFor(slide.mpp) : [4, 10, 20, 40], `${slide.slug}/${s.id}`).toContain(
+          s.magnification,
+        );
         expect(s.description.length, `${slide.slug}/${s.id}`).toBeGreaterThan(10);
       }
     }

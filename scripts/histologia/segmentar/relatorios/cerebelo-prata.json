@@ -1,0 +1,34 @@
+{
+ "slug": "cerebelo-prata",
+ "escala": "desconhecida (px)",
+ "estruturas": {
+  "camada-molecular": {
+   "pecas": 4,
+   "aderencia_borda_2px": {
+    "contorno": 0.898,
+    "controle": 0.873
+   }
+  },
+  "camada-granulosa": {
+   "pecas": 10,
+   "aderencia_borda_2px": {
+    "contorno": 0.872,
+    "controle": 0.888
+   }
+  },
+  "camada-purkinje": {
+   "pecas": 4,
+   "aderencia_borda_2px": {
+    "contorno": 0.84,
+    "controle": 0.885
+   }
+  },
+  "pia-mater": {
+   "pecas": 1,
+   "aderencia_borda_2px": {
+    "contorno": 0.873,
+    "controle": 0.888
+   }
+  }
+ }
+}

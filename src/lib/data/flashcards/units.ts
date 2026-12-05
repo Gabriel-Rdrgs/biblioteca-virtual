@@ -109,6 +109,7 @@ export const deckUnits: Readonly<Record<string, readonly DeckUnit[]>> = {
         "histo-tireoide",
         "histo-colon",
         "histo-esfregaco-sangue",
+        "histo-cartilagem",
       ],
     },
     {

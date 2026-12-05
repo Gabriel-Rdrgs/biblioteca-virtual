@@ -122,6 +122,12 @@ export const histologiaArea: QuestionArea = {
       group: "tecido conjuntivo",
       remedy: "Olhe o núcleo do leucócito: lóbulos, dois lóbulos com grânulos rosa-escuros, redondo e denso, ou grande em rim.",
     },
+    {
+      id: "cartilagem",
+      label: "Cartilagem",
+      group: "tecido conjuntivo",
+      remedy: "Lacuna, grupo isógeno, pericôndrio: ache cada um na placa e lembre que a cartilagem não tem vasos.",
+    },
   ],
   figures: [],
 };

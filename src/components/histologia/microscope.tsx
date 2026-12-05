@@ -14,6 +14,7 @@ import {
   objectivesFor,
   pieceAt,
   scaleBar,
+  scaleKnown,
   tilesUrl,
   type StructureRegion,
 } from "@/lib/domain/histology";
@@ -407,7 +408,7 @@ export function Microscope({
         navigatorBorderColor: "#b8862a",
         navigatorDisplayRegionColor: "#b8862a",
         animationTime: 0.7,
-        maxZoomPixelRatio: Math.max(2.2, imageZoomFor(Math.max(...objectivesFor(mpp)), mpp) * 1.1),
+        maxZoomPixelRatio: Math.max(2.2, imageZoomFor(Math.max(40, ...objectivesFor(mpp)), mpp) * 1.1),
         minZoomImageRatio: 0.7,
         visibilityRatio: 0.5,
         gestureSettingsMouse: { clickToZoom: false, dblClickToZoom: true },
@@ -579,7 +580,11 @@ export function Microscope({
         </button>
       </div>
 
-      {ready ? (
+      {ready && !scaleKnown(mpp) ? (
+        <p className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-black/70 px-3 py-2 font-mono text-xs text-white backdrop-blur">
+          Imagem estática · sem escala
+        </p>
+      ) : ready ? (
         <div className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-black/70 px-3 py-2 text-white backdrop-blur">
           <div className="h-1.5 rounded-full bg-white" style={{ width: `${bar.px}px` }} />
           <p className="mt-1 font-mono text-xs">

@@ -25,8 +25,16 @@ const NERVOSO = "9 — Tecido nervoso";
 const MUSCULO = "8 — Músculo";
 const EPITELIO = "5 — Epitélio e glândulas";
 const SANGUE = "10 — Sangue e hematopoese";
+const CARTILAGEM = "7 — Cartilagem e osso";
+const RESPIRATORIO = "15 — Sistema respiratório";
 
 export const GARTNER = {
+  cartilagem: gartner(CARTILAGEM, "Cartilagem — condrócitos em lacunas, sem vasos; pericôndrio", 106, 105),
+  cartilagemCrescimento: gartner(CARTILAGEM, "Grupos isógenos; as duas camadas do pericôndrio; crescimento", 107, 106, "Fig. 7.1"),
+  cartilagemTipos: gartner(CARTILAGEM, "Tipos de cartilagem; matriz territorial e interterritorial", 108, 107, "Quadro 7.1"),
+  bronquiolo: gartner(RESPIRATORIO, "Bronquíolos — sem cartilagem, com células de Clara", 288, 290),
+  bronquioloParede: gartner(RESPIRATORIO, "Bronquíolos — epitélio, lâmina própria sem glândulas, músculo liso", 289, 291),
+  prata: gartner("9 — Tecido nervoso", "Neurofibrilas na impregnação pela prata", 154, 153),
   sangueTecido: gartner(SANGUE, "Sangue — tecido conjuntivo especializado", 180, 179, "Fig. 10.1"),
   sangueEsfregaco: gartner(SANGUE, "Sangue — o esfregaço e os corantes", 181, 180),
   hemacias: gartner(SANGUE, "Hemácias", 182, 181, "Fig. 10.3"),

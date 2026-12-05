@@ -1,0 +1,27 @@
+{
+ "slug": "cartilagem",
+ "nivel_um_por_px": 1.97,
+ "estruturas": {
+  "cartilagem": {
+   "pecas": 1,
+   "aderencia_borda_4um": {
+    "contorno": 0.77,
+    "controle": 0.75
+   }
+  },
+  "pericondrio": {
+   "pecas": 4,
+   "aderencia_borda_4um": {
+    "contorno": 0.783,
+    "controle": 0.731
+   }
+  },
+  "conjuntivo-frouxo": {
+   "pecas": 12,
+   "aderencia_borda_4um": {
+    "contorno": 0.874,
+    "controle": 0.249
+   }
+  }
+ }
+}

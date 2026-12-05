@@ -288,13 +288,23 @@ export const SCAN_MAGNIFICATION = 20;
 export const GTEX_MPP = 0.4942;
 export const OBJECTIVES = [4, 10, 20, 40] as const;
 
-/** A objetiva equivalente a 1 pixel da imagem = 1 pixel da tela. */
-export function scanMagnification(mpp: number = GTEX_MPP): number {
-  return SCAN_MAGNIFICATION * (GTEX_MPP / mpp);
+/**
+ * Escala conhecida? As imagens estáticas (fotos de microscópio do Wikimedia
+ * Commons) vêm sem a escala: mpp = 0. Nelas o zoom usa a escala do GTEx só
+ * como referência interna, e o visor não mostra objetivas nem barra de escala.
+ */
+export function scaleKnown(mpp: number): boolean {
+  return mpp > 0;
 }
 
-/** As objetivas do revólver: a de imersão (100×) só onde há resolução para ela. */
+/** A objetiva equivalente a 1 pixel da imagem = 1 pixel da tela. */
+export function scanMagnification(mpp: number = GTEX_MPP): number {
+  return scaleKnown(mpp) ? SCAN_MAGNIFICATION * (GTEX_MPP / mpp) : SCAN_MAGNIFICATION;
+}
+
+/** As objetivas do revólver: a de imersão (100×) só onde há resolução para ela; nenhuma sem escala. */
 export function objectivesFor(mpp: number = GTEX_MPP): readonly number[] {
+  if (!scaleKnown(mpp)) return [];
   return scanMagnification(mpp) >= 35 ? [...OBJECTIVES, 100] : OBJECTIVES;
 }
 

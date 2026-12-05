@@ -1,0 +1,98 @@
+{
+ "slug": "bronquiolo",
+ "title": "Bronquíolo e artérias do pulmão",
+ "organ": "Pulmão (TCGA-58-8386, tecido normal)",
+ "category": "orgao",
+ "system": "respiratorio",
+ "lead": "Pulmão com um bronquíolo e ramos da artéria pulmonar. O bronquíolo é a via aérea sem cartilagem; as artérias, os tubos de parede muscular com sangue na luz.",
+ "lookFor": [
+  "**Bronquíolo**: luz revestida por epitélio, com músculo liso na parede e sem cartilagem nem glândulas.",
+  "**Epitélio do bronquíolo**: colunar ou cúbico simples, com células de Clara nos menores.",
+  "**Artérias**: parede de músculo liso (a média) e conjuntivo rosado por fora; hemácias na luz.",
+  "**Agregado linfoide**: acúmulo roxo de linfócitos junto às vias aéreas e aos vasos.",
+  "**Antracose**: grãos pretos de carvão no conjuntivo.",
+  "**Parênquima**: os alvéolos (aqui em parte colabados)."
+ ],
+ "recognize": "Um tubo com epitélio na luz e músculo liso, sem cartilagem, no meio dos alvéolos: é bronquíolo.",
+ "confuseWith": [
+  "**Brônquio**: tem placas de cartilagem hialina e glândulas na parede.",
+  "**Artéria**: a luz não tem epitélio de revestimento colunar — só o endotélio fino — e costuma ter sangue."
+ ],
+ "topic": "histologia-pulmao",
+ "source": {
+  "collection": "TCGA (The Cancer Genome Atlas)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "credit": "The Cancer Genome Atlas (NCI/NHGRI) · NCI Imaging Data Commons"
+ },
+ "structures": [
+  {
+   "id": "bronquiolo",
+   "name": "Bronquíolo",
+   "aliases": [
+    "bronquiolo"
+   ],
+   "description": "Uma via aérea pequena: epitélio, músculo liso na parede e sem cartilagem.",
+   "x": 12132,
+   "y": 3636,
+   "magnification": 10
+  },
+  {
+   "id": "epitelio-bronquiolar",
+   "name": "Epitélio do bronquíolo",
+   "aliases": [
+    "epitélio"
+   ],
+   "description": "O epitélio que reveste a luz do bronquíolo.",
+   "x": 12676,
+   "y": 3884,
+   "magnification": 20
+  },
+  {
+   "id": "arteria",
+   "name": "Artéria",
+   "aliases": [
+    "ramo da artéria pulmonar",
+    "vaso"
+   ],
+   "description": "Artérias com parede muscular, cortadas no parênquima.",
+   "x": 7820,
+   "y": 14180,
+   "magnification": 4
+  },
+  {
+   "id": "agregado-linfoide",
+   "name": "Agregado linfoide",
+   "aliases": [
+    "tecido linfoide"
+   ],
+   "description": "Acúmulo de linfócitos junto às vias aéreas e aos vasos.",
+   "x": 9708,
+   "y": 15116,
+   "magnification": 10
+  },
+  {
+   "id": "antracose",
+   "name": "Pigmento de antracose",
+   "aliases": [
+    "carvão",
+    "pigmento"
+   ],
+   "description": "Grãos pretos de carvão inalado, guardados por macrófagos.",
+   "x": 5316,
+   "y": 8932,
+   "magnification": 20
+  },
+  {
+   "id": "parenquima-alveolar",
+   "name": "Parênquima alveolar",
+   "aliases": [
+    "alvéolos"
+   ],
+   "description": "Os alvéolos: septos finos em volta de espaços de ar.",
+   "x": 11108,
+   "y": 11236,
+   "magnification": 4
+  }
+ ]
+}

@@ -1016,5 +1016,69 @@
    }
   ],
   "images": []
+ },
+ {
+  "id": "oficial:histo-cartilagem",
+  "slug": "histo-cartilagem",
+  "origin": "oficial",
+  "title": "Cartilagem",
+  "description": "Lacunas, grupos isógenos, pericôndrio e os três tipos.",
+  "disciplineId": "mac-1",
+  "areaId": "histologia",
+  "collection": "Histologia",
+  "color": "#7c3aed",
+  "sourceNote": "Escrito a partir de Gartner, Tratado de Histologia em Cores, cap. 7 (p. 105–107) impressas; a lâmina é do TCGA, no NCI Imaging Data Commons (CC BY 3.0).",
+  "cards": [
+   {
+    "id": "histo-cartilagem-01",
+    "kind": "texto",
+    "front": "Onde fica o **condrócito**?",
+    "back": "Numa **lacuna** da matriz que ele secretou.",
+    "axisId": "cartilagem"
+   },
+   {
+    "id": "histo-cartilagem-02",
+    "kind": "texto",
+    "front": "A cartilagem tem vasos?",
+    "back": "**Não**: nutre-se por **difusão**, a partir do pericôndrio.",
+    "axisId": "cartilagem"
+   },
+   {
+    "id": "histo-cartilagem-03",
+    "kind": "texto",
+    "front": "**Grupo isógeno**.",
+    "back": "2 a 4+ condrócitos da **divisão de um só**: crescimento **intersticial**.",
+    "axisId": "cartilagem"
+   },
+   {
+    "id": "histo-cartilagem-04",
+    "kind": "texto",
+    "front": "As camadas do **pericôndrio**.",
+    "back": "**Fibrosa externa** (colágeno I, vasos) e **celular interna** (condrogênica).",
+    "axisId": "cartilagem"
+   },
+   {
+    "id": "histo-cartilagem-05",
+    "kind": "texto",
+    "front": "Crescimento por **aposição**.",
+    "back": "Pela **borda**: as condrogênicas do pericôndrio viram condroblastos.",
+    "axisId": "cartilagem"
+   },
+   {
+    "id": "histo-cartilagem-06",
+    "kind": "texto",
+    "front": "Hialina × elástica × fibrocartilagem.",
+    "back": "Hialina: colágeno **II**. Elástica: II + **fibras elásticas**. Fibro: colágeno **I**, sem pericôndrio.",
+    "axisId": "cartilagem"
+   },
+   {
+    "id": "histo-cartilagem-07",
+    "kind": "texto",
+    "front": "Onde há cartilagem **elástica**?",
+    "back": "Pavilhão da **orelha**, **epiglote**, tuba auditiva, cuneiforme da laringe.",
+    "axisId": "cartilagem"
+   }
+  ],
+  "images": []
  }
 ]

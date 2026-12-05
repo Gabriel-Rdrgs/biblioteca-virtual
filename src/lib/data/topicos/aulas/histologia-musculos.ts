@@ -75,6 +75,11 @@ export const histologiaMusculoEsqueletico: Lesson = {
     fontes(G.musculoEnvoltorios, G.musculoCorteTransversal),
     ...COMPARACAO,
     { type: "ligacao", link: { kind: "ferramenta", tool: "histologia", ref: "musculo-esqueletico" } },
+    {
+      type: "texto",
+      text: "Outra lâmina: a parede da **boca**, com o músculo esquelético logo abaixo da mucosa — as fibras aparecem cortadas **de través** (pontos, com os núcleos na borda) e **de comprido** (faixas) no mesmo campo.",
+    },
+    { type: "ligacao", link: { kind: "ferramenta", tool: "histologia", ref: "mucosa-oral" } },
     { type: "secao", title: "Para revisar" },
     {
       type: "perguntas",

@@ -14,6 +14,10 @@ import tireoideC from "./contornos/tireoide.json";
 import arteriaMuscularC from "./contornos/arteria-muscular.json";
 import colonC from "./contornos/colon.json";
 import esfregacoSangueC from "./contornos/esfregaco-sangue.json";
+import cartilagemC from "./contornos/cartilagem.json";
+import bronquioloC from "./contornos/bronquiolo.json";
+import mucosaOralC from "./contornos/mucosa-oral.json";
+import cerebeloPrataC from "./contornos/cerebelo-prata.json";
 import bexigaC from "./contornos/bexiga.json";
 import esofagoC from "./contornos/esofago.json";
 import musculoCardiacoC from "./contornos/musculo-cardiaco.json";
@@ -31,6 +35,10 @@ import tireoide from "./laminas/tireoide.json";
 import arteriaMuscular from "./laminas/arteria-muscular.json";
 import colon from "./laminas/colon.json";
 import esfregacoSangue from "./laminas/esfregaco-sangue.json";
+import cartilagem from "./laminas/cartilagem.json";
+import bronquiolo from "./laminas/bronquiolo.json";
+import mucosaOral from "./laminas/mucosa-oral.json";
+import cerebeloPrata from "./laminas/cerebelo-prata.json";
 import bexiga from "./laminas/bexiga.json";
 import esofago from "./laminas/esofago.json";
 import musculoCardiaco from "./laminas/musculo-cardiaco.json";
@@ -84,9 +92,11 @@ const AUTHORED = [
   nervoPeriferico,
   cortexCerebral,
   cerebelo,
+  cerebeloPrata,
   musculoEsqueletico,
   musculoCardiaco,
   musculoLiso,
+  mucosaOral,
   esofago,
   pele,
   bexiga,
@@ -94,7 +104,9 @@ const AUTHORED = [
   arteriaMuscular,
   tecidoAdiposo,
   esfregacoSangue,
+  cartilagem,
   pulmao,
+  bronquiolo,
   glandulaSalivar,
   tireoide,
   colon,
@@ -118,6 +130,10 @@ const CONTOURS: Record<string, Contours> = {
   "arteria-muscular": arteriaMuscularC,
   colon: colonC,
   "esfregaco-sangue": esfregacoSangueC,
+  cartilagem: cartilagemC,
+  bronquiolo: bronquioloC,
+  "mucosa-oral": mucosaOralC,
+  "cerebelo-prata": cerebeloPrataC,
 } as unknown as Record<string, Contours>;
 
 export const CATEGORY_LABELS: Record<SlideCategory, string> = {
@@ -180,4 +196,4 @@ export const GTEX_CREDIT =
 
 /** O crédito do acervo inteiro, para as páginas que misturam lâminas. */
 export const SLIDES_CREDIT =
-  "GTEx Consortium e Cancer Moonshot Biobank (NCI), pelo NCI Imaging Data Commons · CC BY 4.0";
+  "GTEx Consortium, Cancer Moonshot Biobank e TCGA (NCI), pelo NCI Imaging Data Commons · CC BY 4.0 e 3.0; fotos do Wikimedia Commons · CC BY-SA 4.0";

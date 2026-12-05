@@ -1,0 +1,74 @@
+{
+ "slug": "cerebelo-prata",
+ "title": "Cerebelo (prata)",
+ "organ": "Cerebelo — impregnação pela prata (imagem estática)",
+ "category": "nervoso",
+ "system": "nervoso",
+ "lead": "Cerebelo impregnado pela prata (foto de microscópio, sem escala): a prata escurece os neurônios e as suas fibras. Duas folhas encostadas, separadas pela pia-máter, cada uma com a molecular, a fileira de Purkinje e a granulosa.",
+ "lookFor": [
+  "**Camada molecular**: a faixa amarela e lisa de cada lado da pia-máter.",
+  "**Camada de Purkinje**: a fileira de corpos grandes, arredondados, entre a molecular e a granulosa.",
+  "**Camada granulosa**: a região pontilhada além da fileira de Purkinje.",
+  "**Pia-máter**: a faixa clara entre as duas folhas, com um vaso."
+ ],
+ "recognize": "Duas fileiras de células grandes separando uma faixa lisa de uma pontilhada: é o córtex do cerebelo.",
+ "confuseWith": [
+  "**Cerebelo no HE**: a mesma arquitetura, mas a granulosa fica roxa (núcleos) e os prolongamentos não aparecem."
+ ],
+ "topic": "histologia-cerebelo",
+ "source": {
+  "collection": "Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "credit": "Foto: Juan Carlos Fonseca Mata · Wikimedia Commons · adaptada (blocos e contornos), sob a mesma licença",
+  "url": "https://commons.wikimedia.org/wiki/File:Brain_tissue_(Silver_staining).jpg"
+ },
+ "structures": [
+  {
+   "id": "camada-molecular",
+   "name": "Camada molecular",
+   "aliases": [
+    "molecular"
+   ],
+   "description": "A camada mais superficial, lisa e pobre em células.",
+   "x": 255,
+   "y": 1148,
+   "magnification": 10
+  },
+  {
+   "id": "camada-purkinje",
+   "name": "Camada de Purkinje",
+   "aliases": [
+    "purkinje",
+    "células de purkinje"
+   ],
+   "description": "A fileira dos corpos grandes das células de Purkinje, entre a molecular e a granulosa.",
+   "x": 887,
+   "y": 388,
+   "magnification": 20
+  },
+  {
+   "id": "camada-granulosa",
+   "name": "Camada granulosa",
+   "aliases": [
+    "granulosa"
+   ],
+   "description": "A camada mais profunda, cheia de células pequenas.",
+   "x": 282,
+   "y": 282,
+   "magnification": 10
+  },
+  {
+   "id": "pia-mater",
+   "name": "Pia-máter",
+   "aliases": [
+    "meninge",
+    "pia"
+   ],
+   "description": "A meninge fina entre duas folhas do cerebelo, com um vaso.",
+   "x": 2034,
+   "y": 450,
+   "magnification": 10
+  }
+ ]
+}

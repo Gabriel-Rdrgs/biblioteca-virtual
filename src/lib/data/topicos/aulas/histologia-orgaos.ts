@@ -51,6 +51,26 @@ export const histologiaCerebelo: Lesson = {
     fig("cerebelo", 560, 441, "A ~4×: a **granulosa** (roxa, densa) entre faixas de **molecular** (rosa); as células de Purkinje ficam na fronteira entre as duas. Neste corte, a substância branca não aparece."),
     fontes(G.cerebelo),
     lamina("cerebelo"),
+    { type: "secao", title: "Na prata" },
+    {
+      type: "texto",
+      text: "Na **impregnação pela prata**, os neurônios aparecem escuros, com os prolongamentos: a prata cora os **neurofilamentos**, que formam as **neurofibrilas** do corpo celular e dos prolongamentos. No cerebelo, isso mostra o corpo das **células de Purkinje** e os dendritos subindo pela camada molecular.",
+    },
+    {
+      type: "figura",
+      src: "/api/histologia/figuras/cerebelo-prata-1.webp",
+      width: 1000,
+      height: 700,
+      caption: "Cerebelo na prata: os corpos das **células de Purkinje**, com os **dendritos** subindo (para cima) pela molecular, e a rede de fibras.",
+      credit: {
+        author: "Lazar.zenit (Wikimedia Commons), recortada",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        url: "https://commons.wikimedia.org/wiki/File:Cerebellum_silver_stain.jpg",
+      },
+    },
+    fontes(G.prata, G.cerebelo),
+    lamina("cerebelo-prata"),
     { type: "secao", title: "Para revisar" },
     {
       type: "perguntas",

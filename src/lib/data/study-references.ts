@@ -503,6 +503,14 @@ export const studyReferences: readonly StudyReference[] = [
     page: 181,
     chapter: "10",
   },
+  {
+    axisId: "cartilagem",
+    areaId: "histologia",
+    bookId: "gartner-tratado-de-histologia",
+    section: "Cartilagem: hialina, elástica e fibrocartilagem",
+    page: 106,
+    chapter: "7",
+  },
   // ------------------------------------------------------- parasitologia
   {
     axisId: "introducao",

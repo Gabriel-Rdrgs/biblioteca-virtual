@@ -1,0 +1,74 @@
+{
+ "slug": "bronquiolo",
+ "nivel_um_por_px": 1.97,
+ "estruturas": {
+  "bronquiolo": {
+   "pecas": 1,
+   "aderencia_borda_4um": {
+    "contorno": 0.888,
+    "controle": 0.452
+   }
+  },
+  "epitelio-bronquiolar": {
+   "pecas": 2,
+   "aderencia_borda_4um": {
+    "contorno": 0.908,
+    "controle": 0.503
+   }
+  },
+  "arteria": {
+   "pecas": 3,
+   "aderencia_borda_4um": {
+    "contorno": 0.784,
+    "controle": 0.739
+   }
+  },
+  "agregado-linfoide": {
+   "pecas": 1,
+   "aderencia_borda_4um": {
+    "contorno": 0.847,
+    "controle": 0.793
+   }
+  },
+  "antracose": {
+   "pecas": 125,
+   "aderencia_borda_4um": {
+    "contorno": 0.668,
+    "controle": 0.744
+   }
+  },
+  "parenquima-alveolar": {
+   "pecas": 2,
+   "aderencia_borda_4um": {
+    "contorno": 0.779,
+    "controle": 0.343
+   }
+  }
+ },
+ "sementes": {
+  "bronquiolo": [
+   [
+    12160,
+    3280
+   ]
+  ],
+  "arteria": [
+   [
+    9600,
+    8000
+   ],
+   [
+    7520,
+    13600
+   ],
+   [
+    11040,
+    15200
+   ],
+   [
+    5920,
+    18880
+   ]
+  ]
+ }
+}
