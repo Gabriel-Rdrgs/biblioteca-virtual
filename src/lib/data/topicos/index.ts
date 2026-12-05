@@ -258,7 +258,7 @@ export interface WrittenPoints {
   readonly axisId: string;
   readonly title: string;
   readonly source: string;
-  /** "pendente" enquanto a turma não revisou: a página mostra o selo "Revisar". */
+  /** Estado de revisão do eixo; "ok" desde a revisão de 05/12/2026. */
   readonly reviewStatus?: ContentReview;
   readonly points: readonly KeyPoint[];
 }

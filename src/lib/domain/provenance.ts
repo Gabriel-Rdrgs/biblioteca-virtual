@@ -4,8 +4,8 @@
  * olhar.
  *
  * Todo conteúdo clínico novo (pontos-chave, questões, fichas de nervos)
- * traz pelo menos uma fonte e um estado de revisão. Enquanto ninguém da
- * turma revisou, o estado é "pendente" e a tela mostra o selo "Revisar".
+ * traz pelo menos uma fonte e um estado de revisão. "pendente" marca o que
+ * ainda não foi conferido — desde 05/12/2026 não há nenhum registro assim.
  *
  * `page` é a página do **PDF da biblioteca** — é ela que o leitor abre
  * (`/livros/<livro>/ler?pagina=N`). O Moore é um e-book sem numeração

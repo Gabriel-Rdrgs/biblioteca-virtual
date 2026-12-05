@@ -190,8 +190,8 @@ export interface StudyTopic {
    */
   readonly draft?: boolean;
   /**
-   * O conteúdo ainda não foi revisado pela turma ("pendente"): a página
-   * mostra o selo "Revisar" e diz como conferir.
+   * Estado de revisão do conteúdo. Nada está "pendente" desde 05/12/2026: o
+   * campo fica para o conteúdo novo, e o selo do admin mostra o que falta.
    */
   readonly review?: ContentReview;
 }
