@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import { Circle, Expand, Home, Minimize } from "lucide-react";
 import {
   OBJECTIVES,
@@ -42,9 +48,18 @@ interface Viewport {
   goHome(immediately?: boolean): void;
 }
 
+/** O que o OpenSeadragon passa nos eventos que usamos. */
+interface ViewerEvent {
+  /** No clique: verdadeiro se foi um toque rápido, não o fim de um arraste. */
+  readonly quick?: boolean;
+  /** Onde, em px do elemento do visualizador. */
+  readonly position?: Point;
+  readonly pointerType?: string;
+}
+
 interface Viewer {
   readonly viewport: Viewport;
-  addHandler(event: string, handler: () => void): void;
+  addHandler(event: string, handler: (event: ViewerEvent) => void): void;
   setMouseNavEnabled(enabled: boolean): void;
   setFullScreen(full: boolean): void;
   isFullPage(): boolean;
@@ -74,6 +89,8 @@ export interface MicroscopeRegion {
   /** "ativa": preenchida e com o nome; "contorno": só a linha, discreta. */
   readonly tone: "ativa" | "contorno";
   readonly label?: string | null;
+  /** Escurece o resto da lâmina: só esta estrutura fica com a luz. */
+  readonly dim?: boolean;
 }
 
 interface Transform {
@@ -81,6 +98,20 @@ interface Transform {
   readonly tx: number;
   readonly ty: number;
 }
+
+/** Da imagem para a tela: sem rotação, é só escala e deslocamento. */
+function transformOf(v: Viewer): Transform {
+  const a = v.viewport.pixelFromPoint(v.viewport.imageToViewportCoordinates(0, 0), true);
+  const b = v.viewport.pixelFromPoint(v.viewport.imageToViewportCoordinates(10000, 0), true);
+  return { s: (b.x - a.x) / 10000, tx: a.x, ty: a.y };
+}
+
+/** Folga em px de tela em volta das bordas: o dedo é largo; o mouse, preciso. */
+const TOUCH_SLOP = 16;
+const MOUSE_SLOP = 6;
+
+/** Um retângulo muito maior que qualquer lâmina, para a máscara que escurece. */
+const OUTSIDE = 1_000_000;
 
 /** Todas as peças num caminho só; o evenodd abre os furos. */
 function regionPath(pieces: MicroscopeRegion["pieces"]): string {
@@ -90,24 +121,24 @@ function regionPath(pieces: MicroscopeRegion["pieces"]): string {
 }
 
 /** As regiões, num SVG que cobre o visor e segue a lâmina pela transformação. */
-function RegionLayer({
-  regions,
-  xf,
-  onSelect,
-}: {
-  regions: readonly MicroscopeRegion[];
-  xf: Transform;
-  onSelect?: (id: string) => void;
-}) {
+function RegionLayer({ regions, xf }: { regions: readonly MicroscopeRegion[]; xf: Transform }) {
   // A ativa por cima das outras.
   const ordered = [...regions].sort(
     (a, b) => Number(a.tone === "ativa") - Number(b.tone === "ativa"),
   );
   const labels = ordered.filter((r) => r.label && r.tone === "ativa");
+  // A máscara: um retângulo enorme com as estruturas acesas vazadas (evenodd).
+  const dimmed = ordered.filter((r) => r.tone === "ativa" && r.dim);
+  const mask = dimmed.length
+    ? `M${-OUTSIDE} ${-OUTSIDE}H${OUTSIDE}V${OUTSIDE}H${-OUTSIDE}Z${dimmed.map((r) => regionPath(r.pieces)).join("")}`
+    : null;
   return (
     <>
       <svg className="pointer-events-none absolute inset-0 size-full" aria-hidden="true">
         <g transform={`matrix(${xf.s} 0 0 ${xf.s} ${xf.tx} ${xf.ty})`}>
+          {mask ? (
+            <path d={mask} fillRule="evenodd" data-mascara="" style={{ fill: "rgb(10 12 24 / 0.55)" }} />
+          ) : null}
           {ordered.map((r) => {
             const on = r.tone === "ativa";
             return (
@@ -116,10 +147,9 @@ function RegionLayer({
                 d={regionPath(r.pieces)}
                 fillRule="evenodd"
                 vectorEffect="non-scaling-stroke"
-                onClick={onSelect && !on ? () => onSelect(r.id) : undefined}
-                className={cn(onSelect && !on && "pointer-events-auto cursor-pointer")}
+                data-estrutura={r.id}
                 style={{
-                  fill: on ? "rgb(226 181 82 / 0.30)" : "rgb(255 244 214 / 0.10)",
+                  fill: on ? (r.dim ? "rgb(255 236 180 / 0.12)" : "rgb(226 181 82 / 0.30)") : "rgb(255 244 214 / 0.10)",
                   stroke: on ? "#e2b552" : "rgb(255 244 214 / 0.95)",
                   strokeWidth: on ? 2.5 : 2,
                   strokeDasharray: on ? undefined : "7 5",
@@ -142,8 +172,9 @@ function RegionLayer({
             key={r.id}
             className="bg-gold pointer-events-none absolute rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap text-[#241703] shadow-lg"
             style={{
-              left: xf.tx + cx * xf.s,
-              top: xf.ty + top[1] * xf.s,
+              // Dentro do visor: uma peça grande pode ter o topo fora da tela.
+              left: `clamp(4.5rem, ${xf.tx + cx * xf.s}px, calc(100% - 4.5rem))`,
+              top: `clamp(5.25rem, ${xf.ty + top[1] * xf.s}px, calc(100% - 1rem))`,
               transform: "translate(-50%, calc(-100% - 8px))",
             }}
           >
@@ -220,7 +251,8 @@ export function Microscope({
   markers,
   onMarkerSelect,
   regions,
-  onRegionSelect,
+  onTap,
+  onHover,
   className,
 }: {
   slug: string;
@@ -237,10 +269,20 @@ export function Microscope({
   onMarkerSelect?: (id: string) => void;
   /** Regiões contornadas sobre a lâmina (o destaque das estruturas). */
   regions?: readonly MicroscopeRegion[];
-  /** Tocar numa região (só as que aparecem contornadas). */
-  onRegionSelect?: (id: string) => void;
+  /**
+   * Um toque na lâmina (não um arraste), em px da imagem, com a folga para o
+   * dedo já convertida para px da imagem.
+   */
+  onTap?: (x: number, y: number, tolerance: number) => void;
+  /** O mouse sobre a lâmina, em px da imagem; `null` ao sair. Só mouse: no toque não há "passar por cima". */
+  onHover?: (point: { readonly x: number; readonly y: number; readonly tolerance: number } | null) => void;
   className?: string;
 }) {
+  const onTapRef = useRef(onTap);
+  onTapRef.current = onTap;
+  const onHoverRef = useRef(onHover);
+  onHoverRef.current = onHover;
+  const hoverFrame = useRef(0);
   const host = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const viewer = useRef<Viewer | null>(null);
@@ -258,12 +300,31 @@ export function Microscope({
   const project = useCallback(() => {
     const v = viewer.current;
     if (!v || !overlaysRef.current) return;
-    const a = v.viewport.pixelFromPoint(v.viewport.imageToViewportCoordinates(0, 0), true);
-    const b = v.viewport.pixelFromPoint(v.viewport.imageToViewportCoordinates(10000, 0), true);
-    const s = (b.x - a.x) / 10000;
-    setXf((prev) =>
-      prev && prev.s === s && prev.tx === a.x && prev.ty === a.y ? prev : { s, tx: a.x, ty: a.y },
-    );
+    const t = transformOf(v);
+    setXf((prev) => (prev && prev.s === t.s && prev.tx === t.tx && prev.ty === t.ty ? prev : t));
+  }, []);
+
+  // O mouse sobre a lâmina: um cálculo por quadro, e nada enquanto arrasta.
+  const hoverAt = useCallback((e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || !onHoverRef.current) return;
+    if (e.buttons) {
+      onHoverRef.current(null);
+      return;
+    }
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = e.clientX - rect.left;
+    const py = e.clientY - rect.top;
+    cancelAnimationFrame(hoverFrame.current);
+    hoverFrame.current = requestAnimationFrame(() => {
+      const v = viewer.current;
+      if (!v) return;
+      const t = transformOf(v);
+      onHoverRef.current?.({ x: (px - t.tx) / t.s, y: (py - t.ty) / t.s, tolerance: MOUSE_SLOP / t.s });
+    });
+  }, []);
+  const hoverOut = useCallback(() => {
+    cancelAnimationFrame(hoverFrame.current);
+    onHoverRef.current?.(null);
   }, []);
 
   useEffect(() => {
@@ -339,6 +400,14 @@ export function Microscope({
         update();
         project();
       });
+      // Toque rápido = escolher; arrastar continua sendo mover a lâmina.
+      instance.addHandler("canvas-click", (e) => {
+        const v = viewer.current;
+        if (!v || !e.quick || !e.position || !onTapRef.current) return;
+        const t = transformOf(v);
+        const slop = e.pointerType === "mouse" ? MOUSE_SLOP : TOUCH_SLOP;
+        onTapRef.current((e.position.x - t.tx) / t.s, (e.position.y - t.ty) / t.s, slop / t.s);
+      });
       instance.addHandler("animation", update);
       instance.addHandler("zoom", update);
       instance.addHandler("update-viewport", project);
@@ -373,11 +442,17 @@ export function Microscope({
       ref={frame}
       className={cn("bg-night relative overflow-hidden rounded-panel select-none", className)}
     >
-      <div ref={host} className="absolute inset-0 bg-white" aria-label="Lâmina no microscópio" />
+      <div
+        ref={host}
+        className={cn("absolute inset-0 bg-white", onTap && "cursor-crosshair")}
+        aria-label="Lâmina no microscópio"
+        onPointerMove={onHover ? hoverAt : undefined}
+        onPointerLeave={onHover ? hoverOut : undefined}
+      />
 
       {ready && xf && (regions?.length || markers?.length) ? (
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          {regions?.length ? <RegionLayer regions={regions} xf={xf} onSelect={onRegionSelect} /> : null}
+          {regions?.length ? <RegionLayer regions={regions} xf={xf} /> : null}
           {/* A seta ativa por último, para ficar por cima das outras. */}
           {[...(markers ?? [])]
             .sort((a, b) => Number(Boolean(a.active)) - Number(Boolean(b.active)))

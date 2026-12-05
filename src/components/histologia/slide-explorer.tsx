@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState, type ReactNode } from "react";
-import { Crosshair, Eye, EyeOff, PenLine } from "lucide-react";
+import { Crosshair, Eye, EyeOff, Lightbulb, LocateFixed, PenLine, X } from "lucide-react";
 import {
   Microscope,
   type MicroscopeField,
@@ -14,16 +14,18 @@ import {
   type DrillItem,
   type DrillSlide,
 } from "@/components/histologia/structure-drill";
-import { structureField, type SlideStructure } from "@/lib/domain/histology";
+import { structureAt, structureField, type SlideStructure } from "@/lib/domain/histology";
 import { cn } from "@/lib/utils";
 
 /**
  * A lâmina com as estruturas marcadas.
  *
- * Explorar: cada estrutura acende inteira — contorno e preenchimento —, como
- * num atlas: passar sobre o nome mostra onde ela está, tocar leva o
- * microscópio até lá, do tamanho certo para caber na tela. "Mostrar todas"
- * contorna todas, e tocar num contorno também o escolhe.
+ * Explorar, como num atlas: tocar na própria lâmina escolhe a estrutura que
+ * está ali (a menor, se uma estiver dentro da outra); ela acende inteira —
+ * todas as peças — e o resto da lâmina escurece. O cartão embaixo diz o nome,
+ * o que é e como reconhecer. Com mouse, passar por cima já mostra a prévia.
+ * A lista de nomes faz o caminho inverso: tocar num nome leva até ele.
+ * "Contornar todas" mostra o contorno de todas de uma vez.
  *
  * Treinar: só a seta, sem nome — o "apontar e nomear" da prova prática. Ao
  * responder, a região acende.
@@ -46,7 +48,11 @@ export function SlideExplorer({
 }) {
   const [mode, setMode] = useState<Mode>("explorar");
   const [active, setActive] = useState<string | null>(null);
+  // Onde a pessoa tocou: o nome vai em cima da peça tocada, não da primeira.
+  const [anchor, setAnchor] = useState<readonly [number, number] | null>(null);
+  // Prévia: o nome sob o mouse na lista, ou a estrutura sob o mouse na lâmina.
   const [hover, setHover] = useState<string | null>(null);
+  const [slideHover, setSlideHover] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
   const [field, setField] = useState<MicroscopeField | null>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -58,8 +64,8 @@ export function SlideExplorer({
   const training = mode === "treinar";
   const drill = useStructureDrill(training ? items : EMPTY);
 
-  // Em destaque: a que está sob o mouse (prévia) ou, sem ela, a escolhida.
-  const lit = hover ?? active;
+  // Em destaque: a prévia, se houver; senão, a escolhida.
+  const lit = hover ?? slideHover ?? active;
 
   const exploreRegions = useMemo<readonly MicroscopeRegion[]>(
     () =>
@@ -67,10 +73,28 @@ export function SlideExplorer({
         if (!s.pieces.length) return [];
         const on = s.id === lit;
         if (!on && !showAll) return [];
-        return [{ id: s.id, pieces: s.pieces, anchor: [s.x, s.y] as const, tone: on ? "ativa" : "contorno", label: on ? s.name : null }];
+        // Só a escolhida escurece o resto; a prévia só acende.
+        const chosen = on && s.id === active;
+        return [
+          {
+            id: s.id,
+            pieces: s.pieces,
+            anchor: chosen && anchor ? anchor : ([s.x, s.y] as const),
+            tone: on ? ("ativa" as const) : ("contorno" as const),
+            label: on ? s.name : null,
+            dim: chosen,
+          },
+        ];
       }),
-    [structures, lit, showAll],
+    [structures, lit, active, anchor, showAll],
   );
+
+  function tap(x: number, y: number, tolerance: number) {
+    const hit = structureAt(structures, x, y, tolerance);
+    setActive(hit?.id ?? null);
+    setAnchor(hit ? [x, y] : null);
+    setSlideHover(null);
+  }
 
   // Estrutura sem contorno ainda: fica com a seta.
   const exploreMarkers = useMemo<readonly MicroscopeMarker[]>(
@@ -83,6 +107,7 @@ export function SlideExplorer({
 
   function show(structure: SlideStructure) {
     setActive(structure.id);
+    setAnchor(null);
     // Um objeto novo a cada toque: voltar à mesma estrutura também move.
     setField({ ...structureField(slide, structure) });
     // No celular a lista fica embaixo do microscópio: sobe até ele.
@@ -97,7 +122,7 @@ export function SlideExplorer({
     if (s) show(s);
   }
 
-  const current = structures.find((s) => s.id === lit);
+  const chosen = structures.find((s) => s.id === active) ?? null;
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
@@ -111,9 +136,24 @@ export function SlideExplorer({
           markers={training ? drill.markers : exploreMarkers}
           regions={training ? drill.regions : exploreRegions}
           onMarkerSelect={training ? undefined : pick}
-          onRegionSelect={training || !showAll ? undefined : pick}
+          onTap={training ? undefined : tap}
+          onHover={
+            training
+              ? undefined
+              : (p) => setSlideHover(p ? (structureAt(structures, p.x, p.y, p.tolerance)?.id ?? null) : null)
+          }
           className="h-[62vh] min-h-[420px] lg:h-[74vh]"
         />
+        {training ? null : (
+          <StructureCard
+            structure={chosen}
+            onCenter={chosen ? () => show(chosen) : undefined}
+            onClose={() => {
+              setActive(null);
+              setAnchor(null);
+            }}
+          />
+        )}
         {caption}
       </div>
 
@@ -158,7 +198,7 @@ export function SlideExplorer({
             ) : (
               <>
                 <p className="text-ink-faint mt-1 text-xs">
-                  Passe sobre um nome para ver onde fica; toque para ir até lá.
+                  Toque numa estrutura na lâmina para saber o que é, ou num nome para ir até ela.
                 </p>
                 <ul className="mt-3 space-y-1" onMouseLeave={() => setHover(null)}>
                   {structures.map((s) => {
@@ -194,11 +234,6 @@ export function SlideExplorer({
                     );
                   })}
                 </ul>
-                {current ? (
-                  <p className="text-ink-muted mt-3 text-sm leading-relaxed">
-                    <span className="text-ink font-medium">{current.name}:</span> {current.description}
-                  </p>
-                ) : null}
                 <button
                   type="button"
                   onClick={() => setShowAll((v) => !v)}
@@ -224,3 +259,68 @@ export function SlideExplorer({
 }
 
 const EMPTY: readonly DrillItem[] = [];
+
+/**
+ * O cartão da estrutura escolhida, logo abaixo do microscópio: no celular
+ * fica à vista sem cobrir a lâmina. Anuncia a troca para leitores de tela.
+ */
+function StructureCard({
+  structure,
+  onCenter,
+  onClose,
+}: {
+  structure: SlideStructure | null;
+  onCenter?: () => void;
+  onClose: () => void;
+}) {
+  return (
+    <section
+      aria-live="polite"
+      aria-label="Estrutura escolhida"
+      className={cn(
+        "rounded-panel mt-3 border p-4 transition-colors",
+        structure ? "border-gold/50 bg-gold/10" : "border-line border-dashed",
+      )}
+    >
+      {structure ? (
+        <>
+          <div className="flex items-start gap-3">
+            <h3 className="min-w-0 flex-1 text-lg font-semibold">{structure.name}</h3>
+            {onCenter ? (
+              <button
+                type="button"
+                onClick={onCenter}
+                className="text-ink-muted hover:text-ink hover:bg-surface-sunken inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm"
+              >
+                <LocateFixed className="size-4" aria-hidden="true" />
+                Ver a {structure.magnification}×
+              </button>
+            ) : null}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Fechar"
+              className="text-ink-muted hover:text-ink hover:bg-surface-sunken grid size-9 shrink-0 place-items-center rounded-full"
+            >
+              <X className="size-4" aria-hidden="true" />
+            </button>
+          </div>
+          <p className="text-ink mt-1 leading-relaxed">{structure.description}</p>
+          {structure.hint ? (
+            <p className="text-ink-muted mt-2 flex gap-2 text-sm leading-relaxed">
+              <Lightbulb className="text-gold-deep mt-0.5 size-4 shrink-0" aria-hidden="true" />
+              <span>
+                <span className="text-ink font-medium">Como reconhecer: </span>
+                {structure.hint}
+              </span>
+            </p>
+          ) : null}
+        </>
+      ) : (
+        <p className="text-ink-muted text-sm">
+          Toque numa estrutura da lâmina — ela acende e o resto escurece — ou escolha um nome na lista.
+        </p>
+      )}
+    </section>
+  );
+}

@@ -1,0 +1,46 @@
+import { expect, test } from "@playwright/test";
+
+/**
+ * O microscópio: tocar na lâmina escolhe a estrutura que está ali, que acende
+ * inteira enquanto o resto escurece; o cartão diz o nome e o que é. A lista
+ * de nomes leva até a estrutura.
+ */
+
+test.beforeEach(async ({ page }) => {
+  const senha = process.env.ATLAS_SENHA_TURMA;
+  if (!senha) return;
+  const response = await page.request.post("/api/entrar", {
+    form: { senha, proximo: "/" },
+    maxRedirects: 0,
+  });
+  expect(response.status()).toBe(303);
+});
+
+test("na lâmina, a estrutura escolhida acende, o resto escurece e o cartão explica", async ({
+  page,
+}) => {
+  await page.goto("/histologia/nervo-periferico");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nervo periférico");
+  await expect(page.getByText("Preparando a lâmina…")).toBeHidden({ timeout: 20_000 });
+  const card = page.getByRole("region", { name: "Estrutura escolhida" });
+  await expect(card).toContainText("Toque numa estrutura da lâmina");
+
+  // Pelo nome: leva até ela, acende e escurece o resto.
+  await page.getByRole("button", { name: /Fibras mielínicas/ }).click();
+  await expect(card.getByRole("heading", { name: "Fibras mielínicas" })).toBeVisible();
+  await expect(card).toContainText("axônio");
+  await expect(page.locator("[data-mascara]")).toHaveCount(1);
+  await expect(page.locator('[data-estrutura="fibras-mielinicas"]')).toHaveCount(1);
+
+  // Fechar apaga o destaque.
+  await card.getByRole("button", { name: "Fechar" }).click();
+  await expect(page.locator("[data-mascara]")).toHaveCount(0);
+  await expect(card).toContainText("Toque numa estrutura da lâmina");
+
+  // Pela lâmina: o campo ficou centrado nas fibras; tocar no centro as escolhe.
+  await page.waitForTimeout(1200);
+  // O click do Playwright rola até a lâmina e confere que nada a cobre (o cabeçalho fixo).
+  await page.locator('[aria-label="Lâmina no microscópio"]').click();
+  await expect(card.getByRole("heading", { name: "Fibras mielínicas" })).toBeVisible();
+  await expect(page.locator("[data-mascara]")).toHaveCount(1);
+});

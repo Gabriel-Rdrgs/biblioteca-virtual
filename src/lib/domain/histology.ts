@@ -93,6 +93,79 @@ export function piecesContain(pieces: readonly StructureRegion[], x: number, y: 
   return pieces.some((p) => regionContains(p, x, y));
 }
 
+/** Área de um anel (fórmula do laço), sempre positiva. */
+function ringArea(ring: readonly (readonly [number, number])[]): number {
+  let sum = 0;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    sum += (ring[j]![0] + ring[i]![0]) * (ring[j]![1] - ring[i]![1]);
+  }
+  return Math.abs(sum) / 2;
+}
+
+/** Área de uma peça: a borda menos os furos, em px². */
+export function pieceArea(piece: StructureRegion): number {
+  const [outer, ...holes] = piece;
+  if (!outer) return 0;
+  return Math.max(0, ringArea(outer) - holes.reduce((n, h) => n + ringArea(h), 0));
+}
+
+/** Distância do ponto à peça: 0 dentro dela; fora, até a linha mais próxima (borda ou furo). */
+export function distanceToPiece(piece: StructureRegion, x: number, y: number): number {
+  if (regionContains(piece, x, y)) return 0;
+  let best = Infinity;
+  for (const ring of piece) {
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [ax, ay] = ring[j]!;
+      const [bx, by] = ring[i]!;
+      const dx = bx - ax;
+      const dy = by - ay;
+      const len = dx * dx + dy * dy;
+      const t = len ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / len)) : 0;
+      best = Math.min(best, Math.hypot(x - (ax + t * dx), y - (ay + t * dy)));
+    }
+  }
+  return best;
+}
+
+/**
+ * A estrutura sob o dedo. Dentro de várias (a fibra dentro do fascículo), vale
+ * a de menor peça: é a mais específica, e a grande continua alcançável fora
+ * dela. Fora de todas, vale a mais próxima a até `tolerance` px da imagem —
+ * o dedo é largo e a borda de uma camada fina é difícil de acertar.
+ */
+export function structureAt(
+  structures: readonly Pick<SlideStructure, "id" | "pieces">[],
+  x: number,
+  y: number,
+  tolerance = 0,
+): { readonly id: string; readonly piece: StructureRegion } | null {
+  let inside: { id: string; piece: StructureRegion; area: number } | null = null;
+  let near: { id: string; piece: StructureRegion; d: number } | null = null;
+  for (const s of structures) {
+    for (const piece of s.pieces) {
+      const box = regionBounds(piece);
+      if (
+        !box ||
+        x < box.x0 - tolerance ||
+        x > box.x1 + tolerance ||
+        y < box.y0 - tolerance ||
+        y > box.y1 + tolerance
+      ) {
+        continue;
+      }
+      if (regionContains(piece, x, y)) {
+        const area = pieceArea(piece);
+        if (!inside || area < inside.area) inside = { id: s.id, piece, area };
+      } else if (!inside && tolerance > 0) {
+        const d = distanceToPiece(piece, x, y);
+        if (d <= tolerance && (!near || d < near.d)) near = { id: s.id, piece, d };
+      }
+    }
+  }
+  if (inside) return { id: inside.id, piece: inside.piece };
+  return near ? { id: near.id, piece: near.piece } : null;
+}
+
 /** O retângulo que contém o contorno (só o anel de fora). */
 export function regionBounds(
   region: StructureRegion,

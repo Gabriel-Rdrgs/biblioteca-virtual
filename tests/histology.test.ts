@@ -16,11 +16,14 @@ import {
   scaleBar,
   arrowField,
   masteredStructures,
+  distanceToPiece,
+  pieceArea,
   pieceAt,
   piecesContain,
   regionBounds,
   regionContains,
   structureAnswer,
+  structureAt,
   structureField,
   tilesUrl,
 } from "@/lib/domain/histology";
@@ -207,6 +210,60 @@ describe("os contornos das estruturas", () => {
       span: { w: 200, h: 100 },
     });
     expect(arrowField({ width: 1000, height: 1000 }, s)).toEqual({ x: 0.12, y: 0.15, magnification: 40 });
+  });
+});
+
+describe("o toque na lâmina", () => {
+  const square = (x: number, y: number, size: number) =>
+    [
+      [
+        [x, y],
+        [x + size, y],
+        [x + size, y + size],
+        [x, y + size],
+      ],
+    ] as const;
+  // Um fascículo (100×100) com uma fibra (10×10) dentro, e uma camada ao lado.
+  const fasciculo = { id: "fasciculo", pieces: [square(0, 0, 100)] };
+  const fibra = { id: "fibra", pieces: [square(40, 40, 10), square(70, 70, 10)] };
+  const camada = { id: "camada", pieces: [square(200, 0, 20)] };
+  const all = [fasciculo, fibra, camada];
+
+  it("mede a área tirando os furos", () => {
+    expect(pieceArea(square(0, 0, 10))).toBe(100);
+    const ring = [square(0, 0, 10)[0], square(2, 2, 6)[0]];
+    expect(pieceArea(ring)).toBe(64);
+  });
+
+  it("mede a distância até a borda (zero dentro)", () => {
+    expect(distanceToPiece(square(0, 0, 10), 5, 5)).toBe(0);
+    expect(distanceToPiece(square(0, 0, 10), 13, 5)).toBe(3);
+    expect(distanceToPiece(square(0, 0, 10), 13, 14)).toBe(5);
+  });
+
+  it("dentro de duas, escolhe a menor; em qualquer peça dela", () => {
+    expect(structureAt(all, 45, 45)?.id).toBe("fibra");
+    expect(structureAt(all, 75, 75)?.id).toBe("fibra");
+    expect(structureAt(all, 20, 20)?.id).toBe("fasciculo");
+  });
+
+  it("fora de todas, só pega a mais próxima dentro da folga do dedo", () => {
+    expect(structureAt(all, 195, 10)).toBeNull();
+    expect(structureAt(all, 195, 10, 8)?.id).toBe("camada");
+    expect(structureAt(all, 150, 10, 8)).toBeNull();
+    expect(structureAt([], 0, 0, 10)).toBeNull();
+  });
+
+  it("devolve a peça tocada, para o nome ir em cima dela", () => {
+    expect(structureAt(all, 75, 75)?.piece).toBe(fibra.pieces[1]);
+  });
+
+  it("nas lâminas, tocar no ponto do rótulo escolhe a própria estrutura", () => {
+    for (const slide of histologySlides) {
+      for (const s of slide.structures) {
+        expect(structureAt(slide.structures, s.x, s.y)?.id, `${slide.slug}/${s.id}`).toBe(s.id);
+      }
+    }
   });
 });
 
