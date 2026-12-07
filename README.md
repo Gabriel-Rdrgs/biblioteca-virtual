@@ -84,11 +84,14 @@ tools/                    extrator de texto dos PDFs
 ## Dados e revisão
 
 Os registros carregam `provenance` com plano de origem, seção, página e citação literal.
-Alguns estão marcados `reviewStatus: "pendente"` por erros presentes nos próprios planos
-(citações automáticas quebradas, grafia, links ausentes ou corrompidos). O selo **Revisar**
-saiu do app (commit `481aa8e`): o aluno não vê selo no catálogo, e o aviso de pendente
-aparece só para o administrador, com a nota explicativa na página do livro — nada foi
-corrigido em silêncio. A contagem exata de pendentes fica para a etapa 4 do roadmap.
+O selo **Revisar** saiu do app (commit `481aa8e`): o aluno não vê selo no catálogo, e o aviso
+de pendente aparece só para o administrador, com a nota explicativa na página do livro — nada
+é corrigido em silêncio; o selo continua no código, para o próximo registro que precisar.
+**Nenhum registro está pendente desde 05/12/2026:** os 99 que existiam foram revisados um a
+um com o Gabriel e aprovados como estão — o que a busca na web não confirmou ficou com o
+motivo registrado ao lado. `getBooksPendingReview()` devolve lista vazia e o painel mostra
+**0**. A lista completa, a decisão item por item e como reconferir estão em
+`docs/pendentes.md` (seções 10 e 11).
 
 Capas: todas são placeholders editoriais gerados (`coverSource: "placeholder"`), com uma
 linguagem visual por área. A página do livro deixa isso explícito.
