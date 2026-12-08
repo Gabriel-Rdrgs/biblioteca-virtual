@@ -22,9 +22,9 @@ aprovado, a estatística por questão no Desempenho. Esta é a primeira tarefa e
 
 ## Estado atual
 
-- **Feito:** nada desta tarefa ainda.
+- **Feito:** passo 1 (cards de `/disciplinas` compactos no celular), na branch `feat/disciplinas-cards`.
 - **Pela metade:** nada.
-- **Falta:** os passos 1 a 3 abaixo.
+- **Falta:** os passos 2 e 3 abaixo.
 - **Resolvido pelo Claude (08/12):** o `masetter` continua "errado"; só o comentário de
   `typed-answer.ts` mudou (`72ebad4`). Não mexa na régua de `checkAnswer`.
 
@@ -73,7 +73,7 @@ o resultado. Use o modo Plan e me mostre a lista de arquivos antes de editar.
 
 ## Critérios de aceite
 
-- [ ] Passo 1: `/disciplinas` mostra pelo menos 3 cards na primeira tela a 393 px, nos dois temas
+- [x] Passo 1: `/disciplinas` mostra pelo menos 3 cards na primeira tela a 393 px, nos dois temas
 - [ ] Passo 2: filtro por dificuldade funciona, com "todas" como padrão e sem mudar o fluxo atual
 - [ ] Passo 2: testes novos da filtragem e do componente passando
 - [ ] Passo 3: plano escrito e aprovado pelo Gabriel (código só depois)
@@ -107,7 +107,8 @@ o resultado. Use o modo Plan e me mostre a lista de arquivos antes de editar.
 
 Máximo de 5 linhas, 2 frases cada. O detalhe completo vai para `docs/historico-andamento.md`.
 
-| Data       | Quem    | O que foi feito                                                                                                                                                                                | Próximo passo                               |
-| ---------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| 08/12/2026 | Gabriel | Tarefa criada; registro antigo movido para `docs/historico-andamento.md`                                                                                                                       | DeepSeek: passo 1 (cards de `/disciplinas`) |
-| 08/12/2026 | Claude  | `masetter` decidido (opção A: só o comentário, régua mantida; 583 testes), docs commitados, 14 branches locais e 1 remota apagadas e push da `main`. Detalhe em `docs/historico-andamento.md`. | DeepSeek: passo 1 (cards de `/disciplinas`) |
+| Data       | Quem    | O que foi feito                                                                                                                                                                                                                                                                                           | Próximo passo                                                        |
+| ---------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| 08/12/2026 | Gabriel | Tarefa criada; registro antigo movido para `docs/historico-andamento.md`                                                                                                                                                                                                                                  | DeepSeek: passo 1 (cards de `/disciplinas`)                          |
+| 08/12/2026 | Claude  | `masetter` decidido (opção A: só o comentário, régua mantida; 583 testes), docs commitados, 14 branches locais e 1 remota apagadas e push da `main`. Detalhe em `docs/historico-andamento.md`.                                                                                                            | DeepSeek: passo 1 (cards de `/disciplinas`)                          |
+| 08/12/2026 | Cline   | Passo 1 na branch `feat/disciplinas-cards`: o card de matéria deitou no celular (faixa do motivo à esquerda, descrição em 1 linha) e caiu de ~360 px para 129 px, com 3 cards acima da barra fixa a 393 px. Teste novo em `e2e/smoke.spec.ts` mede isso; `npm run check` verde (39 arquivos, 583 testes). | Gabriel: revisar e commitar; depois passo 2 (filtro por dificuldade) |
