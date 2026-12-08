@@ -2,109 +2,111 @@
 
 ## Título e objetivo
 
-**Teste do `cn()` (backlog 3).** Ao final: `tests/utils.test.ts` provando que o `cn()` junta as classes
-e resolve o conflito do Tailwind (o último vence, grupos diferentes convivem), e nenhum arquivo de
-`src/` tocado.
+**Primeiras melhorias visíveis ao aluno (celular e Praticar).** Ao final: os cards de matéria
+compactos em `/disciplinas`, o filtro por dificuldade no lançador de Praticar e, se o plano for
+aprovado, a estatística por questão no Desempenho. Esta é a primeira tarefa em que o código de
+`src/` muda para valer: o critério de sucesso é o que o aluno vê, não o número de testes.
 
 ## Contexto
 
-- É o **backlog 3** de `docs/PLANO-DE-ACAO.md`, o último item de teste da lista que ainda não tinha
-  arquivo próprio.
-- A `main` está em `c0cd5cf` e publicada: os backlogs 1, 2, 4, 5, 6 e 8 entraram por fast-forward e o
-  Gabriel deu o push (`e610272` → `c0cd5cf`).
-- Branch desta tarefa: `test/utils-cn`, saindo da `main`.
+- Vem de `docs/PLANEJAMENTO.md`: seção 5.2 (polimentos de UI), item 4.6 #3 (filtro por
+  dificuldade) e item 4.6 #4 (estatística por questão). Todos marcados como DS (DeepSeek).
+- As três tarefas anteriores (testes de `dedupe`, `public-view`, `topic-progress`, `study-now`,
+  `typed-answer` e o README) estão encerradas. O registro antigo está em
+  `docs/historico-andamento.md`; não precisa ler.
+- Trabalhe na branch atual: não crie branch nova e não faça push (o push é do Gabriel, e publica na
+  Vercel). Confirme a branch com `git branch --show-current` e confirme com `git status` se há
+  commits locais ainda não publicados.
+- A `main` estava em `c0cd5cf` na última conferência, com `npm run check` verde (38 arquivos,
+  567 testes).
 
 ## Estado atual
 
-- **Feito:** `tests/utils.test.ts` com 15 testes em 6 blocos (junção, conflito por grupo, variante e
-  valor arbitrário, o que é falso não vira classe, formas do `clsx`, espaço e repetição).
-  `npm run check` verde: 39 arquivos, 582 testes.
+- **Feito:** nada desta tarefa ainda.
 - **Pela metade:** nada.
-- **Falta:** o push (é do Gabriel) e a divergência do `masetter` decidida pelo Claude.
+- **Falta:** os passos 1 a 3 abaixo.
+- **Pendência do Claude (não é desta tarefa):** decidir a divergência do `masetter` em
+  `typed-answer.ts` (corrigir o comentário ou afrouxar a regra). Não toque nisso.
 
 ### Fatos conferidos (não precisa explorar)
 
-- `cn` é `(...inputs: ClassValue[]) => twMerge(clsx(inputs))` (`src/lib/utils.ts`, linhas 1-6): o `clsx`
-  junta e achata, o `tailwind-merge` **v3** descarta a classe anterior do mesmo grupo. As duas libs já
-  estavam no `package.json` (`clsx ^2.1.1`, `tailwind-merge ^3.0.1`) — nada foi instalado.
-- **Nenhum** teste do repo importava `@/lib/utils` antes: o arquivo estava sem teste direto. `surnameOf`
-  e `formatAuthors`, que moram nele, continuam sem teste próprio (ver próximos passos).
-- Os tokens do projeto (`bg-surface`, `text-ink`, `border-line`, `text-gold`...) são cores do `@theme` de
-  `src/app/globals.css`. O `tailwind-merge` sem configuração **reconhece** os custom como cor:
-  `text-ink` + `text-gold` → `text-gold`, `bg-surface` + `bg-surface-sunken` → `bg-surface-sunken`.
-- O merge é por **grupo**, não por prefixo de texto. Por isso `p-2` + `px-4` → `p-2 px-4` (padding geral
-  e horizontal convivem, ordem da saída) e `border-line` + `border-2` → `border-line border-2`
-  (cor ≠ espessura), enquanto `border` + `border-2` → `border-2` e `w-1/2` + `w-full` → `w-full`.
-- A variante faz parte do grupo: `hover:text-gold` + `hover:text-ink` → `hover:text-ink`, mas
-  `text-ink` + `hover:text-gold` ficam as duas. Valor arbitrário também é resolvido
-  (`text-[13px]` + `text-[15px]` → `text-[15px]`).
-- Falsos (`false`, `null`, `undefined`, `""`, `0`, `NaN`) somem sem deixar `"undefined"` na string, e
-  `cn()` sem argumento devolve `""` — é o que faz `cn(base, ativo && "bg-gold")` funcionar sem condicional
-  extra.
-- **Ainda aberto (do backlog 4):** o comentário de `typed-answer.ts` dá `"masetter"` como exemplo de
-  `"quase"`, mas o código devolve **`"errado"`** (`floor(8/6) = 1` erro permitido, a troca custa 2).
-  `tests/typed-answer.test.ts` trava o comportamento atual; a decisão é do Claude.
+- Os cards de `/disciplinas` ocupam cerca de meia tela no celular (393 px), segundo
+  `docs/PLANEJAMENTO.md`, seção 5.2.
+- O campo `difficulty` (1 a 3) já existe nas questões de histologia. As outras questões podem não
+  ter o campo: o filtro não pode inventar dificuldade para elas.
+- O banco tem 366 questões, só de MAC I (anatomia, histologia, parasitologia), AES 2 e IC I.
+- Dados do aluno ficam no aparelho (`localStorage`); não existe conta individual na v1.
+- Registros de dados carregam `provenance`; dúvida vira escalada, nunca correção silenciosa.
 
 ## Próximos passos
 
-1. **Gabriel:** `git push origin main` — `test/utils-cn` já entrou na `main` local por fast-forward
-   (`c0cd5cf` → `d2c2bc0`), com `npm run check` verde na `main` juntada. O push é dele (publica na Vercel).
-2. **Claude:** decidir a divergência do `masetter` — corrigir o comentário de `typed-answer.ts` para
-   dizer a verdade (uma letra a cada seis) ou afrouxar a regra. Não é desta leva.
-3. **Candidato a próxima leva:** `surnameOf` e `formatAuthors` (mesmo arquivo, sem teste próprio) — o
-   `formatAuthors` tem regra de sobra: `et al.` some, `max = 2`, `"e mais N"`, lista vazia vira
-   "Autoria não informada".
-4. **O que não é desta leva:** o backlog 13/A1 e a Frente A são do Claude — definem padrão antes de
-   serem repetidos, e o `.clinerules` manda escalar.
+Cada passo tem o seu próprio commit pequeno. Antes de começar, rode `npm run check` uma vez e anote
+o resultado. Use o modo Plan e me mostre a lista de arquivos antes de editar.
+
+1. **Cards de matéria compactos em `/disciplinas` (celular).**
+   - Localize a página e o componente do card com `search_files` ou `git grep`; não procure por
+     tentativa e erro.
+   - Reduza a altura do card (menos espaçamento, texto em menos linhas, informação secundária em
+     uma linha), usando só os tokens e as classes Tailwind que o projeto já usa em
+     `src/app/globals.css`. Não mude cores nem o brasão.
+   - Em largura de 393 px, devem caber pelo menos 3 cards na primeira tela, sem cortar texto.
+   - Verificar: `npm run check`; abra `/disciplinas` com `npm run dev`, a 393 px, nos temas claro e
+     escuro, e descreva o que viu.
+2. **Filtro por dificuldade no lançador de Praticar.**
+   - Localize o lançador (modo rápido e simulados) e onde as questões são filtradas por área e
+     eixo.
+   - Acrescente um filtro opcional de dificuldade (1, 2, 3 e "todas"). O padrão é "todas", e o
+     comportamento atual não pode mudar quando o filtro não for usado.
+   - Questões sem `difficulty` não aparecem quando o filtro estiver em 1, 2 ou 3, e aparecem em
+     "todas". Se nenhuma questão de uma área tiver o campo, esconda o filtro nessa área em vez de
+     mostrar uma opção vazia.
+   - Escreva testes para a função de filtragem (com questões montadas à mão, sem importar os
+     seeds) e um teste de componente do filtro.
+   - Verificar: `npm run check`; no navegador, escolha uma área de histologia, filtre por
+     dificuldade e confira que a contagem de questões muda.
+3. **Estatística por questão no Desempenho (só com plano aprovado).**
+   - Primeiro descubra como o diário de estudo guarda cada resposta (formato, chave do
+     `localStorage`, versão). Escreva um plano curto: o que mostrar (quantas vezes errou e o
+     tempo), onde (que aba de Desempenho) e se o formato dos dados atuais já tem o necessário.
+   - **Pare e me mostre o plano antes de codar.** Se for preciso mudar o formato dos dados do
+     aluno no aparelho, isso é escalada para o Claude.
 
 ## Critérios de aceite
 
-- [x] `tests/utils.test.ts` criado (15 testes: junção, conflito por grupo, variante, falsos, formas do
-      `clsx`, espaço e repetição)
-- [x] Nenhum arquivo em `src/` alterado e nenhuma dependência instalada
-- [x] `npm run check` verde (39 arquivos, 582 testes)
-- [x] As classes usadas no teste são tokens de `src/app/globals.css` (`bg-surface`, `text-ink`,
-      `border-line`, `text-gold`) — nenhum `#hex` inventado
+- [ ] Passo 1: `/disciplinas` mostra pelo menos 3 cards na primeira tela a 393 px, nos dois temas
+- [ ] Passo 2: filtro por dificuldade funciona, com "todas" como padrão e sem mudar o fluxo atual
+- [ ] Passo 2: testes novos da filtragem e do componente passando
+- [ ] Passo 3: plano escrito e aprovado pelo Gabriel (código só depois)
+- [ ] `npm run check` verde ao fim de cada passo
+- [ ] Nenhum dado em `src/lib/data` alterado
+- [ ] Nenhum arquivo de `storage/`, PDF ou `.env*` aberto
 
 ## Armadilhas e pontos de atenção
 
-- Não trocar `twMerge` por `clsx` (nem o contrário) para "simplificar": o `clsx` só junta — quem resolve
-  o conflito é o `tailwind-merge`, e é exatamente isso que o teste prova.
-- Não usar classe inventada (`bg-white`, `#hex`) no teste: ela passaria igual e esconderia que o merge
-  depende do grupo, não do nome.
-- Se o `tailwind-merge` subir de major e mudar a resolução, o teste quebra: atualiza-se o teste, não a
-  lib (a lib é do app, não do teste).
-- Não afrouxar a tolerância do `typed-answer` para fazer o exemplo do comentário valer: a nota que o
-  aluno recebe sai dali, e a decisão é do Claude (escalada).
-- Não abra `storage/`, PDFs nem `.env*`.
+- Não crie uma página nova quando um painel, uma aba ou um controle resolvem (princípio de produto
+  do `docs/PLANEJAMENTO.md`).
+- Não invente dificuldade para questões que não têm o campo, nem altere os seeds para "completar".
+- Não remova nem recorte o brasão da Turma XVI; não mexa nos créditos de licença.
+- Endereços antigos nunca quebram: se mudar uma rota, ela redireciona.
+- Em teste de componente, o jsdom tem armadilha com `localStorage`: o espião de `setItem` tem de ser
+  em `Storage.prototype`, e o relógio de teste é fixo (`vi.spyOn(Date, "now")`).
+- Use o Node 24 do projeto; o Node 26 quebra o `localStorage` do jsdom nos testes.
 
 ## Gatilhos de escalada desta tarefa
 
-- `npm run check` falhar por motivo que não seja o próprio teste novo.
-- Um teste novo revelar dado errado no catálogo — aí não se ajusta o teste: escala.
-- A lista parece exigir mudar algum dado para fazer sentido.
-- Um teste novo discordar do comentário do módulo: registre o que o código faz, marque a divergência e
-  escale a decisão — não afrouxe a regra.
+- `npm run check` falhar por motivo que não seja o código novo.
+- A mudança exigir tocar em `src/lib/auth.ts`, rotas `/api`, `src/lib/repository` ou o formato do
+  que o aluno guarda no aparelho.
+- O filtro por dificuldade exigir criar ou alterar dados de questões.
+- Mais de 8 arquivos alterados em um único passo.
+- Falhou duas vezes na mesma correção: troque para `deepseek-v4-pro` uma vez; se falhar de novo,
+  escale para o Claude com o pacote de escalada (objetivo, erro exato, arquivos, o que foi
+  tentado, saída dos comandos).
 
 ## Registro de andamento
 
-| Data       | Quem     | O que foi feito                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | Próximo passo                                                                                                                          |
-| ---------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| 05/12/2026 | Claude   | Fechou a histologia (26 lâminas; commit `c1298c0`); criou CLAUDE.md, .clinerules, .clineignore e os docs do plano                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | DeepSeek: passos 1 a 5 desta tarefa                                                                                                    |
-| 05/12/2026 | DeepSeek | Passo 1: typecheck, lint e test passam (32 arquivos, 490 testes). Passos 2 a 4: README em dia — histologia (dados, licenças das 26 lâminas, segmentação, modos Estudo/Prova/Nomear), revisão (selo "Revisar" saiu do app) e crédito do Z-Anatomy; `prettier --check README.md` passa                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Gabriel: revisar o diff e juntar na `main`                                                                                             |
-| 05/12/2026 | DeepSeek | Backlog 9 e 10: script `check` no `package.json`; `.gitignore` com `.env.*` + `!.env.example` e `storage/*` com a pasta `storage/livros/` reaberta; `npm run check` citado no `CLAUDE.md`, no `.clinerules` e no `README.md`; typecheck, lint e 490 testes passando                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Gabriel: revisar e juntar as duas branches                                                                                             |
-| 05/12/2026 | Claude   | Juntou as duas branches na `main` local, com o aval do Gabriel: fast-forward de `3900b20` e rebase do `chore/check-e-gitignore` por cima, em `b0eab73` (histórico linear). `npm run check` na `main` juntada: exit 0, 32 arquivos e 490 testes; `.gitignore` conferido com `git check-ignore` (`.env.production` ignorado, `.env.example` versionável, `storage/` fora menos o README)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Gabriel: `git push origin main` (publica na Vercel) e escolher a próxima tarefa                                                        |
-| 05/12/2026 | Claude   | Versionou `.clineignore`, `docs/PLANO-DE-ACAO.md` e este arquivo (`1274c55`), corrigiu as células que ainda diziam "falta o push" e publicou a `main` (`git push origin main`, `c1298c0..1274c55`); `npm run check` verde antes do commit                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Gabriel: escolher a próxima tarefa (backlog 11 ou 12) e decidir a linha "Próximas etapas" do atlas 3D                                  |
-| 05/12/2026 | DeepSeek | Backlog 12: `tests/source-list.test.tsx` com 6 testes (rótulo do Moore com a página do PDF, página impressa do Lippert sem perder o link, ficha do livro sem página, id codificado, lista vazia, várias fontes com classe extra). Antes disso conferi que os itens 9 e 10 já estavam na `main` (`b0eab73`) e não havia branch pendente; typecheck, lint e 496 testes passando                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Gabriel: revisar e juntar `test/source-list` na `main`; depois o backlog 11                                                            |
-| 05/12/2026 | Claude   | Juntou `docs/planejamento` (`09f2ab8`, novo `docs/PLANEJAMENTO.md`) e `test/source-list` na `main` (`c997ea7`), com o aval do Gabriel; `npm run check` verde (33 arquivos, 496 testes); preparou esta tarefa (backlog 11)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | DeepSeek: passos 1 a 4 desta tarefa                                                                                                    |
-| 05/12/2026 | Cline    | Backlog 11: criou `docs/pendentes.md` com os 99 pendentes (17 livros, 24 nervos, 10 eixos, 1 aula e 47 questões), cada um com id, fonte, motivo e a coluna "Decisão do Gabriel" vazia; ids conferidos contra os dados por script, nenhum arquivo de `src/` tocado, `prettier --check` e `npm run check` verdes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Gabriel: decidir item por item e juntar `docs/pendentes` na `main`                                                                     |
-| 05/12/2026 | Cline    | Decisão do Gabriel aplicada (branch `fix/catalogo-fontes-web`): manteve os 99 registros; fechou **9 dos 17 livros** com a CBL/BrasilAPI como fonte, corrigiu a editora do Goldman-Cecil (Artmed → GEN), reescreveu o `note` dos **8** que continuam pendentes com o resultado da busca e a data, conferiu a grafia dos 99 registros (nenhum erro no texto próprio; os erros do `raw` do plano foram preservados) e manteve os **82 itens de anatomia**. Ajustou 1 teste (`components.test.tsx` passou a usar `grays-anatomia`); `npm run check` verde (33 arquivos, 496 testes)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | Gabriel: revisar e juntar `docs/pendentes` + `fix/catalogo-fontes-web`; a coordenação confirmar os 8 pendentes e as duas URLs oficiais |
-| 05/12/2026 | Cline    | Fechou os **90 pendentes** que faltavam, com a revisão do Gabriel (branch `fix/fecha-pendentes`, 7 commits): 8 livros sem `status` (o motivo virou comentário datado), 24 nervos + 10 eixos + 47 questões + 1 aula de `"pendente"` para `"ok"`, `draft` → `base` nos dois bancos, 6 asserções de teste atualizadas, o teste do selo passou a montar o registro pendente na mão e 4 comentários velhos foram corrigidos (3 sobre o selo "Revisar", 1 chamando a N2 de rascunho); `docs/pendentes.md` ganhou a seção 11. `npm run check` verde depois de cada commit (33 arquivos, 496 testes)                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Gabriel: juntar `docs/pendentes`, `fix/catalogo-fontes-web` e `fix/fecha-pendentes` na `main`; o push é dele (publica na Vercel)       |
-| 06/12/2026 | Cline    | Juntou `docs/pendentes` + `fix/catalogo-fontes-web` + `fix/fecha-pendentes` na `main` local por fast-forward (`f6b1ff5` → `e667db9`, 17 arquivos), com o aval do Gabriel, e rodou `npm run check` na `main` juntada (exit 0, 33 arquivos, 496 testes); o push ficou com o Gabriel                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Cline: backlogs 1 e 2 (testes de dedupe e visão pública)                                                                               |
-| 06/12/2026 | Cline    | Backlogs 1 e 2 (branch `test/dedupe-e-visao-publica`, 2 commits): `tests/dedupe.test.ts` com 13 testes (ISBN com hífen como prova, mesmo título e autor sem ISBN, edições separadas pelo ano, autores por sobrenome e iniciais, ruído de edição do PDF, formato dos candidatos) e `tests/public-view.test.ts` com 8 (o que a turma recebe, citação e `reviewNote` fora, página/seção do plano fora, ficha do arquivo só no admin, `publicBook` não muta o registro); conferiu que `catalog.test.ts` já cobre os pares do catálogo real, então não duplicou teste; `npm run check` verde (35 arquivos, 517 testes)                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Gabriel: revisar e juntar na `main`; depois o README (backlog 8)                                                                       |
-| 06/12/2026 | Cline    | Juntou `test/dedupe-e-visao-publica` na `main` por fast-forward (`e667db9` → `e610272`, 3 arquivos) e rodou `npm run check` na `main` juntada: exit 0, 35 arquivos, 517 testes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Gabriel: `git push origin main`                                                                                                        |
-| 06/12/2026 | Cline    | Backlogs 8, 5 e 6 (branch `docs/readme-dados-revisao`, 3 commits): README sem as duas frases velhas sobre `reviewStatus` pendente e a "etapa 4 do roadmap", agora apontando para as seções 10 e 11 de `docs/pendentes.md`; `tests/topic-progress.test.ts` com 17 testes (recomeçar a volta sem perder as conclusões, resumo lido uma vez só, passos à mão sem repetir, tópicos isolados entre si, json corrompido, aparelho que não guarda nada, sequência da agenda separada por tarefa) e `tests/study-now.test.ts` com 8 (ida e volta da sessão, `manualDone` completado no dado antigo, expiração em 12 horas, relógio do aparelho no argumento padrão, lixo descartado, apagar que limpa a chave); `npm run check` verde (37 arquivos, 542 testes)                                                                                                                                                                                                                                                                                                                    | Gabriel: revisar e juntar na `main`; depois o backlog 4 (bordas de `typed-answer`)                                                     |
-| 06/12/2026 | Cline    | Backlog 4 (branch `test/typed-answer-bordas`, 1 commit): `tests/typed-answer.test.ts` com 25 testes — o que a normalização apaga (acento, cedilha, maiúscula, negrito, parêntese, artigo só no começo, hífen/barra, lixo virando vazio, idempotência); o veredito (texto certo de outro jeito, vazio/só artigo/`...` = errado, gabarito vazio nunca aprova, uma letra a menos quase e duas errado, espaço no lugar da letra, tolerância proporcional de `nucleo periferico`, sinônimos com " ou " e ";"); a distância de edição (igual, 1 troca/inserção/remoção, simetria, vazio); a nota sugerida nos três vereditos; e a resposta curta do cartão (limite 60/61 contado depois do negrito, espaço das pontas, vazio/negrito/brancos, duas linhas). Achou uma divergência: o comentário de `typed-answer.ts` dá "masetter" como exemplo de "quase", mas o código devolve "errado" (`floor(8/6) = 1` erro permitido e a troca custa 2) — teste trava o comportamento atual e a decisão foi escalada, sem tocar em `src/`; `npm run check` verde (38 arquivos, 567 testes) | Gabriel: juntar `docs/readme-dados-revisao` e `test/typed-answer-bordas` e fazer o push; Claude: decidir o comentário do `masetter`    |
-| 06/12/2026 | Cline    | Juntou as duas branches na `main` local por fast-forward (`e610272` → `3b50ed8` → `197d8bf`, 6 arquivos no total) e rodou `npm run check` na `main` juntada: exit 0, 38 arquivos, 567 testes; o push ficou com o Gabriel                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| 06/12/2026 | Cline    | Backlog 3 (branch `test/utils-cn`, 1 commit): `tests/utils.test.ts` com 15 testes — grupos diferentes convivem (`bg-surface` + `text-ink`, `px-2` + `py-4`, `p-2` + `px-4`, `border-line` + `border-2` porque cor ≠ espessura); no mesmo grupo o último vence (`p-2`/`p-4` nas duas ordens, `p-2`+`p-4`+`p-2` → `p-2`, `bg-surface`/`bg-surface-sunken`, `text-ink`/`text-gold`, `text-sm`/`text-lg`, `rounded-lg`/`rounded-full`, `w-1/2`/`w-full`, `border`/`border-2`); variante e valor arbitrário (`hover:text-*`, `text-ink` + `hover:text-gold` ficam as duas, `text-[13px]`/`text-[15px]`); falsos que somem (`false`, `null`, `undefined`, `""`, `0`, `NaN`) e `cn()` vazio; formas do `clsx` (objeto, array aninhado); espaço sobrando e classe repetida. Conferi a resolução real do `tailwind-merge` v3 com um script antes de escrever as asserções, nenhuma dependência instalada e nenhum arquivo de `src/` tocado; `npm run check` verde (39 arquivos, 582 testes)                                                                                         | Gabriel: juntar `test/utils-cn` na `main` e fazer o push; Claude: decidir o comentário do `masetter`                                   |
-| 06/12/2026 | Cline    | Juntou `test/utils-cn` na `main` local por fast-forward (`c0cd5cf` → `d2c2bc0`, 2 arquivos) e rodou `npm run check` na `main` juntada: exit 0, 39 arquivos, 582 testes; o push ficou com o Gabriel                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+Máximo de 5 linhas, 2 frases cada. O detalhe completo vai para `docs/historico-andamento.md`.
+
+| Data       | Quem    | O que foi feito                                                          | Próximo passo                               |
+| ---------- | ------- | ------------------------------------------------------------------------ | ------------------------------------------- |
+| 08/12/2026 | Gabriel | Tarefa criada; registro antigo movido para `docs/historico-andamento.md` | DeepSeek: passo 1 (cards de `/disciplinas`) |
