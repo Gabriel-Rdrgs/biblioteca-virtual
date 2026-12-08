@@ -25,8 +25,8 @@ aprovado, a estatística por questão no Desempenho. Esta é a primeira tarefa e
 - **Feito:** nada desta tarefa ainda.
 - **Pela metade:** nada.
 - **Falta:** os passos 1 a 3 abaixo.
-- **Pendência do Claude (não é desta tarefa):** decidir a divergência do `masetter` em
-  `typed-answer.ts` (corrigir o comentário ou afrouxar a regra). Não toque nisso.
+- **Resolvido pelo Claude (08/12):** o `masetter` continua "errado"; só o comentário de
+  `typed-answer.ts` mudou (`72ebad4`). Não mexa na régua de `checkAnswer`.
 
 ### Fatos conferidos (não precisa explorar)
 
@@ -107,6 +107,7 @@ o resultado. Use o modo Plan e me mostre a lista de arquivos antes de editar.
 
 Máximo de 5 linhas, 2 frases cada. O detalhe completo vai para `docs/historico-andamento.md`.
 
-| Data       | Quem    | O que foi feito                                                          | Próximo passo                               |
-| ---------- | ------- | ------------------------------------------------------------------------ | ------------------------------------------- |
-| 08/12/2026 | Gabriel | Tarefa criada; registro antigo movido para `docs/historico-andamento.md` | DeepSeek: passo 1 (cards de `/disciplinas`) |
+| Data       | Quem    | O que foi feito                                                                                                                                                                                | Próximo passo                               |
+| ---------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| 08/12/2026 | Gabriel | Tarefa criada; registro antigo movido para `docs/historico-andamento.md`                                                                                                                       | DeepSeek: passo 1 (cards de `/disciplinas`) |
+| 08/12/2026 | Claude  | `masetter` decidido (opção A: só o comentário, régua mantida; 583 testes), docs commitados, 14 branches locais e 1 remota apagadas e push da `main`. Detalhe em `docs/historico-andamento.md`. | DeepSeek: passo 1 (cards de `/disciplinas`) |
