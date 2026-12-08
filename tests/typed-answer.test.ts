@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
+import { seedDecks } from "@/lib/data/flashcards";
+import { histologySlides } from "@/lib/data/histologia";
+import { structureAnswer } from "@/lib/domain/histology";
 import {
   checkAnswer,
   editDistance,
+  FORBIDDEN_NEAR_PAIRS,
+  isForbiddenNearPair,
   normalizeAnswer,
   shortAnswerOf,
   suggestedGrade,
@@ -105,6 +110,116 @@ describe("Resposta digitada: o veredito", () => {
     expect(checkAnswer("perineuro", "Epineuro")).toBe("errado");
     expect(checkAnswer("corno anterior", "Corno posterior")).toBe("errado");
     expect(checkAnswer("monocito", "Tenócito")).toBe("errado");
+  });
+});
+
+describe("Resposta digitada: pares proibidos", () => {
+  it("o outro gabarito do mesmo baralho é errado, nos dois sentidos", () => {
+    expect(checkAnswer("microcefalia", "Macrocefalia")).toBe("errado");
+    expect(checkAnswer("Macrocefalia", "Microcefalia")).toBe("errado");
+    expect(checkAnswer("cervicais posteriores", "Cervicais anteriores")).toBe("errado");
+    expect(checkAnswer("cervicais anteriores", "**Cervicais posteriores**")).toBe("errado");
+  });
+
+  it("o erro de letra no próprio gabarito continua quase", () => {
+    expect(checkAnswer("macrocefaia", "Macrocefalia")).toBe("quase");
+    expect(checkAnswer("cervicais anteriore", "Cervicais anteriores")).toBe("quase");
+  });
+
+  it("cada par da lista está normalizado e cairia mesmo na régua", () => {
+    // Um par escrito fora da normalização nunca casaria; um par longe demais
+    // não precisaria estar na lista.
+    for (const [a, b] of FORBIDDEN_NEAR_PAIRS) {
+      expect(normalizeAnswer(a)).toBe(a);
+      expect(normalizeAnswer(b)).toBe(b);
+      expect(editDistance(a, b)).toBeLessThanOrEqual(Math.max(1, Math.floor(b.length / 6)));
+      expect(isForbiddenNearPair(b, a)).toBe(true);
+    }
+  });
+});
+
+/**
+ * Guarda: todo par de gabaritos reais que se aceita como "quase" tem de ter
+ * sido auditado. Os pares abaixo (auditoria de 08/12/2026) são inofensivos:
+ * grafias da mesma estrutura ou nomes que nunca aparecem no mesmo baralho nem
+ * na mesma lâmina. A chave é o par de nomes normalizados, em ordem alfabética.
+ */
+const AUDITED_NEAR_PAIRS: readonly string[] = [
+  "celula superficial | celulas superficiais", // bexiga × esôfago; só o plural
+  "goma | soma", // baralho de pele × gânglio espinal
+  "nucleo | nucleos", // músculos cardíaco, esquelético e liso; só o plural
+  "papila | papula", // esôfago × baralho de pele
+  "septo de conjuntivo | septos de conjuntivo", // a mesma estrutura
+];
+
+const HOW_TO_CLASSIFY = `
+Par novo de gabaritos que se aceitam como "quase". Classifique e registre:
+  (a) inofensivo: grafia ou sinônimo da mesma estrutura → acrescente a chave em
+      AUDITED_NEAR_PAIRS (tests/typed-answer.test.ts);
+  (b) perigoso: estruturas diferentes, o "quase" ensinaria errado (perineuro ×
+      epineuro) → acrescente o par em FORBIDDEN_NEAR_PAIRS
+      (src/lib/domain/typed-answer.ts) e um caso em "pares proibidos";
+  (c) depende do contexto: os dois nunca aparecem no mesmo baralho nem na mesma
+      lâmina → AUDITED_NEAR_PAIRS, com o comentário de onde cada um vem.
+Pares sem registro:`;
+
+/** Os gabaritos digitáveis, pela mesma regra das telas de treino. */
+function realAnswers(): string[] {
+  const answers = new Set<string>();
+  for (const deck of seedDecks) {
+    for (const card of deck.cards) {
+      const expected =
+        card.kind === "oclusao" || card.kind === "foto"
+          ? card.answer
+          : card.kind === "texto"
+            ? shortAnswerOf(card.back)
+            : null;
+      if (expected) answers.add(expected);
+    }
+  }
+  for (const slide of histologySlides) {
+    for (const structure of slide.structures) answers.add(structureAnswer(structure));
+  }
+  return [...answers];
+}
+
+function optionsOf(expected: string): string[] {
+  return expected
+    .split(/\s*\/\s*|\s+ou\s+|;/)
+    .map(normalizeAnswer)
+    .filter(Boolean);
+}
+
+describe("Resposta digitada: guarda dos gabaritos reais", () => {
+  it("todo par de gabaritos que se aceita como quase foi auditado", () => {
+    const options = realAnswers().map(optionsOf);
+    const found = new Set<string>();
+    for (let i = 0; i < options.length; i++) {
+      for (let j = i + 1; j < options.length; j++) {
+        const a = options[i] ?? [];
+        const b = options[j] ?? [];
+        // Um sinônimo em comum: é a mesma estrutura escrita de dois jeitos.
+        if (a.some((x) => b.includes(x))) continue;
+        for (const x of a) {
+          for (const y of b) {
+            if (checkAnswer(x, y) === "quase" || checkAnswer(y, x) === "quase") {
+              found.add([x, y].sort().join(" | "));
+            }
+          }
+        }
+      }
+    }
+    const unaudited = [...found].filter((key) => !AUDITED_NEAR_PAIRS.includes(key));
+    expect(unaudited, `${HOW_TO_CLASSIFY}\n  ${unaudited.join("\n  ")}\n`).toEqual([]);
+  });
+
+  it("a lista de auditados não guarda par que já não existe", () => {
+    // Se um gabarito mudou e o par sumiu, a chave velha sai da lista.
+    const all = new Set(realAnswers().flatMap(optionsOf));
+    for (const key of AUDITED_NEAR_PAIRS) {
+      const [x = "", y = ""] = key.split(" | ");
+      expect(all.has(x) && all.has(y), key).toBe(true);
+    }
   });
 });
 

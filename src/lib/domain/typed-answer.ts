@@ -46,8 +46,25 @@ export function editDistance(a: string, b: string): number {
 }
 
 /**
+ * Pares que a régua aceitaria como "quase", mas que são coisas diferentes no
+ * mesmo baralho: o "quase" ensinaria errado. Saíram da auditoria dos
+ * gabaritos reais de 08/12/2026 (os outros pares encontrados são grafias da
+ * mesma estrutura ou nunca se cruzam; estão listados em
+ * tests/typed-answer.test.ts). Já normalizados, como `normalizeAnswer` devolve.
+ */
+export const FORBIDDEN_NEAR_PAIRS: readonly (readonly [string, string])[] = [
+  ["macrocefalia", "microcefalia"],
+  ["cervicais anteriores", "cervicais posteriores"],
+];
+
+/** Se os dois textos (já normalizados) formam um par proibido, em qualquer ordem. */
+export function isForbiddenNearPair(a: string, b: string): boolean {
+  return FORBIDDEN_NEAR_PAIRS.some(([x, y]) => (a === x && b === y) || (a === y && b === x));
+}
+
+/**
  * Compara com a resposta esperada. Aceita alternativas separadas por "/" ou
- * " ou " no gabarito ("Ulna / cúbito").
+ * " ou " no gabarito ("Ulna / cúbito"). Um par proibido nunca é "quase".
  */
 export function checkAnswer(typed: string, expected: string): Verdict {
   const t = normalizeAnswer(typed);
@@ -60,7 +77,7 @@ export function checkAnswer(typed: string, expected: string): Verdict {
   for (const option of options) {
     if (t === option) return "certo";
     const allowed = Math.max(1, Math.floor(option.length / 6));
-    if (editDistance(t, option) <= allowed) best = "quase";
+    if (editDistance(t, option) <= allowed && !isForbiddenNearPair(t, option)) best = "quase";
   }
   return best;
 }
