@@ -27,6 +27,9 @@ aprovado, a estatística por questão no Desempenho. Esta é a primeira tarefa e
 - **Falta:** os passos 2 e 3 abaixo.
 - **Resolvido pelo Claude (08/12):** o `masetter` continua "errado"; só o comentário de
   `typed-answer.ts` mudou (`72ebad4`). Não mexa na régua de `checkAnswer`.
+- **Auditoria dos pares "quase" (Claude, 08/12):** 9 pares; os 2 perigosos estão em
+  `FORBIDDEN_NEAR_PAIRS`. Se o teste de guarda de `tests/typed-answer.test.ts` falhar depois de um
+  cartão novo, siga a mensagem dele (a/b/c).
 
 ### Fatos conferidos (não precisa explorar)
 
@@ -113,3 +116,4 @@ Máximo de 5 linhas, 2 frases cada. O detalhe completo vai para `docs/historico-
 | 08/12/2026 | Claude  | `masetter` decidido (opção A: só o comentário, régua mantida; 583 testes), docs commitados, 14 branches locais e 1 remota apagadas e push da `main`. Detalhe em `docs/historico-andamento.md`.                                                                                                            | DeepSeek: passo 1 (cards de `/disciplinas`)                          |
 | 08/12/2026 | Cline   | Passo 1 na branch `feat/disciplinas-cards`: o card de matéria deitou no celular (faixa do motivo à esquerda, descrição em 1 linha) e caiu de ~360 px para 129 px, com 3 cards acima da barra fixa a 393 px. Teste novo em `e2e/smoke.spec.ts` mede isso; `npm run check` verde (39 arquivos, 583 testes). | Gabriel: revisar e commitar; depois passo 2 (filtro por dificuldade) |
 | 08/12/2026 | Claude  | Revisão do passo 1: aceito (só tokens, desktop intacto com `sm:`, teste com folga). E2E `smoke.spec.ts` verde: 20 passaram, 2 pulados (senha).                                                                                                                                                            | Gabriel: aprovar o fast-forward da `main`; depois passo 2            |
+| 08/12/2026 | Claude  | Auditoria dos pares "quase": 9 pares (não 37); macro × microcefalia e cervicais anteriores × posteriores viraram "errado" por `FORBIDDEN_NEAR_PAIRS`, e uma guarda no teste cobra a auditoria de par novo. `npm run check` verde (39 arquivos, 588 testes).                                               | Gabriel: commitar; depois passo 2 (Cline)                            |
