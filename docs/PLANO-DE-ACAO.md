@@ -109,7 +109,8 @@ Lembrete: cada push na `main` publica na Vercel. Só o Gabriel junta na `main`.
 - precisaria ler **PDF, `storage/` ou `.env*`**;
 - pede **conteúdo médico sem fonte** ou mexe em créditos de licença.
 
-**Pacote de escalada** (cole isto para o Claude; no máximo ~40 linhas):
+**Pacote de escalada** (desde 08/12, escrito em `docs/produto/escaladas.md`, no formato do
+documento 08, seção 4.2; o Gabriel cola a entrada mais recente no Claude; no máximo ~40 linhas):
 
 ```markdown
 ## Escalada: <título curto>
@@ -312,8 +313,8 @@ reverter.
 - **Sessões curtas:** uma tarefa por sessão; feche e abra outra em vez de acumular conversa.
 - **Contexto enxuto:** peça para ler só os arquivos da tarefa; o `.clineignore` já tira os
   arquivos gigantes (contornos, Netter, mídia).
-- **Modelo certo:** o modelo mais simples/rápido da DeepSeek para testes, lint e docs; o
-  modelo de raciocínio só para planejar ou depurar.
+- **Modelo certo:** `deepseek-flash` por padrão (testes, lint, docs, formato); depois de 2 falhas
+  na mesma correção, `deepseek-v4-pro` uma vez; se falhar de novo, pacote de escalada.
 - **Plano antes de código:** errar no plano custa menos que errar no código.
 - **Escale cedo:** duas tentativas falhas viram pacote de escalada, não uma terceira tentativa
   cega.

@@ -3,16 +3,33 @@
 Fonte única de regras. O Cline lê também `.clinerules`. O planejamento do produto (visão, features,
 melhorias, UI/UX, prioridades) está em `docs/PLANEJAMENTO.md`; o processo e as etapas técnicas, em
 `docs/PLANO-DE-ACAO.md`; a tarefa em andamento, em `docs/TAREFA-ATUAL.md`; o resumo da última
-transição de chat, em `docs/HANDOFF.md`.
+transição de chat, em `docs/HANDOFF.md`. O plano do **produto** e da sprint está em `docs/produto/`
+e prevalece sobre o `PLANEJAMENTO.md` no que trata de conteúdo, módulos e linha de produção.
 
 ## O projeto
 
-- Biblioteca e plataforma de estudo da Turma XVI de Medicina do UNIEURO (1º período, 2026.2).
+- Biblioteca e plataforma de estudo da Turma XVI de Medicina do UNIEURO (1º período, 2026.2), que
+  está virando produto comercial: venda para o **aluno**, com a **turma** como porta de entrada.
 - Catálogo da bibliografia dos planos de ensino, com proveniência por seção e página.
 - Estudo: tópicos com trilha, flashcards (Leitner), banco de questões e simulados, prova prática,
   atlas de anatomia 3D, microscópio virtual de histologia, modo foco e agenda de provas.
 - Fechado para a turma por senha compartilhada; sem conta individual na v1.
 - Dono: Gabriel (dev júnior, estudante de Medicina). Publicado na Vercel; PDFs e figuras no R2.
+
+## Produto e sprint (dezembro/2026 a fevereiro/2027)
+
+- O plano do produto está em `docs/produto/` (00 plano mestre; 06 adendo vigente; 07 linha de
+  produção; 08 protocolo entre agentes; 10 ficha do módulo piloto). Em caso de conflito, o 06
+  prevalece sobre o 00 a 05.
+- Conteúdo vendável só com licença limpa. Nenhuma figura de livro. Resumos são paráfrase própria com
+  fonte (livro e página) em cada seção. PDFs de livros e Netter são só material interno.
+- Divisão: Gemini rascunha; ferramenta valida; Cline corrige formato e repete padrões; humano revisa
+  conteúdo; Claude faz arquitetura, segurança, algoritmos e auditoria (1 item a cada ~10).
+- Somente o Gabriel (e o revisor científico) define `reviewStatus: "ok"`.
+- Aulas de ~50 min (dois blocos de ~22 min com pausa de 5 min) e aulas de aprofundamento de 30 min
+  (um bloco, sem pausa).
+- Os 36 resumos antigos em PDF da turma ficam como material interno, congelados: o conteúdo novo
+  nasce pela linha de produção (documento 07), organizado por módulo e OA.
 
 ## Stack (do package.json)
 
@@ -115,8 +132,9 @@ Scripts de dados em Python 3 (`scripts/histologia`, `scripts/anatomia`, `scripts
   `feat(flashcards): mostra a caixa do cartão no verso`, `fix(agenda): …`, `test(domain): …`,
   `docs: …`. (O histórico antigo usa frases simples; o padrão novo vale daqui em diante.)
 - `docs/TAREFA-ATUAL.md` atualizado (registro de andamento).
-- Trabalho em branch `feat/`, `fix/`, `test/`, `docs/` ou `chore/`; a `main` publica na Vercel a cada
-  push, e o push é do Gabriel.
+- **Sem branch nova:** commits pequenos direto na `main` local, só quando o Gabriel pedir. A `main`
+  publica na Vercel a cada push, e o push é **só do Gabriel**: é ele que protege a produção, por isso
+  branch não é necessária. Nada de force push.
 
 ## Manutenção dos documentos
 
@@ -146,7 +164,8 @@ Scripts de dados em Python 3 (`scripts/histologia`, `scripts/anatomia`, `scripts
 
 ## Quando parar e escalar
 
-Pare e monte o pacote de escalada (formato em `docs/PLANO-DE-ACAO.md`, seção d) quando:
+Pare e escreva o pacote de escalada em `docs/produto/escaladas.md` (formato no documento 08,
+seção 4.2) quando:
 
 - falhou duas vezes na mesma correção;
 - a tarefa toca autenticação, senhas, cookies, segredos, URLs assinadas, RLS ou dados de alunos;

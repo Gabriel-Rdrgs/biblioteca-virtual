@@ -96,9 +96,13 @@ segredos, RLS, dados de alunos, `storage/`, PDFs ou `.env*`.
 ## 6. Tarefas que ficam com o Claude
 
 - Decidir o `masetter` (recomendação: corrigir o comentário; não afrouxar a nota).
-- **A1 — padrão da fronteira de dados:** criar o primeiro módulo de `src/lib/repository` para um dos ~31
-  imports diretos (sugestão: histologia) e escrever o brief para o DeepSeek repetir.
-- **Frente A:** propor o mapa de resumos por assunto; depois converter os 36 PDFs (conteúdo de PDF = Claude).
+- **A1 — padrão da fronteira de dados** (decidido em 08/12): vem **depois** do P1
+  (`docs/ARQUITETURA-CONTEUDO.md`, que define os tipos de módulo, aula, OA e resumo) e é feita no
+  módulo de conteúdo novo (a saída do P2), não na histologia: o conteúdo gerado já nasce lido por
+  `src/lib/repository` e serve de padrão. Os ~31 imports antigos o DeepSeek migra depois da sprint.
+- **Frente A** (substituída em 08/12): o mapa por assunto e a duplicidade aula × assunto viram o
+  mapa de módulos e OAs da linha de produção (`docs/produto/07`); ligações e resumos na jornada
+  entram no P1. Os 36 PDFs antigos ficam como material interno, congelados (têm figuras de livro).
 - Revisão espaçada unificada e lições + tópicos como uma coisa só (`PLANEJAMENTO.md` 4.1 #6–7).
 - Histologia: diferencial lado a lado; ligações com anatomia; contornos sob demanda; condrócitos; osso esponjoso.
 - Opções de Parasitologia, Embriologia e HA · ausculta.
@@ -111,9 +115,14 @@ saída para arquivo), os prefixos de branch usados de fato (`test/`, `docs/`, `c
 de revisar o diff do DeepSeek; `PLANO-DE-ACAO.md` ganhou o modelo de brief e a nota de que o backlog 1–12
 está feito.
 
-**Para o Gabriel aprovar (maior):**
+**Resolvido em 08/12 (aprovado pelo Gabriel):**
 
-1. Atualizar o `.clinerules` para ler também o `docs/HANDOFF.md` e usar os comandos do Windows.
-2. Registrar os modelos do Cline (deepseek-flash por padrão; deepseek-v4-pro como degrau) no `PLANO-DE-ACAO.md` (seção g).
-3. Estratégia de e2e para o Cline: rodar com `--workers=1` em `next dev`, ou só o Claude roda o e2e completo.
-4. Apagar as 14 branches locais já juntadas (ver `docs/TAREFA-ATUAL.md`, passo 2).
+1. `.clinerules`: lê `CLAUDE.md`, `TAREFA-ATUAL.md` e `docs/produto/06`; o HANDOFF, o 00 e o
+   `PLANO-DE-ACAO.md` só quando a tarefa pedir (economia de contexto). Ganhou os comandos do Windows.
+2. Modelos do Cline (deepseek-flash; deepseek-v4-pro depois de 2 falhas) no `.clinerules` e no
+   `PLANO-DE-ACAO.md`, seção g.
+3. E2e: o Cline roda só o arquivo afetado, com `--workers=1`; a suíte completa é do Claude.
+4. As 14 branches foram apagadas. Regra única: sem branch nova, commits na `main` local, push só do
+   Gabriel. Escaladas vão para `docs/produto/escaladas.md`.
+5. A guarda dos pares "quase" vira o defeito **D11** (gabarito ambíguo) da linha de produção
+   (`docs/produto/07`): o validador do P2 vai usá-la, e só o Gabriel classifica o par.

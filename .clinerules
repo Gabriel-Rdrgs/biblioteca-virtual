@@ -3,15 +3,27 @@
 ## No início de TODA sessão
 
 1. Leia `CLAUDE.md` (regras do projeto).
-2. Leia `docs/PLANO-DE-ACAO.md` (fluxo, divisão de trabalho, escalada).
-3. Leia `docs/TAREFA-ATUAL.md` (o que fazer agora e o registro de andamento).
-4. Responda em português do Brasil.
+2. Leia `docs/TAREFA-ATUAL.md` (a ordem de serviço e o registro de andamento).
+3. Leia `docs/produto/06-adendo-modulos-e-papeis.md` (módulos e papéis da sprint).
+4. Só quando a tarefa pedir: `docs/produto/00-plano-mestre.md`, `docs/HANDOFF.md`,
+   `docs/PLANO-DE-ACAO.md`. Não leia `docs/historico-andamento.md`.
+5. Responda em português do Brasil.
+
+## Comandos nesta máquina (Windows, PowerShell)
+
+- Antes dos comandos: `$env:Path = "C:\Users\Livraria IPP\tools\node-v24.22.3-win-x64;" + $env:Path`
+  (o Node 26 quebra o `localStorage` dos testes).
+- Use `npm.cmd` e `npx.cmd` (a política do PowerShell bloqueia `npm.ps1`).
+- Se a saída não aparecer: `npm.cmd run check *> "$env:TEMP\check.log"` e depois
+  `Get-Content "$env:TEMP\check.log" -Tail 30`.
+- Modelo: `deepseek-flash` por padrão; depois de 2 falhas na mesma correção, `deepseek-v4-pro` uma
+  vez; se falhar de novo, escale.
 
 ## As 10 regras mais importantes
 
-1. Trabalhe numa branch. Nunca faça commit nem push na `main`.
-   - Faça: `git checkout -b feat/flashcards-caixa`
-   - Não faça: `git push origin main`
+1. Sem branch nova: trabalhe na `main` local. Commit só quando o Gabriel pedir; **nunca** faça push
+   (o push é do Gabriel e publica na Vercel).
+   - Não faça: `git checkout -b ...`, `git push`, `git push --force`
 
 2. Mostre um plano antes de mudar código: lista de arquivos e o que muda em cada um. Espere o
    Gabriel aprovar.
@@ -37,10 +49,18 @@
 8. Não invente conteúdo médico. Todo fato novo precisa de fonte (livro e página) que o Gabriel
    forneceu. Se tiver dúvida, use `reviewStatus: "pendente"` com o motivo. Não remova créditos de
    licença. Não mude o brasão.
+   - Seu trabalho com conteúdo é mecânico: corrigir o FORMATO apontado por
+     `npm run resumo:validar`, repetir padrões definidos pelo Claude e converter cartões/questões
+     em seeds.
+   - Nunca altere fatos clínicos, números, nomes de estruturas, fontes ou páginas. Dúvida de
+     conteúdo vai para `docs/produto/duvidas.md`.
+   - Nunca defina `reviewStatus: "ok"` (só humanos). Nunca classifique um gabarito ambíguo (D11):
+     isso é decisão do Gabriel.
 
 9. Antes de cada commit rode, nesta ordem, e só siga se os três passarem:
    `npm run typecheck` → `npm run lint` → `npm test` (atalho: `npm run check`, que roda os três).
-   Mudou tela ou rota? Rode também `npx playwright test e2e/<arquivo>.spec.ts`.
+   Mudou tela ou rota? Rode também só o arquivo afetado, com um worker:
+   `npx.cmd playwright test e2e/<arquivo>.spec.ts --workers=1`. A suíte e2e completa é do Claude.
 
 10. Commit pequeno, em Conventional Commits, descrição em português:
     `feat(agenda): mostra a próxima prova no topo`. Depois atualize o "Registro de andamento"
@@ -63,8 +83,10 @@
 
 ## Pare e escale para o Claude quando
 
-- falhou 2 vezes na mesma correção;
+- falhou 2 vezes na mesma correção (já com o `deepseek-v4-pro`);
 - precisar mexer em senha, cookie, segredo, link assinado, login ou dados de aluno;
+- precisar tocar rotas `/api` ou a estrutura de `src/lib/repository`;
 - precisar mudar mais de 8 arquivos;
 - os testes passam mas o resultado parece errado.
-  Use o "pacote de escalada" de `docs/PLANO-DE-ACAO.md` (seção d). Seja curto.
+  PARE e escreva o pacote de escalada em `docs/produto/escaladas.md` (formato no documento 08,
+  seção 4.2). Seja curto.

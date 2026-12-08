@@ -99,7 +99,12 @@ Cada item: status · quem · descrição. A ordem dentro de cada frente é a sug
 | 8   | 📋     | DS   | Página da matéria mais curta: sai a aba "Estudar" repetida; entra "Estudar esta matéria" → jornada (problema 7 da auditoria) — confirmar o estado atual antes                                        |
 | 9   | 💡     | CC   | Domínio por região e por nível da jornada em Desempenho                                                                                                                                              |
 
-### 4.2 Resumos (Frente A — pausada, retomar depois da histologia)
+### 4.2 Resumos (Frente A — substituída em 08/12)
+
+> **Substituída pelo plano do produto (`docs/produto/`).** Os itens #1–2 (mapa por assunto,
+> duplicidade aula × assunto) viram o mapa de módulos e OAs da linha de produção (documento 07);
+> os itens #4–5 e o 4.1 #3 entram na arquitetura de conteúdo (P1, `docs/ARQUITETURA-CONTEUDO.md`).
+> O #3 (converter os 36 PDFs) fica congelado: material interno, com figuras de livro, não vendável.
 
 | #   | Status | Quem   | Item                                                                                                                                           |
 | --- | ------ | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -226,6 +231,10 @@ Cada item: status · quem · descrição. A ordem dentro de cada frente é a sug
 ---
 
 ## 6. Ordem sugerida
+
+> **Desde 08/12, a ordem é a da sprint em `docs/produto/00` e `06`** (preparação até 21/12; sprint
+> de 22/12 a 02/02): P1 arquitetura de conteúdo → P2 molde e validador → A1 no módulo de conteúdo
+> novo. Os itens 3 e 4 abaixo foram substituídos (ver 4.2); o resto segue como fila para depois.
 
 **Agora (próximas semanas)**
 
