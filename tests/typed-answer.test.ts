@@ -193,19 +193,29 @@ function optionsOf(expected: string): string[] {
 describe("Resposta digitada: guarda dos gabaritos reais", () => {
   it("todo par de gabaritos que se aceita como quase foi auditado", () => {
     const options = realAnswers().map(optionsOf);
+    // Comparar todos com todos estourava o tempo do teste na suíte cheia.
+    // A distância de edição nunca é menor que a diferença de tamanho, e a
+    // régua aceita no máximo max(1, ⌊tamanho/6⌋) erros. Em ordem de tamanho,
+    // quando a diferença passa da régua, nenhum texto mais longo serve mais.
+    const flat = options
+      .flatMap((texts, owner) => texts.map((text) => ({ text, owner })))
+      .sort((p, q) => p.text.length - q.text.length);
     const found = new Set<string>();
-    for (let i = 0; i < options.length; i++) {
-      for (let j = i + 1; j < options.length; j++) {
-        const a = options[i] ?? [];
-        const b = options[j] ?? [];
+    for (let i = 0; i < flat.length; i++) {
+      const x = flat[i];
+      if (!x) continue;
+      for (let j = i + 1; j < flat.length; j++) {
+        const y = flat[j];
+        if (!y) continue;
+        const gap = y.text.length - x.text.length;
+        if (gap > Math.max(1, Math.floor(y.text.length / 6))) break;
+        if (x.owner === y.owner) continue;
         // Um sinônimo em comum: é a mesma estrutura escrita de dois jeitos.
-        if (a.some((x) => b.includes(x))) continue;
-        for (const x of a) {
-          for (const y of b) {
-            if (checkAnswer(x, y) === "quase" || checkAnswer(y, x) === "quase") {
-              found.add([x, y].sort().join(" | "));
-            }
-          }
+        const a = options[x.owner] ?? [];
+        const b = options[y.owner] ?? [];
+        if (a.some((t) => b.includes(t))) continue;
+        if (checkAnswer(x.text, y.text) === "quase" || checkAnswer(y.text, x.text) === "quase") {
+          found.add([x.text, y.text].sort().join(" | "));
         }
       }
     }
