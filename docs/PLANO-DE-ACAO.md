@@ -81,6 +81,19 @@ Ajustes em relação à proposta inicial, depois de ler o código:
 
 Lembrete: cada push na `main` publica na Vercel. Só o Gabriel junta na `main`.
 
+**Manutenção do `TAREFA-ATUAL.md` e do histórico:**
+
+- `docs/TAREFA-ATUAL.md` é curto e descreve só a tarefa atual. Meta: no máximo ~120 linhas.
+- O registro de andamento tem no máximo 5 linhas, cada uma com no máximo 2 frases (~300 caracteres):
+  o que mudou, o resultado do `npm run check` e o próximo passo.
+- Detalhe longo (testes, fatos conferidos, divergências) vai para `docs/historico-andamento.md`, no fim,
+  em ordem cronológica, com data e quem fez.
+- Ao fechar uma etapa: (1) linha curta no `TAREFA-ATUAL.md`; (2) linha completa no histórico; (3) se o
+  registro passar de 5 linhas, mova as mais antigas para o histórico.
+- Não leia `docs/historico-andamento.md` no início da sessão — só quando o Gabriel pedir.
+- Ao terminar uma tarefa: marque os critérios cumpridos e sugira o próximo passo em uma linha; não
+  reescreva o documento inteiro.
+
 ---
 
 ## d) Protocolo de escalada para o Claude
@@ -260,6 +273,21 @@ reverter.
 ---
 
 ## f) Backlog pronto para o DeepSeek
+
+> **Situação em 08/12/2026:** os itens 1 a 12 estão feitos (ver o registro em `docs/TAREFA-ATUAL.md`);
+> o 13 espera o padrão A1 do Claude. A próxima leva está em `docs/HANDOFF.md`, seção 5, no formato de
+> brief abaixo.
+
+**Modelo de brief** (toda tarefa delegada ao DeepSeek):
+
+- **Objetivo**, em uma frase.
+- **Ler antes / pode alterar / proibido**: os arquivos de cada grupo.
+- **Passos** numerados.
+- **Aceite e verificação**: os comandos, com o Node 24 no `PATH` e `npm.cmd` no PowerShell.
+- **Limites**: número máximo de arquivos; quando parar e avisar.
+- **Escalada**: 2 falhas na mesma correção; qualquer contato com autenticação, segredos, RLS ou dados
+  de alunos.
+- **Resposta final**: resumo curto do que mudou, arquivos tocados, resultado dos testes.
 
 | #   | Título                                | Descrição                                                                                                                                                 | Critério de aceite                                                                    |
 | --- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |

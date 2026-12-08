@@ -2,7 +2,8 @@
 
 Fonte única de regras. O Cline lê também `.clinerules`. O planejamento do produto (visão, features,
 melhorias, UI/UX, prioridades) está em `docs/PLANEJAMENTO.md`; o processo e as etapas técnicas, em
-`docs/PLANO-DE-ACAO.md`; a tarefa em andamento, em `docs/TAREFA-ATUAL.md`.
+`docs/PLANO-DE-ACAO.md`; a tarefa em andamento, em `docs/TAREFA-ATUAL.md`; o resumo da última
+transição de chat, em `docs/HANDOFF.md`.
 
 ## O projeto
 
@@ -39,7 +40,11 @@ Scripts de dados em Python 3 (`scripts/histologia`, `scripts/anatomia`, `scripts
 - Antes de commit que muda **tela ou rota**: também o e2e do arquivo afetado
   (`npx playwright test e2e/<arquivo>.spec.ts`).
 - Node: nesta máquina, use o Node 24 portátil (o Node 26 quebra o `localStorage` do jsdom nos
-  testes) (a confirmar em outras máquinas).
+  testes) (a confirmar em outras máquinas). No PowerShell, antes dos comandos:
+  `$env:Path = "C:\Users\Livraria IPP\tools\node-v24.22.3-win-x64;" + $env:Path`.
+- PowerShell: a política de execução bloqueia `npm.ps1` — use `npm.cmd` e `npx.cmd`. Se a saída não
+  aparecer (acontece no Cline), redirecione: `npm.cmd run check *> "$env:TEMP\check.log"` e leia a
+  cauda com `Get-Content "$env:TEMP\check.log" -Tail 30`.
 - O e2e precisa do navegador: `npx playwright install chromium` uma vez.
 
 ## Arquitetura e regras invioláveis
@@ -110,7 +115,23 @@ Scripts de dados em Python 3 (`scripts/histologia`, `scripts/anatomia`, `scripts
   `feat(flashcards): mostra a caixa do cartão no verso`, `fix(agenda): …`, `test(domain): …`,
   `docs: …`. (O histórico antigo usa frases simples; o padrão novo vale daqui em diante.)
 - `docs/TAREFA-ATUAL.md` atualizado (registro de andamento).
-- Trabalho em branch `feat/...` ou `fix/...`; a `main` publica na Vercel a cada push.
+- Trabalho em branch `feat/`, `fix/`, `test/`, `docs/` ou `chore/`; a `main` publica na Vercel a cada
+  push, e o push é do Gabriel.
+
+## Manutenção dos documentos
+
+**Manutenção do `TAREFA-ATUAL.md` e do histórico:**
+
+- `docs/TAREFA-ATUAL.md` é curto e descreve só a tarefa atual. Meta: no máximo ~120 linhas.
+- O registro de andamento tem no máximo 5 linhas, cada uma com no máximo 2 frases (~300 caracteres):
+  o que mudou, o resultado do `npm run check` e o próximo passo.
+- Detalhe longo (testes, fatos conferidos, divergências) vai para `docs/historico-andamento.md`, no fim,
+  em ordem cronológica, com data e quem fez.
+- Ao fechar uma etapa: (1) linha curta no `TAREFA-ATUAL.md`; (2) linha completa no histórico; (3) se o
+  registro passar de 5 linhas, mova as mais antigas para o histórico.
+- Não leia `docs/historico-andamento.md` no início da sessão — só quando o Gabriel pedir.
+- Ao terminar uma tarefa: marque os critérios cumpridos e sugira o próximo passo em uma linha; não
+  reescreva o documento inteiro.
 
 ## Quem faz o quê
 
@@ -121,7 +142,7 @@ Scripts de dados em Python 3 (`scripts/histologia`, `scripts/anatomia`, `scripts
 | Cadastro em seeds seguindo o formato existente (com fonte dada pelo Gabriel) | Supabase (dados, Auth, RLS)                                                              |
 | Correção de lint e typecheck                                                 | Algoritmos: `flashcard-review`, `study-plan`, `readiness`, `session-plan`, `topic-trail` |
 | Refatorações pequenas (≤ 8 arquivos)                                         | Pipelines Python de histologia e anatomia; conteúdo tirado de livros/PDFs                |
-| Documentação                                                                 | Bugs não resolvidos em 2 tentativas; revisão final de tarefas críticas                   |
+| Documentação                                                                 | Bugs não resolvidos em 2 tentativas; briefs das tarefas e revisão do diff do DeepSeek    |
 
 ## Quando parar e escalar
 

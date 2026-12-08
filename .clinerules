@@ -1,6 +1,7 @@
 # Regras do Cline no projeto Atlas
 
 ## No início de TODA sessão
+
 1. Leia `CLAUDE.md` (regras do projeto).
 2. Leia `docs/PLANO-DE-ACAO.md` (fluxo, divisão de trabalho, escalada).
 3. Leia `docs/TAREFA-ATUAL.md` (o que fazer agora e o registro de andamento).
@@ -18,7 +19,7 @@
 3. Dados passam por `src/lib/repository`. Em página ou componente novo, não importe `@/lib/data`.
    - Faça: `import { getCatalog } from "@/lib/repository";` (é assíncrono: `await getCatalog()`)
    - Não faça: `import { books } from "@/lib/data/books";`
-   (Arquivos antigos que já importam direto: não copie esse jeito.)
+     (Arquivos antigos que já importam direto: não copie esse jeito.)
 
 4. Não leia, não mostre e não copie `.env`, `.env.local` ou qualquer `.env.*`. Só `.env.example`.
    Não abra PDFs nem nada em `storage/`.
@@ -45,9 +46,25 @@
     `feat(agenda): mostra a próxima prova no topo`. Depois atualize o "Registro de andamento"
     em `docs/TAREFA-ATUAL.md`.
 
+## Documentos: `TAREFA-ATUAL.md` enxuto e histórico
+
+**Manutenção do `TAREFA-ATUAL.md` e do histórico:**
+
+- `docs/TAREFA-ATUAL.md` é curto e descreve só a tarefa atual. Meta: no máximo ~120 linhas.
+- O registro de andamento tem no máximo 5 linhas, cada uma com no máximo 2 frases (~300 caracteres):
+  o que mudou, o resultado do `npm run check` e o próximo passo.
+- Detalhe longo (testes, fatos conferidos, divergências) vai para `docs/historico-andamento.md`, no fim,
+  em ordem cronológica, com data e quem fez.
+- Ao fechar uma etapa: (1) linha curta no `TAREFA-ATUAL.md`; (2) linha completa no histórico; (3) se o
+  registro passar de 5 linhas, mova as mais antigas para o histórico.
+- Não leia `docs/historico-andamento.md` no início da sessão — só quando o Gabriel pedir.
+- Ao terminar uma tarefa: marque os critérios cumpridos e sugira o próximo passo em uma linha; não
+  reescreva o documento inteiro.
+
 ## Pare e escale para o Claude quando
+
 - falhou 2 vezes na mesma correção;
 - precisar mexer em senha, cookie, segredo, link assinado, login ou dados de aluno;
 - precisar mudar mais de 8 arquivos;
 - os testes passam mas o resultado parece errado.
-Use o "pacote de escalada" de `docs/PLANO-DE-ACAO.md` (seção d). Seja curto.
+  Use o "pacote de escalada" de `docs/PLANO-DE-ACAO.md` (seção d). Seja curto.
