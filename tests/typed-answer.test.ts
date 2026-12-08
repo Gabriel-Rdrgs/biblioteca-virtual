@@ -93,12 +93,18 @@ describe("Resposta digitada: o veredito", () => {
     expect(checkAnswer("vago", "Nervo vago; vago")).toBe("certo");
   });
 
-  it("trocar duas letras de lugar em 'masseter' já é errado (ver divergência)", () => {
-    // O comentário de typed-answer.ts cita "masetter" como exemplo de "quase",
-    // mas a regra de um erro a cada seis letras só perdoa 1 letra em 8: a troca
-    // custa 2 edições e o veredito sai "errado". O teste trava o que o app faz
-    // hoje; a divergência com o comentário está escalada, não corrigida aqui.
+  it("em 'masseter' uma letra a menos é quase; trocar ss por tt já é errado", () => {
+    // 8 letras perdoam floor(8 / 6) = 1 erro; ss → tt custa 2 edições.
+    expect(checkAnswer("maseter", "Masseter")).toBe("quase");
     expect(checkAnswer("masetter", "Masseter")).toBe("errado");
+  });
+
+  it("nomes de estruturas vizinhas não se aceitam como quase", () => {
+    // Por isso a régua não é mais larga: com ceil no lugar de floor, estes pares
+    // (medidos nos gabaritos reais em 08/12/2026) passariam a "quase".
+    expect(checkAnswer("perineuro", "Epineuro")).toBe("errado");
+    expect(checkAnswer("corno anterior", "Corno posterior")).toBe("errado");
+    expect(checkAnswer("monocito", "Tenócito")).toBe("errado");
   });
 });
 

@@ -3,8 +3,11 @@
  *
  * Sem acento, sem maiúscula, sem pontuação e sem artigo no começo: "o
  * músculo Masseter" e "musculo masseter" são a mesma resposta. Um erro de
- * digitação a cada seis letras ainda é "quase" — quem escreveu "masetter"
- * sabia o nome; quem escreveu "temporal" não.
+ * letra a cada seis letras do gabarito (no mínimo um) ainda é "quase":
+ * "maseter" passa; "masetter" (ss por tt) são dois erros em oito letras e já é
+ * "errado", como "temporal". A régua não é mais larga de propósito: nomes de
+ * estruturas diferentes ficam a duas ou três letras um do outro (perineuro ×
+ * epineuro, corno anterior × corno posterior).
  *
  * Puro, para o teste não precisar de tela.
  */
