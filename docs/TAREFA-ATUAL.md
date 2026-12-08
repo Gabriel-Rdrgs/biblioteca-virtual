@@ -2,96 +2,78 @@
 
 ## Título e objetivo
 
-**Testes que faltavam e o README (backlogs 1, 2, 4, 5, 6 e 8).** Ao final: cinco arquivos de teste
-novos (`dedupe`, `public-view`, `topic-progress`, `study-now`, `typed-answer`) e a seção "Dados e
-revisão" do README contando a verdade sobre os pendentes. Nenhum código de produção muda.
+**Teste do `cn()` (backlog 3).** Ao final: `tests/utils.test.ts` provando que o `cn()` junta as classes
+e resolve o conflito do Tailwind (o último vence, grupos diferentes convivem), e nenhum arquivo de
+`src/` tocado.
 
 ## Contexto
 
-- É o item 2 de "Agora" em `docs/PLANEJAMENTO.md` (backlog de testes e documentação): os
-  **backlogs 1, 2, 4, 5, 6 e 8** de `docs/PLANO-DE-ACAO.md`.
-- A `main` está em `e610272`: os três ramos do backlog 11 (`docs/pendentes`,
-  `fix/catalogo-fontes-web`, `fix/fecha-pendentes`) entraram por fast-forward e foram publicados pelo
-  Gabriel na Vercel (nada mais pendente de revisão — seção 11 de `docs/pendentes.md`); depois entraram
-  os testes dos backlogs 1 e 2 (`test/dedupe-e-visao-publica`), ainda sem push.
-- Branches desta tarefa: `docs/readme-dados-revisao` (README e backlogs 5 e 6), saindo da `main`, e
-  `test/typed-answer-bordas` (backlog 4), saindo da primeira. As duas entraram na `main` local por
-  fast-forward (`e610272` → `197d8bf`); o push ficou com o Gabriel.
+- É o **backlog 3** de `docs/PLANO-DE-ACAO.md`, o último item de teste da lista que ainda não tinha
+  arquivo próprio.
+- A `main` está em `c0cd5cf` e publicada: os backlogs 1, 2, 4, 5, 6 e 8 entraram por fast-forward e o
+  Gabriel deu o push (`e610272` → `c0cd5cf`).
+- Branch desta tarefa: `test/utils-cn`, saindo da `main`.
 
 ## Estado atual
 
-- **Feito:** `tests/dedupe.test.ts` (13 testes, commit `ca70476`) e `tests/public-view.test.ts` (8
-  testes, commit `4a615f2`) — backlogs 1 e 2. O README voltou a contar a verdade sobre os pendentes
-  (commit `5b2b60e`) — backlog 8. `tests/topic-progress.test.ts` (17 testes, commit `5896d66`) e
-  `tests/study-now.test.ts` (8 testes, commit `4a7e917`) — backlogs 5 e 6. `tests/typed-answer.test.ts`
-  (25 testes) — backlog 4, com uma divergência do módulo escalada (veja os fatos conferidos).
-  `npm run check` verde: 38 arquivos, 567 testes.
+- **Feito:** `tests/utils.test.ts` com 15 testes em 6 blocos (junção, conflito por grupo, variante e
+  valor arbitrário, o que é falso não vira classe, formas do `clsx`, espaço e repetição).
+  `npm run check` verde: 39 arquivos, 582 testes.
 - **Pela metade:** nada.
 - **Falta:** o push (é do Gabriel) e a divergência do `masetter` decidida pelo Claude.
 
 ### Fatos conferidos (não precisa explorar)
 
-- `tests/catalog.test.ts` **já** confere os pares do catálogo real por
-  `getDuplicateCandidates()`: Rocco × Porto ("Mesmo título, autores diferentes"), as duas edições do
-  Código de Ética Médica ("anos de publicação diferentes") e nenhum par contra si mesmo. Por isso o
-  `dedupe.test.ts` novo testa a função isolada, com livros montados à mão — sem repetir aquilo.
-- `publicBook` descarta `file.note` de propósito: a página do livro mostra a nota dentro do bloco
-  "Ficha do arquivo (visível só para admin)" (`src/app/livros/[slug]/page.tsx`, linhas 136-157).
-  O teste novo trava essa divisão em vez de tratá-la como perda.
-- `AccessNotice` (`src/components/ui/access-notice.tsx`) não é renderizado em nenhuma tela — só
-  existem o componente e o teste dele. Se um dia voltar, ele usa `file.note`, que a visão pública não
-  entrega.
-- `components.test.tsx` já checava `rawCitation` vazio numa entrada do repositório; o teste novo
-  cobre a função inteira (campo a campo, inclusive o arquivo e a pureza).
-- `vi.spyOn(window.localStorage, "setItem")` **não pega** no jsdom: o método vem do protótipo, e o
-  espião tem de ser em `Storage.prototype`. Foi assim que o teste do "aparelho que não guarda nada"
-  passou a exercitar o `catch` de verdade, em vez de passar sem testar nada.
-- `topic-progress` e `study-now` carimbam a hora com `Date.now()`; nos testes o relógio é fixo
-  (`vi.spyOn(Date, "now")`), e `loadSession(now)` aceita a hora pronta — só o teste do argumento
-  padrão usa o relógio de verdade.
-- `typed-answer` tem três consumidores: `flashcard-session.tsx` (veredito e nota sugerida),
-  `structure-drill.tsx` (treino de histologia, cujo gabarito vem de `structureAnswer()`, nome +
-  sinônimos separados por " / ") e `deck-hub.tsx` (usa só `normalizeAnswer`, para a busca dos baralhos).
-- **Divergência entre o comentário do módulo e o código (escalada, não corrigida):**
-  `typed-answer.ts` diz que "masetter" é "quase" ("quem escreveu masetter sabia o nome"), mas
-  `checkAnswer("masetter", "Masseter")` devolve **"errado"** — a regra é `floor(letras / 6)` erros
-  permitidos, e a troca `ss`↔`tt` custa 2 edições em 8 letras. Em palavra curta o mínimo é 1 erro
-  ("ulna": "uln" é quase, "ul" é errado). O teste novo **trava o que o app faz hoje**; afrouxar a
-  tolerância muda a nota do aluno e precisa de aval.
-- `checkAnswer` com gabarito vazio devolve "errado" (as alternativas somem no `filter(Boolean)`): é o
-  que impede um cartão sem resposta de aprovar qualquer coisa.
+- `cn` é `(...inputs: ClassValue[]) => twMerge(clsx(inputs))` (`src/lib/utils.ts`, linhas 1-6): o `clsx`
+  junta e achata, o `tailwind-merge` **v3** descarta a classe anterior do mesmo grupo. As duas libs já
+  estavam no `package.json` (`clsx ^2.1.1`, `tailwind-merge ^3.0.1`) — nada foi instalado.
+- **Nenhum** teste do repo importava `@/lib/utils` antes: o arquivo estava sem teste direto. `surnameOf`
+  e `formatAuthors`, que moram nele, continuam sem teste próprio (ver próximos passos).
+- Os tokens do projeto (`bg-surface`, `text-ink`, `border-line`, `text-gold`...) são cores do `@theme` de
+  `src/app/globals.css`. O `tailwind-merge` sem configuração **reconhece** os custom como cor:
+  `text-ink` + `text-gold` → `text-gold`, `bg-surface` + `bg-surface-sunken` → `bg-surface-sunken`.
+- O merge é por **grupo**, não por prefixo de texto. Por isso `p-2` + `px-4` → `p-2 px-4` (padding geral
+  e horizontal convivem, ordem da saída) e `border-line` + `border-2` → `border-line border-2`
+  (cor ≠ espessura), enquanto `border` + `border-2` → `border-2` e `w-1/2` + `w-full` → `w-full`.
+- A variante faz parte do grupo: `hover:text-gold` + `hover:text-ink` → `hover:text-ink`, mas
+  `text-ink` + `hover:text-gold` ficam as duas. Valor arbitrário também é resolvido
+  (`text-[13px]` + `text-[15px]` → `text-[15px]`).
+- Falsos (`false`, `null`, `undefined`, `""`, `0`, `NaN`) somem sem deixar `"undefined"` na string, e
+  `cn()` sem argumento devolve `""` — é o que faz `cn(base, ativo && "bg-gold")` funcionar sem condicional
+  extra.
+- **Ainda aberto (do backlog 4):** o comentário de `typed-answer.ts` dá `"masetter"` como exemplo de
+  `"quase"`, mas o código devolve **`"errado"`** (`floor(8/6) = 1` erro permitido, a troca custa 2).
+  `tests/typed-answer.test.ts` trava o comportamento atual; a decisão é do Claude.
 
 ## Próximos passos
 
-1. **Gabriel:** `git push origin main` — as duas branches já estão juntadas na `main` local
-   (`e610272` → `197d8bf`, fast-forward), com `npm run check` verde. O push é dele (publica na Vercel).
+1. **Gabriel:** revisar e juntar `test/utils-cn` na `main` por fast-forward, depois `git push origin main`
+   (o push é dele; publica na Vercel).
 2. **Claude:** decidir a divergência do `masetter` — corrigir o comentário de `typed-answer.ts` para
    dizer a verdade (uma letra a cada seis) ou afrouxar a regra. Não é desta leva.
-3. **Próximo backlog de teste:** o 3 (`cn()` de `src/lib/utils.ts`, junta classes e resolve o conflito
-   do Tailwind), que ainda não tem arquivo próprio. **Verificar:** `npm run check`.
+3. **Candidato a próxima leva:** `surnameOf` e `formatAuthors` (mesmo arquivo, sem teste próprio) — o
+   `formatAuthors` tem regra de sobra: `et al.` some, `max = 2`, `"e mais N"`, lista vazia vira
+   "Autoria não informada".
 4. **O que não é desta leva:** o backlog 13/A1 e a Frente A são do Claude — definem padrão antes de
    serem repetidos, e o `.clinerules` manda escalar.
 
 ## Critérios de aceite
 
-- [x] `tests/dedupe.test.ts` criado (13 testes: `compareBooks` e `findDuplicateCandidates`)
-- [x] `tests/public-view.test.ts` criado (8 testes: `publicBook`)
-- [x] README sem as duas frases velhas, apontando para `docs/pendentes.md` (seções 10 e 11)
-- [x] `tests/topic-progress.test.ts` criado (17 testes: trilha e sequência da agenda)
-- [x] `tests/study-now.test.ts` criado (8 testes: sessão guardada e prazo de 12 horas)
-- [x] `tests/typed-answer.test.ts` criado (25 testes: normalização, veredito, distância de edição,
-      nota sugerida e resposta curta do cartão)
-- [x] Nenhum arquivo em `src/` alterado
-- [x] `npm run check` verde (38 arquivos, 567 testes)
-- [x] Sem teste duplicado: os pares do catálogo real seguem só em `tests/catalog.test.ts`
-- [x] `publicBook` provado não-destrutivo (o registro guardado no repositório não muda)
+- [x] `tests/utils.test.ts` criado (15 testes: junção, conflito por grupo, variante, falsos, formas do
+      `clsx`, espaço e repetição)
+- [x] Nenhum arquivo em `src/` alterado e nenhuma dependência instalada
+- [x] `npm run check` verde (39 arquivos, 582 testes)
+- [x] As classes usadas no teste são tokens de `src/app/globals.css` (`bg-surface`, `text-ink`,
+      `border-line`, `text-gold`) — nenhum `#hex` inventado
 
 ## Armadilhas e pontos de atenção
 
-- Não "consertar" o `publicBook` para devolver `file.note`: a nota da ficha é do admin, por decisão da
-  própria página do livro.
-- Os testes novos não importam os seeds: os livros são montados à mão, para não depender do que o seed
-  traz hoje (foi o que quebrou o teste do selo quando os pendentes fecharam).
+- Não trocar `twMerge` por `clsx` (nem o contrário) para "simplificar": o `clsx` só junta — quem resolve
+  o conflito é o `tailwind-merge`, e é exatamente isso que o teste prova.
+- Não usar classe inventada (`bg-white`, `#hex`) no teste: ela passaria igual e esconderia que o merge
+  depende do grupo, não do nome.
+- Se o `tailwind-merge` subir de major e mudar a resolução, o teste quebra: atualiza-se o teste, não a
+  lib (a lib é do app, não do teste).
 - Não afrouxar a tolerância do `typed-answer` para fazer o exemplo do comentário valer: a nota que o
   aluno recebe sai dali, e a decisão é do Claude (escalada).
 - Não abra `storage/`, PDFs nem `.env*`.
@@ -124,3 +106,4 @@ revisão" do README contando a verdade sobre os pendentes. Nenhum código de pro
 | 06/12/2026 | Cline    | Backlogs 8, 5 e 6 (branch `docs/readme-dados-revisao`, 3 commits): README sem as duas frases velhas sobre `reviewStatus` pendente e a "etapa 4 do roadmap", agora apontando para as seções 10 e 11 de `docs/pendentes.md`; `tests/topic-progress.test.ts` com 17 testes (recomeçar a volta sem perder as conclusões, resumo lido uma vez só, passos à mão sem repetir, tópicos isolados entre si, json corrompido, aparelho que não guarda nada, sequência da agenda separada por tarefa) e `tests/study-now.test.ts` com 8 (ida e volta da sessão, `manualDone` completado no dado antigo, expiração em 12 horas, relógio do aparelho no argumento padrão, lixo descartado, apagar que limpa a chave); `npm run check` verde (37 arquivos, 542 testes)                                                                                                                                                                                                                                                                                                                    | Gabriel: revisar e juntar na `main`; depois o backlog 4 (bordas de `typed-answer`)                                                     |
 | 06/12/2026 | Cline    | Backlog 4 (branch `test/typed-answer-bordas`, 1 commit): `tests/typed-answer.test.ts` com 25 testes — o que a normalização apaga (acento, cedilha, maiúscula, negrito, parêntese, artigo só no começo, hífen/barra, lixo virando vazio, idempotência); o veredito (texto certo de outro jeito, vazio/só artigo/`...` = errado, gabarito vazio nunca aprova, uma letra a menos quase e duas errado, espaço no lugar da letra, tolerância proporcional de `nucleo periferico`, sinônimos com " ou " e ";"); a distância de edição (igual, 1 troca/inserção/remoção, simetria, vazio); a nota sugerida nos três vereditos; e a resposta curta do cartão (limite 60/61 contado depois do negrito, espaço das pontas, vazio/negrito/brancos, duas linhas). Achou uma divergência: o comentário de `typed-answer.ts` dá "masetter" como exemplo de "quase", mas o código devolve "errado" (`floor(8/6) = 1` erro permitido e a troca custa 2) — teste trava o comportamento atual e a decisão foi escalada, sem tocar em `src/`; `npm run check` verde (38 arquivos, 567 testes) | Gabriel: juntar `docs/readme-dados-revisao` e `test/typed-answer-bordas` e fazer o push; Claude: decidir o comentário do `masetter`    |
 | 06/12/2026 | Cline    | Juntou as duas branches na `main` local por fast-forward (`e610272` → `3b50ed8` → `197d8bf`, 6 arquivos no total) e rodou `npm run check` na `main` juntada: exit 0, 38 arquivos, 567 testes; o push ficou com o Gabriel                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| 06/12/2026 | Cline    | Backlog 3 (branch `test/utils-cn`, 1 commit): `tests/utils.test.ts` com 15 testes — grupos diferentes convivem (`bg-surface` + `text-ink`, `px-2` + `py-4`, `p-2` + `px-4`, `border-line` + `border-2` porque cor ≠ espessura); no mesmo grupo o último vence (`p-2`/`p-4` nas duas ordens, `p-2`+`p-4`+`p-2` → `p-2`, `bg-surface`/`bg-surface-sunken`, `text-ink`/`text-gold`, `text-sm`/`text-lg`, `rounded-lg`/`rounded-full`, `w-1/2`/`w-full`, `border`/`border-2`); variante e valor arbitrário (`hover:text-*`, `text-ink` + `hover:text-gold` ficam as duas, `text-[13px]`/`text-[15px]`); falsos que somem (`false`, `null`, `undefined`, `""`, `0`, `NaN`) e `cn()` vazio; formas do `clsx` (objeto, array aninhado); espaço sobrando e classe repetida. Conferi a resolução real do `tailwind-merge` v3 com um script antes de escrever as asserções, nenhuma dependência instalada e nenhum arquivo de `src/` tocado; `npm run check` verde (39 arquivos, 582 testes)                                                                                         | Gabriel: juntar `test/utils-cn` na `main` e fazer o push; Claude: decidir o comentário do `masetter`                                   |
