@@ -1,0 +1,6 @@
+id,slug,materia,area,modulo,aula,tipo,responsavel,revisor,status,fonte_livro,paginas,versao_molde,data_geracao,erros_validador,erros_revisao,horas_reais,observacoes
+bioq.carb-est.a01,bioq-carb-est-a01,AES 2 (a confirmar),Bioquimica,Carboidratos: estrutura e funcao,1,aula 50 min,Gabriel,Antonio,planejado,lehninger-principios-de-bioquimica,,v1,,,,,
+bioq.carb-est.a02,bioq-carb-est-a02,AES 2 (a confirmar),Bioquimica,Carboidratos: estrutura e funcao,2,aula 50 min,Gabriel,Antonio,planejado,lehninger-principios-de-bioquimica,,v1,,,,,
+bioq.carb-est.a03,bioq-carb-est-a03,AES 2 (a confirmar),Bioquimica,Carboidratos: estrutura e funcao,3,aprofundamento 30 min,Gabriel,Antonio,planejado,lehninger-principios-de-bioquimica,,v1,,,,,
+bioq.carb-est.mestre,bioq-carb-est-mestre,AES 2 (a confirmar),Bioquimica,Carboidratos: estrutura e funcao,mestre,resumo mestre,Gabriel,Antonio,planejado,lehninger-principios-de-bioquimica,,v1,,,,,
+anat.cranio.a01,anat-cranio-a01,MAC I,Anatomia,Cranio,1,aula 50 min,Antonio,Gabriel,planejado,,,v1,,,,,
