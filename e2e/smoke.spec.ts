@@ -180,3 +180,34 @@ test("as datas da home abrem o painel da prova, com o calendário a um toque", a
   await prova.click();
   await expect(page).toHaveURL(/\/provas\/[a-z0-9-]+$/);
 });
+
+// Os cards de matéria no celular: três cabem na primeira tela, sem rolar e sem
+// texto cortado. A tela é fixada em 393 × 852 (o Pixel 5 tem 393 px de largura),
+// então o teste mede a mesma coisa nos dois projetos.
+test.describe("as matérias no celular", () => {
+  test.use({ viewport: { width: 393, height: 852 } });
+
+  test("três cards cabem na primeira tela, sem cortar texto", async ({ page }) => {
+    await page.goto("/disciplinas");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Matérias");
+
+    const cards = page.locator("article");
+    expect(await cards.count()).toBeGreaterThanOrEqual(3);
+
+    for (const index of [0, 1, 2]) {
+      await expect(cards.nth(index)).toBeInViewport({ ratio: 1 });
+    }
+
+    // A barra de baixo do celular cobre a faixa final da tela (h-13 + mb-2).
+    const terceiro = await cards.nth(2).boundingBox();
+    expect(terceiro).not.toBeNull();
+    expect((terceiro?.y ?? 0) + (terceiro?.height ?? 0)).toBeLessThan(852 - 70);
+
+    // Nada vaza para os lados: um título ou uma descrição longa não empurram a
+    // página para além dos 393 px (o que, no celular, corta o texto à direita).
+    const sobra = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(sobra).toBeLessThanOrEqual(0);
+  });
+});
