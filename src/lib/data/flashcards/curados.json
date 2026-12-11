@@ -1954,5 +1954,203 @@
    }
   ],
   "images": []
+ },
+ {
+  "id": "oficial:aes1-homeostase-transporte",
+  "slug": "aes1-homeostase-transporte",
+  "origin": "oficial",
+  "title": "Transporte e homeostase",
+  "description": "Gradientes, osmose, transportadoras e canais, difusão facilitada, bombas, transporte acoplado, aquaporinas, potencial de membrana e de ação.",
+  "disciplineId": "aes-1",
+  "areaId": "celula-bioquimica",
+  "collection": "Célula e biomoléculas",
+  "color": "#9c4a35",
+  "sourceNote": "Escrito a partir da aula do eixo (Alberts, Biologia Molecular da Célula, 6ª ed.; Junqueira & Carneiro, Biologia Celular e Molecular; Lehninger, 6ª ed.), com as páginas na aula. Pendente de revisão da turma.",
+  "cards": [
+   {
+    "id": "aes1-transporte-01",
+    "kind": "texto",
+    "front": "Três perguntas para classificar um transporte.",
+    "back": "**A favor ou contra o gradiente?** **Com ou sem proteína?** **Com ou sem energia?** Contra o gradiente só com transportadora acoplada a energia.",
+    "axisId": "homeostase-transporte"
+   },
+   {
+    "id": "aes1-transporte-02",
+    "kind": "texto",
+    "front": "O que atravessa a bicamada **sem proteína**?",
+    "back": "Moléculas **pequenas e apolares** (O₂, CO₂, esteroides) passam rápido; polares pequenas (água, ureia) devagar; glicose quase não; **íons não passam**.",
+    "axisId": "homeostase-transporte"
+   },
+   {
+    "id": "aes1-transporte-03",
+    "kind": "texto",
+    "front": "Gradiente **eletroquímico**.",
+    "back": "Soma do gradiente de **concentração** com o **potencial de membrana**. É o que decide o sentido de um íon.",
+    "axisId": "homeostase-transporte"
+   },
+   {
+    "id": "aes1-transporte-04",
+    "kind": "texto",
+    "front": "Na⁺ e K⁺: onde há mais?",
+    "back": "**Na⁺**: 145 mM fora, 5–15 dentro. **K⁺**: 140 mM dentro, 5 fora.",
+    "axisId": "homeostase-transporte"
+   },
+   {
+    "id": "aes1-transporte-05",
+    "kind": "texto",
+    "front": "Hemácia em meio **hipotônico** × **hipertônico**.",
+    "back": "**Hipotônico**: a água entra, incha e pode **lisar**. **Hipertônico**: a água sai e ela **murcha**. Na planta, a perda de água é a **plasmólise**.",
+    "axisId": "homeostase-transporte"
+   },
+   {
+    "id": "aes1-transporte-06",
+    "kind": "texto",
+    "front": "**Transportadora** × **canal**.",
+    "back": "Transportadora **liga** o soluto, tem acesso alternado, **satura** e pode ser ativa. Canal é um **poro**, muito mais rápido e **sempre passivo**.",
+    "axisId": "homeostase-transporte"
+   },
+   {
+    "id": "aes1-transporte-07",
+    "kind": "texto",
+    "front": "O que significam **Vmáx** e **Km (Kt)** no transporte?",
+    "back": "**Vmáx**: velocidade com todas as transportadoras ocupadas. **Km**: concentração que dá **metade** da Vmáx; quanto menor, maior a afinidade.",
+    "axisId": "homeostase-transporte"
+   },
+   {
+    "id": "aes1-transporte-08",
+    "kind": "texto",
+    "front": "Três sinais de **difusão facilitada**.",
+    "back": "**Estereoespecífica** (D-glicose sim, L não), mais rápida que a difusão simples em concentração baixa e **satura**.",
+    "axisId": "homeostase-transporte"
+   },
+   {
+    "id": "aes1-transporte-09",
+    "kind": "texto",
+    "front": "GLUT1 × GLUT2 × GLUT4.",
+    "back": "**GLUT1** (Kt ≈ 6 mM): captação constante. **GLUT2** (Kt ≥ 17 mM): fígado e base do enterócito. **GLUT4**: músculo e tecido adiposo, levado à membrana pela **insulina**.",
+    "axisId": "homeostase-transporte",
+    "tip": {
+     "label": "Correlação clínica",
+     "text": "No **diabetes tipo 1**, sem insulina, o GLUT4 fica nas vesículas e a glicose demora a cair após a refeição."
+    }
+   },
+   {
+    "id": "aes1-transporte-10",
+    "kind": "texto",
+    "front": "**Bomba de Na⁺/K⁺**: o que faz por ATP?",
+    "back": "**3 Na⁺ para fora, 2 K⁺ para dentro**, contra os gradientes. É **eletrogênica** e gasta cerca de **1/3** da energia da célula animal.",
+    "axisId": "homeostase-transporte"
+   },
+   {
+    "id": "aes1-transporte-11",
+    "kind": "texto",
+    "front": "Bombas tipo **P**, **V** e **F**.",
+    "back": "**P**: fosforilam um **aspartato** (Na⁺/K⁺, Ca²⁺, H⁺/K⁺). **V**: põem H⁺ dentro de lisossomos e vesículas. **F**: a ATP-sintase, usa o gradiente de H⁺ para **fazer ATP**.",
+    "axisId": "homeostase-transporte"
+   },
+   {
+    "id": "aes1-transporte-12",
+    "kind": "texto",
+    "front": "Ciclo da **SERCA** (bomba de Ca²⁺ do retículo).",
+    "back": "2 Ca²⁺ ligam em **E1** (lado do citosol) → ATP fosforila o **Asp** → **E2** abre para o lúmen e solta o Ca²⁺ → desfosforilação → volta a E1.",
+    "axisId": "homeostase-transporte"
+   },
+   {
+    "id": "aes1-transporte-13",
+    "kind": "texto",
+    "front": "Transporte ativo **primário** × **secundário**.",
+    "back": "**Primário**: energia direta do **ATP** (bombas). **Secundário**: energia de um **gradiente de íon** montado antes por uma bomba.",
+    "axisId": "homeostase-transporte"
+   },
+   {
+    "id": "aes1-transporte-14",
+    "kind": "texto",
+    "front": "Uniporte, simporte e antiporte.",
+    "back": "**Uniporte**: um soluto. **Simporte**: dois no mesmo sentido. **Antiporte**: dois em sentidos opostos. Não diz se gasta energia.",
+    "axisId": "homeostase-transporte"
+   },
+   {
+    "id": "aes1-transporte-15",
+    "kind": "texto",
+    "front": "Como a glicose vai do lúmen do intestino ao sangue?",
+    "back": "**Ápice**: simporte **Na⁺-glicose** (contra o gradiente). **Base**: **GLUT2** (a favor) e bomba de **Na⁺/K⁺**. As **junções oclusivas** separam as faces.",
+    "axisId": "homeostase-transporte"
+   },
+   {
+    "id": "aes1-transporte-16",
+    "kind": "texto",
+    "front": "Quem mantém o **pH do citosol** perto de 7,2?",
+    "back": "O trocador **Na⁺/H⁺** e o trocador **Cl⁻/HCO₃⁻ dependente de Na⁺**, que põem ácido para fora quando o pH cai.",
+    "axisId": "homeostase-transporte"
+   },
+   {
+    "id": "aes1-transporte-17",
+    "kind": "texto",
+    "front": "**Banda 3** da hemácia.",
+    "back": "Antiporte **eletroneutro** Cl⁻/HCO₃⁻: leva o CO₂ dos tecidos no plasma como bicarbonato e o descarrega nos pulmões.",
+    "axisId": "homeostase-transporte"
+   },
+   {
+    "id": "aes1-transporte-18",
+    "kind": "texto",
+    "front": "Por que a **aquaporina** não deixa passar H⁺?",
+    "back": "Poro de **2,8 Å**, água em **fila**; duas **Asn** (motivos NPA) quebram a cadeia de ligações de hidrogênio e uma **Arg** repele cátions.",
+    "axisId": "homeostase-transporte"
+   },
+   {
+    "id": "aes1-transporte-19",
+    "kind": "texto",
+    "front": "**AQP2** e vasopressina.",
+    "back": "A vasopressina leva a AQP2 à membrana do **ducto coletor**: o rim reabsorve água. AQP2 defeituosa → **diabetes insípido** (muita urina diluída).",
+    "axisId": "homeostase-transporte"
+   },
+   {
+    "id": "aes1-transporte-20",
+    "kind": "texto",
+    "front": "Como o canal de K⁺ barra o Na⁺, que é **menor**?",
+    "back": "No filtro, **oxigênios de carbonila** substituem a água do K⁺; o Na⁺ não alcança todos, e a desidratação não é compensada.",
+    "axisId": "homeostase-transporte"
+   },
+   {
+    "id": "aes1-transporte-21",
+    "kind": "texto",
+    "front": "De onde vem o **potencial de repouso**?",
+    "back": "Do **K⁺ saindo pelos canais de escape**, deixando ânions fixos dentro. A bomba contribui **diretamente** com no máximo ~10%.",
+    "axisId": "homeostase-transporte"
+   },
+   {
+    "id": "aes1-transporte-22",
+    "kind": "texto",
+    "front": "**Nernst** para o K⁺ a 37 °C.",
+    "back": "V = 61,5 mV × log(fora/dentro) = 61,5 × log(5/140) ≈ **−89 mV**.",
+    "axisId": "homeostase-transporte"
+   },
+   {
+    "id": "aes1-transporte-23",
+    "kind": "texto",
+    "front": "Fases do **potencial de ação**.",
+    "back": "Limiar → canais de **Na⁺** abrem (subida) → Na⁺ **inativa** e **K⁺** abre (descida) → **período refratário**. Mielina: condução **saltatória**.",
+    "axisId": "homeostase-transporte"
+   },
+   {
+    "id": "aes1-transporte-24",
+    "kind": "texto",
+    "front": "Placa motora em cinco canais.",
+    "back": "Ca²⁺ do terminal → receptor de **acetilcolina** (Na⁺ entra) → Na⁺ por voltagem do músculo → Ca²⁺ do **túbulo T** → liberação de Ca²⁺ do **retículo**.",
+    "axisId": "homeostase-transporte",
+    "tip": {
+     "label": "Correlação clínica",
+     "text": "**Tubocurarina** bloqueia o receptor de acetilcolina; **tetrodotoxina**, o canal de Na⁺ por voltagem."
+    }
+   },
+   {
+    "id": "aes1-transporte-25",
+    "kind": "texto",
+    "front": "**Fibrose cística**: que proteína e que defeito?",
+    "back": "**CFTR**, um transportador ABC que funciona como **canal de Cl⁻**. **ΔF508** (~70%): dobra mal e não chega à membrana; muco espesso, infecções.",
+    "axisId": "homeostase-transporte"
+   }
+  ],
+  "images": []
  }
 ]

@@ -162,7 +162,11 @@ export const deckUnits: Readonly<Record<string, readonly DeckUnit[]>> = {
     {
       title: "Citologia I: a célula e a membrana",
       note: "Visão geral da célula, membrana plasmática, transporte e homeostase.",
-      slugs: ["aes1-celula-organelas-membrana", "aes1-membrana-plasmatica"],
+      slugs: [
+        "aes1-celula-organelas-membrana",
+        "aes1-membrana-plasmatica",
+        "aes1-homeostase-transporte",
+      ],
     },
   ],
   "aes-2": [

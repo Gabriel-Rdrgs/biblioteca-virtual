@@ -219,8 +219,8 @@ describe("duas áreas na mesma unidade curricular", () => {
     // aula de irrigação — nenhuma questão duplicada entre eles.
     // 287 da turma + as de histologia (nervo periférico e músculos) + as 15
     // da aula de referenciais anatômicos + as 35 da Citologia de AES 1.
-    expect(bankQuestions).toHaveLength(416);
-    expect(new Set(bankQuestions.map((q) => q.id)).size).toBe(416);
+    expect(bankQuestions).toHaveLength(436);
+    expect(new Set(bankQuestions.map((q) => q.id)).size).toBe(436);
   });
 
   it("the combined N1 draws from both áreas and reports each separately", () => {

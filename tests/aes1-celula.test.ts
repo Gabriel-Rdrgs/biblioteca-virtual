@@ -4,6 +4,7 @@ import { bankQuestions } from "@/lib/data/questions";
 import { aes1Questions } from "@/lib/data/questions/aes-1";
 import { celulaOrganelasMembrana } from "@/lib/data/topicos/aulas/celula-organelas-membrana";
 import { membranaPlasmatica } from "@/lib/data/topicos/aulas/membrana-plasmatica";
+import { transporteHomeostase } from "@/lib/data/topicos/aulas/transporte-homeostase";
 import { COVERAGE_TARGET, lessonCoverage } from "@/lib/domain/lesson-coverage";
 import type { Lesson } from "@/lib/domain/topic-types";
 import { BOOK_SHORT } from "@/lib/domain/provenance";
@@ -42,6 +43,14 @@ const CASOS: readonly Caso[] = [
     dificuldade: [5, 8, 7],
     discursivas: 4,
     cartoes: 26,
+  },
+  {
+    nome: "Transporte e homeostase",
+    lesson: transporteHomeostase,
+    deck: "aes1-homeostase-transporte",
+    dificuldade: [5, 7, 5],
+    discursivas: 3,
+    cartoes: 25,
   },
 ];
 
