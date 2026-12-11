@@ -35,6 +35,19 @@ export const esquemaSpecSchema = z
     z.object({ kind: z.literal("corte") }).strict(),
     /** Como se lê o lado na radiografia e no corte axial. */
     z.object({ kind: z.literal("orientacao") }).strict(),
+    // A célula (AES 1): esquemas didáticos, sem escala, sem figura de livro.
+    /** A célula eucariótica animal com as organelas. */
+    z.object({ kind: z.literal("celula") }).strict(),
+    /** Célula procariótica ao lado da eucariótica. */
+    z.object({ kind: z.literal("procarioto-eucarioto") }).strict(),
+    /** A membrana plasmática no modelo do mosaico fluido. */
+    z.object({ kind: z.literal("membrana") }).strict(),
+    /** O caminho da proteína: RER → Golgi → secreção, membrana ou lisossomo. */
+    z.object({ kind: z.literal("via-secretora") }).strict(),
+    /** A mitocôndria: duas membranas, cristas, DNA circular e ribossomos próprios. */
+    z.object({ kind: z.literal("mitocondria") }).strict(),
+    /** Quem atravessa a bicamada sozinho e quem precisa de proteína. */
+    z.object({ kind: z.literal("difusao") }).strict(),
   ])
   .refine((s) => s.kind !== "termos" || new Set(s.pares).size === s.pares.length, "par repetido");
 
@@ -90,6 +103,18 @@ export function describeEsquema(spec: EsquemaSpec): string {
       ).join("; ")}. O eixo é sempre perpendicular ao plano do movimento.`;
     case "corte":
       return "Um segmento de membro com três cortes: longitudinal, ao longo do eixo maior da parte; transverso, perpendicular a ele; oblíquo, fora dos planos. Ao lado, o pé de perfil: como o eixo do pé é horizontal, o corte transverso do pé é vertical, no plano frontal.";
+    case "celula":
+      return "Célula eucariótica animal em corte, sem escala: a membrana plasmática por fora; o núcleo com nucléolo, envoltório de duas membranas e poros, contínuo com o retículo endoplasmático rugoso (com ribossomos); o retículo liso em túbulos; o complexo de Golgi em pilha de cisternas perto do núcleo, com vesículas; mitocôndrias de duas membranas com cristas; lisossomos e peroxissomos de uma membrana; ribossomos livres e os filamentos do citoesqueleto.";
+    case "procarioto-eucarioto":
+      return "À esquerda, a célula procariótica, pequena: parede, membrana plasmática, nucleoide com DNA circular sem envoltório, ribossomos 70S e nenhuma organela membranosa. À direita, a eucariótica, muito maior: núcleo com envoltório e DNA linear com histonas, ribossomos 80S, organelas de membrana (mitocôndria, retículo, Golgi, lisossomo) e citoesqueleto.";
+    case "membrana":
+      return "Corte da membrana plasmática no mosaico fluido: duas camadas de fosfolipídios com as cabeças polares voltadas para a água dos dois lados e as caudas apolares no meio; colesterol entre as caudas; uma proteína integral que atravessa a bicamada (transmembrana) e uma periférica presa à face interna; açúcares de glicoproteínas e glicolipídios só na face externa, formando o glicocálice; uma balsa lipídica mais espessa, rica em colesterol e esfingolipídios, na lâmina externa.";
+    case "via-secretora":
+      return "O caminho de uma proteína com sequência sinal: o ribossomo no retículo endoplasmático rugoso coloca a cadeia dentro da cisterna, onde começa a glicosilação; vesículas a levam à face cis do Golgi; a cadeia atravessa as cisternas até a rede trans, que separa três destinos: vesícula de secreção (exocitose), membrana plasmática e, para as enzimas marcadas com manose-6-fosfato, o lisossomo (via endossomo tardio).";
+    case "mitocondria":
+      return "Mitocôndria em corte longitudinal: membrana externa lisa, membrana interna dobrada em cristas, espaço entre as membranas e a matriz por dentro, com várias cópias de DNA circular e ribossomos próprios, parecidos com os das bactérias. Ao lado, a herança: as mitocôndrias do zigoto vêm do óvulo.";
+    case "difusao":
+      return "A bicamada lipídica com quatro moléculas chegando: a apolar e lipossolúvel (um fármaco lipossolúvel, por exemplo) atravessa sozinha, a favor do gradiente; a água e moléculas polares pequenas, como a ureia e o glicerol, passam por caminhos hidrofílicos formados por proteínas; íons e moléculas polares maiores só atravessam por proteína transportadora ou canal.";
     case "orientacao":
       return "À esquerda, a radiografia de frente: o lado direito do paciente aparece à esquerda de quem lê. À direita, o corte axial visto dos pés da maca, com o paciente em decúbito dorsal: de novo, a direita do paciente fica à esquerda da tela, a face anterior para cima e a posterior, junto da maca, para baixo.";
   }
@@ -103,4 +128,10 @@ export const ESQUEMA_TITLES: Record<EsquemaKind, string> = {
   eixos: "Esquema de planos, eixos e movimentos",
   corte: "Esquema dos tipos de corte",
   orientacao: "Esquema da leitura do lado nas imagens",
+  celula: "Esquema da célula eucariótica e suas organelas",
+  "procarioto-eucarioto": "Esquema da célula procariótica e da eucariótica",
+  membrana: "Esquema da membrana plasmática (mosaico fluido)",
+  "via-secretora": "Esquema da via secretora e do endereçamento ao lisossomo",
+  mitocondria: "Esquema da mitocôndria",
+  difusao: "Esquema da passagem de moléculas pela bicamada",
 };

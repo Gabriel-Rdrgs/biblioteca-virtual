@@ -27,6 +27,7 @@ import {
   histologiaTecidoAdiposo,
 } from "./histologia-tecidos";
 import { anatomiaReferenciais } from "./anatomia-referenciais";
+import { celulaOrganelasMembrana } from "./celula-organelas-membrana";
 import { irrigacaoMs } from "./irrigacao-ms";
 
 /**
@@ -55,6 +56,7 @@ export const lessons: readonly Lesson[] = [
   histologiaEsfregacoSangue,
   histologiaCartilagem,
   histologiaMedulaEspinal,
+  celulaOrganelasMembrana,
 ];
 
 const BY_AXIS = new Map(lessons.map((l) => [`${l.areaId}/${l.axisId}`, l]));

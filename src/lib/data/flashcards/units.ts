@@ -100,7 +100,11 @@ export const deckUnits: Readonly<Record<string, readonly DeckUnit[]>> = {
     {
       title: "Histologia · tecidos básicos",
       note: "Gartner, Tratado de Histologia em Cores — um baralho por lâmina do microscópio.",
-      slugs: ["histo-nervo-periferico", "histo-musculo-esqueletico", "histo-musculo-cardiaco", "histo-musculo-liso",
+      slugs: [
+        "histo-nervo-periferico",
+        "histo-musculo-esqueletico",
+        "histo-musculo-cardiaco",
+        "histo-musculo-liso",
         "histo-esofago",
         "histo-pele",
         "histo-bexiga",
@@ -154,11 +158,23 @@ export const deckUnits: Readonly<Record<string, readonly DeckUnit[]>> = {
       ],
     },
   ],
+  "aes-1": [
+    {
+      title: "A célula e a membrana",
+      note: "Organelas, membrana plasmática, homeostase e transporte.",
+      slugs: ["aes1-celula-organelas-membrana"],
+    },
+  ],
   "aes-2": [
     {
       title: "Do DNA à proteína",
       note: "Genoma, replicação, transcrição, tradução e regulação.",
-      slugs: ["bio-genoma", "bio-replicacao", "bio-transcricao-traducao", "bio-regulacao-epigenetica"],
+      slugs: [
+        "bio-genoma",
+        "bio-replicacao",
+        "bio-transcricao-traducao",
+        "bio-regulacao-epigenetica",
+      ],
     },
     {
       title: "A célula ao longo da vida",

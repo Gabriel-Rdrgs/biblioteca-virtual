@@ -34,7 +34,9 @@ imagem, esquema ou 3D. Brief do Gabriel de 11/12/2026 (Partes A, B e C).
 - **Feito:** Fases 1 a 3 e o piloto da Fase 4 (aula de referenciais), tudo na `main`.
 - **Para o Gabriel:** (1) rodar `npm run render:atlas -- capas` com o app no ar e
   `npm run upload:storage resumos` (sem isso, a produção mostra a arte SVG nas capas); (2) revisar
-  o piloto em `/topicos/anatomia-referenciais` antes de seguir para os outros eixos.
+  o piloto em `/topicos/anatomia-referenciais` antes de seguir para os outros eixos; (3) aprovar o
+  piloto de AES 1 (branch `feat/conteudo-aes1-celula`, sem push), em
+  `/topicos/celula-bioquimica-celula-organelas-membrana`.
 
 ## Próximos passos
 
@@ -63,10 +65,10 @@ imagem, esquema ou 3D. Brief do Gabriel de 11/12/2026 (Partes A, B e C).
 
 ## Registro de andamento
 
-| Data       | Quem   | O que foi feito                                                                                                                          | Próximo passo                |
-| ---------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| 11/12/2026 | Claude | Fase 1: módulos validados por Zod em `data/modulos` e `repository/modules.ts`. `npm run check` verde (633 testes).                       | Fase 2                       |
-| 11/12/2026 | Claude | Telas (`ModuleBrowser`, faixa, migalhas), estação por módulo de MAC I e módulos de todas as matérias (80). Check verde (651).            | Fase 3                       |
-| 11/12/2026 | Claude | Miologia com ação, inervação e movimentos; embriologia com gametogênese e ciclo ovariano (previstos).                                    | Fase 3                       |
-| 11/12/2026 | Claude | Fase 3: `npm run render:atlas` e 13 capas da anatomia (Z-Anatomy, CC BY-SA 4.0). Check verde; e2e de módulos 14/14.                      | Gabriel gera e sobe as capas |
-| 11/12/2026 | Claude | Fase 4 (piloto): bloco `esquema`, regra de cobertura e referenciais com 6 esquemas, 15 renders e corpo 3D. Check verde (667); e2e 20/20. | Gabriel revisa o piloto      |
+| Data       | Quem   | O que foi feito                                                                                                                                       | Próximo passo                |
+| ---------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| 11/12/2026 | Claude | Telas (`ModuleBrowser`, faixa, migalhas), estação por módulo de MAC I e módulos de todas as matérias (80). Check verde (651).                         | Fase 3                       |
+| 11/12/2026 | Claude | Miologia com ação, inervação e movimentos; embriologia com gametogênese e ciclo ovariano (previstos).                                                 | Fase 3                       |
+| 11/12/2026 | Claude | Fase 3: `npm run render:atlas` e 13 capas da anatomia (Z-Anatomy, CC BY-SA 4.0). Check verde; e2e de módulos 14/14.                                   | Gabriel gera e sobe as capas |
+| 11/12/2026 | Claude | Fase 4 (piloto): bloco `esquema`, regra de cobertura e referenciais com 6 esquemas, 15 renders e corpo 3D. Check verde (667); e2e 20/20.              | Gabriel revisa o piloto      |
+| 11/12/2026 | Claude | AES 1: módulos M1–M5 pela ementa, área `celula-bioquimica` e piloto do eixo de célula (aula, 6 esquemas, 15 questões, 26 cartões). Check verde (683). | Gabriel aprova o piloto      |
