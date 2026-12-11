@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { books } from "@/lib/data/books";
+import { bankQuestions } from "@/lib/data/questions";
 import { anatomiaAulasObjetivas } from "@/lib/data/questions/anatomia-aulas";
+import {
+  anatomiaReferenciaisDiscursivas,
+  anatomiaReferenciaisObjetivas,
+} from "@/lib/data/questions/anatomia-referenciais";
+import { writtenPoints } from "@/lib/data/topicos";
 import { blockTexts, lessons, lessonsMentioning } from "@/lib/data/topicos/aulas";
 import { entityRefs, splitEntityLinks, stripEntityLinks } from "@/lib/domain/entity-text";
 import { provenanceSchema } from "@/lib/domain/provenance-schema";
@@ -125,5 +131,71 @@ describe("a aula de irrigação do membro superior", () => {
     }
     const letters = new Set(anatomiaAulasObjetivas.map((q) => (q.kind === "objetiva" ? q.answer : "")));
     expect([...letters].sort()).toEqual(["a", "b", "c", "d"]);
+  });
+});
+
+describe("a aula de referenciais anatômicos", () => {
+  const all = [...anatomiaReferenciaisObjetivas, ...anatomiaReferenciaisDiscursivas];
+
+  it("as questões estão pendentes de revisão, com fonte e no eixo certo", () => {
+    for (const q of all) {
+      expect(q.reviewStatus, q.id).toBe("pendente");
+      expect(q.areaId, q.id).toBe("anatomia");
+      expect(q.axisId, q.id).toBe("referenciais");
+      expect(q.difficulty, q.id).toBeDefined();
+      expect(q.provenance?.length, q.id).toBeGreaterThan(0);
+      for (const p of q.provenance ?? []) {
+        expect(provenanceSchema.safeParse(p).success, q.id).toBe(true);
+        expect(p.page, q.id).toBeLessThanOrEqual(MOORE_PAGES);
+      }
+      expect(bankQuestions, q.id).toContain(q);
+    }
+  });
+
+  it("12 objetivas (dificuldade 3/5/4) com quatro opções distintas e gabarito variado", () => {
+    expect(anatomiaReferenciaisObjetivas).toHaveLength(12);
+    const byLevel = [1, 2, 3].map(
+      (d) => anatomiaReferenciaisObjetivas.filter((q) => q.difficulty === d).length,
+    );
+    expect(byLevel).toEqual([3, 5, 4]);
+    for (const q of anatomiaReferenciaisObjetivas) {
+      if (q.kind !== "objetiva") throw new Error(`${q.id} não é objetiva`);
+      expect(q.options[q.answer], q.id).toBeTruthy();
+      expect(new Set(Object.values(q.options)).size, q.id).toBe(4);
+      expect(q.explanation.length, q.id).toBeGreaterThan(80);
+    }
+    const letters = new Set(
+      anatomiaReferenciaisObjetivas.map((q) => (q.kind === "objetiva" ? q.answer : "")),
+    );
+    expect([...letters].sort()).toEqual(["a", "b", "c", "d"]);
+  });
+
+  it("3 discursivas, cada item com pontos e o esperado ideia por ideia", () => {
+    expect(anatomiaReferenciaisDiscursivas).toHaveLength(3);
+    for (const q of anatomiaReferenciaisDiscursivas) {
+      if (q.kind !== "discursiva") throw new Error(`${q.id} não é discursiva`);
+      expect(q.items.reduce((sum, item) => sum + item.points, 0), q.id).toBe(q.points);
+      for (const item of q.items) expect(item.expected.length, `${q.id}${item.label}`).toBeGreaterThan(1);
+    }
+  });
+
+  it("os pontos-chave do eixo entram depois da aula, como revisão rápida", () => {
+    const lesson = lessons.find((l) => l.axisId === "referenciais")!;
+    const topic = getTopic("anatomia-referenciais")!;
+    const after = topic.summary.slice(lesson.blocks.length);
+    expect(after[0]).toEqual({ type: "secao", title: "Revisão rápida" });
+    const review = after[1];
+    expect(review?.type).toBe("perguntas");
+    const points = writtenPoints.find((w) => w.axisId === "referenciais")!.points;
+    expect(points.length).toBeGreaterThanOrEqual(20);
+    if (review?.type === "perguntas") {
+      expect(review.items).toHaveLength(points.length);
+      for (const item of review.items) expect(item.sources?.length, item.q).toBeGreaterThan(0);
+    }
+  });
+
+  it("a aula de irrigação, sem pontos escritos, não ganha a revisão rápida", () => {
+    const topic = getTopic("anatomia-irrigacao-ms")!;
+    expect(topic.summary.some((b) => b.type === "secao" && b.title === "Revisão rápida")).toBe(false);
   });
 });

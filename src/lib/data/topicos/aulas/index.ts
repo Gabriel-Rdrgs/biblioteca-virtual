@@ -26,6 +26,7 @@ import {
   histologiaPulmao,
   histologiaTecidoAdiposo,
 } from "./histologia-tecidos";
+import { anatomiaReferenciais } from "./anatomia-referenciais";
 import { irrigacaoMs } from "./irrigacao-ms";
 
 /**
@@ -33,6 +34,7 @@ import { irrigacaoMs } from "./irrigacao-ms";
  * (`areaId/axisId`): o tópico daquele eixo passa a abrir com a aula.
  */
 export const lessons: readonly Lesson[] = [
+  anatomiaReferenciais,
   irrigacaoMs,
   histologiaNervoPeriferico,
   histologiaMusculoEsqueletico,

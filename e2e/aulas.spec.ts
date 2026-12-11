@@ -60,3 +60,17 @@ test("as questões da aula entram no banco do eixo", async ({ page }) => {
     page.locator('a[href="/livros/moore-anatomia-clinica/ler?pagina=287"]').first(),
   ).toBeAttached();
 });
+
+test("a aula de referenciais abre o tópico e termina na revisão rápida", async ({ page }) => {
+  await page.goto("/topicos/anatomia-referenciais");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Referenciais anatômicos");
+  await expect(page.getByRole("heading", { name: "2. A posição anatômica" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "9. Armadilhas de prova" })).toBeVisible();
+  await expect(page.getByText("Resumo em construção")).toHaveCount(0);
+  // Fontes por seção, no cap. 1 do Moore.
+  await expect(
+    page.locator('a[href="/livros/moore-anatomia-clinica/ler?pagina=37"]').first(),
+  ).toBeAttached();
+  // Os pontos-chave escritos à parte vêm depois da aula.
+  await expect(page.getByRole("heading", { name: "Revisão rápida" })).toBeVisible();
+});

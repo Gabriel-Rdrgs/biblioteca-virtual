@@ -201,9 +201,10 @@ describe("catálogo de simulados", () => {
 
 describe("duas áreas na mesma unidade curricular", () => {
   it("counts both banks of MAC I", () => {
-    // Anatomia: as 15 + 45 do caderno da N1, os 10 + 30 da N2 e as 7 da aula de
-    // irrigação (os três lotes trazem reviewStatus, tests/anatomia-n2 e aulas).
-    expect(countAreaQuestions("anatomia")).toEqual({ discursivas: 25, objetivas: 82 });
+    // Anatomia: as 15 + 45 do caderno da N1, os 10 + 30 da N2, as 7 da aula de
+    // irrigação e as 3 + 12 da aula de referenciais (os lotes novos trazem
+    // reviewStatus, tests/anatomia-n2 e aulas).
+    expect(countAreaQuestions("anatomia")).toEqual({ discursivas: 28, objetivas: 94 });
     // O filtro é a presença do campo, não o valor: "ok" continua fora da prova.
     const printed = bankQuestions.filter((q) => q.areaId === "anatomia" && !q.reviewStatus);
     expect(printed.filter((q) => q.kind === "discursiva")).toHaveLength(15);
@@ -216,9 +217,10 @@ describe("duas áreas na mesma unidade curricular", () => {
     expect(countAreaQuestions("biologia-celular")).toEqual({ discursivas: 15, objetivas: 45 });
     // Quatro cadernos de 60, mais os 40 rascunhos da N2 de anatomia e as 7 da
     // aula de irrigação — nenhuma questão duplicada entre eles.
-    // 287 da turma + as de histologia (nervo periférico e músculos).
-    expect(bankQuestions).toHaveLength(366);
-    expect(new Set(bankQuestions.map((q) => q.id)).size).toBe(366);
+    // 287 da turma + as de histologia (nervo periférico e músculos) + as 15
+    // da aula de referenciais anatômicos.
+    expect(bankQuestions).toHaveLength(381);
+    expect(new Set(bankQuestions.map((q) => q.id)).size).toBe(381);
   });
 
   it("the combined N1 draws from both áreas and reports each separately", () => {
