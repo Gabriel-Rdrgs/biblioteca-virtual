@@ -69,7 +69,7 @@ function Golgi({ x, y }: { x: number; y: number }) {
   );
 }
 
-/** Um fosfolipídio: cabeça polar e duas caudas apolares, para cima ou para baixo. */
+/** Um fosfolipídio: cabeça polar e duas caudas apolares; `up` = caudas para cima (folheto de baixo). */
 function Lipid({ x, y, up }: { x: number; y: number; up: boolean }) {
   const dir = up ? -1 : 1;
   return (
@@ -78,7 +78,7 @@ function Lipid({ x, y, up }: { x: number; y: number; up: boolean }) {
         x1={x - 3}
         y1={y}
         x2={x - 3}
-        y2={y - dir * 34}
+        y2={y + dir * 48}
         strokeWidth={1.6}
         className="stroke-ink-faint"
       />
@@ -86,7 +86,7 @@ function Lipid({ x, y, up }: { x: number; y: number; up: boolean }) {
         x1={x + 3}
         y1={y}
         x2={x + 3}
-        y2={y - dir * 34}
+        y2={y + dir * 48}
         strokeWidth={1.6}
         className="stroke-ink-faint"
       />

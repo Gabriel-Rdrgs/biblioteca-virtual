@@ -48,6 +48,15 @@ export const esquemaSpecSchema = z
     z.object({ kind: z.literal("mitocondria") }).strict(),
     /** Quem atravessa a bicamada sozinho e quem precisa de proteína. */
     z.object({ kind: z.literal("difusao") }).strict(),
+    // A membrana plasmática (aula própria de AES 1).
+    /** Moléculas anfifílicas na água: micela, bicamada aberta e vesícula. */
+    z.object({ kind: z.literal("micela-bicamada") }).strict(),
+    /** Os movimentos de um lipídeo na bicamada e quem catalisa o flip-flop. */
+    z.object({ kind: z.literal("lipidio-movimentos") }).strict(),
+    /** Os modos de uma proteína se prender à bicamada. */
+    z.object({ kind: z.literal("proteinas-membrana") }).strict(),
+    /** O citoesqueleto de espectrina sob a membrana da hemácia. */
+    z.object({ kind: z.literal("hemacia-espectrina") }).strict(),
   ])
   .refine((s) => s.kind !== "termos" || new Set(s.pares).size === s.pares.length, "par repetido");
 
@@ -115,6 +124,14 @@ export function describeEsquema(spec: EsquemaSpec): string {
       return "Mitocôndria em corte longitudinal: membrana externa lisa, membrana interna dobrada em cristas, espaço entre as membranas e a matriz por dentro, com várias cópias de DNA circular e ribossomos próprios, parecidos com os das bactérias. Ao lado, a herança: as mitocôndrias do zigoto vêm do óvulo.";
     case "difusao":
       return "A bicamada lipídica com quatro moléculas chegando: a apolar e lipossolúvel (um fármaco lipossolúvel, por exemplo) atravessa sozinha, a favor do gradiente; a água e moléculas polares pequenas, como a ureia e o glicerol, passam por caminhos hidrofílicos formados por proteínas; íons e moléculas polares maiores só atravessam por proteína transportadora ou canal.";
+    case "micela-bicamada":
+      return "Moléculas anfifílicas na água, cabeças polares por fora e caudas apolares escondidas. Molécula em forma de cone, com uma cauda só, forma a micela, uma esfera com as caudas no centro. Molécula em forma de cilindro, com duas caudas, como o fosfolipídeo, forma a bicamada; uma bicamada aberta deixa as caudas da borda expostas à água, o que é desfavorável, e por isso se fecha sobre si mesma num compartimento selado, a vesícula (lipossomo), com água dentro e fora.";
+    case "lipidio-movimentos":
+      return "Uma bicamada com os movimentos de um fosfolipídeo: difusão lateral, rápida, trocando de lugar com o vizinho no mesmo folheto; rotação em torno do próprio eixo; flexão das caudas; e o flip-flop, a passagem de um folheto para o outro, raro sem catálise. Embaixo, as três enzimas do flip-flop: a flipase leva fosfatidilserina e fosfatidiletanolamina de fora para dentro gastando ATP; a flopase leva de dentro para fora, também com ATP; a scramblase mistura nos dois sentidos, sem ATP, e é ativada pelo cálcio.";
+    case "proteinas-membrana":
+      return "Uma bicamada com seis modos de prender uma proteína: transmembrana de passagem única, em uma alfa-hélice; transmembrana de passagem múltipla, em várias hélices; barril beta, como as porinas; proteína do lado do citosol presa por uma hélice anfifílica; proteína do lado do citosol presa por um lipídeo ligado a ela (ácido graxo ou grupo prenila); e, do lado de fora, proteína presa por âncora de GPI. Ao lado, uma proteína periférica presa só a outra proteína, que sai com sal ou mudança de pH; as demais só saem com detergente. Os açúcares ficam sempre na face externa.";
+    case "hemacia-espectrina":
+      return "À esquerda, a hemácia bicôncava. À direita, a face citosólica da sua membrana: uma malha de espectrina (cadeias alfa e beta trançadas) cujos nós são complexos juncionais com actina curta e banda 4.1; a malha se prende à membrana pela anquirina, que liga a espectrina à banda 3, o trocador de cloreto por bicarbonato, e pela banda 4.1, que liga à glicoforina. Sem espectrina suficiente, a hemácia fica esférica e frágil.";
     case "orientacao":
       return "À esquerda, a radiografia de frente: o lado direito do paciente aparece à esquerda de quem lê. À direita, o corte axial visto dos pés da maca, com o paciente em decúbito dorsal: de novo, a direita do paciente fica à esquerda da tela, a face anterior para cima e a posterior, junto da maca, para baixo.";
   }
@@ -134,4 +151,8 @@ export const ESQUEMA_TITLES: Record<EsquemaKind, string> = {
   "via-secretora": "Esquema da via secretora e do endereçamento ao lisossomo",
   mitocondria: "Esquema da mitocôndria",
   difusao: "Esquema da passagem de moléculas pela bicamada",
+  "micela-bicamada": "Esquema da micela, da bicamada e da vesícula",
+  "lipidio-movimentos": "Esquema dos movimentos dos lipídeos e do flip-flop",
+  "proteinas-membrana": "Esquema dos modos de associação das proteínas à membrana",
+  "hemacia-espectrina": "Esquema do citoesqueleto de espectrina da hemácia",
 };

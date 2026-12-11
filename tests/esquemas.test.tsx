@@ -16,6 +16,10 @@ const SPECS: EsquemaSpec[] = [
   { kind: "via-secretora" },
   { kind: "mitocondria" },
   { kind: "difusao" },
+  { kind: "micela-bicamada" },
+  { kind: "lipidio-movimentos" },
+  { kind: "proteinas-membrana" },
+  { kind: "hemacia-espectrina" },
 ];
 
 describe("Esquema", () => {
