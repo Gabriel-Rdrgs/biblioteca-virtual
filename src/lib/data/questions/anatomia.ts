@@ -3,6 +3,7 @@ import { anatomiaAulasObjetivas } from "./anatomia-aulas";
 import { anatomiaDiscursivas } from "./anatomia-discursivas";
 import { anatomiaN2Discursivas, anatomiaN2Objetivas } from "./anatomia-n2";
 import { anatomiaObjetivas } from "./anatomia-objetivas";
+import { anatomiaReferenciaisQuestoes } from "./anatomia-referenciais";
 
 /**
  * Anatomia clínica — a outra área que a N1 de MAC I cobra junto com
@@ -295,4 +296,6 @@ export const anatomiaQuestions: readonly BankQuestion[] = [
   ...anatomiaN2Objetivas,
   // As questões dos eixos com aula escrita (data/topicos/aulas).
   ...anatomiaAulasObjetivas,
+  // Referenciais: escritas do Moore (cap. 1), "pendente" até a revisão do Gabriel.
+  ...anatomiaReferenciaisQuestoes,
 ];

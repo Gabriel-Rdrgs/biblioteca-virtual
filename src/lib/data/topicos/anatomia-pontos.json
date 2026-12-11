@@ -3,43 +3,529 @@
   "areaId": "anatomia",
   "axisId": "referenciais",
   "title": "Referenciais anatômicos",
-  "source": "Escrito pela turma a partir do banco de questões de anatomia (Moore, Anatomia Orientada para a Clínica).",
+  "source": "Pontos-chave escritos a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed., cap. 1 (terminologia, variações e técnicas de imagem); cada ponto traz a página.",
+  "reviewStatus": "pendente",
   "points": [
    {
-    "q": "Descreva a **posição anatômica**.",
-    "a": "Ereto, olhando para a frente, **membros superiores ao lado do tronco com as palmas para a frente**, membros inferiores juntos com os pés para a frente.",
+    "q": "O paciente está em **decúbito ventral**. Como se descreve uma lesão nas costas dele?",
+    "a": "Como se estivesse na **posição anatômica**: de pé, olhar e dedos dos pés para a frente, **palmas voltadas anteriormente**, pés paralelos.",
     "tip": {
      "label": "Atenção",
-     "text": "Todo termo de relação vale como se o corpo estivesse nessa posição — mesmo com o paciente deitado."
-    }
+     "text": "Decúbito dorsal = de costas; ventral = de barriga para baixo. A posição real nunca muda o termo."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Posição anatômica",
+      "page": 37,
+      "locator": "Figura 1.2"
+     }
+    ]
    },
    {
-    "q": "Que plano separa **superior** de **inferior**?",
-    "a": "O **transverso (axial)**, horizontal."
+    "q": "Por que a posição de um órgão às vezes é descrita **em decúbito dorsal**, e não na posição anatômica?",
+    "a": "De pé, a **gravidade desloca as vísceras para baixo**; como o exame costuma ser feito deitado, descreve-se o órgão nessa posição, **dizendo** que é uma exceção.",
+    "tip": {
+     "label": "Correlação clínica",
+     "text": "Laudo de imagem e exame físico são, quase sempre, em decúbito dorsal."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Posição anatômica",
+      "page": 37,
+      "locator": "Figura 1.2"
+     }
+    ]
    },
    {
-    "q": "Que plano separa **direita** de **esquerda**? E **anterior** de **posterior**?",
-    "a": "**Mediano** (sagital mediano) separa direita e esquerda. **Frontal (coronal)** separa anterior e posterior."
+    "q": "**Plano mediano** × **linha mediana**: qual a diferença?",
+    "a": "O **plano** é vertical e divide o corpo em metades direita e esquerda; a **linha** é só onde esse plano encontra a superfície do corpo.",
+    "tip": {
+     "label": "Atenção",
+     "text": "Usar \"linha mediana\" como sinônimo de plano mediano é erro comum."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Planos anatômicos",
+      "page": 37,
+      "locator": "Figuras 1.2 e 1.3"
+     }
+    ]
    },
    {
-    "q": "Abdução e adução acontecem em que **plano** e em torno de que **eixo**?",
-    "a": "No **plano frontal**, em torno de um **eixo anteroposterior (sagital)**.",
+    "q": "Por que o termo **parassagital** é desnecessário? O que é um plano **paramediano**?",
+    "a": "Todo plano paralelo ao mediano **já é sagital**. **Paramediano** é o sagital próximo do plano mediano.",
     "tip": {
      "label": "Para memorizar",
-     "text": "Flexão/extensão: plano sagital. Rotação: plano transverso."
-    }
+     "text": "Mediano = 1; sagitais = infinitos, paralelos a ele."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Planos anatômicos",
+      "page": 37,
+      "locator": "Figuras 1.2 e 1.3"
+     }
+    ]
    },
    {
-    "q": "**Lateral** × **medial**; **proximal** × **distal**.",
-    "a": "**Lateral**: mais longe do plano mediano. **Proximal**: mais perto da **raiz do membro**; distal, mais longe.",
+    "q": "Qual plano separa **anterior** de **posterior**, e como ele se chama na imagem?",
+    "a": "O **frontal**, vertical e em ângulo reto com o mediano. Na imagem, **coronal**.",
     "tip": {
-     "label": "Como identificar",
-     "text": "Polegar é lateral ao dedo mínimo; punho é distal ao cotovelo."
-    }
+     "label": "Para memorizar",
+     "text": "Frontal = coronal = \"de frente\"."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Planos anatômicos",
+      "page": 37,
+      "locator": "Figuras 1.2 e 1.3"
+     }
+    ]
    },
    {
-    "q": "**Ipsilateral** × **contralateral**.",
-    "a": "**Ipsilateral**: do **mesmo lado**. **Contralateral**: do **lado oposto**."
+    "q": "Por que \"plano transverso\" sozinho não localiza nada? Como se resolve?",
+    "a": "Porque há **infinitos** planos transversos. Indica-se um **ponto de referência** (palpável, visível ou um nível vertebral): \"transverso que passa pelo umbigo\".",
+    "tip": {
+     "label": "Correlação clínica",
+     "text": "É assim que se descreve o nível de um corte de TC ou de uma ferida."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Planos anatômicos",
+      "page": 37,
+      "locator": "Figuras 1.2 e 1.3"
+     }
+    ]
+   },
+   {
+    "q": "Um corte **transverso do pé** está em que plano do corpo? Por quê?",
+    "a": "No **plano frontal**: o corte transverso é perpendicular ao eixo **da parte**, e o eixo do pé é horizontal.",
+    "tip": {
+     "label": "Atenção",
+     "text": "Confunde com: \"todo corte transverso é horizontal\" — só quando a parte é vertical."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Planos anatômicos",
+      "page": 37,
+      "locator": "Figuras 1.2 e 1.3"
+     }
+    ]
+   },
+   {
+    "q": "O que define um corte **longitudinal**, e quais são os padronizados?",
+    "a": "Segue o **eixo maior** do corpo ou da parte, seja qual for a posição do corpo. Os padronizados são o **mediano**, os **sagitais** e os **frontais**.",
+    "tip": {
+     "label": "Para memorizar",
+     "text": "Longitudinal = ao longo; transverso = perpendicular; oblíquo = fora dos planos."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Planos anatômicos",
+      "page": 37,
+      "locator": "Figuras 1.2 e 1.3"
+     }
+    ]
+   },
+   {
+    "q": "**Superior** × **cranial**; **inferior** × **caudal**: qual a nuance?",
+    "a": "Superior/inferior comparam **posição** (perto do vértice / da planta do pé). Cranial/caudal indicam **direção** (rumo à cabeça / rumo aos pés ou ao cóccix).",
+    "tip": {
+     "label": "Para memorizar",
+     "text": "Caudal vem de \"cauda\": no ser humano, o cóccix."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Termos de relação e comparação",
+      "page": 38,
+      "locator": "Figura 1.4"
+     }
+    ]
+   },
+   {
+    "q": "O que significa **rostral**, e onde o termo é usado?",
+    "a": "Em direção ao rostro — no ser humano, à **parte anterior da cabeça**. Usa-se para o **encéfalo**: o lobo frontal é rostral ao cerebelo.",
+    "tip": {
+     "label": "Atenção",
+     "text": "Confunde com anterior: rostral é o termo próprio do encéfalo."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Termos de relação e comparação",
+      "page": 39,
+      "locator": "Figura 1.4"
+     }
+    ]
+   },
+   {
+    "q": "O polegar é **medial** ou **lateral** ao dedo mínimo? Por quê?",
+    "a": "**Lateral**: na posição anatômica (palmas para a frente), o polegar está **mais longe do plano mediano**.",
+    "tip": {
+     "label": "Atenção",
+     "text": "Com a mão em pronação o polegar parece medial — mas o termo usa a posição anatômica."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Termos de relação e comparação",
+      "page": 39,
+      "locator": "Figura 1.4"
+     }
+    ]
+   },
+   {
+    "q": "\"Dorso\" do pé e \"dorso\" da mão são a mesma face?",
+    "a": "Não. No pé (e na língua, no nariz), dorso é a face **superior**; na mão, a face **posterior**, oposta à palma.",
+    "tip": {
+     "label": "Para memorizar",
+     "text": "Pense num urso apoiado em palmas e plantas: o que olha para cima é dorso."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Termos de relação e comparação",
+      "page": 40
+     }
+    ]
+   },
+   {
+    "q": "O que quer dizer **inferomedial**? Dê o exemplo do Moore.",
+    "a": "**Mais perto dos pés e do plano mediano** ao mesmo tempo. As partes anteriores das costelas seguem em sentido inferomedial.",
+    "tip": {
+     "label": "Para memorizar",
+     "text": "O oposto é **superolateral**: mais perto da cabeça e mais longe do plano mediano."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Termos de relação e comparação",
+      "page": 40
+     }
+    ]
+   },
+   {
+    "q": "Que termos de relação **não dependem** da posição anatômica?",
+    "a": "**Superficial/intermédio/profundo** (em relação à superfície), **externo/interno** (em relação ao centro de órgão ou cavidade) e **proximal/distal** (em relação à raiz do membro).",
+    "tip": {
+     "label": "Atenção",
+     "text": "Confunde com: proximal/distal ≠ superior/inferior. Com o braço erguido, o punho continua distal."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Termos de relação e comparação",
+      "page": 40
+     }
+    ]
+   },
+   {
+    "q": "**Ipsilateral** × **contralateral**; **bilateral** × **unilateral**: um exemplo de cada.",
+    "a": "Ipsilateral: **mesmo lado** (polegar e hálux direitos). Contralateral: **lado oposto** (mão direita × esquerda). Bilateral: par (rins). Unilateral: um lado só (baço).",
+    "tip": {
+     "label": "Correlação clínica",
+     "text": "Escrever sempre direito ou esquerdo nas estruturas bilaterais é hábito de segurança."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Termos de lateralidade",
+      "page": 40
+     }
+    ]
+   },
+   {
+    "q": "Flexão e extensão: em que **plano**, em torno de que **eixo**, e o que muda no ângulo?",
+    "a": "Plano **sagital**, eixo **transverso**. Flexão **diminui** o ângulo entre as partes; extensão **aumenta**.",
+    "tip": {
+     "label": "Para memorizar",
+     "text": "Acima do joelho, a flexão vai para a frente."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Termos de movimento",
+      "page": 40,
+      "locator": "Figura 1.5"
+     }
+    ]
+   },
+   {
+    "q": "Por que a **flexão do joelho** leva a perna para trás?",
+    "a": "Porque o joelho é **girado 180°** em relação às articulações de cima: nele, a flexão é posterior e a extensão, anterior.",
+    "tip": {
+     "label": "Atenção",
+     "text": "Armadilha clássica: \"flexão é sempre para a frente\"."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Termos de movimento",
+      "page": 40,
+      "locator": "Figura 1.5"
+     }
+    ]
+   },
+   {
+    "q": "**Dorsiflexão** × **flexão plantar**: o que cada uma faz no tornozelo?",
+    "a": "Dorsiflexão (flexão dorsal) **levanta o dorso do pé**, como ao subir uma ladeira. Flexão plantar **aponta o pé para o chão**, como na ponta dos pés.",
+    "tip": {
+     "label": "Atenção",
+     "text": "Levantar o pé é flexão (dorsal), não extensão."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Termos de movimento",
+      "page": 40,
+      "locator": "Figura 1.5"
+     }
+    ]
+   },
+   {
+    "q": "O que é **hiperextensão**, e qual a lesão clássica?",
+    "a": "Estender **além do limite normal**. A **lesão em chicotada** é a hiperextensão do pescoço numa colisão traseira de automóvel.",
+    "tip": {
+     "label": "Correlação clínica",
+     "text": "Mecanismo de trauma descrito com termo de movimento."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Termos de movimento",
+      "page": 40,
+      "locator": "Figura 1.5"
+     }
+    ]
+   },
+   {
+    "q": "Abdução e adução: plano, eixo e referência — e a exceção dos dedos?",
+    "a": "Plano **frontal**, eixo **anteroposterior**; afastar/aproximar do **plano mediano**. Nos dedos, a referência é o **3º dedo da mão** e o **2º dedo do pé**.",
+    "tip": {
+     "label": "Atenção",
+     "text": "O 3º dedo da mão e o 2º do pé abduzem para os dois lados."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Termos de movimento",
+      "page": 40,
+      "locator": "Figura 1.5"
+     }
+    ]
+   },
+   {
+    "q": "O que é **flexão lateral**?",
+    "a": "Uma forma especial de **abdução**, só do **pescoço e do tronco**: inclinar a cabeça ou os ombros para um lado, com a face voltada para a frente.",
+    "tip": {
+     "label": "Para memorizar",
+     "text": "Plano frontal, como toda abdução."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Termos de movimento",
+      "page": 40,
+      "locator": "Figura 1.5"
+     }
+    ]
+   },
+   {
+    "q": "Por que o **polegar** flete no plano **frontal**?",
+    "a": "Ele é **girado 90°** (a unha olha para o lado). Por isso flete e estende no **frontal** e abduz e aduz no **sagital**.",
+    "tip": {
+     "label": "Atenção",
+     "text": "Confunde com os outros dedos, que fletem no sagital."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Termos de movimento",
+      "page": 42,
+      "locator": "Figura 1.5F"
+     }
+    ]
+   },
+   {
+    "q": "O que é **circundução**, e onde ela acontece?",
+    "a": "A sequência **flexão → abdução → extensão → adução** (ou o inverso): a ponta da parte desenha um círculo. Ocorre onde todos esses movimentos são possíveis — **ombro** e **quadril**.",
+    "tip": {
+     "label": "Para memorizar",
+     "text": "Circundução não é rotação: rotação gira em torno do eixo longitudinal."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Termos de movimento",
+      "page": 43,
+      "locator": "Figura 1.5"
+     }
+    ]
+   },
+   {
+    "q": "Rotação **medial** × **lateral**: qual é o critério?",
+    "a": "Na medial (interna), a **face anterior** do membro gira **em direção** ao plano mediano; na lateral (externa), **para longe** dele. O eixo é o longitudinal da parte.",
+    "tip": {
+     "label": "Atenção",
+     "text": "O critério é a face anterior, não a mão ou o pé."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Termos de movimento",
+      "page": 43,
+      "locator": "Figura 1.5"
+     }
+    ]
+   },
+   {
+    "q": "Na **pronação** e na **supinação**, o que se move: o rádio ou a ulna?",
+    "a": "O **rádio**: sua extremidade distal gira medialmente e cruza a ulna pela frente (pronação) ou lateralmente e se descruza (supinação); a extremidade proximal gira no lugar.",
+    "tip": {
+     "label": "Para memorizar",
+     "text": "Supinação segura a sopa; pronação derrama (cotovelo fletido)."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Termos de movimento",
+      "page": 43,
+      "locator": "Figura 1.5"
+     }
+    ]
+   },
+   {
+    "q": "**Pronação do pé** × **pronação do antebraço**: são o mesmo movimento?",
+    "a": "Não. A do pé é **eversão + abdução**, com descida da margem medial (pé plano). A supinação do pé é inversão + adução.",
+    "tip": {
+     "label": "Atenção",
+     "text": "Confunde com: eversão completa vem com flexão dorsal; inversão completa, com flexão plantar."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Termos de movimento",
+      "page": 43,
+      "locator": "Figura 1.5"
+     }
+    ]
+   },
+   {
+    "q": "**Protrusão/retrusão** × **protração/retração**: quem usa cada par?",
+    "a": "Protrusão e retrusão: mandíbula, lábios e língua, para a frente e para trás. Protração e retração: a **escápula**, que desliza anterolateral e posteromedialmente no tórax.",
+    "tip": {
+     "label": "Para memorizar",
+     "text": "Protração da escápula leva o ombro para a frente; retração, para trás."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Terminologia anatômica — Termos de movimento",
+      "page": 43,
+      "locator": "Figura 1.5"
+     }
+    ]
+   },
+   {
+    "q": "Nas variações neurovasculares, quem varia **mais** e quem varia **menos**?",
+    "a": "As **veias** variam mais; os **nervos**, menos. O livro descreve o padrão **mais comum**, que às vezes está em menos da metade das pessoas.",
+    "tip": {
+     "label": "Correlação clínica",
+     "text": "Exemplo do Moore na cirurgia: a artéria cística."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Variações anatômicas",
+      "page": 43
+     }
+    ]
+   },
+   {
+    "q": "Numa radiografia de tórax ou numa TC axial, de que lado da tela fica o lado **direito** do paciente?",
+    "a": "À **esquerda** de quem lê. A radiografia é vista como se o paciente estivesse de frente; a TC/RM axial, **dos pés da maca**.",
+    "tip": {
+     "label": "Atenção",
+     "text": "TC/RM sagital: como se o examinador estivesse do lado esquerdo do paciente."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Técnicas de imagem — Radiografia simples",
+      "page": 116
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Técnicas de imagem — Radiografia simples e Tomografia computadorizada",
+      "page": 119
+     }
+    ]
+   },
+   {
+    "q": "Por que se pedem **duas incidências perpendiculares** na radiografia? E qual exame reconstrói qualquer plano?",
+    "a": "Porque a radiografia é plana e as estruturas se **sobrepõem**. A **RM** reconstrói qualquer plano (inclusive oblíquo), sem radiação ionizante.",
+    "tip": {
+     "label": "Correlação clínica",
+     "text": "Ultrassom: tempo real, sem radiação, mas o osso reflete e o ar conduz mal."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Técnicas de imagem — Radiografia simples e Tomografia computadorizada",
+      "page": 119
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Técnicas de imagem — Ressonância magnética",
+      "page": 121
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Técnicas de imagem — Ultrassonografia",
+      "page": 120
+     }
+    ]
    }
   ]
  },

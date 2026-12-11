@@ -2,14 +2,7 @@ import type { Metadata } from "next";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ChevronDown,
-  Download,
-  FileText,
-  Users,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown, Download, FileText, Users } from "lucide-react";
 import { BookGrid } from "@/components/book/book-grid";
 import { DisciplineGrades } from "@/components/grades/discipline-grades";
 import { bibliographyLabels } from "@/components/book/book-badge";
@@ -32,8 +25,9 @@ import {
 import { getSummaries } from "@/lib/repository/summaries";
 import { DeckUnits } from "@/components/flashcards/deck-units";
 import { Tabs } from "@/components/ui/tabs";
-import { TopicList } from "@/components/topics/topic-list";
-import { topicSummaries } from "@/lib/repository/topics";
+import { ModuleBrowser } from "@/components/topics/module-browser";
+import { ModuleCredits } from "@/components/topics/module-credits";
+import { getModuleTracks, moduleCredits } from "@/lib/repository/modules";
 import { SummaryTimeline } from "@/components/summaries/summary-timeline";
 import { orderDecks } from "@/lib/data/flashcards/units";
 import { getDeckSummaries } from "@/lib/repository/flashcards";
@@ -88,6 +82,8 @@ export default async function DisciplinePage({ params }: { params: Promise<{ slu
     label: assessmentLabel(a),
     date: a.date,
   }));
+  // Os módulos de estudo: a ação principal da aba Estudar.
+  const tracks = getModuleTracks(discipline.id);
   const deckSummaries = await getDeckSummaries();
   const deckUnits = orderDecks(
     discipline.id,
@@ -210,26 +206,37 @@ export default async function DisciplinePage({ params }: { params: Promise<{ slu
 
         <Tabs
           label={`Seções de ${discipline.shortName}`}
-          initial={deckUnits.length > 0 || summaries.length > 0 ? "estudar" : "plano"}
+          initial={
+            deckUnits.length > 0 || summaries.length > 0 || tracks.length > 0 ? "estudar" : "plano"
+          }
           items={[
             {
               id: "estudar",
               label: "Estudar",
               content: (
                 <div className="space-y-10">
-                  {topicSummaries(discipline.id).length > 0 ? (
-                    <section aria-labelledby="topicos-da-materia">
+                  {tracks.length > 0 ? (
+                    <section aria-labelledby="modulos-da-materia">
                       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
-                        <h2 id="topicos-da-materia" className="text-xl font-medium">
-                          Tópicos de estudo
+                        <h2 id="modulos-da-materia" className="text-xl font-medium">
+                          Módulos de estudo
                         </h2>
                         <span className="text-ink-faint text-sm">
-                          Resumo, cartões e questões numa trilha
+                          Na ordem de aprender: resumo, cartões e questões em cada tópico
                         </span>
                       </div>
-                      <div className="glass rounded-panel p-2">
-                        <TopicList topics={topicSummaries(discipline.id)} />
-                      </div>
+                      <ModuleBrowser
+                        chooseDiscipline={false}
+                        disciplines={[
+                          {
+                            id: discipline.id,
+                            shortName: discipline.shortName,
+                            name: discipline.name,
+                            motif: discipline.motif,
+                            tracks,
+                          },
+                        ]}
+                      />
                     </section>
                   ) : null}
                   {deckUnits.length > 0 ? (
@@ -249,15 +256,18 @@ export default async function DisciplinePage({ params }: { params: Promise<{ slu
                     </section>
                   ) : null}
                   {summaries.length > 0 ? (
-                    <section aria-labelledby="resumos-da-materia">
-                      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
+                    <details className="group" aria-labelledby="resumos-da-materia">
+                      <summary className="mb-3 flex cursor-pointer list-none flex-wrap items-baseline justify-between gap-3 [&::-webkit-details-marker]:hidden">
                         <h2 id="resumos-da-materia" className="text-xl font-medium">
-                          Resumos das aulas
+                          Resumos das aulas{" "}
+                          <span className="text-ink-faint text-base font-normal group-open:hidden">
+                            (abrir)
+                          </span>
                         </h2>
                         <span className="text-ink-faint text-sm">
                           {summaries.length} {summaries.length === 1 ? "resumo" : "resumos"}
                         </span>
-                      </div>
+                      </summary>
                       <SummaryTimeline
                         summaries={summaries}
                         cycles={cycles}
@@ -266,11 +276,12 @@ export default async function DisciplinePage({ params }: { params: Promise<{ slu
                           : {})}
                         color={discipline.color}
                       />
-                    </section>
+                    </details>
                   ) : null}
-                  {deckUnits.length === 0 &&
-                  summaries.length === 0 &&
-                  topicSummaries(discipline.id).length === 0 ? (
+                  {tracks.length > 0 ? (
+                    <ModuleCredits credits={moduleCredits(discipline.id)} />
+                  ) : null}
+                  {deckUnits.length === 0 && summaries.length === 0 && tracks.length === 0 ? (
                     <p className="text-ink-muted glass rounded-panel p-6 text-sm">
                       Ainda não há flashcards nem resumos desta matéria.
                     </p>
@@ -313,9 +324,7 @@ export default async function DisciplinePage({ params }: { params: Promise<{ slu
                             >
                               <summary className="hover:bg-surface-sunken flex cursor-pointer list-none items-center gap-3 px-4 py-3.5 [&::-webkit-details-marker]:hidden">
                                 <span className="min-w-0 flex-1 font-medium">{unit.title}</span>
-                                <span className="text-ink-faint text-xs">
-                                  {unit.items.length}
-                                </span>
+                                <span className="text-ink-faint text-xs">{unit.items.length}</span>
                                 <ChevronDown
                                   className="text-ink-faint size-4 transition-transform group-open/conteudo:rotate-180"
                                   aria-hidden="true"
@@ -423,7 +432,10 @@ export default async function DisciplinePage({ params }: { params: Promise<{ slu
           ]}
         />
 
-        <nav aria-label="Outras matérias" className="border-line mt-12 flex justify-between gap-3 border-t pt-6">
+        <nav
+          aria-label="Outras matérias"
+          className="border-line mt-12 flex justify-between gap-3 border-t pt-6"
+        >
           {previous ? (
             <Link
               href={`/disciplinas/${previous.slug}`}

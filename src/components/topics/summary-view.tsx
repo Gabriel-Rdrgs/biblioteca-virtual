@@ -21,8 +21,9 @@ import {
 } from "lucide-react";
 import { SourceList } from "@/components/ui/source-list";
 import { EntityLink } from "./entity-drawer";
+import { Esquema } from "./esquemas";
 import { Topic3D } from "./topic-3d";
-import type { SummaryBlock } from "@/lib/domain/topic-types";
+import type { FigureCredit, SummaryBlock } from "@/lib/domain/topic-types";
 import { splitEntityLinks } from "@/lib/domain/entity-text";
 import { entityHref } from "@/lib/entity-links";
 import { resolveLink, type LinkKind, type ResolvedLink } from "@/lib/topic-links";
@@ -188,7 +189,31 @@ function RichText({ text, className }: { text: string; className?: string }) {
   );
 }
 
-function Block({ block }: { block: SummaryBlock }) {
+/** "Imagem: autor · licença", com os links quando há (CC BY e BY-SA pedem a atribuição junto). */
+function CreditLine({ credit }: { credit: FigureCredit }) {
+  return (
+    <span className="text-ink-faint mt-0.5 block">
+      Imagem:{" "}
+      {credit.url ? (
+        <a href={credit.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+          {credit.author}
+        </a>
+      ) : (
+        credit.author
+      )}{" "}
+      ·{" "}
+      {credit.licenseUrl ? (
+        <a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+          {credit.license}
+        </a>
+      ) : (
+        credit.license
+      )}
+    </span>
+  );
+}
+
+function Block({ block, path }: { block: SummaryBlock; path: string }) {
   switch (block.type) {
     case "secao":
       return (
@@ -253,17 +278,17 @@ function Block({ block }: { block: SummaryBlock }) {
               {item.blocks[0]?.type === "figura" && item.blocks.length > 1 && block.items.length === 1 ? (
                 // Figura com legenda ao lado, como no resumo original.
                 <div className="grid gap-4 text-[0.95rem] md:grid-cols-2 md:items-start">
-                  <Block block={item.blocks[0]} />
+                  <Block block={item.blocks[0]} path={`${path}-${i}-0`} />
                   <div className="space-y-3">
                     {item.blocks.slice(1).map((b, j) => (
-                      <Block key={j} block={b} />
+                      <Block key={j} block={b} path={`${path}-${i}-${j + 1}`} />
                     ))}
                   </div>
                 </div>
               ) : (
                 <div className="space-y-3 text-[0.95rem]">
                   {item.blocks.map((b, j) => (
-                    <Block key={j} block={b} />
+                    <Block key={j} block={b} path={`${path}-${i}-${j}`} />
                   ))}
                 </div>
               )}
@@ -316,7 +341,7 @@ function Block({ block }: { block: SummaryBlock }) {
           {block.columns.map((column, i) => (
             <div key={i} className="min-w-0 space-y-3">
               {column.map((b, j) => (
-                <Block key={j} block={b} />
+                <Block key={j} block={b} path={`${path}-${i}-${j}`} />
               ))}
             </div>
           ))}
@@ -341,29 +366,18 @@ function Block({ block }: { block: SummaryBlock }) {
           {block.caption || block.credit ? (
             <figcaption className="text-ink-muted mt-1.5 text-xs leading-snug">
               {block.caption ? <Inline line={block.caption} k="fc" /> : null}
-              {block.credit ? (
-                <span className="text-ink-faint mt-0.5 block">
-                  Imagem:{" "}
-                  {block.credit.url ? (
-                    <a href={block.credit.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-                      {block.credit.author}
-                    </a>
-                  ) : (
-                    block.credit.author
-                  )}{" "}
-                  ·{" "}
-                  {block.credit.licenseUrl ? (
-                    <a href={block.credit.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-                      {block.credit.license}
-                    </a>
-                  ) : (
-                    block.credit.license
-                  )}
-                </span>
-              ) : null}
+              {block.credit ? <CreditLine credit={block.credit} /> : null}
             </figcaption>
           ) : null}
         </figure>
+      );
+    case "esquema":
+      return (
+        <Esquema
+          id={`esquema-${path}`}
+          spec={block.spec}
+          caption={<Inline line={block.caption} k="ec" />}
+        />
       );
     case "rodape":
       return (
@@ -497,6 +511,7 @@ function Block({ block }: { block: SummaryBlock }) {
               </a>
               <figcaption className="text-ink-muted px-3 py-2 text-xs leading-snug">
                 {figure.caption}
+                {figure.credit ? <CreditLine credit={figure.credit} /> : null}
               </figcaption>
             </figure>
           ))}
@@ -615,7 +630,7 @@ export function SummaryView({ blocks }: { blocks: readonly SummaryBlock[] }) {
   return (
     <article className="summary-print space-y-4">
       {blocks.map((block, i) => (
-        <Block key={i} block={block} />
+        <Block key={i} block={block} path={String(i)} />
       ))}
     </article>
   );

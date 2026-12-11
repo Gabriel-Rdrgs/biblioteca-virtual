@@ -1,5 +1,6 @@
 import type { FlashDeck } from "@/lib/domain/flashcard-types";
 import curados from "./curados.json";
+import anatomia from "./anatomia.json";
 import histologia from "./histologia.json";
 import netter from "./netter.json";
 import pele from "./pele.json";
@@ -17,11 +18,14 @@ import virus from "./virus.json";
  * repositório, como as dos simulados. O de aferição da PA foi escrito a
  * partir das Diretrizes Brasileiras de Hipertensão (2020).
  *
- * A anatomia é só a do Netter, por decisão da turma: `netter.json` traz as
- * 324 fichas do Netter Flash Cards de Anatomia (Hansen, 3ª ed.), uma por
- * cartão, com a figura numerada na frente e o verso do livro atrás —
- * montadas por scripts/netter. Os antigos cartões de anatomia escritos do
- * banco viraram os pontos-chave dos tópicos (data/topicos).
+ * Na anatomia, `netter.json` traz as 324 fichas do Netter Flash Cards de
+ * Anatomia (Hansen, 3ª ed.), uma por cartão, com a figura numerada na frente
+ * e o verso do livro atrás — montadas por scripts/netter. Os baralhos
+ * próprios de `anatomia.json` vão substituí-las aos poucos: escritos do
+ * Moore, com imagens geradas do atlas 3D (Z-Anatomy, CC BY-SA 4.0) por
+ * tools/render-referenciais.mjs — nada de figura de livro. Os antigos
+ * cartões de anatomia escritos do banco viraram os pontos-chave dos tópicos
+ * (data/topicos).
  *
  * Os de `curados.json` substituem os cartões gerados do banco de questões
  * nas outras matérias: um conceito por cartão, por eixo, escritos a partir
@@ -34,6 +38,7 @@ import virus from "./virus.json";
  * cada cartão, e é por isso que a conversão abaixo pode ser direta.
  */
 export const seedDecks: readonly FlashDeck[] = [
+  ...(anatomia as unknown as FlashDeck[]),
   ...(netter as unknown as FlashDeck[]),
   ...(semiologia as unknown as FlashDeck[]),
   ...(pressaoArterial as unknown as FlashDeck[]),

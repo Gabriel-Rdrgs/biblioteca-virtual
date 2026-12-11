@@ -38,6 +38,11 @@ export const deckUnits: Readonly<Record<string, readonly DeckUnit[]>> = {
   ],
   "mac-1": [
     {
+      title: "Anatomia · Referenciais",
+      note: "Planos, eixos e movimentos, com imagens do atlas 3D (Z-Anatomy).",
+      slugs: ["anatomia-referenciais"],
+    },
+    {
       title: "Netter · Cabeça e pescoço",
       note: "Fichas 1-1 a 1-84 do Netter Flash Cards — crânio, músculos, nervos, vasos e órgãos.",
       slugs: [

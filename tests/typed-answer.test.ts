@@ -119,6 +119,10 @@ describe("Resposta digitada: pares proibidos", () => {
     expect(checkAnswer("Macrocefalia", "Microcefalia")).toBe("errado");
     expect(checkAnswer("cervicais posteriores", "Cervicais anteriores")).toBe("errado");
     expect(checkAnswer("cervicais anteriores", "**Cervicais posteriores**")).toBe("errado");
+    expect(checkAnswer("inversão do pé", "Eversão do pé")).toBe("errado");
+    expect(checkAnswer("flexão da cabeça e do pescoço", "Extensão da cabeça e do pescoço")).toBe(
+      "errado",
+    );
   });
 
   it("o erro de letra no próprio gabarito continua quase", () => {

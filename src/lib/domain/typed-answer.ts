@@ -55,6 +55,9 @@ export function editDistance(a: string, b: string): number {
 export const FORBIDDEN_NEAR_PAIRS: readonly (readonly [string, string])[] = [
   ["macrocefalia", "microcefalia"],
   ["cervicais anteriores", "cervicais posteriores"],
+  // Movimentos antagônicos do baralho de referenciais: o "quase" trocaria o sentido.
+  ["eversao do pe", "inversao do pe"],
+  ["flexao da cabeca e do pescoco", "extensao da cabeca e do pescoco"],
 ];
 
 /** Se os dois textos (já normalizados) formam um par proibido, em qualquer ordem. */

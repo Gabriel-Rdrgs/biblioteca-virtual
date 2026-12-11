@@ -39,14 +39,18 @@ describe("os tópicos de estudo", () => {
     );
   });
 
-  it("só apontam para baralhos que existem — e, na anatomia, só do Netter", () => {
+  it("só apontam para baralhos que existem — e, na anatomia, do Netter ou próprios", () => {
     const ids = new Set(seedDecks.map((d) => d.id));
     for (const topic of studyTopics) {
       for (const id of topic.decks) expect(ids.has(id), `${topic.slug} -> ${id}`).toBe(true);
       if (topic.area === "Anatomia") {
-        for (const id of topic.decks) expect(id, topic.slug).toMatch(/^oficial:netter-/);
+        for (const id of topic.decks) expect(id, topic.slug).toMatch(/^oficial:(netter|anatomia)-/);
       }
     }
+    // O baralho próprio vem primeiro: é ele o passo Cartões do tópico.
+    expect(studyTopics.find((t) => t.slug === "anatomia-referenciais")?.decks[0]).toBe(
+      "oficial:anatomia-referenciais",
+    );
   });
 
   it("toda ligação leva a algum lugar (ou é uma ferramenta anunciada)", () => {

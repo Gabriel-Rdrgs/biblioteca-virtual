@@ -8,6 +8,7 @@ import { SlideExplorer } from "@/components/histologia/slide-explorer";
 import { FlashcardSession } from "@/components/flashcards/flashcard-session";
 import { Breadcrumbs } from "@/components/ui/primitives";
 import { KeyPointQuiz } from "@/components/topics/key-point-quiz";
+import { ModuleBand } from "@/components/topics/module-band";
 import { LinkCard, SummaryView } from "@/components/topics/summary-view";
 import { TopicTrail, type TrailContext } from "@/components/topics/topic-trail";
 import { PrintButton, ReadSentinel } from "@/components/topics/topic-tools";
@@ -18,6 +19,7 @@ import { trailTargets, type TrailScope } from "@/lib/domain/topic-trail";
 import { getDisciplines } from "@/lib/repository";
 import { pickQuickQuestions } from "@/lib/repository/exams";
 import { deckHref } from "@/lib/repository/flashcards";
+import { getTopicPlace, moduleHref } from "@/lib/repository/modules";
 import { getTopic } from "@/lib/repository/topics";
 import { resolveLink, type ResolvedLink } from "@/lib/topic-links";
 import { stripEntityLinks } from "@/lib/domain/entity-text";
@@ -55,6 +57,8 @@ export default async function TopicPage({
   if (!topic) notFound();
 
   const discipline = (await getDisciplines()).find((d) => d.id === topic.disciplineId);
+  // O módulo do tópico: as migalhas, a faixa com o progresso e o anterior/próximo.
+  const place = getTopicPlace(topic.slug);
 
   // ------------------------------------------------------- o contexto
   const sequence = (query.seq ?? "")
@@ -83,7 +87,9 @@ export default async function TopicPage({
   // Histologia: o tema é uma lâmina, e a trilha ganha o passo do microscópio.
   const slideRef = topic.links.find((l) => l.kind === "ferramenta" && l.tool === "histologia");
   const slideHref = slideRef ? resolveLink(slideRef)?.href : null;
-  const slide = slideHref?.startsWith("/histologia/") ? getSlide(slideHref.slice("/histologia/".length)) : undefined;
+  const slide = slideHref?.startsWith("/histologia/")
+    ? getSlide(slideHref.slice("/histologia/".length))
+    : undefined;
   const slideStructures = slide ? slide.structures.filter((s) => s.pieces.length).length : 0;
   const scope: TrailScope = {
     decks: decks.map((d) => d.id),
@@ -91,13 +97,19 @@ export default async function TopicPage({
     axes: topic.questionAxes.map((a) => a.axisId),
     questionTarget: targets.questionTarget,
     ...(topic.practiceTopic ? { practiceTopic: topic.practiceTopic } : {}),
-    ...(slide && slideStructures ? { slide: { slug: slide.slug, target: Math.min(5, slideStructures) } } : {}),
+    ...(slide && slideStructures
+      ? { slide: { slug: slide.slug, target: Math.min(5, slideStructures) } }
+      : {}),
   };
   const links = topic.links.map(resolveLink).filter((l): l is ResolvedLink => l !== null);
   // O quiz dos pontos-chave roda no navegador: vai sem a marcação das ligações.
   const reviewItems = topic.summary.flatMap((b) =>
     b.type === "perguntas"
-      ? b.items.map((item) => ({ ...item, q: stripEntityLinks(item.q), a: stripEntityLinks(item.a) }))
+      ? b.items.map((item) => ({
+          ...item,
+          q: stripEntityLinks(item.q),
+          a: stripEntityLinks(item.a),
+        }))
       : [],
   );
 
@@ -114,7 +126,9 @@ export default async function TopicPage({
       <SummaryView blocks={topic.summary} />
       <ReadSentinel slug={topic.slug} />
       {topic.sources.length ? (
-        <p className="text-ink-faint mt-10 text-xs leading-relaxed">Fonte: {topic.sources.join(" · ")}</p>
+        <p className="text-ink-faint mt-10 text-xs leading-relaxed">
+          Fonte: {topic.sources.join(" · ")}
+        </p>
       ) : null}
     </div>
   );
@@ -211,23 +225,55 @@ export default async function TopicPage({
         <Breadcrumbs
           trail={[
             { label: "Tópicos", href: "/topicos" },
-            ...(discipline ? [{ label: discipline.shortName, href: `/topicos#${discipline.id}` }] : []),
-            { label: topic.title },
+            ...(discipline
+              ? [{ label: discipline.shortName, href: `/topicos?materia=${discipline.id}` }]
+              : []),
+            ...(place
+              ? [
+                  {
+                    label: `${place.areaName} · Módulo ${place.module.order}`,
+                    href: moduleHref(place.module),
+                  },
+                  { label: place.number },
+                ]
+              : [{ label: topic.title }]),
           ]}
         />
       </div>
 
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div className="min-w-0 max-w-3xl">
+        <div className="max-w-3xl min-w-0">
           <p className="text-ink-faint text-sm">
             {discipline ? `${discipline.shortName} · ` : ""}
             {topic.area}
+            {place ? ` · ${place.number}` : ""}
           </p>
-          <h1 className="text-3xl font-medium tracking-[-0.03em] sm:text-[2.4rem]">{topic.title}</h1>
+          <h1 className="text-3xl font-medium tracking-[-0.03em] sm:text-[2.4rem]">
+            {topic.title}
+          </h1>
           <p className="text-ink-muted mt-2 leading-relaxed text-pretty">{topic.lead}</p>
         </div>
         <PrintButton />
       </header>
+
+      {place ? (
+        <ModuleBand
+          href={moduleHref(place.module)}
+          label={`${place.areaName} · Módulo ${place.module.order}`}
+          title={place.module.title}
+          slugs={place.module.topics.filter((t) => !t.planned).map((t) => t.slug)}
+          prev={
+            place.prev
+              ? { slug: place.prev.slug, number: place.prev.number, title: place.prev.title }
+              : null
+          }
+          next={
+            place.next
+              ? { slug: place.next.slug, number: place.next.number, title: place.next.title }
+              : null
+          }
+        />
+      ) : null}
 
       <TopicTrail
         slug={topic.slug}
@@ -240,12 +286,19 @@ export default async function TopicPage({
         slide={
           slide ? (
             <SlideExplorer
-              slide={{ slug: slide.slug, title: slide.title, width: slide.width, height: slide.height, mpp: slide.mpp }}
+              slide={{
+                slug: slide.slug,
+                title: slide.title,
+                width: slide.width,
+                height: slide.height,
+                mpp: slide.mpp,
+              }}
               structures={slide.structures}
               initialMode="prova"
               caption={
                 <p className="text-ink-faint mt-2 text-xs">
-                  Ache cada estrutura e toque nela. Lâmina: {slide.source.credit} · {slide.source.license}.{" "}
+                  Ache cada estrutura e toque nela. Lâmina: {slide.source.credit} ·{" "}
+                  {slide.source.license}.{" "}
                   <Link href={`/histologia/${slide.slug}`} className="underline underline-offset-2">
                     Abrir a lâmina inteira
                   </Link>

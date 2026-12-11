@@ -102,15 +102,31 @@ describe("os baralhos oficiais", () => {
     });
   });
 
-  it("na anatomia, só o Netter: nenhum outro baralho, nenhuma outra figura", () => {
+  it("na anatomia, o Netter ou baralhos próprios com imagens do atlas 3D", () => {
     const anatomy = seedDecks.filter(
       (d) => d.areaId === "anatomia" || /^(anat|mmss|netter)-/.test(d.slug),
     );
-    expect(anatomy.map((d) => d.slug).filter((s) => !s.startsWith("netter-"))).toEqual([]);
-    expect(anatomy).toHaveLength(29);
-    for (const deck of anatomy) {
+    const netter = anatomy.filter((d) => d.slug.startsWith("netter-"));
+    const own = anatomy.filter((d) => !d.slug.startsWith("netter-"));
+    expect(netter).toHaveLength(29);
+    for (const deck of netter) {
       for (const image of deck.images) {
         expect(image.file, `${deck.slug} ${image.id}`).toMatch(/^netter-/);
+      }
+    }
+    // Os próprios (que vão substituir o Netter): só imagens geradas do modelo
+    // 3D, com o crédito da licença na legenda; nenhuma figura de livro.
+    expect(own.map((d) => d.slug)).toEqual(["anatomia-referenciais"]);
+    for (const deck of own) {
+      expect(deck.slug, deck.id).toMatch(/^anatomia-/);
+      expect(deck.sourceNote, deck.id).toMatch(/Moore/);
+      for (const image of deck.images) {
+        expect(image.file, `${deck.slug} ${image.id}`).toMatch(/^anat3d-/);
+        expect(image.caption, `${deck.slug} ${image.id}`).toMatch(/Z-Anatomy.*CC BY-SA 4\.0/);
+      }
+      // "Qual é esta alteração?" não serve para plano ou movimento: a foto traz a pergunta.
+      for (const card of deck.cards) {
+        if (card.kind === "foto") expect(card.prompt, card.id).toMatch(/\?$/);
       }
     }
     // Nem o banco de questões vira baralho de anatomia.

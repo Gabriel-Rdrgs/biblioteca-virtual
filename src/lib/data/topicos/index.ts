@@ -6,6 +6,7 @@ import type { PracticeTopic } from "@/lib/domain/practice";
 import { deckImageSrc, type CardTip, type FlashDeck } from "@/lib/domain/flashcard-types";
 import anatomyPoints from "./anatomia-pontos.json";
 import { getLesson } from "./aulas";
+import { MUSCLE_PLANS, MUSCLE_SOURCE, muscleSections } from "./musculos";
 import type { SummaryBlock, StudyTopic, TopicFigure, TopicLink } from "@/lib/domain/topic-types";
 import { toSourceRefs, type ContentReview, type Provenance } from "@/lib/domain/provenance";
 
@@ -31,8 +32,16 @@ import { toSourceRefs, type ContentReview, type Provenance } from "@/lib/domain/
 
 /* ---------- ligações escritas à mão ---------- */
 
-/** Eixo de anatomia → região do corpo 3D e baralhos do Netter. */
-const ANATOMY_AXES: Record<string, { region?: string; netter: readonly string[] }> = {
+/**
+ * Eixo de anatomia → região do corpo 3D, baralhos próprios (`decks`, com
+ * imagens do atlas 3D — os que vão substituir o Netter) e baralhos do Netter.
+ * Os próprios vêm primeiro: são eles o passo Cartões do tópico.
+ */
+const ANATOMY_AXES: Record<
+  string,
+  { region?: string; decks?: readonly string[]; netter: readonly string[] }
+> = {
+  referenciais: { decks: ["anatomia-referenciais"], netter: [] },
   cranio: { region: "cabeca-pescoco", netter: ["netter-cabeca-pescoco-cranio"] },
   miologia: {
     region: "cabeca-pescoco",
@@ -486,8 +495,18 @@ function skeleton(
         ])
       : deckFigures(deck);
   if (figures.length) out.push({ type: "figuras", items: figures });
-  out.push(
-    { type: "secao", title: "Pontos-chave" },
+  out.push(...keyPointBlocks("Pontos-chave", keyPoints));
+  return out;
+}
+
+/**
+ * Os pontos-chave como perguntas (com a fonte de cada um) e as dicas como
+ * destaques. Servem ao esqueleto e, depois de uma aula, à revisão rápida:
+ * na anatomia, onde não há baralho curado, são eles os cartões do eixo.
+ */
+function keyPointBlocks(title: string, keyPoints: readonly KeyPoint[]): SummaryBlock[] {
+  const out: SummaryBlock[] = [
+    { type: "secao", title },
     {
       type: "perguntas",
       items: keyPoints.map((p) => {
@@ -495,7 +514,7 @@ function skeleton(
         return { q: p.q, a: p.a, ...(sources.length ? { sources } : {}) };
       }),
     },
-  );
+  ];
   const tips = keyPoints.flatMap((p) => (p.tip ? [p.tip] : []));
   if (tips.length) {
     out.push({ type: "secao", title: "Não esqueça" });
@@ -541,13 +560,19 @@ function fromAxes(): StudyTopic[] {
       const extra = area.id === "anatomia" ? ANATOMY_AXES[axis.id] : undefined;
       // Histologia: o tema é uma lâmina; herda o tema da prova prática que absorveu.
       const practice = area.id === "histologia" ? HISTOLOGY_TO_PRACTICE[axis.id] : undefined;
-      const decks = [...(deck ? [deck.id] : []), ...existing((extra?.netter ?? []).map(official))];
+      const decks = [
+        ...(deck ? [deck.id] : []),
+        ...existing([...(extra?.decks ?? []), ...(extra?.netter ?? [])].map(official)),
+      ];
 
       const summary: SummaryBlock[] = [];
       if (lesson) {
         // A aula substitui o esqueleto: explicação, figuras do Netter no fim e
         // o caminho para os vizinhos.
         summary.push(...lesson.blocks);
+        // Pontos-chave escritos à parte continuam valendo: viram a revisão
+        // rápida depois da aula (e entram no quiz do tópico).
+        if (written?.points.length) summary.push(...keyPointBlocks("Revisão rápida", written.points));
         if (axis.remedy) {
           summary.push({ type: "destaque", tone: "prova", title: "Como a prova cobra", text: axis.remedy });
         }
@@ -566,6 +591,8 @@ function fromAxes(): StudyTopic[] {
         }
         summary.push(...skeleton(area.id, axis.id, axis.label, decks, deck, keyPoints));
       }
+      // Músculos: ação, inervação e movimentos, para o módulo ficar completo.
+      if (area.id === "anatomia") summary.push(...muscleSections(axis.id));
       if (decks[0]) summary.push({ type: "ligacao", link: { kind: "baralho", deckId: decks[0] } });
       if (objetivas > 0) {
         summary.push({ type: "ligacao", link: { kind: "questoes", areaId: area.id, axisId: axis.id } });
@@ -610,11 +637,14 @@ function fromAxes(): StudyTopic[] {
             : []),
           ...(lesson?.next ?? []),
         ],
-        sources: lesson
-          ? [LESSON_SOURCE[area.id] ?? "Aula escrita a partir da bibliografia da unidade; cada trecho traz as páginas."]
-          : [written?.source ?? deck?.sourceNote ?? area.sourceNote].filter(
-              (x): x is string => Boolean(x),
-            ),
+        sources: [
+          ...(lesson
+            ? [LESSON_SOURCE[area.id] ?? "Aula escrita a partir da bibliografia da unidade; cada trecho traz as páginas."]
+            : [written?.source ?? deck?.sourceNote ?? area.sourceNote].filter(
+                (x): x is string => Boolean(x),
+              )),
+          ...(area.id === "anatomia" && MUSCLE_PLANS[axis.id] ? [MUSCLE_SOURCE] : []),
+        ],
         ...(lesson ? {} : { draft: true }),
         ...(lesson
           ? { review: lesson.reviewStatus }

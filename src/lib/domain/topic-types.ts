@@ -12,6 +12,7 @@
  */
 
 import type { ContentReview, Provenance, SourceRef } from "./provenance";
+import type { EsquemaSpec } from "./esquema";
 import type { DisciplineId } from "./types";
 
 /**
@@ -47,6 +48,11 @@ export type SummaryBlock =
       /** A matéria da seção, no selo ("Parasitologia"), nos resumos convertidos. */
       readonly eyebrow?: string | null;
       readonly color?: Accent;
+      /**
+       * A seção fala de posição, direção ou forma no espaço: a regra de
+       * cobertura (domain/lesson-coverage) pede ao menos uma imagem nela.
+       */
+      readonly espacial?: boolean;
     }
   /** Subtítulo dentro de uma seção. */
   | { readonly type: "subsecao"; readonly title: string; readonly color?: Accent }
@@ -100,7 +106,11 @@ export type SummaryBlock =
   /** O que o resumo cobre, por matéria (o topo do resumo da aula). */
   | {
       readonly type: "panorama";
-      readonly items: readonly { readonly eyebrow: string; readonly title: Rich; readonly color?: Accent }[];
+      readonly items: readonly {
+        readonly eyebrow: string;
+        readonly title: Rich;
+        readonly color?: Accent;
+      }[];
     }
   /** Cartões lado a lado, cada um com título e o seu conteúdo. */
   | {
@@ -112,9 +122,15 @@ export type SummaryBlock =
       }[];
     }
   /** Etapas em sequência, ligadas por seta (vesicular → coloidal → …). */
-  | { readonly type: "etapas"; readonly items: readonly { readonly title: Rich; readonly text: Rich }[] }
+  | {
+      readonly type: "etapas";
+      readonly items: readonly { readonly title: Rich; readonly text: Rich }[];
+    }
   /** Números grandes com o que contam ("7 · cervicais"). */
-  | { readonly type: "numeros"; readonly items: readonly { readonly value: string; readonly label: Rich }[] }
+  | {
+      readonly type: "numeros";
+      readonly items: readonly { readonly value: string; readonly label: Rich }[];
+    }
   /** Duas (ou mais) colunas lado a lado; no celular, uma embaixo da outra. */
   | { readonly type: "colunas"; readonly columns: readonly (readonly SummaryBlock[])[] }
   /** Uma figura do resumo, servida atrás da senha (/api/resumos/…). */
@@ -130,6 +146,11 @@ export type SummaryBlock =
        */
       readonly credit?: FigureCredit;
     }
+  /**
+   * Um esquema próprio, desenhado em SVG a partir do spec (domain/esquema):
+   * planos, termos de relação, eixos, cortes, leitura das imagens.
+   */
+  | { readonly type: "esquema"; readonly spec: EsquemaSpec; readonly caption: Rich }
   /** A nota de rodapé: o crédito das figuras. */
   | { readonly type: "rodape"; readonly text: Rich }
   /** O resumo para copiar no caderno: linhas curtas, em fonte de máquina. */
@@ -143,6 +164,8 @@ export interface TopicFigure {
   readonly width: number;
   readonly height: number;
   readonly caption: string;
+  /** Autor e licença, quando a figura é de fora (CC BY-SA pede a atribuição junto). */
+  readonly credit?: FigureCredit;
 }
 
 /** Para onde um tópico leva. */
