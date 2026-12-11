@@ -742,7 +742,7 @@ export const anatomiaReferenciais: Lesson = {
         },
         {
           q: "Em que plano e eixo ocorrem a **flexão** e a **abdução**? E qual a exceção do joelho?",
-          a: "Flexão: plano **sagital**, eixo **transverso**. Abdução: plano **frontal**, eixo **anteroposterior**. O joelho é girado 180°: a flexão leva a perna para **trás**.",
+          a: "Flexão: plano **sagital**, eixo **laterolateral** (transverso). Abdução: plano **frontal**, eixo **anteroposterior**. O joelho é girado 180°: a flexão leva a perna para **trás**.",
           sources: toSourceRefs([S.movimentos]),
         },
         {
