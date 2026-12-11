@@ -1,0 +1,46 @@
+import { describe, expect, it } from "vitest";
+import { render, screen, within } from "@testing-library/react";
+import { Esquema } from "@/components/topics/esquemas";
+import { RELATION_PAIRS, type EsquemaSpec } from "@/lib/domain/esquema";
+
+const SPECS: EsquemaSpec[] = [
+  { kind: "posicao" },
+  { kind: "planos" },
+  { kind: "termos", pares: [...RELATION_PAIRS] },
+  { kind: "eixos" },
+  { kind: "corte" },
+  { kind: "orientacao" },
+];
+
+describe("Esquema", () => {
+  it.each(SPECS)("$kind é uma imagem com nome e descrição", (spec) => {
+    const { container } = render(<Esquema id="e1" spec={spec} caption="Legenda do esquema" />);
+    const img = screen.getByRole("img");
+    expect(img).toHaveAccessibleName(/^Esquema d/);
+    expect(img.getAttribute("aria-labelledby")).toBe("e1-titulo e1-descricao");
+    expect(container.querySelector("#e1-descricao")?.textContent?.length).toBeGreaterThan(40);
+    expect(container.querySelector("svg")).not.toBeNull();
+    expect(screen.getByText("Legenda do esquema")).toBeInTheDocument();
+    expect(screen.getByText(/desenhado por código/)).toBeInTheDocument();
+    // Só tokens do tema: nenhuma cor solta no desenho.
+    expect(container.innerHTML).not.toMatch(/#[0-9a-f]{3,6}\b/i);
+  });
+
+  it("os planos trazem a legenda do par que cada um separa", () => {
+    render(<Esquema id="p" spec={{ kind: "planos" }} caption="Planos" />);
+    const legend = within(screen.getByRole("list"));
+    expect(legend.getAllByRole("listitem")).toHaveLength(4);
+    expect(legend.getByText(/anterior × posterior/)).toBeInTheDocument();
+    expect(legend.getByText(/superior × inferior/)).toBeInTheDocument();
+  });
+
+  it("os termos desenham só os pares pedidos", () => {
+    const { container } = render(
+      <Esquema id="t" spec={{ kind: "termos", pares: ["medial-lateral"] }} caption="Termos" />,
+    );
+    const svgText = container.querySelector("svg")?.textContent ?? "";
+    expect(svgText).toContain("medial");
+    expect(svgText).not.toContain("proximal");
+    expect(svgText).not.toContain("de perfil");
+  });
+});
