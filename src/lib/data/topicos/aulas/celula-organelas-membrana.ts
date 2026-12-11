@@ -2,7 +2,11 @@ import { toSourceRefs, type Provenance } from "@/lib/domain/provenance";
 import type { Lesson, SummaryBlock } from "@/lib/domain/topic-types";
 
 /**
- * Aula de AES 1: a célula, as organelas e a membrana plasmática.
+ * Aula de AES 1 (Citologia I): a visão geral da célula — procariotos e
+ * eucariotos e um panorama das organelas. Nasceu como o piloto "célula,
+ * organelas e membrana"; a membrana ganhou aula própria
+ * (membrana-plasmatica.ts) e cada grupo de organelas terá a sua. O eixo
+ * mantém o id do piloto para não quebrar endereço, baralho e questões.
  *
  * Escrita com palavras próprias a partir de três livros do acervo, com a
  * página do PDF da biblioteca em cada trecho:
@@ -145,7 +149,7 @@ const esquema = (
 export const celulaOrganelasMembrana: Lesson = {
   areaId: "celula-bioquimica",
   axisId: "celula-organelas-membrana",
-  lead: "A célula eucariótica é uma fábrica dividida em seções por membranas: cada organela tem um trabalho, uma doença quando falha e uma membrana feita do mesmo mosaico fluido que envolve a célula.",
+  lead: "A célula eucariótica é uma fábrica dividida em seções por membranas: cada organela tem um trabalho e uma doença quando falha. Esta é a visão geral; a membrana e cada grupo de organelas têm aula própria.",
   reviewStatus: "pendente",
   next: [
     {
@@ -405,131 +409,43 @@ export const celulaOrganelasMembrana: Lesson = {
     fontes(S.nucleoJc, S.nucleoRoteiro, S.poros, S.microtubulos, S.queratina),
 
     // ---------------------------------------------- 7. membrana
-    { type: "secao", title: "7. Membrana plasmática: o mosaico fluido", espacial: true },
+    { type: "secao", title: "7. A membrana, em uma tela", espacial: true },
     {
       type: "texto",
-      text: "Todas as membranas da célula têm a mesma organização, o **mosaico fluido**: uma **bicamada de lipídios anfipáticos** (cabeça polar, cauda apolar), com as caudas voltadas para dentro e as cabeças para a água dos dois lados, e **proteínas** mergulhadas nela. As camadas se mantêm por **interação hidrofóbica**, não por ligação covalente; por isso lipídios e proteínas deslizam no plano da membrana. A prova clássica: ao fundir células humanas e de camundongo, as proteínas das duas espécies se misturam em pouco tempo.",
+      text: "Todas as membranas da célula, a plasmática e as das organelas, têm a mesma organização, o **mosaico fluido**: uma bicamada de lipídios anfipáticos, com as caudas para dentro e as cabeças para a água dos dois lados, e proteínas mergulhadas nela. A bicamada deixa passar sozinhas as moléculas apolares e barra íons e moléculas polares, que dependem de proteínas. Os açúcares de glicoproteínas e glicolipídios ficam só na face externa (o glicocálice). Tudo isso, em profundidade, está na aula de [membrana plasmática](topico:celula-bioquimica-membrana-plasmatica).",
     },
     esquema(
       "membrana",
       "A membrana no modelo do mosaico fluido: bicamada, colesterol, proteína integral e periférica, glicocálice só na face externa e uma balsa lipídica.",
     ),
-    {
-      type: "cartoes",
-      items: [
-        {
-          title: "Lipídios",
-          blocks: [
-            {
-              type: "texto",
-              text: "**Fosfolipídios** (fosfoglicerídios e esfingolipídios), **glicolipídios** e, na célula animal, **colesterol**. A proporção muda com a função: a mielina, isolante, tem cerca de 80% de lipídio; a membrana mitocondrial interna, cheia de enzimas, cerca de 25%.",
-            },
-          ],
-        },
-        {
-          title: "Colesterol",
-          blocks: [
-            {
-              type: "texto",
-              text: "Quanto mais esterol, **menos fluida** a membrana (Junqueira). O Lehninger refina: o colesterol tem efeito **paradoxal**, compacta as caudas insaturadas e impede que as saturadas se ordenem demais; em resumo, **tampona** a fluidez.",
-            },
-          ],
-        },
-        {
-          title: "Proteínas",
-          blocks: [
-            {
-              type: "texto",
-              text: "**Integrais** (cerca de 70%): presas por interação hidrofóbica, só saem com detergente; as **transmembrana** atravessam uma ou várias vezes. **Periféricas**: presas por forças fracas às cabeças polares ou a outras proteínas, saem com solução salina ou mudança de pH. Fazem quase todas as funções: transporte, receptor, enzima, adesão.",
-            },
-          ],
-        },
-      ],
-    },
-    {
-      type: "texto",
-      text: "A membrana é **assimétrica**. No eritrócito, a lâmina externa é rica em fosfatidilcolina e esfingomielina; a interna, em fosfatidiletanolamina e **fosfatidilserina** (com carga negativa). As **cadeias de açúcar** de glicoproteínas e glicolipídios ficam **sempre na face externa** e formam o **glicocálice**, uma extensão da própria membrana que participa do reconhecimento entre células (os grupos sanguíneos **ABO** são diferenças nesses açúcares). A passagem de um lipídio de uma lâmina para a outra (*flip-flop*) é muito lenta sem catálise, ao contrário do deslizamento lateral, muito rápido; enzimas que gastam ATP (as **flipases**) mantêm a assimetria.",
-    },
-    {
-      type: "destaque",
-      tone: "clinica",
-      title: "Patologia: a assimetria como sinal",
-      text: "Quando a **fosfatidilserina** passa para a face externa, ela sinaliza: na **plaqueta**, é o que permite participar da coagulação; em muitas outras células, marca a célula para a **apoptose** e para ser englobada por macrófagos. Ligação com [senescência e apoptose](topico:biologia-celular-senescencia-apoptose), em AES 2.",
-    },
-    {
-      type: "destaque",
-      tone: "aprofundar",
-      title: "Balsas lipídicas",
-      text: "Esfingolipídios de caudas longas e saturadas se agrupam com o **colesterol** na lâmina externa e formam **balsas**: regiões um pouco mais espessas e menos fluidas, ricas em proteínas ancoradas por **GPI** (sempre na face externa). Juntam receptores e proteínas de sinalização; tirar o colesterol desfaz as balsas e atrapalha essa sinalização. As **cavéolas** são balsas curvadas para dentro, com caveolina.",
-    },
-    {
-      type: "destaque",
-      tone: "atencao",
-      title: "Divergências e deslizes das fontes",
-      text: '**Espessura**: o Junqueira dá 7 a 10 nm para a unidade de membrana; o Lehninger, 3 nm para a bicamada e 5 a 8 nm com as proteínas salientes. **Lecitina**: o Junqueira escreve "fosfatidiletanolamina (lecitina)", mas lecitina é a **fosfatidilcolina**. **Fosfatidilserina**: o Lehninger traduzido diz, num trecho, que é importante mantê-la na lâmina **extracelular**; o próprio parágrafo anterior e a figura a colocam na **citosólica**, que é o correto.',
-    },
-    fontes(
-      S.membranaFuncoes,
-      S.mosaicoJc,
-      S.proteinasJc,
-      S.assimetriaJc,
-      S.unidade,
-      S.glicocalice,
-      S.reconhecimento,
-      S.composicaoLeh,
-      S.mosaicoLeh,
-      S.bicamadaLeh,
-      S.psExterna,
-      S.ancoras,
-      S.colesterolLeh,
-      S.flipFlop,
-      S.flipases,
-      S.balsas,
-    ),
-
-    // --------------------------------------------- 8. quem atravessa
-    { type: "secao", title: "8. Quem atravessa a bicamada (e o fármaco lipossolúvel)" },
-    {
-      type: "texto",
-      text: "O miolo da bicamada é tão apolar quanto um hidrocarboneto. Para atravessá-lo, uma molécula polar ou um íon teria de largar a camada de água que o envolve e entrar num meio onde quase não se dissolve: a **barreira de energia** é tão alta que a bicamada pura é praticamente impermeável a eles. Já as moléculas **apolares** atravessam por **difusão simples**, a favor do gradiente, sem gastar energia. A água e moléculas polares pequenas (ureia, glicerol) passam por caminhos hidrofílicos formados por proteínas; íons e moléculas polares maiores, só com transportador ou canal.",
-    },
     esquema(
       "difusao",
       "Quem atravessa sozinho e quem precisa de proteína: a lipossolubilidade decide.",
     ),
-    {
-      type: "destaque",
-      tone: "clinica",
-      title: "Farmacologia: por que o fármaco lipossolúvel entra na célula",
-      text: "Quanto mais solúvel em lipídios, mais facilmente a substância penetra na célula (Junqueira). Um fármaco lipossolúvel se dissolve no miolo apolar da bicamada e a atravessa por **difusão simples**, sem transportador. Um fármaco muito polar ou com carga fica barrado, a menos que exista uma proteína que o carregue. É o mesmo raciocínio do P450 (seção 3): o fígado torna a molécula mais solúvel em água justamente para que ela saia do corpo.",
-    },
-    {
-      type: "texto",
-      text: "Difusão facilitada, transporte ativo e o papel da membrana na homeostase são o próximo eixo de AES 1 (homeostase e transporte).",
-    },
     fontes(
-      S.permeabilidade,
-      S.mosaicoLeh,
-      S.bicamadaLeh,
       S.difusaoSimples,
       S.barreiraPolar,
-      S.relDetox,
+      S.mosaicoJc,
+      S.unidade,
+      S.glicocalice,
+      S.permeabilidade,
+      S.mosaicoLeh,
     ),
 
     // ------------------------------------------------ armadilhas
-    { type: "secao", title: "9. Armadilhas de prova" },
+    { type: "secao", title: "8. Armadilhas de prova" },
     {
       type: "lista",
       ordered: true,
       items: [
         '**"Procarioto não tem ribossomo"**: tem, 70S. O que falta são as organelas de membrana e o núcleo com envoltório.',
-        '**"O glicocálice é uma camada separada, fora da célula"**: é sobretudo a parte açucarada da própria membrana (glicolipídios e glicoproteínas), com algumas moléculas adsorvidas, e fica só na face externa.',
-        '**"O colesterol só deixa a membrana mais rígida"**: no nível do curso, mais esterol, menos fluidez; aprofundando, ele tampona a fluidez nos dois sentidos.',
+        '**"Todo retículo tem ribossomos"**: só o rugoso; o liso não tem e faz lipídios, desintoxicação e reserva de Ca²⁺.',
+        '**"Lisossomo e peroxissomo são a mesma coisa"**: os dois têm uma membrana, mas o lisossomo digere com hidrolases ácidas e o peroxissomo oxida, com a catalase desfazendo o peróxido de hidrogênio.',
         '**"Na síndrome de Zellweger falta a enzima"**: a enzima é feita; o que falha é a importação para o peroxissomo. Falta de uma enzima só é a adrenoleucodistrofia.',
         '**"Doença mitocondrial passa de pai e mãe"**: as mitocôndrias vêm do óvulo; o homem afetado não transmite. E muitas proteínas mitocondriais são codificadas no núcleo, então nem toda doença mitocondrial tem herança materna.',
       ],
     },
-    fontes(S.ribossomos70, S.glicocalice, S.colesterolLeh, S.peroxDoencas, S.mitoDoencas),
+    fontes(S.ribossomos70, S.relDetox, S.lisossomos, S.peroxissomos, S.peroxDoencas, S.mitoDoencas),
 
     // ------------------------------------------------- caderno
     {
@@ -545,9 +461,7 @@ export const celulaOrganelasMembrana: Lesson = {
         "Peroxissomo: catalase, β-oxidação, etanol. Zellweger = falha de importação.",
         "Pompe: falta glicosidase lisossômica → glicogênio acumulado.",
         "mtDNA: circular, 37 genes, materno, sem reparo, várias cópias.",
-        "Mosaico fluido: bicamada + proteínas; integral (detergente) × periférica (sal).",
-        "Assimetria: açúcares só fora; fosfatidilserina dentro (fora = apoptose/coagulação).",
-        "Apolar atravessa sozinho; polar e íon precisam de proteína.",
+        "Toda membrana = mosaico fluido (detalhes na aula de membrana plasmática).",
       ],
     },
 
@@ -587,19 +501,9 @@ export const celulaOrganelasMembrana: Lesson = {
           sources: toSourceRefs([S.mitoGenoma, S.mitoDoencas]),
         },
         {
-          q: "Qual a diferença entre proteína integral e periférica de membrana, pelo modo de extrair?",
-          a: "A integral está presa por interações hidrofóbicas e só sai com detergente; a periférica está presa por interações fracas e sai com soluções salinas ou mudança de pH.",
-          sources: toSourceRefs([S.proteinasJc, S.psExterna]),
-        },
-        {
-          q: "O que significa dizer que a membrana plasmática é assimétrica? Dê um exemplo com consequência clínica.",
-          a: "As duas lâminas têm lipídios e proteínas diferentes e os açúcares ficam só na face externa. A fosfatidilserina fica na lâmina interna; exposta por fora, marca a célula para apoptose ou permite à plaqueta participar da coagulação.",
-          sources: toSourceRefs([S.assimetriaJc, S.bicamadaLeh, S.psExterna]),
-        },
-        {
-          q: "Por que um fármaco lipossolúvel atravessa a membrana sem transportador?",
-          a: "Ele se dissolve no miolo apolar da bicamada e passa por difusão simples, a favor do gradiente. Moléculas polares e íons enfrentam uma barreira de energia alta e precisam de proteínas.",
-          sources: toSourceRefs([S.permeabilidade, S.difusaoSimples, S.barreiraPolar]),
+          q: "O que diferencia o retículo endoplasmático rugoso do liso, na estrutura e na função?",
+          a: "O rugoso tem ribossomos (polirribossomos) presos à membrana e sintetiza e segrega proteínas; o liso não tem ribossomos e faz lipídios, desintoxicação (citocromo P450), glicogenólise no fígado e reserva de Ca²⁺.",
+          sources: toSourceRefs([S.rePolirribossomos, S.sequenciaSinal, S.relDetox, S.relCalcio]),
         },
         {
           q: "Como colchicina e taxol, de efeitos opostos sobre os microtúbulos, têm o mesmo efeito na mitose?",

@@ -28,6 +28,7 @@ import {
 } from "./histologia-tecidos";
 import { anatomiaReferenciais } from "./anatomia-referenciais";
 import { celulaOrganelasMembrana } from "./celula-organelas-membrana";
+import { membranaPlasmatica } from "./membrana-plasmatica";
 import { irrigacaoMs } from "./irrigacao-ms";
 
 /**
@@ -57,6 +58,7 @@ export const lessons: readonly Lesson[] = [
   histologiaCartilagem,
   histologiaMedulaEspinal,
   celulaOrganelasMembrana,
+  membranaPlasmatica,
 ];
 
 const BY_AXIS = new Map(lessons.map((l) => [`${l.areaId}/${l.axisId}`, l]));
@@ -91,7 +93,9 @@ export function blockTexts(block: SummaryBlock): string[] {
 export function lessonsMentioning(kind: EntityKind, id: string): Lesson[] {
   return lessons.filter((lesson) =>
     lesson.blocks.some((block) =>
-      blockTexts(block).some((text) => entityRefs(text).some((r) => r.kind === kind && r.id === id)),
+      blockTexts(block).some((text) =>
+        entityRefs(text).some((r) => r.kind === kind && r.id === id),
+      ),
     ),
   );
 }
