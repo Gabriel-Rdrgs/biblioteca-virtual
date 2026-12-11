@@ -486,8 +486,18 @@ function skeleton(
         ])
       : deckFigures(deck);
   if (figures.length) out.push({ type: "figuras", items: figures });
-  out.push(
-    { type: "secao", title: "Pontos-chave" },
+  out.push(...keyPointBlocks("Pontos-chave", keyPoints));
+  return out;
+}
+
+/**
+ * Os pontos-chave como perguntas (com a fonte de cada um) e as dicas como
+ * destaques. Servem ao esqueleto e, depois de uma aula, à revisão rápida:
+ * na anatomia, onde não há baralho curado, são eles os cartões do eixo.
+ */
+function keyPointBlocks(title: string, keyPoints: readonly KeyPoint[]): SummaryBlock[] {
+  const out: SummaryBlock[] = [
+    { type: "secao", title },
     {
       type: "perguntas",
       items: keyPoints.map((p) => {
@@ -495,7 +505,7 @@ function skeleton(
         return { q: p.q, a: p.a, ...(sources.length ? { sources } : {}) };
       }),
     },
-  );
+  ];
   const tips = keyPoints.flatMap((p) => (p.tip ? [p.tip] : []));
   if (tips.length) {
     out.push({ type: "secao", title: "Não esqueça" });
@@ -548,6 +558,9 @@ function fromAxes(): StudyTopic[] {
         // A aula substitui o esqueleto: explicação, figuras do Netter no fim e
         // o caminho para os vizinhos.
         summary.push(...lesson.blocks);
+        // Pontos-chave escritos à parte continuam valendo: viram a revisão
+        // rápida depois da aula (e entram no quiz do tópico).
+        if (written?.points.length) summary.push(...keyPointBlocks("Revisão rápida", written.points));
         if (axis.remedy) {
           summary.push({ type: "destaque", tone: "prova", title: "Como a prova cobra", text: axis.remedy });
         }
