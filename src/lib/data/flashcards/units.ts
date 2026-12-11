@@ -160,9 +160,9 @@ export const deckUnits: Readonly<Record<string, readonly DeckUnit[]>> = {
   ],
   "aes-1": [
     {
-      title: "A célula e a membrana",
-      note: "Organelas, membrana plasmática, homeostase e transporte.",
-      slugs: ["aes1-celula-organelas-membrana"],
+      title: "Citologia I: a célula e a membrana",
+      note: "Visão geral da célula, membrana plasmática, transporte e homeostase.",
+      slugs: ["aes1-celula-organelas-membrana", "aes1-membrana-plasmatica"],
     },
   ],
   "aes-2": [

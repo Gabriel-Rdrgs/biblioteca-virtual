@@ -1,5 +1,6 @@
 import type { BankQuestion, QuestionArea } from "@/lib/domain/exam-types";
 import { aes1Discursivas } from "./aes-1-discursivas";
+import { aes1MembranaDiscursivas, aes1MembranaObjetivas } from "./aes-1-membrana";
 import { aes1Objetivas } from "./aes-1-objetivas";
 
 /**
@@ -7,9 +8,11 @@ import { aes1Objetivas } from "./aes-1-objetivas";
  * biomoléculas da ementa ("Introdução ao estudo da célula", macromoléculas,
  * vitaminas e processos celulares ligados à homeostase).
  *
- * Os eixos seguem a ordem de aprendizado: primeiro a célula e a membrana,
- * depois as moléculas que a constroem, por fim o que mantém o meio interno
- * constante. História da Medicina e saúde pública ficam numa área própria
+ * Os eixos seguem a ordem de aprendizado: primeiro a citologia, em oito
+ * aulas (visão geral, membrana, transporte e cada grupo de organelas), depois
+ * as moléculas que constroem a célula. O eixo `celula-organelas-membrana`
+ * guarda o id do piloto (endereço, baralho e questões já publicados) e hoje
+ * é a visão geral. História da Medicina e saúde pública ficam numa área própria
  * (`historia-saude`), com as fontes de história, quando forem escritas.
  */
 export const aes1Area: QuestionArea = {
@@ -22,10 +25,59 @@ export const aes1Area: QuestionArea = {
   axes: [
     {
       id: "celula-organelas-membrana",
-      label: "Célula, organelas e membrana plasmática",
-      group: "a célula",
+      label: "A célula: visão geral",
+      group: "citologia",
       remedy:
-        "Para cada organela: membrana (uma, duas ou nenhuma), o que faz e a doença que aparece quando falha. Depois desenhe a bicamada com o colesterol e as proteínas.",
+        "Procarioto × eucarioto pela tabela (núcleo, membranas internas, ribossomo, parede), depois cada organela com o número de membranas e a doença que aparece quando falha.",
+    },
+    {
+      id: "membrana-plasmatica",
+      label: "Membrana plasmática",
+      group: "citologia",
+      remedy:
+        "Desenhe a bicamada: quais lipídeos ficam em cada folheto, onde entra o colesterol, os seis jeitos de uma proteína se prender e de que lado ficam os açúcares.",
+    },
+    {
+      id: "homeostase-transporte",
+      label: "Transporte e homeostase",
+      group: "citologia",
+      remedy:
+        "Gradiente, gasto de energia e proteína envolvida: com essas três perguntas se separa difusão simples, facilitada e transporte ativo.",
+    },
+    {
+      id: "endomembranas",
+      label: "Retículo, Golgi e via secretora",
+      group: "citologia",
+      remedy:
+        "Siga uma proteína de secreção do ribossomo à exocitose: sequência-sinal, RER, Golgi (cis → trans), vesícula.",
+    },
+    {
+      id: "lisossomos-peroxissomos",
+      label: "Lisossomos, peroxissomos e autofagia",
+      group: "citologia",
+      remedy:
+        "Para cada organela: o que digere ou oxida, como as enzimas chegam lá e a doença de depósito que aparece quando uma enzima falta.",
+    },
+    {
+      id: "mitocondria",
+      label: "Mitocôndria",
+      group: "citologia",
+      remedy:
+        "Duas membranas, matriz, genoma próprio e herança materna; ligue cada compartimento ao que acontece nele.",
+    },
+    {
+      id: "citoesqueleto",
+      label: "Citoesqueleto",
+      group: "citologia",
+      remedy:
+        "Microtúbulo, actina e filamento intermediário: monômero, espessura, proteínas motoras e o fármaco que age em cada um.",
+    },
+    {
+      id: "nucleo",
+      label: "Núcleo",
+      group: "citologia",
+      remedy:
+        "Envoltório com poros, lâmina nuclear, cromatina e nucléolo: a estrutura e a função de cada um.",
     },
     {
       id: "carboidratos-lipideos",
@@ -48,15 +100,13 @@ export const aes1Area: QuestionArea = {
       remedy:
         "Separe as lipossolúveis das hidrossolúveis e ligue cada vitamina à coenzima que forma e à carência que causa.",
     },
-    {
-      id: "homeostase-transporte",
-      label: "Homeostase e transporte pela membrana",
-      group: "a célula",
-      remedy:
-        "Gradiente, gasto de energia e proteína envolvida: com essas três perguntas se separa difusão simples, facilitada e transporte ativo.",
-    },
   ],
   figures: [],
 };
 
-export const aes1Questions: BankQuestion[] = [...aes1Discursivas, ...aes1Objetivas];
+export const aes1Questions: BankQuestion[] = [
+  ...aes1Discursivas,
+  ...aes1MembranaDiscursivas,
+  ...aes1Objetivas,
+  ...aes1MembranaObjetivas,
+];
