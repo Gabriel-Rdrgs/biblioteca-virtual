@@ -6,6 +6,7 @@ import type { PracticeTopic } from "@/lib/domain/practice";
 import { deckImageSrc, type CardTip, type FlashDeck } from "@/lib/domain/flashcard-types";
 import anatomyPoints from "./anatomia-pontos.json";
 import { getLesson } from "./aulas";
+import { MUSCLE_PLANS, MUSCLE_SOURCE, muscleSections } from "./musculos";
 import type { SummaryBlock, StudyTopic, TopicFigure, TopicLink } from "@/lib/domain/topic-types";
 import { toSourceRefs, type ContentReview, type Provenance } from "@/lib/domain/provenance";
 
@@ -590,6 +591,8 @@ function fromAxes(): StudyTopic[] {
         }
         summary.push(...skeleton(area.id, axis.id, axis.label, decks, deck, keyPoints));
       }
+      // Músculos: ação, inervação e movimentos, para o módulo ficar completo.
+      if (area.id === "anatomia") summary.push(...muscleSections(axis.id));
       if (decks[0]) summary.push({ type: "ligacao", link: { kind: "baralho", deckId: decks[0] } });
       if (objetivas > 0) {
         summary.push({ type: "ligacao", link: { kind: "questoes", areaId: area.id, axisId: axis.id } });
@@ -634,11 +637,14 @@ function fromAxes(): StudyTopic[] {
             : []),
           ...(lesson?.next ?? []),
         ],
-        sources: lesson
-          ? [LESSON_SOURCE[area.id] ?? "Aula escrita a partir da bibliografia da unidade; cada trecho traz as páginas."]
-          : [written?.source ?? deck?.sourceNote ?? area.sourceNote].filter(
-              (x): x is string => Boolean(x),
-            ),
+        sources: [
+          ...(lesson
+            ? [LESSON_SOURCE[area.id] ?? "Aula escrita a partir da bibliografia da unidade; cada trecho traz as páginas."]
+            : [written?.source ?? deck?.sourceNote ?? area.sourceNote].filter(
+                (x): x is string => Boolean(x),
+              )),
+          ...(area.id === "anatomia" && MUSCLE_PLANS[axis.id] ? [MUSCLE_SOURCE] : []),
+        ],
         ...(lesson ? {} : { draft: true }),
         ...(lesson
           ? { review: lesson.reviewStatus }
