@@ -57,6 +57,25 @@ export const esquemaSpecSchema = z
     z.object({ kind: z.literal("proteinas-membrana") }).strict(),
     /** O citoesqueleto de espectrina sob a membrana da hemácia. */
     z.object({ kind: z.literal("hemacia-espectrina") }).strict(),
+    // Transporte e homeostase (aula própria de AES 1).
+    /** A hemácia em meio hipotônico, isotônico e hipertônico. */
+    z.object({ kind: z.literal("tonicidade") }).strict(),
+    /** A transportadora em três estados (fora, ocluída, dentro) ao lado do canal. */
+    z.object({ kind: z.literal("acesso-alternado") }).strict(),
+    /** Uniporte, simporte e antiporte. */
+    z.object({ kind: z.literal("transporte-acoplado") }).strict(),
+    /** A velocidade de transporte: reta da difusão simples e curva que satura. */
+    z.object({ kind: z.literal("cinetica-transporte") }).strict(),
+    /** A bomba de Na⁺/K⁺: 3 Na⁺ para fora, 2 K⁺ para dentro, 1 ATP. */
+    z.object({ kind: z.literal("bomba-na-k") }).strict(),
+    /** O enterócito: simporte Na⁺-glicose no ápice, GLUT2 e bomba na base. */
+    z.object({ kind: z.literal("enterocito-glicose") }).strict(),
+    /** O potencial de repouso: K⁺ saindo pelo canal de escape e o equilíbrio. */
+    z.object({ kind: z.literal("potencial-membrana") }).strict(),
+    /** O potencial de ação em cinco fases e o estado dos canais. */
+    z.object({ kind: z.literal("potencial-acao") }).strict(),
+    /** Fagocitose, pinocitose e endocitose mediada por receptor. */
+    z.object({ kind: z.literal("endocitose") }).strict(),
   ])
   .refine((s) => s.kind !== "termos" || new Set(s.pares).size === s.pares.length, "par repetido");
 
@@ -132,6 +151,24 @@ export function describeEsquema(spec: EsquemaSpec): string {
       return "Uma bicamada com seis modos de prender uma proteína: transmembrana de passagem única, em uma alfa-hélice; transmembrana de passagem múltipla, em várias hélices; barril beta, como as porinas; proteína do lado do citosol presa por uma hélice anfifílica; proteína do lado do citosol presa por um lipídeo ligado a ela (ácido graxo ou grupo prenila); e, do lado de fora, proteína presa por âncora de GPI. Ao lado, uma proteína periférica presa só a outra proteína, que sai com sal ou mudança de pH; as demais só saem com detergente. Os açúcares ficam sempre na face externa.";
     case "hemacia-espectrina":
       return "À esquerda, a hemácia bicôncava. À direita, a face citosólica da sua membrana: uma malha de espectrina (cadeias alfa e beta trançadas) cujos nós são complexos juncionais com actina curta e banda 4.1; a malha se prende à membrana pela anquirina, que liga a espectrina à banda 3, o trocador de cloreto por bicarbonato, e pela banda 4.1, que liga à glicoforina. Sem espectrina suficiente, a hemácia fica esférica e frágil.";
+    case "tonicidade":
+      return "Três hemácias. Em meio hipotônico, com menos soluto fora, a água entra, a célula incha e, se passar do limite, se rompe (lise). Em meio isotônico, entra tanta água quanto sai e a forma bicôncava se mantém. Em meio hipertônico, com mais soluto fora, a água sai e a célula murcha, com o contorno crenado. Quem decide o sentido da água é o soluto que não atravessa a membrana.";
+    case "acesso-alternado":
+      return "Uma bicamada com quatro proteínas. As três primeiras são a mesma proteína transportadora em estados diferentes: aberta para fora, com o soluto entrando no sítio; ocluída, com o soluto preso no meio e fechada dos dois lados; e aberta para dentro, soltando o soluto no citosol. Ela nunca fica aberta dos dois lados ao mesmo tempo. Separado, um canal: um poro contínuo, aberto dos dois lados, com íons passando em fila, muito mais depressa.";
+    case "transporte-acoplado":
+      return "Três proteínas transportadoras na membrana. O uniporte leva um soluto só. O simporte leva dois juntos no mesmo sentido: a molécula transportada e o íon que fornece a energia, em geral o sódio. O antiporte leva dois em sentidos opostos: o íon entra e a outra molécula sai.";
+    case "cinetica-transporte":
+      return "Gráfico da velocidade de transporte em função da concentração do soluto. A difusão simples e o transporte por canal crescem em linha reta. A transportadora segue uma curva que sobe e depois se achata num teto, a velocidade máxima (Vmáx), quando todas as proteínas estão ocupadas; a concentração em que a velocidade é metade da máxima é o Km, que mede a afinidade.";
+    case "bomba-na-k":
+      return "A bomba de sódio e potássio na membrana. Fora, sódio cerca de 145 milimolar e potássio cerca de 5; dentro, sódio 5 a 15 e potássio cerca de 140. A cada ATP gasto, a bomba se fosforila num aspartato (é uma ATPase do tipo P), leva 3 íons sódio para fora e 2 íons potássio para dentro, contra os gradientes. Como sai uma carga positiva a mais por ciclo, ela é eletrogênica: o lado de dentro fica negativo.";
+    case "enterocito-glicose":
+      return "Uma célula do epitélio intestinal entre duas vizinhas, unidas no alto por junções oclusivas. Na face de cima, coberta de microvilos e voltada para o lúmen, um simporte leva sódio e glicose juntos para dentro, a glicose contra o seu gradiente. Dentro, a glicose fica alta e o sódio baixo. Na face de baixo, voltada para o sangue, a glicose sai a favor do gradiente por um uniporte passivo, o GLUT2, e a bomba de sódio e potássio põe o sódio para fora e mantém o gradiente que move tudo.";
+    case "potencial-membrana":
+      return "Uma membrana com um canal de escape de potássio. Dentro, potássio cerca de 140 milimolar; fora, cerca de 5. O potássio sai pelo canal a favor da concentração e cada íon que sai deixa um ânion fixo para trás: forma-se uma camada de cargas positivas fora e negativas dentro, rente à membrana. A força elétrica passa a puxar o potássio de volta; quando as duas forças se igualam, não há fluxo líquido: é o potencial de equilíbrio do potássio, cerca de menos 89 milivolts pela equação de Nernst a 37 graus. Basta sair cerca de um cem mil avos do potássio da célula, e a concentração quase não muda. O repouso real fica entre menos 20 e menos 120 milivolts, conforme a célula.";
+    case "potencial-acao":
+      return "Gráfico do potencial de membrana no tempo, em alguns milissegundos. 1: repouso perto de menos 70 milivolts, canais de sódio fechados. 2: um estímulo leva a membrana ao limiar; os canais de sódio controlados por voltagem abrem, o sódio entra e despolariza mais, abrindo mais canais. 3: o pico chega perto do potencial de equilíbrio do sódio, positivo. 4: os canais de sódio se inativam e os de potássio abrem; o potássio sai e a membrana volta a ficar negativa, passando um pouco do repouso. 5: período refratário, enquanto os canais de sódio inativados ainda não podem reabrir.";
+    case "endocitose":
+      return "Três formas de a célula englobar material. Na fagocitose, pseudópodos abraçam uma partícula grande, como uma bactéria, e formam um fagossomo. Na pinocitose, a membrana se afunda e forma uma vesícula pequena com líquido e o que estiver dissolvido nele. Na endocitose mediada por receptor, o ligante se prende a receptores reunidos numa depressão revestida de proteína, que se fecha numa vesícula: é seletiva, traz muita molécula com pouca água, como a transferrina que leva ferro.";
     case "orientacao":
       return "À esquerda, a radiografia de frente: o lado direito do paciente aparece à esquerda de quem lê. À direita, o corte axial visto dos pés da maca, com o paciente em decúbito dorsal: de novo, a direita do paciente fica à esquerda da tela, a face anterior para cima e a posterior, junto da maca, para baixo.";
   }
@@ -155,4 +192,13 @@ export const ESQUEMA_TITLES: Record<EsquemaKind, string> = {
   "lipidio-movimentos": "Esquema dos movimentos dos lipídeos e do flip-flop",
   "proteinas-membrana": "Esquema dos modos de associação das proteínas à membrana",
   "hemacia-espectrina": "Esquema do citoesqueleto de espectrina da hemácia",
+  tonicidade: "Esquema da hemácia em meios de tonicidades diferentes",
+  "acesso-alternado": "Esquema da proteína transportadora e do canal",
+  "transporte-acoplado": "Esquema de uniporte, simporte e antiporte",
+  "cinetica-transporte": "Esquema da cinética da difusão e do transporte mediado",
+  "bomba-na-k": "Esquema da bomba de sódio e potássio",
+  "enterocito-glicose": "Esquema do transporte de glicose pelo enterócito",
+  "potencial-membrana": "Esquema da origem do potencial de repouso",
+  "potencial-acao": "Esquema do potencial de ação",
+  endocitose: "Esquema da fagocitose, pinocitose e endocitose mediada por receptor",
 };

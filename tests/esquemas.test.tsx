@@ -20,6 +20,15 @@ const SPECS: EsquemaSpec[] = [
   { kind: "lipidio-movimentos" },
   { kind: "proteinas-membrana" },
   { kind: "hemacia-espectrina" },
+  { kind: "tonicidade" },
+  { kind: "acesso-alternado" },
+  { kind: "transporte-acoplado" },
+  { kind: "cinetica-transporte" },
+  { kind: "bomba-na-k" },
+  { kind: "enterocito-glicose" },
+  { kind: "potencial-membrana" },
+  { kind: "potencial-acao" },
+  { kind: "endocitose" },
 ];
 
 describe("Esquema", () => {
