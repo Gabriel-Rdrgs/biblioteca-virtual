@@ -1,0 +1,33 @@
+{
+  "nota": "Fotos e micrografias de licença livre do Wikimedia Commons usadas nos resumos. O arquivo .webp não fica no Git: `npm run baixar:commons` baixa cada uma para storage/resumos (conferindo a licença na página do Commons) e `npm run upload:storage resumos` sobe para o R2. Só entram licenças que permitem uso comercial (sem NC nem ND).",
+  "figuras": [
+    {
+      "id": "citologia-hemacias-mev",
+      "commons": "Red White Blood cells.jpg",
+      "author": "Electron Microscopy Facility, National Cancer Institute at Frederick (NCI-Frederick)",
+      "license": "Domínio público",
+      "template": "PD-USGov",
+      "width": 500,
+      "height": 326
+    },
+    {
+      "id": "citologia-microvilos-met",
+      "commons": "Microvilli.jpg",
+      "author": "Louisa Howard e Katherine Connollly, Dartmouth Electron Microscope Facility",
+      "license": "Domínio público",
+      "template": "PD-author",
+      "width": 640,
+      "height": 448
+    },
+    {
+      "id": "citologia-aquaporina",
+      "commons": "Aquaporin-Sideview.png",
+      "author": "Vossman",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "template": "cc-by-sa-3.0",
+      "width": 800,
+      "height": 749
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { figuraCommons } from "@/lib/data/figuras/commons";
 import { toSourceRefs, type Provenance } from "@/lib/domain/provenance";
 import type { Lesson, SummaryBlock } from "@/lib/domain/topic-types";
 
@@ -522,6 +523,10 @@ export const membranaPlasmatica: Lesson = {
       type: "texto",
       text: 'A malha se prende à membrana em dois pontos: a **anquirina** liga a espectrina à banda 3, e a **banda 4.1** liga os nós de actina à glicoforina. É essa rede que dá à hemácia a forma **bicôncava** e a deixa resistir à deformação quando passa por capilares estreitos. As proteínas amarradas à espectrina também formam as cercas dos "currais" da seção 6.',
     },
+    figuraCommons(
+      "citologia-hemacias-mev",
+      "Hemácia (à esquerda), plaqueta e leucócito ao microscópio eletrônico de varredura, em cores artificiais: a forma bicôncava que a malha de espectrina mantém.",
+    ),
     {
       type: "destaque",
       tone: "clinica",
