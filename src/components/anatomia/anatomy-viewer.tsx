@@ -17,6 +17,13 @@ import type { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js
 import { meshKey, type AnatomyLayer } from "@/lib/domain/anatomy-types";
 import { MODEL_URL } from "@/lib/data/anatomia/model-url";
 import { cn } from "@/lib/utils";
+import {
+  createFrameRig,
+  type FrameRig,
+  type FramesSpec,
+  type MotionReport,
+  type MotionSpec,
+} from "./frame-rig";
 
 /**
  * O corpo em 3D.
@@ -167,6 +174,12 @@ export interface AnatomyViewerProps {
   /** Sob o cursor (só mouse), com a posição dentro do palco. */
   readonly onHover?: (pick: AnatomyPick | null, x: number, y: number) => void;
   readonly onReady?: (stats: { readonly meshes: number; readonly keys: readonly string[] }) => void;
+  /** Planos e eixos do corpo desenhados sobre o modelo (o modo "Planos e movimentos"). */
+  readonly frames?: FramesSpec | null;
+  /** Um movimento do catálogo `body-frames`: o segmento gira em volta da articulação. */
+  readonly motion?: MotionSpec | null;
+  /** O ângulo e o nome do movimento da vez, umas oito vezes por segundo. */
+  readonly onMotion?: (report: MotionReport) => void;
   readonly className?: string;
 }
 
@@ -216,6 +229,8 @@ interface Controller {
   setMarkers: (markers: readonly Marker[], active: string | null, labels: boolean) => void;
   setSpot: (spot: Spot | null) => void;
   setNerves: (nerves: readonly NerveTrace[]) => void;
+  setFrames: (spec: FramesSpec | null) => void;
+  setMotion: (spec: MotionSpec | null) => void;
   invalidate: () => void;
 }
 
@@ -260,6 +275,9 @@ export function AnatomyViewer({
   onPick,
   onHover,
   onReady,
+  frames = null,
+  motion = null,
+  onMotion,
   className,
 }: AnatomyViewerProps) {
   const host = useRef<HTMLDivElement>(null);
@@ -280,6 +298,8 @@ export function AnatomyViewer({
   nerveRef.current = onNerve;
   const readyRef = useRef(onReady);
   readyRef.current = onReady;
+  const motionRef = useRef(onMotion);
+  motionRef.current = onMotion;
   const stateRef = useRef({ interactive, pickable: [] as Mesh[], priority: [] as Mesh[] });
   stateRef.current.interactive = interactive;
 
@@ -551,6 +571,8 @@ export function AnatomyViewer({
       controls.screenSpacePanning = true;
 
       let dirty = true;
+      // Planos, eixos e movimento: criado depois de o modelo carregar.
+      let frameRig: FrameRig | null = null;
       const invalidate = () => {
         dirty = true;
       };
@@ -686,6 +708,7 @@ export function AnatomyViewer({
         renderer.render(scene, camera);
         placePin();
         placeMarkers();
+        frameRig?.placeLabels(camera, w, h);
         if (!showInsets || !roomForInsets()) return;
         const time = performance.now() / 1000;
         const target = controls.target;
@@ -767,6 +790,7 @@ export function AnatomyViewer({
           placeSpot();
           dirty = true;
         }
+        if (frameRig?.tick(now)) dirty = true;
         if (pendingHover && !tween) {
           const { x, y } = pendingHover;
           pendingHover = null;
@@ -982,6 +1006,25 @@ export function AnatomyViewer({
         animateTo(center.clone().addScaledVector(bestDirection(sig, center), distance), center, true);
       };
 
+      /** Enquadra uma caixa olhando de uma direção (o movimento inteiro, de lado ou de frente). */
+      const frameBox = (box: Box3, dir: Vector3) => {
+        const center = box.getCenter(new THREE.Vector3());
+        const size = box.getSize(new THREE.Vector3());
+        const hFov =
+          2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * camera.aspect);
+        const fit = size.length() / 2 / Math.sin(Math.min(freeFov(), hFov) / 2);
+        animateTo(center.clone().addScaledVector(dir, Math.max(fit * 1.05, 0.45)), center, true);
+      };
+
+      frameRig = createFrameRig(THREE, {
+        scene,
+        entries,
+        bounds,
+        host: el,
+        reducedMotion,
+        onReport: (report) => motionRef.current?.(report),
+      });
+
       resize();
       home(direction("front"), false);
 
@@ -1168,6 +1211,15 @@ export function AnatomyViewer({
           invalidate();
         },
         setNerves,
+        setFrames: (spec) => {
+          frameRig?.setFrames(spec);
+          invalidate();
+        },
+        setMotion: (spec) => {
+          const framing = frameRig?.setMotion(spec);
+          if (framing) frameBox(framing.box, framing.dir);
+          invalidate();
+        },
         setMarkers: (list, active, labels) => {
           labelsOn = labels;
           markerList = list;
@@ -1190,6 +1242,7 @@ export function AnatomyViewer({
         canvas.removeEventListener("pointermove", onMove);
         canvas.removeEventListener("pointerleave", onLeave);
         controls.dispose();
+        frameRig?.dispose();
         nerveGroup.children.forEach((child) => (child as Mesh).geometry?.dispose());
         Object.values(nerveMats).forEach((m) => m.dispose());
         gltf.scene.traverse((object) => {
@@ -1398,6 +1451,18 @@ export function AnatomyViewer({
     if (ready) ctl.current?.setBottomInset(bottomInset);
   }, [bottomInset, ready]);
 
+  const framesSig = frames ? `${frames.planes.join(",")}/${frames.axes.join(",")}` : "";
+  useEffect(() => {
+    if (ready) ctl.current?.setFrames(frames);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [framesSig, ready]);
+
+  const motionSig = motion ? `${motion.id}:${motion.playing}:${motion.angle}` : "";
+  useEffect(() => {
+    if (ready) ctl.current?.setMotion(motion);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [motionSig, ready]);
+
   // O destaque de passar o mouse só existe se alguém está ouvindo.
   hoverRef.current = onHover
     ? (pickResult, x, y) => {
@@ -1408,7 +1473,7 @@ export function AnatomyViewer({
     : undefined;
 
   return (
-    <div className={cn("relative h-full w-full", className)}>
+    <div className={cn("relative h-full w-full", className)} data-state={status.phase}>
       <div ref={host} className="absolute inset-0" />
       {!ready ? (
         <div className="absolute inset-0 grid place-items-center">

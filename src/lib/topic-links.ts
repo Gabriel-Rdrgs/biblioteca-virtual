@@ -4,6 +4,7 @@ import { getNerve } from "@/lib/data/anatomia/nervos";
 import { histologySlides } from "@/lib/data/histologia";
 import { practiceData } from "@/lib/data/pratica";
 import { bankQuestions, questionAreas } from "@/lib/data/questions";
+import { JOINT_LABELS, movementById, planeById } from "@/lib/domain/body-frames";
 import type { TopicLink } from "@/lib/domain/topic-types";
 import { deckHref } from "@/lib/repository/flashcards";
 import { getTopic } from "@/lib/repository/topics";
@@ -40,6 +41,8 @@ interface Tool {
   readonly hint: string;
   /** O endereço da peça, quando a ferramenta existir; null enquanto não. */
   readonly href: (ref: string) => string | null;
+  /** Uma linha de contexto própria da peça (qual movimento), no lugar de `hint`. */
+  readonly refHint?: (ref: string) => string | null;
 }
 
 /** Tema da prova prática → lâmina do microscópio (data/histologia). */
@@ -64,6 +67,21 @@ export const TOOLS: Record<string, Tool> = {
     href: (ref) => {
       const slug = slideFor(ref);
       return slug ? `/histologia/${slug}` : null;
+    },
+  },
+  // Planos, eixos e movimentos no atlas 3D: ref = "planos", um plano ou um movimento.
+  "anatomia-3d": {
+    title: "Planos e movimentos no 3D",
+    hint: "Os planos e eixos acesos sobre o corpo",
+    href: (ref) => {
+      const base = "/anatomia/atlas?modo=planos";
+      if (ref === "planos") return base;
+      if (planeById(ref)) return `${base}&plano=${ref}`;
+      return movementById(ref) ? `${base}&movimento=${ref}` : null;
+    },
+    refHint: (ref) => {
+      const m = movementById(ref);
+      return m ? `${JOINT_LABELS[m.joint]}: ${m.label.toLowerCase()}, no esqueleto 3D` : null;
     },
   },
   embriologia: {
@@ -153,7 +171,7 @@ export function resolveLink(link: TopicLink): ResolvedLink | null {
       return {
         kind: "ferramenta",
         title: tool.title,
-        hint: href ? tool.hint : `${tool.title} — em construção`,
+        hint: href ? (tool.refHint?.(link.ref) ?? tool.hint) : `${tool.title} — em construção`,
         href,
       };
     }

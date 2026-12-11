@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
+  Axis3d,
   Box,
   Cable,
   ChevronDown,
@@ -715,6 +716,13 @@ export function AnatomyAtlas({
             <Target className="size-4" aria-hidden="true" />
             Desafiar
           </Link>
+          <Link
+            href="/anatomia/atlas?modo=planos"
+            className="glass-strong col-span-2 inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full text-sm font-semibold"
+          >
+            <Axis3d className="size-4" aria-hidden="true" />
+            Planos e movimentos
+          </Link>
         </div>
       </aside>
 
@@ -841,6 +849,13 @@ export function AnatomyAtlas({
         >
           <Target className="size-4" aria-hidden="true" />
           Desafiar
+        </Link>
+        <Link
+          href="/anatomia/atlas?modo=planos"
+          className="glass-strong col-span-2 inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full text-sm font-semibold"
+        >
+          <Axis3d className="size-4" aria-hidden="true" />
+          Planos e movimentos
         </Link>
       </div>
 

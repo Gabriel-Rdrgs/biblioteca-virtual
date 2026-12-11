@@ -229,6 +229,7 @@ export const anatomiaReferenciais: Lesson = {
       title: "Como a prova cobra",
       text: '"Que plano separa…?" se resolve pelo par que ele divide: **mediano/sagital → direita × esquerda**; **frontal → anterior × posterior**; **transverso → superior × inferior**. E "corte transverso" de um membro ou do pé se mede pelo eixo **daquela parte**.',
     },
+    { type: "ligacao", link: { kind: "ferramenta", tool: "anatomia-3d", ref: "planos" } },
     fontes(S.planos),
 
     // ------------------------------------------------------------ 4. relação
@@ -401,6 +402,8 @@ export const anatomiaReferenciais: Lesson = {
       title: "Quando o movimento passa do limite",
       text: "**Hiperextensão** é estender além do normal, e pode lesar: o exemplo clássico é a **lesão em chicotada**, a hiperextensão do pescoço numa colisão traseira de automóvel.",
     },
+    { type: "ligacao", link: { kind: "ferramenta", tool: "anatomia-3d", ref: "ombro-abducao-aducao" } },
+    { type: "ligacao", link: { kind: "ferramenta", tool: "anatomia-3d", ref: "joelho-flexao-extensao" } },
     fontes(S.movimentos, S.polegar),
     { type: "subsecao", title: "Os movimentos especiais" },
     {
@@ -457,6 +460,8 @@ export const anatomiaReferenciais: Lesson = {
       title: "Para memorizar",
       text: 'Com o cotovelo fletido, a mão em **supinação** segura um pouco de **sopa**; em **pronação**, derrama. E "pronação" no pé **não** é a do antebraço: é eversão com abdução.',
     },
+    { type: "ligacao", link: { kind: "ferramenta", tool: "anatomia-3d", ref: "antebraco-pronacao-supinacao" } },
+    { type: "ligacao", link: { kind: "ferramenta", tool: "anatomia-3d", ref: "pe-inversao-eversao" } },
     fontes(S.movimentosEspeciais),
 
     // ------------------------------------------------------------ 6. variações
