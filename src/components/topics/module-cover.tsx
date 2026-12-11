@@ -14,7 +14,7 @@ import type { CoverMotif } from "@/lib/domain/types";
  * A imagem está atrás da senha, então o otimizador do Next não a alcança:
  * `unoptimized`, e o tamanho certo vem do script que gera a capa (≤ 80 KB).
  *
- * O véu (night/70 em tudo, mais escuro à esquerda, onde está o texto) é o que
+ * O véu (night/55 em tudo, mais escuro à esquerda, onde está o texto) é o que
  * garante o contraste do texto branco sobre qualquer imagem, nos dois temas.
  */
 export function ModuleCover({ cover, motif }: { cover: Cover; motif: CoverMotif }) {
@@ -45,7 +45,7 @@ export function ModuleCover({ cover, motif }: { cover: Cover; motif: CoverMotif 
           onError={() => setFailed(true)}
         />
       ) : null}
-      <div className="bg-night/70 absolute inset-0" />
+      <div className="bg-night/55 absolute inset-0" />
       <div className="from-night/90 absolute inset-0 bg-gradient-to-r to-transparent" />
     </div>
   );

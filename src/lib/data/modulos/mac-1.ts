@@ -10,12 +10,51 @@ import type { StudyModule } from "@/lib/domain/module-types";
  * (protozoários → helmintos).
  *
  * Os temas da prova prática (úmero, fêmur, gastrulação…) ficam dentro do
- * módulo do assunto, depois da teoria. As capas são arte gerada por código
- * até os renders do atlas 3D e os recortes das lâminas entrarem.
+ * módulo do assunto, depois da teoria. As capas da anatomia são renders do
+ * atlas 3D; as demais, arte gerada por código até os recortes das lâminas entrarem.
  */
 
 const art = (motif: "anatomia" | "histologia" | "bioquimica", seed: number) =>
   ({ kind: "arte", motif, seed }) as const;
+
+/**
+ * Capas da anatomia: renders do atlas 3D (Z-Anatomy), gerados por
+ * `npm run render:atlas -- capas` em `storage/resumos` e servidos pela rota
+ * protegida de figuras. Sem o arquivo, a capa cai na arte gerada por código.
+ */
+const Z_ANATOMY = {
+  author: "Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D)",
+  license: "CC BY-SA 4.0",
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+} as const;
+
+const ANATOMY_ALT: Record<string, string> = {
+  "anatomia-linguagem":
+    "Corpo em posição anatômica no atlas 3D, com um plano de referência destacado",
+  "anatomia-ossos-articulacoes-geral": "Esqueleto inteiro em vista anterior, do tórax aos joelhos",
+  "anatomia-musculo-geral": "Musculatura do tronco e dos braços com o bíceps braquial destacado",
+  "anatomia-cranio": "Crânio em vista anterior",
+  "anatomia-face-pescoco": "Músculos da face em vista anterior",
+  "anatomia-coluna-dorso": "Caixa torácica e coluna vertebral em vista anterior",
+  "anatomia-paredes-tronco": "Musculatura da parede anterior do tórax e do abdome",
+  "anatomia-membro-superior-esqueleto": "Esqueleto do tronco com os dois úmeros destacados",
+  "anatomia-membro-superior-musculos": "Musculatura do tronco com o deltoide destacado",
+  "anatomia-membro-superior-nervos-vasos": "Braço e tronco com o trajeto do nervo radial",
+  "anatomia-membro-inferior-esqueleto": "Fêmures e joelhos em vista anterior",
+  "anatomia-membro-inferior-musculos": "Membros inferiores com o reto femoral destacado",
+  "anatomia-membro-inferior-nervos":
+    "Membros inferiores no atlas 3D, na região do nervo isquiático",
+};
+
+const anatomyCover = (id: string) =>
+  ({
+    kind: "imagem",
+    src: `/api/resumos/modulo-${id}.webp`,
+    width: 800,
+    height: 400,
+    alt: ANATOMY_ALT[id] ?? "Render do atlas de anatomia 3D",
+    credit: Z_ANATOMY,
+  }) as const;
 
 const anatomia: StudyModule[] = [
   {
@@ -142,11 +181,11 @@ const anatomia: StudyModule[] = [
     goal: "Seguir os nervos do plexo lombossacral e prever o déficit de cada lesão.",
     topics: ["anatomia-nervos-mi-plexo-lombossacral"],
   },
-].map((m, i) => ({
+].map((m) => ({
   ...m,
   disciplineId: "mac-1",
   area: "Anatomia",
-  cover: art("anatomia", 11 + i),
+  cover: anatomyCover(m.id),
 }));
 
 const histologia: StudyModule[] = [
