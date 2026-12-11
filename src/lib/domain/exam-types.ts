@@ -1,3 +1,4 @@
+import { type KnowledgeField } from "./knowledge-fields";
 /**
  * Model for the question bank and for the simulados built on top of it.
  *
@@ -40,6 +41,11 @@ export interface ExamAxis {
   readonly label: string;
   /** Broad family, shown as a legend ("conceitos", "protozoários"…). */
   readonly group?: string;
+  /**
+   * O campo do conhecimento (citologia, bioquímica…), para separar o
+   * conteúdo em trilhas próprias no futuro (domain/knowledge-fields).
+   */
+  readonly field?: KnowledgeField;
   /** What to do when this axis comes out weak. */
   readonly remedy?: string;
 }
