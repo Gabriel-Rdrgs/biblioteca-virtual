@@ -72,6 +72,11 @@ export interface PhotoCard {
   readonly kind: "foto";
   readonly imageId: string;
   readonly answer: string;
+  /**
+   * A pergunta da frente, quando "Qual é esta alteração?" não serve (um
+   * plano, um movimento). Sem o "diga o nome antes de virar", que vem junto.
+   */
+  readonly prompt?: string;
   /** O que a foto mostra, quando ajuda (ex.: "repouso e sorriso"). */
   readonly note?: string;
   readonly description?: CardText;

@@ -18,6 +18,7 @@
     "extract:planos": "node tools/extract-plan-text.mjs",
     "upload:storage": "node --env-file=.env.local tools/upload-storage.mjs",
     "draw:figuras": "node tools/draw-figuras.mjs",
+    "render:referenciais": "node tools/render-referenciais.mjs",
     "audit:nervos": "vite-node --config vitest.config.ts scripts/anatomia/auditar-nervos.ts"
   },
   "dependencies": {

@@ -1,0 +1,648 @@
+[
+  {
+    "id": "oficial:anatomia-referenciais",
+    "slug": "anatomia-referenciais",
+    "origin": "oficial",
+    "title": "Planos, eixos e movimentos",
+    "description": "Referenciais anatômicos · que plano, que eixo, que movimento — no esqueleto 3D, lado esquerdo.",
+    "disciplineId": "mac-1",
+    "areaId": "anatomia",
+    "collection": "Anatomia · Referenciais",
+    "color": "#b3261e",
+    "sourceNote": "Escrito a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed., cap. 1 (Terminologia anatômica: planos, termos de movimento; PDF p. 37–43). Imagens geradas do modelo 3D Z-Anatomy (CC BY-SA 4.0, sobre a BodyParts3D) pelo tools/render-referenciais.mjs; os movimentos são esquemáticos: o segmento gira inteiro em volta da articulação.",
+    "cards": [
+      {
+        "id": "anat-ref-c01",
+        "kind": "foto",
+        "imageId": "anat3d-ref-plano-mediano",
+        "answer": "Plano mediano",
+        "prompt": "Que plano está aceso?",
+        "note": "corpo inteiro, vista 3/4",
+        "description": "Vertical e anteroposterior, pela linha média da cabeça, do pescoço e do tronco: separa as metades **direita e esquerda**.",
+        "howToSpot": "Passa **exatamente no meio**: entre os olhos, pelo esterno e entre os pés. \"Linha mediana\" é só onde ele toca a pele.",
+        "confuseWith": [
+          "Plano sagital (paramediano)",
+          "Linha mediana"
+        ]
+      },
+      {
+        "id": "anat-ref-c02",
+        "kind": "foto",
+        "imageId": "anat3d-ref-plano-sagital",
+        "answer": "Plano sagital",
+        "prompt": "Que plano está aceso?",
+        "note": "corpo inteiro, vista 3/4",
+        "description": "Qualquer plano vertical **paralelo ao mediano**; separa partes direita e esquerda **desiguais**. Perto do mediano, diz-se paramediano.",
+        "howToSpot": "Vertical e de frente para trás, como o mediano, mas **fora do meio** do corpo. \"Parassagital\" é redundante.",
+        "confuseWith": [
+          "Plano mediano",
+          "Plano frontal"
+        ]
+      },
+      {
+        "id": "anat-ref-c03",
+        "kind": "foto",
+        "imageId": "anat3d-ref-plano-frontal",
+        "answer": "Plano frontal (coronal)",
+        "prompt": "Que plano está aceso?",
+        "note": "corpo inteiro, vista 3/4",
+        "description": "Vertical, em ângulo reto com o mediano: separa as partes **anterior e posterior**. Na imagem, os cortes coronais.",
+        "howToSpot": "A placa vai de um lado ao outro do corpo, de cima a baixo — como uma parede entre a frente e as costas.",
+        "confuseWith": [
+          "Plano sagital",
+          "Plano transverso"
+        ]
+      },
+      {
+        "id": "anat-ref-c04",
+        "kind": "foto",
+        "imageId": "anat3d-ref-plano-transverso",
+        "answer": "Plano transverso (axial)",
+        "prompt": "Que plano está aceso?",
+        "note": "corpo inteiro, vista 3/4",
+        "description": "Horizontal, em ângulo reto com o mediano e o frontal: separa as partes **superior e inferior**. Na radiologia, transaxial ou axial.",
+        "howToSpot": "A placa é **horizontal**. Como há infinitos, sempre se diz por onde passa: \"o plano transverso que passa pelo umbigo\".",
+        "confuseWith": [
+          "Plano frontal",
+          "Corte transverso de uma parte (o do pé está no plano frontal)"
+        ]
+      },
+      {
+        "id": "anat-ref-c05",
+        "kind": "foto",
+        "imageId": "anat3d-ref-eixo-laterolateral",
+        "answer": "Eixo laterolateral (transverso)",
+        "prompt": "Que eixo é este?",
+        "note": "corpo inteiro, vista 3/4",
+        "description": "Atravessa o corpo **de um lado ao outro**. Em torno dele, no **plano sagital**, acontecem flexão e extensão.",
+        "howToSpot": "A haste vai da direita para a esquerda, perpendicular ao plano sagital.",
+        "confuseWith": [
+          "Eixo anteroposterior",
+          "Plano transverso"
+        ]
+      },
+      {
+        "id": "anat-ref-c06",
+        "kind": "foto",
+        "imageId": "anat3d-ref-eixo-anteroposterior",
+        "answer": "Eixo anteroposterior (sagital)",
+        "prompt": "Que eixo é este?",
+        "note": "corpo inteiro, vista 3/4",
+        "description": "Vai **da frente para trás**. Em torno dele, no **plano frontal**: abdução, adução e flexão lateral.",
+        "howToSpot": "A haste entra pela frente e sai pelas costas, perpendicular ao plano frontal.",
+        "confuseWith": [
+          "Eixo laterolateral",
+          "Eixo longitudinal"
+        ]
+      },
+      {
+        "id": "anat-ref-c07",
+        "kind": "foto",
+        "imageId": "anat3d-ref-eixo-longitudinal",
+        "answer": "Eixo longitudinal (vertical)",
+        "prompt": "Que eixo é este?",
+        "note": "corpo inteiro, vista 3/4",
+        "description": "Ao longo do corpo ou da parte. Em torno dele, no **plano transverso**: as **rotações**.",
+        "howToSpot": "A haste vai da cabeça aos pés — ou, num membro, ao longo do próprio osso.",
+        "confuseWith": [
+          "Eixo anteroposterior",
+          "Plano mediano"
+        ]
+      },
+      {
+        "id": "anat-ref-c08",
+        "kind": "foto",
+        "imageId": "anat3d-ref-ombro-flexao",
+        "answer": "Flexão do ombro",
+        "prompt": "Que movimento é este?",
+        "note": "esqueleto, lado esquerdo, vista lateral",
+        "description": "Plano **sagital**, eixo **laterolateral**. Acima do joelho, a flexão leva o segmento para a **frente**.",
+        "howToSpot": "O braço sobe pela **frente** do corpo, num plano paralelo ao mediano.",
+        "confuseWith": [
+          "Abdução do ombro",
+          "Extensão do ombro"
+        ]
+      },
+      {
+        "id": "anat-ref-c09",
+        "kind": "foto",
+        "imageId": "anat3d-ref-ombro-extensao",
+        "answer": "Extensão do ombro",
+        "prompt": "Que movimento é este?",
+        "note": "esqueleto, lado esquerdo, vista lateral",
+        "description": "Plano **sagital**, eixo **laterolateral**: o antagonista da flexão, que leva o braço para **trás**.",
+        "howToSpot": "O braço vai para **trás** do tronco, ainda no plano sagital.",
+        "confuseWith": [
+          "Flexão do ombro",
+          "Adução do ombro"
+        ]
+      },
+      {
+        "id": "anat-ref-c10",
+        "kind": "foto",
+        "imageId": "anat3d-ref-ombro-abducao",
+        "answer": "Abdução do ombro",
+        "prompt": "Que movimento é este?",
+        "note": "esqueleto, vista anterior",
+        "description": "Plano **frontal**, eixo **anteroposterior**: abduzir é **afastar do plano mediano**.",
+        "howToSpot": "O braço sobe **pelo lado**, de frente para quem olha.",
+        "confuseWith": [
+          "Flexão do ombro",
+          "Elevação do ombro (escápula)"
+        ]
+      },
+      {
+        "id": "anat-ref-c11",
+        "kind": "foto",
+        "imageId": "anat3d-ref-ombro-rotacao-lateral",
+        "answer": "Rotação lateral do ombro",
+        "prompt": "Que movimento é este?",
+        "note": "esqueleto, cotovelo fletido a 90° para mostrar o giro",
+        "description": "Em torno do eixo **longitudinal do úmero**: a face anterior do membro gira **para longe** do plano mediano (rotação externa).",
+        "howToSpot": "Com o cotovelo fletido, a mão vai **para fora**.",
+        "confuseWith": [
+          "Rotação medial do ombro",
+          "Supinação do antebraço"
+        ]
+      },
+      {
+        "id": "anat-ref-c12",
+        "kind": "foto",
+        "imageId": "anat3d-ref-ombro-rotacao-medial",
+        "answer": "Rotação medial do ombro",
+        "prompt": "Que movimento é este?",
+        "note": "esqueleto, cotovelo fletido a 90° para mostrar o giro",
+        "description": "Em torno do eixo **longitudinal do úmero**: a face anterior do membro gira **em direção ao** plano mediano (rotação interna).",
+        "howToSpot": "Com o cotovelo fletido, a mão vem **para a barriga**.",
+        "confuseWith": [
+          "Rotação lateral do ombro",
+          "Pronação do antebraço"
+        ]
+      },
+      {
+        "id": "anat-ref-c13",
+        "kind": "foto",
+        "imageId": "anat3d-ref-cotovelo-flexao",
+        "answer": "Flexão do cotovelo",
+        "prompt": "Que movimento é este?",
+        "note": "esqueleto, lado esquerdo, vista lateral",
+        "description": "Plano **sagital**, eixo **laterolateral**: a flexão **diminui o ângulo** entre braço e antebraço; a extensão o aumenta (retifica).",
+        "howToSpot": "O antebraço sobe pela frente e a mão se aproxima do ombro.",
+        "confuseWith": [
+          "Flexão do ombro",
+          "Supinação"
+        ]
+      },
+      {
+        "id": "anat-ref-c14",
+        "kind": "foto",
+        "imageId": "anat3d-ref-antebraco-pronacao",
+        "answer": "Pronação do antebraço",
+        "prompt": "Que movimento é este?",
+        "note": "esqueleto, vista anterior; a ulna fica parada",
+        "description": "O **rádio gira medialmente** e cruza a ulna pela frente; a extremidade proximal do rádio gira no lugar. A palma passa a olhar para trás.",
+        "howToSpot": "O polegar, que era lateral, vai para o lado **medial**; rádio e ulna se cruzam.",
+        "confuseWith": [
+          "Rotação medial do ombro",
+          "Pronação do pé (eversão + abdução)"
+        ]
+      },
+      {
+        "id": "anat-ref-c15",
+        "kind": "foto",
+        "imageId": "anat3d-ref-quadril-flexao",
+        "answer": "Flexão do quadril",
+        "prompt": "Que movimento é este?",
+        "note": "esqueleto, lado esquerdo, vista lateral",
+        "description": "Plano **sagital**, eixo **laterolateral**: a coxa vai para a **frente**.",
+        "howToSpot": "O membro inferior sobe pela frente, como ao chutar.",
+        "confuseWith": [
+          "Flexão do joelho",
+          "Abdução do quadril"
+        ]
+      },
+      {
+        "id": "anat-ref-c16",
+        "kind": "foto",
+        "imageId": "anat3d-ref-quadril-extensao",
+        "answer": "Extensão do quadril",
+        "prompt": "Que movimento é este?",
+        "note": "esqueleto, lado esquerdo, vista lateral",
+        "description": "Plano **sagital**, eixo **laterolateral**: a coxa vai para **trás**.",
+        "howToSpot": "O membro inferior vai para trás do corpo, com o joelho estendido.",
+        "confuseWith": [
+          "Flexão do joelho",
+          "Adução do quadril"
+        ]
+      },
+      {
+        "id": "anat-ref-c17",
+        "kind": "foto",
+        "imageId": "anat3d-ref-quadril-abducao",
+        "answer": "Abdução do quadril",
+        "prompt": "Que movimento é este?",
+        "note": "esqueleto, vista anterior",
+        "description": "Plano **frontal**, eixo **anteroposterior**: a coxa se **afasta do plano mediano**.",
+        "howToSpot": "O membro inferior abre **para o lado**.",
+        "confuseWith": [
+          "Eversão do pé",
+          "Flexão do quadril"
+        ]
+      },
+      {
+        "id": "anat-ref-c18",
+        "kind": "foto",
+        "imageId": "anat3d-ref-joelho-flexao",
+        "answer": "Flexão do joelho",
+        "prompt": "Que movimento é este?",
+        "note": "esqueleto, lado esquerdo, vista lateral",
+        "description": "Plano **sagital**, eixo **laterolateral** — mas a perna vai para **trás**: o joelho está girado 180° em relação às articulações de cima.",
+        "howToSpot": "A perna dobra **para trás**, o calcanhar sobe em direção às nádegas.",
+        "confuseWith": [
+          "Extensão do joelho",
+          "Flexão do quadril"
+        ]
+      },
+      {
+        "id": "anat-ref-c19",
+        "kind": "foto",
+        "imageId": "anat3d-ref-tornozelo-flexao-dorsal",
+        "answer": "Flexão dorsal (dorsiflexão)",
+        "prompt": "Que movimento é este?",
+        "note": "esqueleto, lado esquerdo, vista lateral",
+        "description": "Plano **sagital**, eixo **laterolateral**: o **dorso do pé sobe**, como ao subir uma ladeira.",
+        "howToSpot": "A ponta do pé aponta **para cima**.",
+        "confuseWith": [
+          "Extensão do pé",
+          "Eversão"
+        ]
+      },
+      {
+        "id": "anat-ref-c20",
+        "kind": "foto",
+        "imageId": "anat3d-ref-tornozelo-flexao-plantar",
+        "answer": "Flexão plantar",
+        "prompt": "Que movimento é este?",
+        "note": "esqueleto, lado esquerdo, vista lateral",
+        "description": "Plano **sagital**, eixo **laterolateral**: o pé aponta para o chão, como na ponta dos pés.",
+        "howToSpot": "A ponta do pé aponta **para baixo**.",
+        "confuseWith": [
+          "Flexão dorsal",
+          "Inversão"
+        ]
+      },
+      {
+        "id": "anat-ref-c21",
+        "kind": "foto",
+        "imageId": "anat3d-ref-pe-inversao",
+        "answer": "Inversão do pé",
+        "prompt": "Que movimento é este?",
+        "note": "esqueleto, vista anterior; o pé gira inteiro, de forma esquemática",
+        "description": "A planta gira **para dentro**, em direção ao plano mediano. Na inversão completa, o pé também está em flexão plantar.",
+        "howToSpot": "A **margem medial sobe** e a planta se vira para o outro pé.",
+        "confuseWith": [
+          "Eversão do pé",
+          "Supinação do pé (inversão + adução)"
+        ]
+      },
+      {
+        "id": "anat-ref-c22",
+        "kind": "foto",
+        "imageId": "anat3d-ref-pe-eversao",
+        "answer": "Eversão do pé",
+        "prompt": "Que movimento é este?",
+        "note": "esqueleto, vista anterior; o pé gira inteiro, de forma esquemática",
+        "description": "A planta gira **para fora**, afastando-se do plano mediano. Na eversão completa, o pé também está em flexão dorsal.",
+        "howToSpot": "A **margem lateral sobe** e a planta se vira para fora.",
+        "confuseWith": [
+          "Inversão do pé",
+          "Pronação do pé (eversão + abdução)"
+        ]
+      },
+      {
+        "id": "anat-ref-c23",
+        "kind": "foto",
+        "imageId": "anat3d-ref-cabeca-flexao",
+        "answer": "Flexão da cabeça e do pescoço",
+        "prompt": "Que movimento é este?",
+        "note": "esqueleto, vista lateral",
+        "description": "Plano **sagital**, eixo **laterolateral**: o queixo desce em direção ao tórax.",
+        "howToSpot": "A face olha **para baixo**.",
+        "confuseWith": [
+          "Extensão do pescoço",
+          "Protrusão da mandíbula"
+        ]
+      },
+      {
+        "id": "anat-ref-c24",
+        "kind": "foto",
+        "imageId": "anat3d-ref-cabeca-extensao",
+        "answer": "Extensão da cabeça e do pescoço",
+        "prompt": "Que movimento é este?",
+        "note": "esqueleto, vista lateral",
+        "description": "Plano **sagital**, eixo **laterolateral**: a face olha para cima. Além do normal, é hiperextensão — a da lesão em chicotada.",
+        "howToSpot": "A face olha **para cima**.",
+        "confuseWith": [
+          "Flexão do pescoço",
+          "Rotação"
+        ]
+      },
+      {
+        "id": "anat-ref-c25",
+        "kind": "foto",
+        "imageId": "anat3d-ref-cabeca-flexao-lateral",
+        "answer": "Flexão lateral (para a esquerda)",
+        "prompt": "Que movimento é este?",
+        "note": "esqueleto, vista anterior",
+        "description": "Plano **frontal**, eixo **anteroposterior**: uma forma especial de abdução, só do pescoço e do tronco.",
+        "howToSpot": "A orelha se aproxima do **ombro**, a face continua de frente.",
+        "confuseWith": [
+          "Rotação da cabeça",
+          "Abdução"
+        ]
+      },
+      {
+        "id": "anat-ref-c26",
+        "kind": "foto",
+        "imageId": "anat3d-ref-cabeca-rotacao",
+        "answer": "Rotação da cabeça (para a esquerda)",
+        "prompt": "Que movimento é este?",
+        "note": "esqueleto, vista 3/4",
+        "description": "Plano **transverso**, eixo **longitudinal**: virar a cabeça para o lado.",
+        "howToSpot": "A face **gira** para o lado, sem inclinar; o plano aceso é horizontal.",
+        "confuseWith": [
+          "Flexão lateral",
+          "Rotação lateral do ombro"
+        ]
+      },
+      {
+        "id": "anat-ref-c27",
+        "kind": "texto",
+        "front": "Em que **plano** e em torno de que **eixo** acontecem flexão e extensão?",
+        "back": "No plano **sagital**, em torno do eixo **laterolateral** (transverso). Flexão diminui o ângulo entre as partes; extensão aumenta.",
+        "backImageIds": [
+          "anat3d-ref-ombro-flexao"
+        ]
+      },
+      {
+        "id": "anat-ref-c28",
+        "kind": "texto",
+        "front": "Por que a flexão do **joelho** leva a perna para trás, se a flexão do quadril vai para a frente?",
+        "back": "O joelho está **girado 180°** em relação às articulações de cima: nele, a flexão leva a perna para **trás**.",
+        "backImageIds": [
+          "anat3d-ref-joelho-flexao"
+        ],
+        "tip": {
+          "label": "Na prova",
+          "text": "\"Flexão é sempre para a frente\" — no joelho, não."
+        }
+      },
+      {
+        "id": "anat-ref-c29",
+        "kind": "texto",
+        "front": "Abduzir é afastar **de quê**? E nos dedos da mão e do pé?",
+        "back": "Do **plano mediano**. Nos dedos, a referência é o **3º dedo da mão** e o **2º dedo do pé**, que abduzem para os dois lados.",
+        "backImageIds": [
+          "anat3d-ref-ombro-abducao"
+        ]
+      },
+      {
+        "id": "anat-ref-c30",
+        "kind": "texto",
+        "front": "O que o **rádio** faz na pronação?",
+        "back": "Gira **medialmente** e cruza a ulna pela frente; a extremidade proximal do rádio gira no lugar. A supinação o \"descruza\".",
+        "backImageIds": [
+          "anat3d-ref-antebraco-pronacao"
+        ],
+        "tip": {
+          "label": "Para memorizar",
+          "text": "Cotovelo fletido: em supinação a mão segura a **sopa**; em pronação, derrama."
+        }
+      },
+      {
+        "id": "anat-ref-c31",
+        "kind": "texto",
+        "front": "\"Pronação do pé\" é o mesmo movimento da pronação do antebraço?",
+        "back": "Não: é **eversão + abdução**, e a margem medial desce — o que se vê no pé plano. Supinação do pé = inversão + adução.",
+        "backImageIds": [
+          "anat3d-ref-pe-eversao"
+        ]
+      },
+      {
+        "id": "anat-ref-c32",
+        "kind": "texto",
+        "front": "Que movimentos giram em torno do eixo **longitudinal**, e em que plano?",
+        "back": "As **rotações** (medial e lateral; na cabeça, para a direita e a esquerda), no plano **transverso**.",
+        "backImageIds": [
+          "anat3d-ref-ombro-rotacao-medial"
+        ]
+      },
+      {
+        "id": "anat-ref-c33",
+        "kind": "texto",
+        "front": "Como se diz **qual** plano transverso, se há infinitos?",
+        "back": "Por um ponto de referência visível, palpável ou um nível vertebral: \"o plano transverso que passa pelo **umbigo**\".",
+        "backImageIds": [
+          "anat3d-ref-plano-transverso"
+        ]
+      },
+      {
+        "id": "anat-ref-c34",
+        "kind": "texto",
+        "front": "O corte **transverso do pé** fica em que plano anatômico?",
+        "back": "No plano **frontal**: o corte transverso é perpendicular ao eixo maior **da parte**, e o eixo do pé é horizontal.",
+        "backImageIds": [
+          "anat3d-ref-plano-frontal"
+        ],
+        "tip": {
+          "label": "Na prova",
+          "text": "\"Corte transverso\" de um membro ou do pé se mede pelo eixo daquela parte, não pelo do corpo."
+        }
+      }
+    ],
+    "images": [
+      {
+        "id": "anat3d-ref-plano-mediano",
+        "file": "anat3d-ref-plano-mediano.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Plano mediano aceso sobre o corpo — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-plano-sagital",
+        "file": "anat3d-ref-plano-sagital.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Um plano sagital, pelo membro inferior esquerdo — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-plano-frontal",
+        "file": "anat3d-ref-plano-frontal.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Plano frontal aceso sobre o corpo — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-plano-transverso",
+        "file": "anat3d-ref-plano-transverso.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Um plano transverso, perto do umbigo — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-eixo-laterolateral",
+        "file": "anat3d-ref-eixo-laterolateral.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Eixo laterolateral atravessando o corpo — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-eixo-anteroposterior",
+        "file": "anat3d-ref-eixo-anteroposterior.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Eixo anteroposterior atravessando o corpo — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-eixo-longitudinal",
+        "file": "anat3d-ref-eixo-longitudinal.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Eixo longitudinal ao longo do corpo — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-ombro-flexao",
+        "file": "anat3d-ref-ombro-flexao.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Flexão do ombro esquerdo — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-ombro-extensao",
+        "file": "anat3d-ref-ombro-extensao.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Extensão do ombro esquerdo — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-ombro-abducao",
+        "file": "anat3d-ref-ombro-abducao.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Abdução do ombro esquerdo — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-ombro-rotacao-lateral",
+        "file": "anat3d-ref-ombro-rotacao-lateral.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Rotação lateral do ombro esquerdo, cotovelo fletido — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-ombro-rotacao-medial",
+        "file": "anat3d-ref-ombro-rotacao-medial.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Rotação medial do ombro esquerdo, cotovelo fletido — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-cotovelo-flexao",
+        "file": "anat3d-ref-cotovelo-flexao.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Flexão do cotovelo esquerdo — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-antebraco-pronacao",
+        "file": "anat3d-ref-antebraco-pronacao.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Pronação do antebraço esquerdo — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-quadril-flexao",
+        "file": "anat3d-ref-quadril-flexao.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Flexão do quadril esquerdo — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-quadril-extensao",
+        "file": "anat3d-ref-quadril-extensao.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Extensão do quadril esquerdo — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-quadril-abducao",
+        "file": "anat3d-ref-quadril-abducao.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Abdução do quadril esquerdo — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-joelho-flexao",
+        "file": "anat3d-ref-joelho-flexao.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Flexão do joelho esquerdo — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-tornozelo-flexao-dorsal",
+        "file": "anat3d-ref-tornozelo-flexao-dorsal.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Flexão dorsal do tornozelo esquerdo — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-tornozelo-flexao-plantar",
+        "file": "anat3d-ref-tornozelo-flexao-plantar.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Flexão plantar do tornozelo esquerdo — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-pe-inversao",
+        "file": "anat3d-ref-pe-inversao.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Inversão do pé esquerdo (esquemática) — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-pe-eversao",
+        "file": "anat3d-ref-pe-eversao.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Eversão do pé esquerdo (esquemática) — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-cabeca-flexao",
+        "file": "anat3d-ref-cabeca-flexao.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Flexão da cabeça e do pescoço — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-cabeca-extensao",
+        "file": "anat3d-ref-cabeca-extensao.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Extensão da cabeça e do pescoço — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-cabeca-flexao-lateral",
+        "file": "anat3d-ref-cabeca-flexao-lateral.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Flexão lateral da cabeça e do pescoço para a esquerda — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-ref-cabeca-rotacao",
+        "file": "anat3d-ref-cabeca-rotacao.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Rotação da cabeça para a esquerda — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      }
+    ]
+  }
+]

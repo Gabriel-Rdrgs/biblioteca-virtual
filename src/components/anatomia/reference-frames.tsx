@@ -173,6 +173,7 @@ export function ReferenceFrames({
       frames={frames}
       motion={motion}
       onMotion={setReport}
+      frameLabels={!capture}
       view={viewReq}
     />
   );

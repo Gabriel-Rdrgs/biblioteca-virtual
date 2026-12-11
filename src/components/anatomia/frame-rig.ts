@@ -97,6 +97,8 @@ export interface FrameRig {
   /** Liga um movimento; devolve a caixa que ele varre e de onde olhar, para a câmera. */
   setMotion: (spec: MotionSpec | null) => { box: Box3; dir: Vector3 } | null;
   tick: (now: number) => boolean;
+  /** Sem etiquetas: as imagens do baralho não podem trazer a resposta escrita. */
+  setLabels: (on: boolean) => void;
   placeLabels: (camera: PerspectiveCamera, width: number, height: number) => void;
   dispose: () => void;
 }
@@ -258,7 +260,8 @@ export function createFrameRig(
         id === "longitudinal" ? tall / 2 + 0.04 : id === "laterolateral" ? wide / 2 : 0.38;
       const from = center.clone().addScaledVector(d, -half);
       const to = center.clone().addScaledVector(d, half);
-      framesGroup.add(axisMesh(axis.color, from, to));
+      // Com o corpo inteiro no quadro, a haste precisa ser mais grossa.
+      framesGroup.add(axisMesh(axis.color, from, to, 1.8));
       frameLabels.push(makeLabel(axis.label, axis.color, to.clone().addScaledVector(d, 0.04)));
     }
   };
@@ -502,6 +505,9 @@ export function createFrameRig(
     setFrames,
     setMotion,
     tick,
+    setLabels: (on) => {
+      labelLayer.style.display = on ? "" : "none";
+    },
     placeLabels,
     dispose: () => {
       restore();

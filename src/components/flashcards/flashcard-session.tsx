@@ -811,7 +811,9 @@ function CardView({
     front = (
       <div className="bg-surface border-line flex min-h-[21rem] sm:min-h-[28rem] flex-col gap-3 rounded-hero border p-5 sm:p-6">
         {meta(deck.title, "Foto")}
-        <p className="text-ink-muted text-sm">Qual é esta alteração? Diga o nome antes de virar.</p>
+        <p className="text-ink-muted text-sm">
+          {card.prompt ?? "Qual é esta alteração?"} Diga o nome antes de virar.
+        </p>
         <div className="flex flex-1 items-center justify-center">
           <CardFigure image={image} onZoom={onZoom} />
         </div>

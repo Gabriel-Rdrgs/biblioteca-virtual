@@ -31,8 +31,16 @@ import { toSourceRefs, type ContentReview, type Provenance } from "@/lib/domain/
 
 /* ---------- ligações escritas à mão ---------- */
 
-/** Eixo de anatomia → região do corpo 3D e baralhos do Netter. */
-const ANATOMY_AXES: Record<string, { region?: string; netter: readonly string[] }> = {
+/**
+ * Eixo de anatomia → região do corpo 3D, baralhos próprios (`decks`, com
+ * imagens do atlas 3D — os que vão substituir o Netter) e baralhos do Netter.
+ * Os próprios vêm primeiro: são eles o passo Cartões do tópico.
+ */
+const ANATOMY_AXES: Record<
+  string,
+  { region?: string; decks?: readonly string[]; netter: readonly string[] }
+> = {
+  referenciais: { decks: ["anatomia-referenciais"], netter: [] },
   cranio: { region: "cabeca-pescoco", netter: ["netter-cabeca-pescoco-cranio"] },
   miologia: {
     region: "cabeca-pescoco",
@@ -551,7 +559,10 @@ function fromAxes(): StudyTopic[] {
       const extra = area.id === "anatomia" ? ANATOMY_AXES[axis.id] : undefined;
       // Histologia: o tema é uma lâmina; herda o tema da prova prática que absorveu.
       const practice = area.id === "histologia" ? HISTOLOGY_TO_PRACTICE[axis.id] : undefined;
-      const decks = [...(deck ? [deck.id] : []), ...existing((extra?.netter ?? []).map(official))];
+      const decks = [
+        ...(deck ? [deck.id] : []),
+        ...existing([...(extra?.decks ?? []), ...(extra?.netter ?? [])].map(official)),
+      ];
 
       const summary: SummaryBlock[] = [];
       if (lesson) {

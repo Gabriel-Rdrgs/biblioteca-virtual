@@ -180,6 +180,8 @@ export interface AnatomyViewerProps {
   readonly motion?: MotionSpec | null;
   /** O ângulo e o nome do movimento da vez, umas oito vezes por segundo. */
   readonly onMotion?: (report: MotionReport) => void;
+  /** Os nomes dos planos e dos eixos sobre o modelo (desligados na captura). */
+  readonly frameLabels?: boolean;
   readonly className?: string;
 }
 
@@ -231,6 +233,7 @@ interface Controller {
   setNerves: (nerves: readonly NerveTrace[]) => void;
   setFrames: (spec: FramesSpec | null) => void;
   setMotion: (spec: MotionSpec | null) => void;
+  setFrameLabels: (on: boolean) => void;
   invalidate: () => void;
 }
 
@@ -278,6 +281,7 @@ export function AnatomyViewer({
   frames = null,
   motion = null,
   onMotion,
+  frameLabels = true,
   className,
 }: AnatomyViewerProps) {
   const host = useRef<HTMLDivElement>(null);
@@ -1220,6 +1224,7 @@ export function AnatomyViewer({
           if (framing) frameBox(framing.box, framing.dir);
           invalidate();
         },
+        setFrameLabels: (on) => frameRig?.setLabels(on),
         setMarkers: (list, active, labels) => {
           labelsOn = labels;
           markerList = list;
@@ -1456,6 +1461,10 @@ export function AnatomyViewer({
     if (ready) ctl.current?.setFrames(frames);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [framesSig, ready]);
+
+  useEffect(() => {
+    if (ready) ctl.current?.setFrameLabels(frameLabels);
+  }, [frameLabels, ready]);
 
   const motionSig = motion ? `${motion.id}:${motion.playing}:${motion.angle}` : "";
   useEffect(() => {

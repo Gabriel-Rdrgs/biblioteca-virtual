@@ -21,8 +21,11 @@ test.beforeEach(async ({ page }) => {
 test("a official deck flips, grades and remembers on the device", async ({ page }) => {
   await page.goto("/flashcards");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Flashcards");
-  // Os baralhos oficiais ficam na aba "Por matéria"; na anatomia, só o Netter.
+  // Os baralhos oficiais ficam na aba "Por matéria". A matéria aberta é a da
+  // próxima prova, que muda com a data: o teste escolhe MAC I.
   await page.getByRole("tab", { name: /Por matéria/ }).click();
+  await page.getByRole("button", { name: "MAC I" }).click();
+  await expect(page.getByText(/^Anatomia · Referenciais/).first()).toBeVisible();
   await expect(page.getByText(/^Netter · Membro superior/).first()).toBeVisible();
 
   await page.goto("/flashcards/semio-linfonodos");
