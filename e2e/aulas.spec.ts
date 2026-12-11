@@ -42,7 +42,10 @@ test("a aula de irrigação liga o texto às fichas e volta pela ficha do nervo"
   await page.getByRole("button", { name: "Voltar à ficha anterior" }).click();
   await expect(page.getByRole("dialog", { name: "Nervo axilar" })).toBeVisible();
   // A ficha completa continua a um toque.
-  await page.getByRole("dialog").getByRole("link", { name: /Ficha completa/ }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("link", { name: /Ficha completa/ })
+    .click();
   await expect(page).toHaveURL(/\/anatomia\/nervo\/axilar$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nervo axilar");
 
@@ -73,4 +76,27 @@ test("a aula de referenciais abre o tópico e termina na revisão rápida", asyn
   ).toBeAttached();
   // Os pontos-chave escritos à parte vêm depois da aula.
   await expect(page.getByRole("heading", { name: "Revisão rápida" })).toBeVisible();
+});
+
+test("a aula de referenciais tem esquemas, renders do atlas e o corpo 3D", async ({ page }) => {
+  await page.goto("/topicos/anatomia-referenciais");
+  const article = page.locator("article");
+  // Seis esquemas próprios, cada um uma imagem com nome acessível.
+  for (const name of [
+    "Esquema da posição anatômica",
+    "Esquema dos planos anatômicos",
+    "Esquema dos tipos de corte",
+    "Esquema dos termos de relação",
+    "Esquema de planos, eixos e movimentos",
+    "Esquema da leitura do lado nas imagens",
+  ]) {
+    await expect(article.getByRole("img", { name: new RegExp(`^${name}`) })).toBeAttached();
+  }
+  // Os renders do atlas 3D com o crédito da licença junto da figura.
+  const fotos = article.locator('img[src*="/api/flashcards/figuras/anat3d-ref-"]');
+  expect(await fotos.count()).toBeGreaterThanOrEqual(6);
+  await expect(article.getByRole("link", { name: "CC BY-SA 4.0" }).first()).toBeAttached();
+  // A figura do Moore só é apontada, nas fontes da seção.
+  await expect(article.getByText(/Figura 1\.2/).first()).toBeAttached();
+  await expect(page.getByRole("region", { name: "Corpo 3D" })).toBeAttached();
 });

@@ -1,5 +1,6 @@
 import { toSourceRefs, type Provenance } from "@/lib/domain/provenance";
-import type { Lesson, SummaryBlock } from "@/lib/domain/topic-types";
+import type { Lesson, SummaryBlock, TopicFigure } from "@/lib/domain/topic-types";
+import { corpo3d } from "./util";
 
 /**
  * Aula: referenciais anatômicos — a língua da anatomia.
@@ -11,6 +12,11 @@ import type { Lesson, SummaryBlock } from "@/lib/domain/topic-types";
  * e de quatro planos; quem desenha os planos deduz o resto. Correlações só
  * entram quando a própria página do Moore as traz; o que liga a outras
  * matérias sem fonte aqui vira apenas ligação para o tópico vizinho.
+ *
+ * As imagens não acrescentam fato: são os renders do atlas 3D (Z-Anatomy,
+ * CC BY-SA 4.0) do baralho de referenciais, os esquemas próprios
+ * (components/topics/esquemas) e o corpo 3D. As figuras do Moore ficam só
+ * apontadas — número da figura e página, nas fontes de cada seção.
  */
 
 const moore = (section: string, page: number, locator?: string): Provenance => ({
@@ -46,6 +52,24 @@ export const REFERENCIAIS_SRC = {
 } as const;
 
 const S = REFERENCIAIS_SRC;
+
+/** O crédito dos renders do atlas 3D. */
+const Z_ANATOMY = {
+  author: "Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D)",
+  license: "CC BY-SA 4.0",
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+} as const;
+
+/** Uma foto do atlas 3D do baralho de referenciais (tools/render-referenciais.mjs). */
+const ref = (name: string, caption: string): TopicFigure => ({
+  src: `/api/flashcards/figuras/anat3d-ref-${name}.jpg`,
+  width: 1000,
+  height: 1000,
+  caption,
+  credit: Z_ANATOMY,
+});
+
+const figuras = (...items: TopicFigure[]): SummaryBlock => ({ type: "figuras", items });
 
 const fontes = (...list: Provenance[]): SummaryBlock => ({
   type: "fontes",
@@ -137,7 +161,7 @@ export const anatomiaReferenciais: Lesson = {
     fontes(S.terminologia, S.clinica),
 
     // ------------------------------------------------------------ 2. a posição
-    { type: "secao", title: "2. A posição anatômica" },
+    { type: "secao", title: "2. A posição anatômica", espacial: true },
     {
       type: "ficha",
       rows: [
@@ -154,6 +178,12 @@ export const anatomiaReferenciais: Lesson = {
       ],
     },
     {
+      type: "esquema",
+      spec: { kind: "posicao" },
+      caption:
+        "A posição anatômica, ponto de partida de todos os termos (no Moore, Figura 1.2, p. 37).",
+    },
+    {
       type: "destaque",
       tone: "atencao",
       title: "A regra de ouro",
@@ -166,7 +196,7 @@ export const anatomiaReferenciais: Lesson = {
     fontes(S.posicao),
 
     // ------------------------------------------------------------ 3. planos e cortes
-    { type: "secao", title: "3. Os quatro planos e os cortes" },
+    { type: "secao", title: "3. Os quatro planos e os cortes", espacial: true },
     {
       type: "tabela",
       head: ["Plano", "Orientação", "Separa", "Detalhe que cai"],
@@ -198,6 +228,20 @@ export const anatomiaReferenciais: Lesson = {
       ],
     },
     {
+      type: "esquema",
+      spec: { kind: "planos" },
+      caption: "Os quatro planos e o par que cada um separa (no Moore, Figuras 1.2 e 1.3, p. 37).",
+    },
+    figuras(
+      ref("plano-mediano", "Plano mediano: separa as metades direita e esquerda"),
+      ref("plano-sagital", "Um plano sagital, paralelo ao mediano, pelo membro inferior esquerdo"),
+      ref("plano-frontal", "Plano frontal: separa as partes anterior e posterior"),
+      ref(
+        "plano-transverso",
+        "Um plano transverso, perto do umbigo: separa as partes superior e inferior",
+      ),
+    ),
+    {
       type: "texto",
       text: 'Há infinitos planos sagitais, frontais e transversos; para dizer **qual**, usa-se um ponto de referência visível, palpável ou um nível vertebral — "plano transverso que passa pelo umbigo". Cortes frontais e transversos bem alinhados são simétricos e permitem comparar o lado direito com o esquerdo.',
     },
@@ -224,6 +268,12 @@ export const anatomiaReferenciais: Lesson = {
       ],
     },
     {
+      type: "esquema",
+      spec: { kind: "corte" },
+      caption:
+        "O corte se mede pelo eixo **da parte**: no pé, o corte transverso fica no plano frontal.",
+    },
+    {
       type: "destaque",
       tone: "prova",
       title: "Como a prova cobra",
@@ -233,7 +283,7 @@ export const anatomiaReferenciais: Lesson = {
     fontes(S.planos),
 
     // ------------------------------------------------------------ 4. relação
-    { type: "secao", title: "4. Termos de relação, comparação e lateralidade" },
+    { type: "secao", title: "4. Termos de relação, comparação e lateralidade", espacial: true },
     {
       type: "tabela",
       caption: "Pares opostos que dependem da posição anatômica",
@@ -272,6 +322,15 @@ export const anatomiaReferenciais: Lesson = {
       ],
     },
     {
+      type: "esquema",
+      spec: {
+        kind: "termos",
+        pares: ["superior-inferior", "medial-lateral", "proximal-distal", "anterior-posterior"],
+      },
+      caption:
+        "Os pares opostos, sempre lidos na posição anatômica (no Moore, Figura 1.4, pp. 38–39).",
+    },
+    {
       type: "texto",
       text: '**Dorso** confunde porque pode ser a face **superior** (dorso da língua, do nariz, do pé) ou a **posterior** (dorso da mão). O truque do Moore: imagine um urso, que anda apoiado nas palmas e nas plantas — tudo o que fica "de costas para o chão" é dorso. O oposto do dorso do pé é a **planta**; as faces correspondentes são **dorsal**, **palmar** (mão) e **plantar** (pé). Os termos se combinam: **inferomedial** = mais perto dos pés e do plano mediano (a parte anterior das costelas desce em sentido inferomedial); **superolateral** = mais perto da cabeça e mais longe do plano mediano.',
     },
@@ -294,6 +353,11 @@ export const anatomiaReferenciais: Lesson = {
       ],
     },
     {
+      type: "texto",
+      text: "No corpo 3D, acenda cada osso e use os pares acima para dizer onde ele está em relação aos vizinhos.",
+    },
+    corpo3d(["esterno", "clavicula", "umero", "radio", "ulna", "femur", "tibia", "fibula"]),
+    {
       type: "ficha",
       rows: [
         { label: "Bilateral", text: "estrutura par, com elemento direito e esquerdo (os rins)" },
@@ -314,7 +378,7 @@ export const anatomiaReferenciais: Lesson = {
     fontes(S.relacaoSupInf, S.relacaoAntPost, S.relacaoDorso, S.lateralidade),
 
     // ------------------------------------------------------------ 5. movimentos
-    { type: "secao", title: "5. Os movimentos: plano, eixo e exceções" },
+    { type: "secao", title: "5. Os movimentos: plano, eixo e exceções", espacial: true },
     {
       type: "texto",
       text: "Quase todo movimento é definido a partir da posição anatômica e acontece **num plano**, em torno de um **eixo perpendicular a ele**. A maioria ocorre em articulações, mas estruturas sem articulação também se movem: língua, lábios, pálpebras e o osso hioide. Vale estudar os movimentos **em pares antagônicos**.",
@@ -356,6 +420,29 @@ export const anatomiaReferenciais: Lesson = {
       ],
     },
     {
+      type: "esquema",
+      spec: { kind: "eixos" },
+      caption:
+        "O movimento acontece num plano, em torno de um eixo perpendicular a ele (no Moore, Figura 1.5, p. 40).",
+    },
+    figuras(
+      ref(
+        "eixo-laterolateral",
+        "Eixo laterolateral (transverso): flexão e extensão giram em torno dele, no plano sagital",
+      ),
+      ref("ombro-flexao", "Flexão do ombro esquerdo, no plano sagital"),
+      ref(
+        "eixo-anteroposterior",
+        "Eixo anteroposterior: abdução e adução giram em torno dele, no plano frontal",
+      ),
+      ref("ombro-abducao", "Abdução do ombro esquerdo: afasta do plano mediano"),
+      ref(
+        "eixo-longitudinal",
+        "Eixo longitudinal do corpo; nas rotações de um membro, vale o eixo da própria parte",
+      ),
+      ref("ombro-rotacao-lateral", "Rotação lateral do ombro esquerdo, com o cotovelo fletido"),
+    ),
+    {
       type: "cartoes",
       items: [
         {
@@ -396,14 +483,24 @@ export const anatomiaReferenciais: Lesson = {
         },
       ],
     },
+    figuras(
+      ref("joelho-flexao", "Flexão do joelho esquerdo: a perna vai para trás"),
+      ref("tornozelo-flexao-dorsal", "Flexão dorsal do tornozelo esquerdo: o dorso do pé sobe"),
+    ),
     {
       type: "destaque",
       tone: "clinica",
       title: "Quando o movimento passa do limite",
       text: "**Hiperextensão** é estender além do normal, e pode lesar: o exemplo clássico é a **lesão em chicotada**, a hiperextensão do pescoço numa colisão traseira de automóvel.",
     },
-    { type: "ligacao", link: { kind: "ferramenta", tool: "anatomia-3d", ref: "ombro-abducao-aducao" } },
-    { type: "ligacao", link: { kind: "ferramenta", tool: "anatomia-3d", ref: "joelho-flexao-extensao" } },
+    {
+      type: "ligacao",
+      link: { kind: "ferramenta", tool: "anatomia-3d", ref: "ombro-abducao-aducao" },
+    },
+    {
+      type: "ligacao",
+      link: { kind: "ferramenta", tool: "anatomia-3d", ref: "joelho-flexao-extensao" },
+    },
     fontes(S.movimentos, S.polegar),
     { type: "subsecao", title: "Os movimentos especiais" },
     {
@@ -454,14 +551,25 @@ export const anatomiaReferenciais: Lesson = {
         ],
       ],
     },
+    figuras(
+      ref("antebraco-pronacao", "Pronação do antebraço esquerdo: o rádio cruza a ulna pela frente"),
+      ref("pe-inversao", "Inversão do pé esquerdo (esquemática): a planta gira para dentro"),
+      ref("pe-eversao", "Eversão do pé esquerdo (esquemática): a planta gira para fora"),
+    ),
     {
       type: "destaque",
       tone: "memorize",
       title: "Para memorizar",
       text: 'Com o cotovelo fletido, a mão em **supinação** segura um pouco de **sopa**; em **pronação**, derrama. E "pronação" no pé **não** é a do antebraço: é eversão com abdução.',
     },
-    { type: "ligacao", link: { kind: "ferramenta", tool: "anatomia-3d", ref: "antebraco-pronacao-supinacao" } },
-    { type: "ligacao", link: { kind: "ferramenta", tool: "anatomia-3d", ref: "pe-inversao-eversao" } },
+    {
+      type: "ligacao",
+      link: { kind: "ferramenta", tool: "anatomia-3d", ref: "antebraco-pronacao-supinacao" },
+    },
+    {
+      type: "ligacao",
+      link: { kind: "ferramenta", tool: "anatomia-3d", ref: "pe-inversao-eversao" },
+    },
     fontes(S.movimentosEspeciais),
 
     // ------------------------------------------------------------ 6. variações
@@ -479,7 +587,7 @@ export const anatomiaReferenciais: Lesson = {
     fontes(S.variacoes),
 
     // ------------------------------------------------------------ 7. imagem
-    { type: "secao", title: "7. Os planos nas imagens" },
+    { type: "secao", title: "7. Os planos nas imagens", espacial: true },
     {
       type: "tabela",
       head: ["Exame", "Como se lê", "Detalhe"],
@@ -501,6 +609,12 @@ export const anatomiaReferenciais: Lesson = {
           "—",
         ],
       ],
+    },
+    {
+      type: "esquema",
+      spec: { kind: "orientacao" },
+      caption:
+        "De onde se olha: na radiografia e no corte axial, a direita do paciente fica à esquerda de quem lê.",
     },
     {
       type: "texto",
