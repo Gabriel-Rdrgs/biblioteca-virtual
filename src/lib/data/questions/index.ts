@@ -1,4 +1,5 @@
 import type { BankQuestion, QuestionArea } from "@/lib/domain/exam-types";
+import { aes1Area, aes1Questions } from "./aes-1";
 import { aesArea, aesQuestions } from "./aes-2";
 import { anatomiaArea, anatomiaQuestions } from "./anatomia";
 import { histologiaArea, histologiaQuestions } from "./histologia";
@@ -9,8 +10,8 @@ import { parasitologiaArea, parasitologiaQuestions } from "./parasitologia";
  * O banco de questões da turma, por área.
  *
  * Cada unidade curricular tem uma ou mais áreas (MAC I: anatomia,
- * parasitologia e, quando houver, histologia e embriologia; IC I e AES 2
- * têm uma só). Acrescentar uma área é acrescentar um arquivo aqui — nada
+ * parasitologia e, quando houver, histologia e embriologia; IC I, AES 1 e
+ * AES 2 têm uma só por enquanto). Acrescentar uma área é acrescentar um arquivo aqui — nada
  * mais precisa mudar.
  */
 
@@ -19,6 +20,7 @@ export const questionAreas: readonly QuestionArea[] = [
   histologiaArea,
   parasitologiaArea,
   icArea,
+  aes1Area,
   aesArea,
 ];
 
@@ -27,5 +29,6 @@ export const bankQuestions: readonly BankQuestion[] = [
   ...histologiaQuestions,
   ...parasitologiaQuestions,
   ...icQuestions,
+  ...aes1Questions,
   ...aesQuestions,
 ];
