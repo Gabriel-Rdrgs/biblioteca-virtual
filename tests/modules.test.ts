@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
+import { disciplines } from "@/lib/data/disciplines";
 import { studyModules } from "@/lib/data/modulos";
+import { MUSCLE_PLANS, groupMuscles } from "@/lib/data/topicos/musculos";
+import { nervesOfInnervation } from "@/lib/data/anatomia/nervos";
 import { studyTopics } from "@/lib/data/topicos";
 import { studyModuleSchema } from "@/lib/domain/module-schema";
+import type { ModuleEntry } from "@/lib/domain/module-types";
 import {
   coverCredit,
   getModule,
@@ -18,21 +22,27 @@ import {
  * o lado de leitura (numeração, vizinhos, "Outros").
  */
 
+const slugOf = (e: ModuleEntry) => (typeof e === "string" ? e : e.slug);
+const existing = (e: ModuleEntry): e is string => typeof e === "string";
+
 describe("os módulos (dados)", () => {
   it("todo tópico pertence a exatamente um módulo", () => {
     const count = new Map<string, number>();
     for (const m of studyModules)
-      for (const slug of m.topics) count.set(slug, (count.get(slug) ?? 0) + 1);
+      for (const slug of m.topics.map(slugOf)) count.set(slug, (count.get(slug) ?? 0) + 1);
     const missing = studyTopics.filter((t) => !count.has(t.slug)).map((t) => t.slug);
     const repeated = [...count].filter(([, n]) => n > 1).map(([slug]) => slug);
     expect(missing, 'tópicos sem módulo (cairiam em "Outros")').toEqual([]);
-    expect(repeated, "tópicos em mais de um módulo").toEqual([]);
+    expect(repeated, "tópicos (existentes ou previstos) em mais de um módulo").toEqual([]);
   });
 
   it("nenhum módulo lista um slug desconhecido", () => {
     const known = new Set(studyTopics.map((t) => t.slug));
     const unknown = studyModules.flatMap((m) =>
-      m.topics.filter((s) => !known.has(s)).map((s) => `${m.id}: ${s}`),
+      m.topics
+        .filter(existing)
+        .filter((s) => !known.has(s))
+        .map((s) => `${m.id}: ${s}`),
     );
     expect(unknown).toEqual([]);
   });
@@ -40,8 +50,9 @@ describe("os módulos (dados)", () => {
   it("o tópico é da mesma matéria e área do módulo", () => {
     const bySlug = new Map(studyTopics.map((t) => [t.slug, t]));
     for (const m of studyModules) {
-      for (const slug of m.topics) {
+      for (const slug of m.topics.map(slugOf)) {
         const t = bySlug.get(slug);
+        if (!t) continue; // previsto, ainda sem tópico
         expect(t?.disciplineId, `${m.id}: ${slug}`).toBe(m.disciplineId);
         expect(t?.area, `${m.id}: ${slug}`).toBe(m.area);
       }
@@ -114,11 +125,102 @@ describe("os módulos (dados)", () => {
       studyTopics.filter((t) => t.practiceTopic && !t.questionAxes.length).map((t) => t.slug),
     );
     for (const m of studyModules.filter((x) => x.area === "Anatomia")) {
-      const firstPractice = m.topics.findIndex((s) => practice.has(s));
+      const slugs = m.topics.map(slugOf);
+      const firstPractice = slugs.findIndex((s) => practice.has(s));
       if (firstPractice < 0) continue;
-      const theoryAfter = m.topics.slice(firstPractice).some((s) => !practice.has(s));
+      const theoryAfter = slugs.slice(firstPractice).some((s) => !practice.has(s));
       expect(theoryAfter, m.id).toBe(false);
     }
+  });
+});
+
+describe("os módulos e o plano de ensino", () => {
+  it("toda matéria com plano de ensino tem módulos", () => {
+    const withModules = new Set(studyModules.map((m) => m.disciplineId));
+    const missing = disciplines.filter((d) => d.syllabus.length && !withModules.has(d.id));
+    expect(missing.map((d) => d.id)).toEqual([]);
+  });
+
+  it("o plano de ensino citado por um módulo existe, com o texto exato", () => {
+    for (const m of studyModules) {
+      const items = new Set(
+        disciplines.find((d) => d.id === m.disciplineId)?.syllabus.flatMap((u) => u.items) ?? [],
+      );
+      for (const item of m.syllabus ?? []) expect(items.has(item), `${m.id}: ${item}`).toBe(true);
+    }
+  });
+
+  it("todo item do plano de ensino cai em algum módulo", () => {
+    const covered = new Set(
+      studyModules.flatMap((m) => (m.syllabus ?? []).map((i) => `${m.disciplineId}|${i}`)),
+    );
+    const missing = disciplines.flatMap((d) =>
+      d.syllabus
+        .flatMap((u) => u.items)
+        .filter((i) => !covered.has(`${d.id}|${i}`))
+        .map((i) => `${d.id}: ${i}`),
+    );
+    expect(missing).toEqual([]);
+  });
+
+  it("um módulo só de previstos diz de onde vem (plano de ensino)", () => {
+    for (const m of studyModules.filter((x) => x.topics.every((e) => !existing(e)))) {
+      expect(m.syllabus?.length ?? 0, m.id).toBeGreaterThan(0);
+    }
+  });
+
+  it("a embriologia vai da gametogênese à quarta semana", () => {
+    const emb = studyModules
+      .filter((m) => m.area === "Embriologia")
+      .sort((a, b) => a.order - b.order);
+    expect(emb[0]?.topics.map(slugOf)).toEqual([
+      "embriologia-gametogenese",
+      "embriologia-ciclo-ovariano",
+      "embriologia-ovario",
+    ]);
+    expect(emb.at(-1)?.title).toBe("Quarta semana");
+  });
+});
+
+describe("os músculos dentro dos módulos", () => {
+  it("cada tópico de músculos traz ação, inervação, território dos nervos e movimentos", () => {
+    for (const axis of Object.keys(MUSCLE_PLANS)) {
+      const topic = studyTopics.find((t) => t.slug === `anatomia-${axis}`);
+      expect(topic, axis).toBeDefined();
+      const titles = topic!.summary.flatMap((b) =>
+        b.type === "secao" || b.type === "subsecao" ? [b.title] : [],
+      );
+      expect(titles, axis).toContain("Ação e inervação de cada músculo");
+      expect(titles, axis).toContain("O território de cada nervo");
+    }
+    for (const axis of ["miologia-ms", "miologia-mi"]) {
+      const topic = studyTopics.find((t) => t.slug === `anatomia-${axis}`)!;
+      expect(
+        topic.summary.some((b) => b.type === "secao" && b.title === "Os movimentos da região"),
+        axis,
+      ).toBe(true);
+    }
+  });
+
+  it("todo músculo das tabelas tem ficha e a inervação acha o nervo", () => {
+    for (const [axis, plan] of Object.entries(MUSCLE_PLANS)) {
+      const muscles = plan.groups.flatMap(groupMuscles);
+      expect(muscles.length, axis).toBeGreaterThan(0);
+      const orphan = muscles.filter((m) => !nervesOfInnervation(m.ficha!.innervation).length);
+      expect(
+        orphan.map((m) => m.id),
+        axis,
+      ).toEqual([]);
+    }
+  });
+
+  it("o membro superior traz todos os músculos do ombro, do braço, do antebraço e da mão", () => {
+    const topic = studyTopics.find((t) => t.slug === "anatomia-miologia-ms")!;
+    const rows = topic.summary.flatMap((b) =>
+      b.type === "tabela" && b.head[0] === "Músculo" ? b.rows : [],
+    );
+    expect(rows.length).toBeGreaterThanOrEqual(45);
+    expect(rows.some((r) => r[0]?.includes("musculo:deltoide"))).toBe(true);
   });
 });
 
@@ -167,6 +269,27 @@ describe("os módulos (repository)", () => {
 
   it("todo tópico tem lugar", () => {
     for (const t of studyTopics) expect(getTopicPlace(t.slug), t.slug).not.toBeNull();
+  });
+
+  it("um previsto aparece numerado, sem página, e o anterior/próximo o pula", () => {
+    const m = getModule("embriologia-gametogenese");
+    expect(m?.topics.map((t) => [t.number, t.planned])).toEqual([
+      ["1.1", true],
+      ["1.2", true],
+      ["1.3", false],
+    ]);
+    const place = getTopicPlace("embriologia-ovario");
+    expect(place?.number).toBe("1.3");
+    expect(place?.prev).toBeNull();
+    expect(getTopicPlace("embriologia-gametogenese")).toBeNull();
+  });
+
+  it("só os módulos de anatomia, histologia e embriologia de MAC I fecham com estação", () => {
+    const withStation = getModules().filter((m) => m.station);
+    expect(new Set(withStation.map((m) => `${m.disciplineId}/${m.area}`))).toEqual(
+      new Set(["mac-1/Anatomia", "mac-1/Histologia", "mac-1/Embriologia"]),
+    );
+    expect(getModules("ha-1").some((m) => m.station)).toBe(false);
   });
 
   it("o endereço do módulo abre a matéria e o painel", () => {

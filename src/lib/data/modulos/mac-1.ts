@@ -5,7 +5,8 @@ import type { StudyModule } from "@/lib/domain/module-types";
  * a linguagem e os princípios gerais antes das regiões, e em cada região
  * ossos → articulações → músculos → nervos e vasos; na histologia, os
  * tecidos básicos antes dos de suporte, dos excitáveis e dos órgãos; na
- * embriologia, a ordem cronológica; na parasitologia, a biológica
+ * embriologia, a ordem cronológica (da gametogênese à quarta semana; os
+ * tópicos ainda sem material aparecem como previstos); na parasitologia, a biológica
  * (protozoários → helmintos).
  *
  * Os temas da prova prática (úmero, fêmur, gastrulação…) ficam dentro do
@@ -19,6 +20,7 @@ const art = (motif: "anatomia" | "histologia" | "bioquimica", seed: number) =>
 const anatomia: StudyModule[] = [
   {
     id: "anatomia-linguagem",
+    syllabus: ["Referenciais anatômicos — planos, eixos e terminologia"],
     order: 1,
     title: "Linguagem anatômica",
     subtitle: "Posição, planos, termos e movimentos",
@@ -27,6 +29,10 @@ const anatomia: StudyModule[] = [
   },
   {
     id: "anatomia-ossos-articulacoes-geral",
+    syllabus: [
+      "Osteologia e fisiologia da remodelação óssea",
+      "Artrologia — tipos de articulação, cápsula e líquido sinovial",
+    ],
     order: 2,
     title: "Ossos e articulações",
     subtitle: "Osteologia, artrologia e amplitude de movimento",
@@ -55,6 +61,7 @@ const anatomia: StudyModule[] = [
   },
   {
     id: "anatomia-face-pescoco",
+    syllabus: ["Miologia da face, pescoço e tronco"],
     order: 5,
     title: "Músculos da face e do pescoço",
     subtitle: "Expressão facial, mastigação e pescoço",
@@ -63,6 +70,7 @@ const anatomia: StudyModule[] = [
   },
   {
     id: "anatomia-coluna-dorso",
+    syllabus: ["Esqueleto axial — coluna vertebral", "Miologia da face, pescoço e tronco"],
     order: 6,
     title: "Coluna e dorso",
     subtitle: "Vértebras, discos e músculos do dorso",
@@ -71,6 +79,7 @@ const anatomia: StudyModule[] = [
   },
   {
     id: "anatomia-paredes-tronco",
+    syllabus: ["Miologia da face, pescoço e tronco"],
     order: 7,
     title: "Paredes do abdome e da pelve",
     subtitle: "Parede abdominal e assoalho pélvico",
@@ -79,6 +88,10 @@ const anatomia: StudyModule[] = [
   },
   {
     id: "anatomia-membro-superior-esqueleto",
+    syllabus: [
+      "Esqueleto apendicular — membro superior e inferior",
+      "Artrologia — tipos de articulação, cápsula e líquido sinovial",
+    ],
     order: 8,
     title: "Membro superior: ossos e articulações",
     subtitle: "Cíngulo, úmero, antebraço, mão e articulações",
@@ -103,6 +116,10 @@ const anatomia: StudyModule[] = [
   },
   {
     id: "anatomia-membro-inferior-esqueleto",
+    syllabus: [
+      "Esqueleto apendicular — membro superior e inferior",
+      "Artrologia — tipos de articulação, cápsula e líquido sinovial",
+    ],
     order: 11,
     title: "Membro inferior: ossos e articulações",
     subtitle: "Quadril, fêmur, perna, pé e articulações",
@@ -135,6 +152,7 @@ const anatomia: StudyModule[] = [
 const histologia: StudyModule[] = [
   {
     id: "histologia-epitelios",
+    syllabus: ["Tecido epitelial de revestimento e glandular"],
     order: 1,
     title: "Epitélios de revestimento",
     subtitle: "Estratificado pavimentoso e de transição",
@@ -143,6 +161,7 @@ const histologia: StudyModule[] = [
   },
   {
     id: "histologia-conjuntivo",
+    syllabus: ["Tecido conjuntivo propriamente dito e especial"],
     order: 2,
     title: "Tecido conjuntivo",
     subtitle: "Denso modelado e adiposo",
@@ -151,6 +170,7 @@ const histologia: StudyModule[] = [
   },
   {
     id: "histologia-cartilagem",
+    syllabus: ["Tecido ósseo e cartilaginoso"],
     order: 3,
     title: "Cartilagem",
     subtitle: "Hialina, elástica e fibrosa",
@@ -159,6 +179,7 @@ const histologia: StudyModule[] = [
   },
   {
     id: "histologia-osso",
+    syllabus: ["Tecido ósseo e cartilaginoso"],
     order: 4,
     title: "Tecido ósseo",
     subtitle: "Compacto e esponjoso",
@@ -167,6 +188,7 @@ const histologia: StudyModule[] = [
   },
   {
     id: "histologia-sangue",
+    syllabus: ["Tecido conjuntivo propriamente dito e especial"],
     order: 5,
     title: "Sangue",
     subtitle: "Esfregaço",
@@ -175,6 +197,7 @@ const histologia: StudyModule[] = [
   },
   {
     id: "histologia-musculo",
+    syllabus: ["Tecidos musculares"],
     order: 6,
     title: "Tecido muscular",
     subtitle: "Esquelético, cardíaco e liso",
@@ -187,6 +210,7 @@ const histologia: StudyModule[] = [
   },
   {
     id: "histologia-nervo-medula",
+    syllabus: ["Tecido nervoso — cérebro, cerebelo, medula espinhal, nervo e gânglio"],
     order: 7,
     title: "Nervo e medula espinal",
     subtitle: "Nervo periférico, medula e gânglio",
@@ -195,6 +219,7 @@ const histologia: StudyModule[] = [
   },
   {
     id: "histologia-encefalo",
+    syllabus: ["Tecido nervoso — cérebro, cerebelo, medula espinhal, nervo e gânglio"],
     order: 8,
     title: "Encéfalo",
     subtitle: "Córtex cerebral e cerebelo",
@@ -227,6 +252,7 @@ const histologia: StudyModule[] = [
   },
   {
     id: "histologia-glandulas",
+    syllabus: ["Tecido epitelial de revestimento e glandular"],
     order: 12,
     title: "Glândulas",
     subtitle: "Glândula salivar e tireoide",
@@ -250,36 +276,62 @@ const histologia: StudyModule[] = [
 
 const embriologia: StudyModule[] = [
   {
-    id: "embriologia-ovario",
+    id: "embriologia-gametogenese",
     order: 1,
-    title: "Ovário e folículos",
-    subtitle: "Ovogênese e desenvolvimento folicular",
-    goal: "Reconhecer as fases do folículo ovariano e o que acontece em cada uma.",
-    topics: ["embriologia-ovario"],
+    title: "Gametogênese e ciclo ovariano",
+    subtitle: "Espermatogênese, ovogênese, ciclo ovariano e folículos",
+    goal: "Comparar a formação dos gametas e seguir o folículo ao longo do ciclo ovariano.",
+    syllabus: ["Oogênese e espermatogênese"],
+    topics: [
+      { slug: "embriologia-gametogenese", title: "Espermatogênese e ovogênese" },
+      { slug: "embriologia-ciclo-ovariano", title: "Ciclo ovariano e ovulação" },
+      "embriologia-ovario",
+    ],
   },
   {
-    id: "embriologia-implantacao",
+    id: "embriologia-primeira-semana",
     order: 2,
-    title: "Implantação",
-    subtitle: "Corpo lúteo, trofoblasto e anexos",
-    goal: "Explicar a implantação e as estruturas extraembrionárias que ela forma.",
-    topics: ["embriologia-luteo", "embriologia-extra"],
+    title: "Primeira semana",
+    subtitle: "Fecundação, clivagem, blastocisto e corpo lúteo",
+    goal: "Seguir o zigoto da fecundação ao blastocisto e explicar o papel do corpo lúteo.",
+    syllabus: ["Primeira, segunda, terceira e quarta semanas do desenvolvimento embrionário"],
+    topics: [
+      { slug: "embriologia-fecundacao", title: "Fecundação, clivagem e blastocisto" },
+      "embriologia-luteo",
+    ],
+  },
+  {
+    id: "embriologia-segunda-semana",
+    order: 3,
+    title: "Segunda semana",
+    subtitle: "Implantação, disco bilaminar e anexos",
+    goal: "Descrever o disco bilaminar e as estruturas extraembrionárias da segunda semana.",
+    syllabus: ["Primeira, segunda, terceira e quarta semanas do desenvolvimento embrionário"],
+    topics: [
+      { slug: "embriologia-disco-bilaminar", title: "Implantação e disco bilaminar" },
+      "embriologia-extra",
+    ],
   },
   {
     id: "embriologia-gastrulacao",
-    order: 3,
-    title: "Gastrulação",
-    subtitle: "Terceira semana e folhetos",
+    order: 4,
+    title: "Terceira semana",
+    subtitle: "Gastrulação e folhetos",
     goal: "Descrever a gastrulação e o destino de cada folheto germinativo.",
+    syllabus: ["Primeira, segunda, terceira e quarta semanas do desenvolvimento embrionário"],
     topics: ["embriologia-gastr"],
   },
   {
     id: "embriologia-neurulacao",
-    order: 4,
-    title: "Neurulação",
-    subtitle: "Notocorda, tubo neural e somitos",
-    goal: "Descrever a formação do tubo neural e dos somitos.",
-    topics: ["embriologia-neuro"],
+    order: 5,
+    title: "Quarta semana",
+    subtitle: "Neurulação, somitos e dobramento",
+    goal: "Descrever a formação do tubo neural, dos somitos e o dobramento do embrião.",
+    syllabus: ["Primeira, segunda, terceira e quarta semanas do desenvolvimento embrionário"],
+    topics: [
+      "embriologia-neuro",
+      { slug: "embriologia-dobramento", title: "Dobramento do embrião" },
+    ],
   },
 ].map((m, i) => ({
   ...m,
@@ -299,6 +351,10 @@ const parasitologia: StudyModule[] = [
   },
   {
     id: "parasitologia-protozoarios-mucosas",
+    syllabus: [
+      "Protozoários intestinais — giardíase e amebíase",
+      "Protozoário urogenital — tricomoníase",
+    ],
     order: 2,
     title: "Protozoários intestinais e urogenitais",
     subtitle: "Giardíase, amebíase e tricomoníase",
@@ -307,6 +363,10 @@ const parasitologia: StudyModule[] = [
   },
   {
     id: "parasitologia-protozoarios-sangue-tecidos",
+    syllabus: [
+      "Protozoários hemáticos — malária e doença de Chagas",
+      "Protozoários teciduais — leishmaniose e toxoplasmose",
+    ],
     order: 3,
     title: "Protozoários do sangue e dos tecidos",
     subtitle: "Malária, Chagas, leishmaniose e toxoplasmose",
@@ -315,6 +375,7 @@ const parasitologia: StudyModule[] = [
   },
   {
     id: "parasitologia-cestodeos",
+    syllabus: ["Platelmintos — teníase, cisticercose e esquistossomose"],
     order: 4,
     title: "Cestódeos",
     subtitle: "Teníase e cisticercose",
@@ -323,6 +384,7 @@ const parasitologia: StudyModule[] = [
   },
   {
     id: "parasitologia-trematodeos",
+    syllabus: ["Platelmintos — teníase, cisticercose e esquistossomose"],
     order: 5,
     title: "Trematódeos",
     subtitle: "Esquistossomose",
@@ -331,6 +393,7 @@ const parasitologia: StudyModule[] = [
   },
   {
     id: "parasitologia-nematodeos",
+    syllabus: ["Nematelmintos teciduais, de transmissão fecal-oral e percutânea"],
     order: 6,
     title: "Nematódeos",
     subtitle: "Áscaris, oxiúro, ancilóstomo, estrongiloide e larva migrans",

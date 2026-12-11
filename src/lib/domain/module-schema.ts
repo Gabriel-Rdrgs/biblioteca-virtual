@@ -59,7 +59,8 @@ export const studyModuleSchema = z
     subtitle: z.string().min(3),
     goal: z.string().min(10).max(110),
     cover: coverSchema,
-    topics: z.array(slug).min(1),
+    topics: z.array(z.union([slug, z.object({ slug, title: z.string().min(3) }).strict()])).min(1),
+    syllabus: z.array(z.string().min(3)).optional(),
     estimatedMinutes: z.number().int().positive().optional(),
   })
   .strict();

@@ -17,18 +17,23 @@ import { getTopics } from "./topics";
 export interface ModuleTopic {
   readonly slug: string;
   readonly title: string;
+  /** Vazio nos previstos. */
   readonly area: string;
   readonly draft: boolean;
   /** "3.2". */
   readonly number: string;
   /** É um tema da prova prática (roteiro, estação). */
   readonly practice: boolean;
+  /** Previsto pelo plano de ensino, ainda sem material nem página. */
+  readonly planned: boolean;
 }
 
 export interface ModuleView extends Omit<StudyModule, "topics"> {
   readonly topics: readonly ModuleTopic[];
   /** O módulo de sobra, para tópicos que ainda não ganharam lugar. */
   readonly leftover: boolean;
+  /** Fecha com uma estação de prova prática (só MAC I tem prova prática). */
+  readonly station: boolean;
 }
 
 export interface ModuleTrack {
@@ -45,42 +50,73 @@ const ART_CREDIT: FigureCredit = {
   license: "Própria",
 };
 
+/**
+ * As áreas da prova prática de MAC I (lib/domain/practice). A parasitologia
+ * fica de fora enquanto não houver imagens próprias (ovos, larvas) para uma
+ * estação; HA I tem prova prática, mas no formato OSCE, que é outra coisa.
+ */
+const STATION_AREAS: Readonly<Record<string, readonly string[]>> = {
+  "mac-1": ["Anatomia", "Histologia", "Embriologia"],
+};
+
 const areaRank = (area: string) => {
   const i = AREA_ORDER.indexOf(area);
   return i < 0 ? AREA_ORDER.length : i;
 };
 
-function build(disciplineId?: DisciplineId): ModuleView[] {
-  const topics = getTopics(disciplineId);
+type Topic = ReturnType<typeof getTopics>[number];
+
+function row(t: Topic, number: string): ModuleTopic {
+  return {
+    slug: t.slug,
+    title: t.title,
+    area: t.area,
+    draft: Boolean(t.draft),
+    number,
+    practice: Boolean(t.practiceTopic) && !t.questionAxes.length,
+    planned: false,
+  };
+}
+
+function build(): ModuleView[] {
+  const topics = getTopics();
   const bySlug = new Map(topics.map((t) => [t.slug, t]));
   const placed = new Set<string>();
 
-  const views: ModuleView[] = studyModules
-    .filter((m) => !disciplineId || m.disciplineId === disciplineId)
-    .map(({ topics: slugs, ...rest }) => {
-      const resolved = slugs.flatMap((slug) => {
-        const t = bySlug.get(slug);
-        return t ? [t] : [];
-      });
-      resolved.forEach((t) => placed.add(t.slug));
-      return {
-        ...rest,
-        leftover: false,
-        topics: resolved.map((t, i) => ({
-          slug: t.slug,
-          title: t.title,
-          area: t.area,
-          draft: Boolean(t.draft),
-          number: topicNumber(rest.order, i),
-          practice: Boolean(t.practiceTopic) && !t.questionAxes.length,
-        })),
-      };
-    })
-    .filter((m) => m.topics.length > 0);
+  const views: ModuleView[] = studyModules.map(({ topics: entries, ...rest }) => {
+    // Um previsto cujo tópico já existe vira o tópico; um slug que não existe cai.
+    const rows = entries.flatMap((entry): (Topic | { slug: string; title: string })[] => {
+      const slug = typeof entry === "string" ? entry : entry.slug;
+      const t = bySlug.get(slug);
+      if (t) return [t];
+      return typeof entry === "string" ? [] : [entry];
+    });
+    return {
+      ...rest,
+      leftover: false,
+      station: (STATION_AREAS[rest.disciplineId] ?? []).includes(rest.area),
+      topics: rows.map((r, i) => {
+        const number = topicNumber(rest.order, i);
+        if ("disciplineId" in r) {
+          placed.add(r.slug);
+          return row(r, number);
+        }
+        return {
+          slug: r.slug,
+          title: r.title,
+          area: "",
+          draft: false,
+          number,
+          practice: false,
+          planned: true,
+        };
+      }),
+    };
+  });
 
   // Os que sobraram: um "Outros" por matéria e área, depois do último módulo.
   const orphans = topics.filter((t) => !placed.has(t.slug));
-  const groups = new Map<string, typeof orphans>();
+  const groups = new Map<string, Topic[]>();
   for (const t of orphans) {
     const key = `${t.disciplineId}|${t.area}`;
     groups.set(key, [...(groups.get(key) ?? []), t]);
@@ -104,23 +140,19 @@ function build(disciplineId?: DisciplineId): ModuleView[] {
       goal: "Os tópicos novos desta área, até entrarem num módulo.",
       cover: { kind: "arte", motif: "metodologia", seed: order },
       leftover: true,
-      topics: list.map((t, i) => ({
-        slug: t.slug,
-        title: t.title,
-        area: t.area,
-        draft: Boolean(t.draft),
-        number: topicNumber(order, i),
-        practice: Boolean(t.practiceTopic) && !t.questionAxes.length,
-      })),
+      station: false,
+      topics: list.map((t, i) => row(t, topicNumber(order, i))),
     });
   }
 
-  return views.sort(
-    (a, b) =>
-      a.disciplineId.localeCompare(b.disciplineId) ||
-      areaRank(a.area) - areaRank(b.area) ||
-      a.order - b.order,
-  );
+  return views
+    .filter((m) => m.topics.length > 0)
+    .sort(
+      (a, b) =>
+        a.disciplineId.localeCompare(b.disciplineId) ||
+        areaRank(a.area) - areaRank(b.area) ||
+        a.order - b.order,
+    );
 }
 
 let cache: ModuleView[] | null = null;
@@ -156,16 +188,22 @@ export interface TopicPlace {
 
 export function getTopicPlace(slug: string): TopicPlace | null {
   for (const mod of all()) {
-    const slugs = mod.topics.map((t) => t.slug);
-    const place = topicNeighbors(slugs, slug);
-    if (!place) continue;
-    const find = (s: string | null) => (s ? (mod.topics.find((t) => t.slug === s) ?? null) : null);
+    const own = mod.topics.find((t) => t.slug === slug && !t.planned);
+    if (!own) continue;
+    // Anterior e próximo só entre os que têm página: os previstos ficam de fora.
+    const open = mod.topics.filter((t) => !t.planned);
+    const place = topicNeighbors(
+      open.map((t) => t.slug),
+      slug,
+    );
+    const find = (s: string | null | undefined) =>
+      s ? (open.find((t) => t.slug === s) ?? null) : null;
     return {
       module: mod,
       areaName: AREA_NAMES[mod.area] ?? mod.area,
-      number: topicNumber(mod.order, place.index),
-      prev: find(place.prev),
-      next: find(place.next),
+      number: own.number,
+      prev: find(place?.prev),
+      next: find(place?.next),
     };
   }
   return null;
