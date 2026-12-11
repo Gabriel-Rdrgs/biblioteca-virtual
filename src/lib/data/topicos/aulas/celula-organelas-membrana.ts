@@ -13,9 +13,9 @@ import type { Lesson, SummaryBlock } from "@/lib/domain/topic-types";
  * - Tortora, Funke & Case, Microbiologia, 12ª ed. (cap. 4): procariotos ×
  *   eucariotos, ribossomos 70S/80S e a teoria endossimbiótica.
  *
- * O Tortora de anatomia e fisiologia (a base de nível do plano de AES 1) não
- * tem PDF na biblioteca: nada aqui vem dele. Quando ele chegar, a aula ganha
- * as páginas de nível e o que divergir vai para as notas de divergência.
+ * O Tortora de anatomia e fisiologia, citado no plano de AES 1, não é fonte
+ * do conteúdo de AES 1 (decisão do Gabriel, 11/12/2026): o nível vem do
+ * Junqueira & Carneiro, e o aprofundamento, do Lehninger e da Microbiologia.
  *
  * As páginas são as dos arquivos enviados pelo Gabriel em 11/12/2026; se o
  * PDF da biblioteca for outra cópia, conferir a numeração (ver HANDOFF).
