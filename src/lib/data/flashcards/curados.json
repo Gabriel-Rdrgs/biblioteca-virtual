@@ -1566,5 +1566,230 @@
    }
   ],
   "images": []
+ },
+ {
+  "id": "oficial:aes1-celula-organelas-membrana",
+  "slug": "aes1-celula-organelas-membrana",
+  "origin": "oficial",
+  "title": "Célula, organelas e membrana",
+  "description": "Procariotos e eucariotos, organelas e suas doenças, mosaico fluido e passagem pela bicamada.",
+  "disciplineId": "aes-1",
+  "areaId": "celula-bioquimica",
+  "collection": "Célula e biomoléculas",
+  "color": "#9c4a35",
+  "sourceNote": "Escrito a partir da aula do eixo (Junqueira & Carneiro, Biologia Celular e Molecular; Lehninger, 6ª ed.; Tortora, Microbiologia, 12ª ed.), com as páginas na aula. Pendente de revisão da turma.",
+  "cards": [
+   {
+    "id": "aes1-celula-01",
+    "kind": "texto",
+    "front": "**Procarioto** × **eucarioto**: onde fica o DNA?",
+    "back": "Procarioto: no **nucleoide**, sem envoltório e sem histonas. Eucarioto: no **núcleo**, com envoltório duplo e histonas.",
+    "axisId": "celula-organelas-membrana"
+   },
+   {
+    "id": "aes1-celula-02",
+    "kind": "texto",
+    "front": "Ribossomo **procariótico** × **eucariótico**.",
+    "back": "Procariótico **70S** (30S + 50S). Eucariótico **80S** (40S + 60S).",
+    "axisId": "celula-organelas-membrana",
+    "tip": {
+     "label": "Correlação clínica",
+     "text": "Estreptomicina e gentamicina agem na **30S**; eritromicina e cloranfenicol, na **50S**: o 80S humano escapa."
+    }
+   },
+   {
+    "id": "aes1-celula-03",
+    "kind": "texto",
+    "front": "Que ribossomo a **mitocôndria** tem?",
+    "back": "**70S**, parecido com o das bactérias.",
+    "axisId": "celula-organelas-membrana",
+    "tip": {
+     "label": "Atenção",
+     "text": "Por isso o cloranfenicol reduziu as cristas mitocondriais em células humanas cultivadas."
+    }
+   },
+   {
+    "id": "aes1-celula-04",
+    "kind": "texto",
+    "front": "Três evidências da **teoria endossimbiótica**.",
+    "back": "Mitocôndria (e cloroplasto) com **DNA circular**, **ribossomos 70S** e **divisão própria**, de tamanho e forma bacterianos.",
+    "axisId": "celula-organelas-membrana"
+   },
+   {
+    "id": "aes1-celula-05",
+    "kind": "texto",
+    "front": "Por que a **penicilina** não lesa a célula humana?",
+    "back": "Ela age no **peptideoglicano** da parede bacteriana, que a célula humana não tem.",
+    "axisId": "celula-organelas-membrana"
+   },
+   {
+    "id": "aes1-celula-06",
+    "kind": "texto",
+    "front": "Organelas de **duas membranas**.",
+    "back": "**Núcleo** (envoltório nuclear) e **mitocôndria**.",
+    "axisId": "celula-organelas-membrana",
+    "tip": {
+     "label": "Para memorizar",
+     "text": "Uma membrana: RE, Golgi, endossomo, lisossomo, peroxissomo. Nenhuma: ribossomo, citoesqueleto."
+    }
+   },
+   {
+    "id": "aes1-celula-07",
+    "kind": "texto",
+    "front": "O que é a **sequência sinal**?",
+    "back": "Trecho de cerca de **20 aminoácidos** no início da cadeia (oito ou mais apolares) que leva o ribossomo ao **RER**.",
+    "axisId": "celula-organelas-membrana"
+   },
+   {
+    "id": "aes1-celula-08",
+    "kind": "texto",
+    "front": "Proteínas feitas em **ribossomos livres** vão para…",
+    "back": "**Citosol, núcleo, mitocôndrias e peroxissomos**.",
+    "axisId": "celula-organelas-membrana"
+   },
+   {
+    "id": "aes1-celula-09",
+    "kind": "texto",
+    "front": "Proteínas feitas no **RER** vão para…",
+    "back": "O próprio **retículo**, a **membrana plasmática**, os **lisossomos** e a **secreção**.",
+    "axisId": "celula-organelas-membrana"
+   },
+   {
+    "id": "aes1-celula-10",
+    "kind": "texto",
+    "front": "Funções do **REL**.",
+    "back": "Síntese de **lipídios**, **desintoxicação** (citocromo P450), glicogenólise no fígado e **reserva de Ca²⁺**.",
+    "axisId": "celula-organelas-membrana",
+    "tip": {
+     "label": "Correlação clínica",
+     "text": "Barbitúricos fazem o REL do hepatócito crescer: mais enzimas, mais fármaco destruído, **tolerância**."
+    }
+   },
+   {
+    "id": "aes1-celula-11",
+    "kind": "texto",
+    "front": "Faces **cis** e **trans** do Golgi.",
+    "back": "**Cis** recebe do RER; **trans** expede para secreção, membrana plasmática ou lisossomo.",
+    "axisId": "celula-organelas-membrana"
+   },
+   {
+    "id": "aes1-celula-12",
+    "kind": "texto",
+    "front": "Endereço das **enzimas lisossômicas**.",
+    "back": "**Manose-6-fosfato**, posta no Golgi e reconhecida por receptores da rede trans.",
+    "axisId": "celula-organelas-membrana"
+   },
+   {
+    "id": "aes1-celula-13",
+    "kind": "texto",
+    "front": "pH do **lisossomo** e por quê.",
+    "back": "Perto de **5**: as hidrolases lisossômicas funcionam melhor em pH ácido.",
+    "axisId": "celula-organelas-membrana"
+   },
+   {
+    "id": "aes1-celula-14",
+    "kind": "texto",
+    "front": "**Doença de Pompe**.",
+    "back": "Falta a **glicosidase lisossômica** que degrada o glicogênio: glicogênio acumulado, sobretudo no fígado e no músculo.",
+    "axisId": "celula-organelas-membrana"
+   },
+   {
+    "id": "aes1-celula-15",
+    "kind": "texto",
+    "front": "O que é a **lipofuscina**?",
+    "back": "Pigmento pardo de **corpos residuais** (restos não digeridos), que aumenta com a idade em células que não se dividem: neurônio, músculo cardíaco.",
+    "axisId": "celula-organelas-membrana"
+   },
+   {
+    "id": "aes1-celula-16",
+    "kind": "texto",
+    "front": "Enzima marcadora do **peroxissomo** e sua função.",
+    "back": "**Catalase**: desfaz o peróxido de hidrogênio em água e oxigênio.",
+    "axisId": "celula-organelas-membrana"
+   },
+   {
+    "id": "aes1-celula-17",
+    "kind": "texto",
+    "front": "**Síndrome de Zellweger**.",
+    "back": "As enzimas peroxissomais são feitas, mas **não são importadas**: peroxissomos vazios.",
+    "axisId": "celula-organelas-membrana",
+    "tip": {
+     "label": "Atenção",
+     "text": "Falta de **uma enzima só** é a **adrenoleucodistrofia** (ácidos graxos de cadeia muito longa)."
+    }
+   },
+   {
+    "id": "aes1-celula-18",
+    "kind": "texto",
+    "front": "Por que a doença do **DNA mitocondrial** é de herança materna?",
+    "back": "As mitocôndrias do zigoto vêm do **óvulo**; as do espermatozoide não participam.",
+    "axisId": "celula-organelas-membrana"
+   },
+   {
+    "id": "aes1-celula-19",
+    "kind": "texto",
+    "front": "Por que a gravidade da doença mitocondrial varia entre irmãos?",
+    "back": "Há **várias cópias** de DNA por mitocôndria, que se repartem **ao acaso**: cada tecido recebe uma proporção diferente de cópias defeituosas.",
+    "axisId": "celula-organelas-membrana"
+   },
+   {
+    "id": "aes1-celula-20",
+    "kind": "texto",
+    "front": "Colchicina × taxol nos microtúbulos.",
+    "back": "**Colchicina** impede o crescimento e o microtúbulo se desmonta; **taxol** estabiliza. Nos dois casos, **sem fuso, sem mitose**.",
+    "axisId": "celula-organelas-membrana"
+   },
+   {
+    "id": "aes1-celula-21",
+    "kind": "texto",
+    "front": "Modelo do **mosaico fluido**.",
+    "back": "Bicamada de lipídios anfipáticos com **proteínas** mergulhadas; unidos por interações **não covalentes**, eles se movem no plano da membrana.",
+    "axisId": "celula-organelas-membrana"
+   },
+   {
+    "id": "aes1-celula-22",
+    "kind": "texto",
+    "front": "Proteína **integral** × **periférica**.",
+    "back": "**Integral**: interação hidrofóbica, só sai com **detergente**. **Periférica**: forças fracas, sai com **solução salina** ou mudança de pH.",
+    "axisId": "celula-organelas-membrana"
+   },
+   {
+    "id": "aes1-celula-23",
+    "kind": "texto",
+    "front": "Efeito do **colesterol** na membrana.",
+    "back": "Mais esterol, **menos fluidez**; aprofundando, ele **tampona** a fluidez (compacta caudas insaturadas, desordena as saturadas).",
+    "axisId": "celula-organelas-membrana"
+   },
+   {
+    "id": "aes1-celula-24",
+    "kind": "texto",
+    "front": "Onde fica o **glicocálice**?",
+    "back": "Só na **face externa**: açúcares de glicolipídios e glicoproteínas, extensão da própria membrana.",
+    "axisId": "celula-organelas-membrana",
+    "tip": {
+     "label": "Correlação clínica",
+     "text": "Os grupos **ABO** são diferenças nesses açúcares."
+    }
+   },
+   {
+    "id": "aes1-celula-25",
+    "kind": "texto",
+    "front": "**Fosfatidilserina** na face externa significa…",
+    "back": "**Apoptose** (sinal para o macrófago) ou, na plaqueta, participação na **coagulação**. Normalmente fica na lâmina citosólica.",
+    "axisId": "celula-organelas-membrana"
+   },
+   {
+    "id": "aes1-celula-26",
+    "kind": "texto",
+    "front": "Por que um **fármaco lipossolúvel** atravessa a membrana?",
+    "back": "Dissolve-se no miolo **apolar** da bicamada e passa por **difusão simples**, sem transportador e sem ATP.",
+    "axisId": "celula-organelas-membrana",
+    "tip": {
+     "label": "Atenção",
+     "text": "Íons e moléculas polares ficam barrados: precisam de **canal** ou **transportador**."
+    }
+   }
+  ],
+  "images": []
  }
 ]
