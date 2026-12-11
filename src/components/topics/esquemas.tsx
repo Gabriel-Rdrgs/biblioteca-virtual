@@ -10,6 +10,10 @@ import {
   type RelationPair,
 } from "@/lib/domain/esquema";
 import { cn } from "@/lib/utils";
+import { Arrow, Label } from "./esquema-pecas";
+import { CellDrawing, isCellKind } from "./esquemas-celula";
+import { MembraneDrawing, isMembraneKind } from "./esquemas-membrana";
+import { TransportDrawing, isTransportKind } from "./esquemas-transporte";
 
 /**
  * Os esquemas próprios dos resumos, em SVG desenhado por código. Cada um é
@@ -18,8 +22,6 @@ import { cn } from "@/lib/utils";
  * tokens do tema (classes `fill-*`/`stroke-*`), então valem no claro e no
  * escuro; o corpo é uma silhueta neutra, e as cores marcam planos e setas.
  */
-
-const FONT = 13;
 
 /* ---------------------------------------------------------------- peças */
 
@@ -62,69 +64,6 @@ function SideBody({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
       <line x1={41} y1={150} x2={41} y2={272} strokeWidth={17} strokeLinecap="round" fill="none" />
       <line x1={43} y1={282} x2={22} y2={284} strokeWidth={10} strokeLinecap="round" fill="none" />
     </g>
-  );
-}
-
-/** Seta com ponta (a ponta é um triângulo desenhado, sem `<marker>`). */
-function Arrow({
-  x1,
-  y1,
-  x2,
-  y2,
-  className = "stroke-ink-muted fill-ink-muted",
-  both = false,
-}: {
-  x1: number;
-  y1: number;
-  x2: number;
-  y2: number;
-  className?: string;
-  both?: boolean;
-}) {
-  const head = (fx: number, fy: number, tx: number, ty: number) => {
-    const a = Math.atan2(ty - fy, tx - fx);
-    const l = 7;
-    const w = 4;
-    const bx = tx - l * Math.cos(a);
-    const by = ty - l * Math.sin(a);
-    const px = w * Math.sin(a);
-    const py = -w * Math.cos(a);
-    return `${tx},${ty} ${bx + px},${by + py} ${bx - px},${by - py}`;
-  };
-  return (
-    <g className={className}>
-      <line x1={x1} y1={y1} x2={x2} y2={y2} strokeWidth={1.8} fill="none" />
-      <polygon points={head(x1, y1, x2, y2)} stroke="none" />
-      {both ? <polygon points={head(x2, y2, x1, y1)} stroke="none" /> : null}
-    </g>
-  );
-}
-
-function Label({
-  x,
-  y,
-  children,
-  anchor = "start",
-  strong = false,
-  muted = false,
-}: {
-  x: number;
-  y: number;
-  children: ReactNode;
-  anchor?: "start" | "middle" | "end";
-  strong?: boolean;
-  muted?: boolean;
-}) {
-  return (
-    <text
-      x={x}
-      y={y}
-      fontSize={FONT}
-      textAnchor={anchor}
-      className={cn(muted ? "fill-ink-muted" : "fill-ink", strong && "font-semibold")}
-    >
-      {children}
-    </text>
   );
 }
 
@@ -564,6 +503,9 @@ function Orientacao() {
 }
 
 function Drawing({ spec }: { spec: EsquemaSpec }) {
+  if (isCellKind(spec.kind)) return <CellDrawing kind={spec.kind} />;
+  if (isMembraneKind(spec.kind)) return <MembraneDrawing kind={spec.kind} />;
+  if (isTransportKind(spec.kind)) return <TransportDrawing kind={spec.kind} />;
   switch (spec.kind) {
     case "posicao":
       return <Posicao />;

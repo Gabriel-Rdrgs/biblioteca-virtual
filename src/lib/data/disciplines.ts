@@ -304,6 +304,19 @@ export const disciplines: readonly Discipline[] = [
           "Código de Ética Médica e a formação do médico",
         ],
       },
+      {
+        // A ementa do plano de ensino 2026.2 (seção 2), item por item.
+        title: "Ementa",
+        items: [
+          "Metodologias Ativas: Aprendizagem Baseada em Problemas (ABP)",
+          "História da Medicina e das grandes epidemias",
+          "Conceitos de saúde ao longo da história",
+          "Introdução ao estudo da célula",
+          "Características, estrutura molecular, composição, classificações e funções das macromoléculas",
+          "Vitaminas",
+          "Processos celulares relacionados à homeostase",
+        ],
+      },
     ],
     teachers: [],
     notes: [

@@ -46,6 +46,17 @@ export interface SourceRef {
 export const BOOK_SHORT: Readonly<Record<string, string>> = {
   "moore-anatomia-clinica": "Moore, 9ª ed.",
   "cinesiologia-clinica-e-anatomia": "Lippert, 5ª ed.",
+  // AES 1: os livros de célula e bioquímica (a edição do arquivo da biblioteca).
+  "principios-de-anatomia-e-fisiologia": "Tortora, Princípios de Anatomia e Fisiologia, 14ª ed.",
+  "lehninger-principios-de-bioquimica": "Lehninger, 6ª ed.",
+  "biologia-celular-e-molecular": "Junqueira & Carneiro, Biologia Celular e Molecular",
+  "biologia-molecular-da-celula": "Alberts, Biologia Molecular da Célula",
+  "a-celula": "A Célula",
+  "guyton-hall-fisiologia-medica": "Guyton & Hall",
+  "gartner-tratado-de-histologia": "Gartner, 5ª ed.",
+  "histologia-basica-junqueira": "Junqueira, Histologia Básica, 10ª ed.",
+  "biologia-de-campbell": "Campbell, Biologia",
+  "microbiologia-tortora": "Tortora, Funke & Case, Microbiologia, 12ª ed.",
 };
 
 /** "Moore, 9ª ed., cap. 3 — Plexo braquial · Quadro 3.8 · PDF p. 291". */

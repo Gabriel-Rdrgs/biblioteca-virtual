@@ -34,7 +34,11 @@ imagem, esquema ou 3D. Brief do Gabriel de 11/12/2026 (Partes A, B e C).
 - **Feito:** Fases 1 a 3 e o piloto da Fase 4 (aula de referenciais), tudo na `main`.
 - **Para o Gabriel:** (1) rodar `npm run render:atlas -- capas` com o app no ar e
   `npm run upload:storage resumos` (sem isso, a produção mostra a arte SVG nas capas); (2) revisar
-  o piloto em `/topicos/anatomia-referenciais` antes de seguir para os outros eixos.
+  o piloto em `/topicos/anatomia-referenciais` antes de seguir para os outros eixos; (3) revisar
+  a aula de transporte em `/topicos/celula-bioquimica-homeostase-transporte` e rodar
+  `npm run upload:storage resumos` para subir as fotos do Commons (`storage/resumos/citologia-*`).
+- **Citologia de AES 1:** um eixo por ciclo. Feitos: visão geral, membrana, transporte. Próximo:
+  endomembranas. Fotos com licença livre vêm do manifesto `src/lib/data/figuras/commons.json`.
 
 ## Próximos passos
 
@@ -63,10 +67,10 @@ imagem, esquema ou 3D. Brief do Gabriel de 11/12/2026 (Partes A, B e C).
 
 ## Registro de andamento
 
-| Data       | Quem   | O que foi feito                                                                                                                                                                                                                                           | Próximo passo                |
-| ---------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| 11/12/2026 | Claude | Telas (`ModuleBrowser`, faixa, migalhas), estação por módulo de MAC I e módulos de todas as matérias (80). Check verde (651).                                                                                                                             | Fase 3                       |
-| 11/12/2026 | Claude | Miologia com ação, inervação e movimentos; embriologia com gametogênese e ciclo ovariano (previstos).                                                                                                                                                     | Fase 3                       |
-| 11/12/2026 | Claude | Fase 3: `npm run render:atlas` e 13 capas da anatomia (Z-Anatomy, CC BY-SA 4.0). Check verde; e2e de módulos 14/14.                                                                                                                                       | Gabriel gera e sobe as capas |
-| 11/12/2026 | Claude | Fase 4 (piloto): bloco `esquema`, regra de cobertura e referenciais com 6 esquemas, 15 renders e corpo 3D. Check verde (667); e2e 20/20.                                                                                                                  | Gabriel revisa o piloto      |
-| 11/12/2026 | Cline  | Terminologia do piloto: a questão do joelho (`anat-ref-o4`), o gabarito dela, a rubrica da `anat-ref-d3` e o quiz da aula agora dizem "eixo laterolateral (transverso)", como nos cartões. Nenhum fato clínico mudou; `npm run check` verde (667 testes). | Gabriel revisa o piloto      |
+| Data       | Quem   | O que foi feito                                                                                                                                                          | Próximo passo                   |
+| ---------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------- |
+| 11/12/2026 | Claude | Fase 4 (piloto): bloco `esquema`, regra de cobertura e referenciais com 6 esquemas, 15 renders e corpo 3D. Check verde (667); e2e 20/20.                                 | Gabriel revisa o piloto         |
+| 11/12/2026 | Cline  | Terminologia do piloto: a questão do joelho (`anat-ref-o4`), o gabarito, a rubrica da `anat-ref-d3` e o quiz dizem "eixo laterolateral (transverso)". Check verde (667). | Gabriel revisa o piloto         |
+| 11/12/2026 | Claude | AES 1: módulos M1–M5 pela ementa, área `celula-bioquimica` e piloto do eixo de célula (aula, 6 esquemas, 15 questões, 26 cartões). Check verde (683).                    | Gabriel aprova o piloto         |
+| 11/12/2026 | Claude | Citologia de AES 1 em 3 módulos e 8 eixos; aula de membrana (14 seções, 4 esquemas novos), 20 questões e 26 cartões. Check verde (698).                                  | Gabriel aprova; eixo transporte |
+| 11/12/2026 | Claude | Eixo transporte: aula (15 seções, 9 esquemas, 3 fotos do Commons), 20 questões e 25 cartões; campo de conhecimento nos eixos. Check verde (724); e2e 32/32.              | Gabriel aprova; endomembranas   |
