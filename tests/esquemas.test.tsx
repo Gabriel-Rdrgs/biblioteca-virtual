@@ -10,6 +10,12 @@ const SPECS: EsquemaSpec[] = [
   { kind: "eixos" },
   { kind: "corte" },
   { kind: "orientacao" },
+  { kind: "celula" },
+  { kind: "procarioto-eucarioto" },
+  { kind: "membrana" },
+  { kind: "via-secretora" },
+  { kind: "mitocondria" },
+  { kind: "difusao" },
 ];
 
 describe("Esquema", () => {
