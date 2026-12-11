@@ -41,7 +41,8 @@ if (desconhecida) {
  * O que vai para o bucket, e com que tipo.
  *
  * Os cadernos de simulado levam figuras junto — jpg, png e svg — e mandar
- * só os PDFs deixava as questões sem imagem no deploy.
+ * só os PDFs deixava as questões sem imagem no deploy. As figuras dos
+ * resumos (renders do atlas, fotos do Commons) são WebP.
  */
 const TIPOS = {
   ".pdf": "application/pdf",
@@ -49,6 +50,7 @@ const TIPOS = {
   ".png": "image/png",
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
 };
 const tipoDe = (name) => TIPOS[name.slice(name.lastIndexOf(".")).toLowerCase()];
 
