@@ -18,46 +18,41 @@ imagem, esquema ou 3D. Brief do Gabriel de 11/12/2026 (Partes A, B e C).
   geradas por script que o Gabriel roda e sobe com `npm run upload:storage`. Até subir, a capa é a
   arte SVG.
 
-## Módulos (45)
+## Módulos (80, 72 tópicos previstos)
 
-- **Anatomia (13):** linguagem · ossos e articulações · músculo · crânio · face e pescoço · coluna e
-  dorso · paredes do abdome e da pelve · MS ossos/articulações · MS músculos · MS nervos e vasos ·
-  MI ossos/articulações · MI músculos · MI nervos. Temas da prática (úmero, bíceps, cotovelo,
-  radial, fêmur, joelho) no fim do módulo do assunto.
-- **Histologia (13):** epitélios · conjuntivo · cartilagem · osso · sangue · músculo · nervo e medula
-  · encéfalo · vasos · pele · pulmão · glândulas · tubo digestivo.
-- **Embriologia (4):** ovário · implantação · gastrulação · neurulação.
-- **Parasitologia (6):** introdução · protozoários intestinais e urogenitais · do sangue e dos
-  tecidos · cestódeos · trematódeos · nematódeos.
-- **IC I (5)** e **AES 2 · Biologia celular (4).**
+- **MAC I:** Anatomia 13 · Histologia 13 · Embriologia 5 (gametogênese e ciclo ovariano → 1ª, 2ª,
+  3ª e 4ª semanas) · Parasitologia 6. Estação de prova prática só em Anatomia, Histologia e
+  Embriologia (a de HA é diferente e fica para depois).
+- **Demais matérias, pelos planos de ensino:** HA I 8 · IESCG I 6 · HM I 6 · IC I 6 · AES 1 4 ·
+  AES 2 (Biologia celular) 7 · AES 3 6. Tópico sem material aparece como "Em breve · previsto no
+  plano de ensino"; quando o material entra com o mesmo slug, o módulo passa a abri-lo.
+- Músculos: cada eixo de miologia traz ação e inervação de cada músculo e os movimentos da região;
+  os módulos de nervos aprofundam.
 
 ## Estado atual
 
-- **Feito:** Fase 1 (dados, Zod, repository `src/lib/repository/modules.ts`, testes).
-- **Falta:** Fase 2 (telas), estação por módulo, Fase 3 (capas), Fase 4 (imagens da aula de
-  referenciais, piloto: parar e mostrar).
+- **Feito:** Fases 1 a 3 e o piloto da Fase 4 (aula de referenciais), tudo na `main`.
+- **Para o Gabriel:** (1) rodar `npm run render:atlas -- capas` com o app no ar e
+  `npm run upload:storage resumos` (sem isso, a produção mostra a arte SVG nas capas); (2) revisar
+  o piloto em `/topicos/anatomia-referenciais` antes de seguir para os outros eixos.
 
 ## Próximos passos
 
-1. **Fase 2:** `ModuleBrowser` em `/topicos` (chips de matéria e de área) e na aba "Estudar";
-   painel do módulo aberto com a lista numerada; migalhas, faixa do módulo e anterior/próximo na
-   página do tópico. E2E obrigatório (393 px e desktop, claro e escuro).
-2. **Estação do módulo:** montada do que já existe (estações da prova prática, estruturas do 3D,
-   lâminas em modo prova, questões do banco). Mostrar o desenho ao Gabriel antes de codar.
-3. **Fase 3:** `tools/render-atlas.mjs` com manifestos; capas WebP ≤ 80 KB em `storage/resumos/`;
-   rodapé de créditos.
-4. **Fase 4:** bloco `esquema`, crédito em `figuras`, cobertura de imagens; piloto em referenciais.
+1. Ajustes do Gabriel no piloto (esquemas, escolha das fotos, legendas).
+2. Demais aulas de anatomia (hoje só `irrigacao-ms`, abaixo da meta), um eixo por ciclo, com
+   manifesto do `render-atlas`.
+3. Capas da histologia a partir dos blocos das lâminas (estão só no R2): script para o Gabriel.
 
 ## Critérios de aceite
 
 - [x] Todo tópico em exatamente um módulo; nenhum slug desconhecido; ordens contíguas; capa e
       crédito em todo módulo; nenhum módulo vazio (`tests/modules.test.ts`)
 - [x] Código novo lê por `src/lib/repository`, sem importar `@/lib/data` nas telas
-- [ ] Em 393 px, 2 cards de módulo inteiros na primeira tela; desktop em 2 a 3 colunas
-- [ ] `/topicos/<slug>` e `/topicos#<matéria>` continuam valendo
-- [ ] Capas ≤ 80 KB, com `alt`, véu com contraste ≥ 4,5:1 nos dois temas, créditos no rodapé
-- [ ] Aula de referenciais: ≥ 6 imagens, 1 por seção espacial, ≥ 1 esquema SVG, ≥ 1 `corpo3d`
-- [ ] `npm run check` verde ao fim de cada fase
+- [x] Em 393 px, 2 cards de módulo inteiros na primeira tela; desktop em 2 a 3 colunas
+- [x] `/topicos/<slug>` e `/topicos#<matéria>` continuam valendo
+- [x] Capas ≤ 80 KB, com `alt`, véu com contraste ≥ 4,5:1 nos dois temas, créditos no rodapé
+- [x] Aula de referenciais: ≥ 6 imagens, 1 por seção espacial, ≥ 1 esquema SVG, ≥ 1 `corpo3d`
+- [x] `npm run check` verde ao fim de cada fase
 
 ## Armadilhas e pontos de atenção
 
@@ -68,6 +63,10 @@ imagem, esquema ou 3D. Brief do Gabriel de 11/12/2026 (Partes A, B e C).
 
 ## Registro de andamento
 
-| Data       | Quem   | O que foi feito                                                                                                                                                                      | Próximo passo                   |
-| ---------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------- |
-| 11/12/2026 | Claude | Fase 1: 45 módulos validados por Zod em `data/modulos`, `repository/modules.ts` (numeração, vizinhos, "Outros", créditos) e testes. `npm run check` verde (42 arquivos, 633 testes). | Fase 2: `ModuleBrowser` e telas |
+| Data       | Quem   | O que foi feito                                                                                                                          | Próximo passo                |
+| ---------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| 11/12/2026 | Claude | Fase 1: módulos validados por Zod em `data/modulos` e `repository/modules.ts`. `npm run check` verde (633 testes).                       | Fase 2                       |
+| 11/12/2026 | Claude | Telas (`ModuleBrowser`, faixa, migalhas), estação por módulo de MAC I e módulos de todas as matérias (80). Check verde (651).            | Fase 3                       |
+| 11/12/2026 | Claude | Miologia com ação, inervação e movimentos; embriologia com gametogênese e ciclo ovariano (previstos).                                    | Fase 3                       |
+| 11/12/2026 | Claude | Fase 3: `npm run render:atlas` e 13 capas da anatomia (Z-Anatomy, CC BY-SA 4.0). Check verde; e2e de módulos 14/14.                      | Gabriel gera e sobe as capas |
+| 11/12/2026 | Claude | Fase 4 (piloto): bloco `esquema`, regra de cobertura e referenciais com 6 esquemas, 15 renders e corpo 3D. Check verde (667); e2e 20/20. | Gabriel revisa o piloto      |
