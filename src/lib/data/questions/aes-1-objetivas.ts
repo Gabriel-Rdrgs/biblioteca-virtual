@@ -55,6 +55,8 @@ const celula: ObjectiveQuestion[] = [
   },
   {
     ...base,
+    // Do piloto; passou para a aula de membrana (o id não muda).
+    axisId: "membrana-plasmatica",
     id: "aes1-cel-o03",
     topic: "Membrana plasmática",
     difficulty: 1,
@@ -163,6 +165,8 @@ const celula: ObjectiveQuestion[] = [
   },
   {
     ...base,
+    // Do piloto; passou para a aula de membrana (o id não muda).
+    axisId: "membrana-plasmatica",
     id: "aes1-cel-o09",
     topic: "Fármacos e membrana",
     difficulty: 3,
@@ -181,6 +185,8 @@ const celula: ObjectiveQuestion[] = [
   },
   {
     ...base,
+    // Do piloto; passou para a aula de membrana (o id não muda).
+    axisId: "membrana-plasmatica",
     id: "aes1-cel-o10",
     topic: "Assimetria da membrana",
     difficulty: 3,

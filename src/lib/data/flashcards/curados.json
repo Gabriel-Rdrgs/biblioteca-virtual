@@ -1571,8 +1571,8 @@
   "id": "oficial:aes1-celula-organelas-membrana",
   "slug": "aes1-celula-organelas-membrana",
   "origin": "oficial",
-  "title": "Célula, organelas e membrana",
-  "description": "Procariotos e eucariotos, organelas e suas doenças, mosaico fluido e passagem pela bicamada.",
+  "title": "A célula: visão geral",
+  "description": "Procariotos e eucariotos, as organelas e as doenças de quando falham.",
   "disciplineId": "aes-1",
   "areaId": "celula-bioquimica",
   "collection": "Célula e biomoléculas",
@@ -1738,34 +1738,49 @@
     "front": "Colchicina × taxol nos microtúbulos.",
     "back": "**Colchicina** impede o crescimento e o microtúbulo se desmonta; **taxol** estabiliza. Nos dois casos, **sem fuso, sem mitose**.",
     "axisId": "celula-organelas-membrana"
-   },
+   }
+  ],
+  "images": []
+ },
+ {
+  "id": "oficial:aes1-membrana-plasmatica",
+  "slug": "aes1-membrana-plasmatica",
+  "origin": "oficial",
+  "title": "Membrana plasmática",
+  "description": "Bicamada e efeito hidrofóbico, lipídeos e fluidez, assimetria, proteínas de membrana, hemácia, glicocálice e fusão.",
+  "disciplineId": "aes-1",
+  "areaId": "celula-bioquimica",
+  "collection": "Célula e biomoléculas",
+  "color": "#9c4a35",
+  "sourceNote": "Escrito a partir da aula do eixo (Alberts, Biologia Molecular da Célula, 6ª ed.; Junqueira & Carneiro, Biologia Celular e Molecular; Lehninger, 6ª ed.), com as páginas na aula. Pendente de revisão da turma.",
+  "cards": [
    {
     "id": "aes1-celula-21",
     "kind": "texto",
     "front": "Modelo do **mosaico fluido**.",
     "back": "Bicamada de lipídios anfipáticos com **proteínas** mergulhadas; unidos por interações **não covalentes**, eles se movem no plano da membrana.",
-    "axisId": "celula-organelas-membrana"
+    "axisId": "membrana-plasmatica"
    },
    {
     "id": "aes1-celula-22",
     "kind": "texto",
     "front": "Proteína **integral** × **periférica**.",
     "back": "**Integral**: interação hidrofóbica, só sai com **detergente**. **Periférica**: forças fracas, sai com **solução salina** ou mudança de pH.",
-    "axisId": "celula-organelas-membrana"
+    "axisId": "membrana-plasmatica"
    },
    {
     "id": "aes1-celula-23",
     "kind": "texto",
     "front": "Efeito do **colesterol** na membrana.",
-    "back": "Mais esterol, **menos fluidez**; aprofundando, ele **tampona** a fluidez (compacta caudas insaturadas, desordena as saturadas).",
-    "axisId": "celula-organelas-membrana"
+    "back": "Os livros divergem: **menos fluidez** (Junqueira) × **tampona** a fluidez, enrijece perto das cabeças e impede a cristalização (Alberts, Lehninger).",
+    "axisId": "membrana-plasmatica"
    },
    {
     "id": "aes1-celula-24",
     "kind": "texto",
     "front": "Onde fica o **glicocálice**?",
     "back": "Só na **face externa**: açúcares de glicolipídios e glicoproteínas, extensão da própria membrana.",
-    "axisId": "celula-organelas-membrana",
+    "axisId": "membrana-plasmatica",
     "tip": {
      "label": "Correlação clínica",
      "text": "Os grupos **ABO** são diferenças nesses açúcares."
@@ -1776,18 +1791,166 @@
     "kind": "texto",
     "front": "**Fosfatidilserina** na face externa significa…",
     "back": "**Apoptose** (sinal para o macrófago) ou, na plaqueta, participação na **coagulação**. Normalmente fica na lâmina citosólica.",
-    "axisId": "celula-organelas-membrana"
+    "axisId": "membrana-plasmatica"
    },
    {
     "id": "aes1-celula-26",
     "kind": "texto",
     "front": "Por que um **fármaco lipossolúvel** atravessa a membrana?",
     "back": "Dissolve-se no miolo **apolar** da bicamada e passa por **difusão simples**, sem transportador e sem ATP.",
-    "axisId": "celula-organelas-membrana",
+    "axisId": "membrana-plasmatica",
     "tip": {
      "label": "Atenção",
      "text": "Íons e moléculas polares ficam barrados: precisam de **canal** ou **transportador**."
     }
+   },
+   {
+    "id": "aes1-membrana-01",
+    "kind": "texto",
+    "front": "O que é o **efeito hidrofóbico**?",
+    "back": "A água em volta de moléculas apolares se **ordena** (custa energia livre); juntar as partes apolares **reduz** essa água ordenada.",
+    "axisId": "membrana-plasmatica"
+   },
+   {
+    "id": "aes1-membrana-02",
+    "kind": "texto",
+    "front": "Molécula anfifílica em **cone** × em **cilindro**.",
+    "back": "**Cone** (uma cauda) forma **micela**; **cilindro** (duas caudas, fosfolipídeo) forma **bicamada**.",
+    "axisId": "membrana-plasmatica"
+   },
+   {
+    "id": "aes1-membrana-03",
+    "kind": "texto",
+    "front": "Por que a bicamada se **fecha** e se **ressela**?",
+    "back": "A borda aberta exporia caudas à água; fechar-se num **compartimento** elimina a borda.",
+    "axisId": "membrana-plasmatica"
+   },
+   {
+    "id": "aes1-membrana-04",
+    "kind": "texto",
+    "front": "Espessura da **bicamada** × da **unidade de membrana**.",
+    "back": "Bicamada **≈ 5 nm** (Alberts); unidade de membrana ao ME **7 a 10 nm** (Junqueira).",
+    "axisId": "membrana-plasmatica"
+   },
+   {
+    "id": "aes1-membrana-05",
+    "kind": "texto",
+    "front": "Esqueleto do **fosfoglicerídeo** × do **esfingolipídeo**.",
+    "back": "Fosfoglicerídeo: **glicerol**. Esfingolipídeo: **esfingosina** (ex.: esfingomielina).",
+    "axisId": "membrana-plasmatica"
+   },
+   {
+    "id": "aes1-membrana-06",
+    "kind": "texto",
+    "front": "Os lipídeos do folheto **externo** da hemácia.",
+    "back": "**Fosfatidilcolina**, **esfingomielina** e **glicolipídeos**.",
+    "axisId": "membrana-plasmatica"
+   },
+   {
+    "id": "aes1-membrana-07",
+    "kind": "texto",
+    "front": "Os lipídeos do folheto **interno** da hemácia.",
+    "back": "**Fosfatidiletanolamina**, **fosfatidilserina** (negativa) e **fosfatidilinositol**.",
+    "axisId": "membrana-plasmatica"
+   },
+   {
+    "id": "aes1-membrana-08",
+    "kind": "texto",
+    "front": "Velocidade da **difusão lateral** × do **flip-flop**.",
+    "back": "Lateral: **10⁷ trocas/s**, cerca de 2 µm em 1 s. Flip-flop: **horas** sem enzima (exceto colesterol).",
+    "axisId": "membrana-plasmatica"
+   },
+   {
+    "id": "aes1-membrana-09",
+    "kind": "texto",
+    "front": "**Flipase**, **flopase** e **scramblase**.",
+    "back": "Flipase: fora → dentro, **ATP**. Flopase: dentro → fora, **ATP**. Scramblase: dois sentidos, **sem ATP**, ativada por **Ca²⁺**.",
+    "axisId": "membrana-plasmatica",
+    "tip": {
+     "label": "Correlação clínica",
+     "text": "Na **apoptose**, a scramblase expõe a fosfatidilserina para os macrófagos."
+    }
+   },
+   {
+    "id": "aes1-membrana-10",
+    "kind": "texto",
+    "front": "O que deixa a membrana **mais fluida no frio**?",
+    "back": "Caudas **mais curtas** e com **duplas cis**: baixam a temperatura de transição para o gel.",
+    "axisId": "membrana-plasmatica"
+   },
+   {
+    "id": "aes1-membrana-11",
+    "kind": "texto",
+    "front": "**Balsa lipídica**.",
+    "back": "Agrupamento de **esfingolipídeos** e **colesterol**, mais espesso, com proteínas de **GPI**; pequeno e **passageiro** na célula viva.",
+    "axisId": "membrana-plasmatica"
+   },
+   {
+    "id": "aes1-membrana-12",
+    "kind": "texto",
+    "front": "**Cavéola**.",
+    "back": "Balsa curvada para dentro pela **caveolina**; participa da **endocitose**.",
+    "axisId": "membrana-plasmatica"
+   },
+   {
+    "id": "aes1-membrana-13",
+    "kind": "texto",
+    "front": "Quantos aminoácidos atravessam a bicamada em **α-hélice**?",
+    "back": "Cerca de **20 a 30** hidrofóbicos: um pico no **gráfico de hidropatia**.",
+    "axisId": "membrana-plasmatica"
+   },
+   {
+    "id": "aes1-membrana-14",
+    "kind": "texto",
+    "front": "**Barril β** de membrana.",
+    "back": "Fitas β num cilindro rígido com poro aquoso: as **porinas** da membrana externa de bactérias e **mitocôndrias**.",
+    "axisId": "membrana-plasmatica"
+   },
+   {
+    "id": "aes1-membrana-15",
+    "kind": "texto",
+    "front": "As três **âncoras lipídicas** do lado citosólico.",
+    "back": "**Miristoil** (glicina N-terminal), **palmitoil** (cisteína, removível) e **prenila** (cisteína perto do C-terminal).",
+    "axisId": "membrana-plasmatica"
+   },
+   {
+    "id": "aes1-membrana-16",
+    "kind": "texto",
+    "front": "De que lado ficam **açúcares** e **dissulfetos** da proteína transmembrana?",
+    "back": "Na face **externa**: são feitos no lúmen do RE e do Golgi, e o citosol é **redutor**.",
+    "axisId": "membrana-plasmatica"
+   },
+   {
+    "id": "aes1-membrana-17",
+    "kind": "texto",
+    "front": "O que prende a **espectrina** à membrana da hemácia?",
+    "back": "**Anquirina** → **banda 3**; **banda 4.1** → **glicoforina**.",
+    "axisId": "membrana-plasmatica",
+    "tip": {
+     "label": "Correlação clínica",
+     "text": "Defeito na espectrina: hemácia **esférica**, **frágil** e anemia."
+    }
+   },
+   {
+    "id": "aes1-membrana-18",
+    "kind": "texto",
+    "front": "Função da **banda 3**.",
+    "back": "Trocar **bicarbonato** por **cloreto** através da membrana da hemácia (transporte de CO₂).",
+    "axisId": "membrana-plasmatica"
+   },
+   {
+    "id": "aes1-membrana-19",
+    "kind": "texto",
+    "front": "Receptor da **toxina da cólera**.",
+    "back": "O gangliosídeo **GM1**: a toxina eleva o **AMP cíclico** e provoca saída de Cl⁻ e água.",
+    "axisId": "membrana-plasmatica"
+   },
+   {
+    "id": "aes1-membrana-20",
+    "kind": "texto",
+    "front": "O que a **toxina botulínica** corta?",
+    "back": "As **SNAREs** e a **SNAP25**: a vesícula não se funde e o neurotransmissor não sai.",
+    "axisId": "membrana-plasmatica"
    }
   ],
   "images": []

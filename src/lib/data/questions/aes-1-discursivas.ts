@@ -83,6 +83,8 @@ const celula: DiscursiveQuestion[] = [
   },
   {
     ...base,
+    // Do piloto; passou para a aula de membrana (o id não muda).
+    axisId: "membrana-plasmatica",
     id: "aes1-cel-d03",
     topic: "Membrana e fármacos",
     difficulty: 3,
