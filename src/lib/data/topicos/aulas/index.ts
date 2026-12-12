@@ -38,6 +38,8 @@ import { nucleo } from "./nucleo";
 import { irrigacaoMs } from "./irrigacao-ms";
 import { susApsPrincipiosDiretrizes } from "./sus-aps-principios-diretrizes-sus";
 import { susApsOrganizacaoGestao } from "./sus-aps-organizacao-gestao-controle-social";
+import { susApsApsHistoriaPnab } from "./sus-aps-aps-historia-pnab";
+import { susApsEstrategiaSaudeFamilia } from "./sus-aps-estrategia-saude-familia";
 import { susApsHistoriaPoliticas } from "./sus-aps-historia-politicas-saude";
 import { susApsReformaSanitaria } from "./sus-aps-reforma-sanitaria";
 
@@ -79,6 +81,8 @@ export const lessons: readonly Lesson[] = [
   susApsReformaSanitaria,
   susApsPrincipiosDiretrizes,
   susApsOrganizacaoGestao,
+  susApsApsHistoriaPnab,
+  susApsEstrategiaSaudeFamilia,
 ];
 
 const BY_AXIS = new Map(lessons.map((l) => [`${l.areaId}/${l.axisId}`, l]));
