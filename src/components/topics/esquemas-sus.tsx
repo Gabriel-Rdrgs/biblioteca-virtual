@@ -1,4 +1,13 @@
 import type { EsquemaKind } from "@/lib/domain/esquema";
+import {
+  SUS_FIGURES,
+  gradeRowHeight,
+  gradeRows,
+  type SusBox,
+  type SusFigureKind,
+  type SusGrade,
+  type SusTimeline,
+} from "@/lib/domain/esquemas-sus";
 import { Arrow, Label } from "./esquema-pecas";
 
 /**
@@ -418,4 +427,165 @@ export function SusDrawing({ kind }: { kind: SusKind }) {
     case "sus-financiamento-caixas":
       return <FinanciamentoCaixas />;
   }
+}
+
+/* ------------------------------------------- quadros feitos de dados */
+
+const W = 680;
+const MARGIN = 20;
+const TOP = 46;
+const GAP = 14;
+
+interface Rect {
+  readonly x: number;
+  readonly y: number;
+  readonly w: number;
+  readonly h: number;
+}
+
+function rectOf(f: SusGrade, b: SusBox): Rect {
+  const cellW = (W - 2 * MARGIN) / f.cols;
+  return {
+    x: MARGIN + b.col * cellW + GAP / 2,
+    y: TOP + (gradeRows(f).tops[b.row] ?? 0),
+    w: (b.span ?? 1) * cellW - GAP,
+    h: gradeRowHeight(f, b.row) - 22,
+  };
+}
+
+/** A seta entre duas caixas: de baixo para cima entre linhas; de lado na mesma linha. */
+function arrowBetween(a: Rect, b: Rect) {
+  if (b.y > a.y) {
+    const ax = a.x + a.w / 2;
+    const bx = Math.min(Math.max(ax, b.x + 12), b.x + b.w - 12);
+    return { x1: ax, y1: a.y + a.h + 2, x2: bx, y2: b.y - 3 };
+  }
+  if (b.y < a.y) return { x1: a.x + a.w / 2, y1: a.y - 2, x2: b.x + b.w / 2, y2: b.y + b.h + 3 };
+  return b.x > a.x
+    ? { x1: a.x + a.w + 1, y1: a.y + a.h / 2, x2: b.x - 3, y2: b.y + b.h / 2 }
+    : { x1: a.x - 1, y1: a.y + a.h / 2, x2: b.x + b.w + 3, y2: b.y + b.h / 2 };
+}
+
+function Grade({ f }: { f: SusGrade }) {
+  const notes = f.notes ?? [];
+  const rowsTotal = gradeRows(f).total;
+  const height = TOP + rowsTotal + notes.length * 20 + 6;
+  const rects = new Map(f.boxes.map((b) => [b.id, rectOf(f, b)]));
+  return (
+    <svg viewBox={`0 0 ${W} ${height}`}>
+      <Label x={14} y={24} strong>
+        {f.heading}
+      </Label>
+      {f.boxes.map((b) => {
+        const r = rectOf(f, b);
+        const lines = b.lines ?? [];
+        // Sem linhas, o título fica no meio da caixa.
+        const titleY = lines.length ? r.y + 20 : r.y + r.h / 2 + 5;
+        return (
+          <g key={b.id}>
+            <rect
+              x={r.x}
+              y={r.y}
+              width={r.w}
+              height={r.h}
+              rx={8}
+              strokeWidth={1.4}
+              className={BOX[b.tone]}
+            />
+            <text
+              x={r.x + r.w / 2}
+              y={titleY}
+              fontSize={13}
+              textAnchor="middle"
+              className={b.tone === "sus" ? "fill-surface font-semibold" : "fill-ink font-semibold"}
+            >
+              {b.title}
+            </text>
+            {lines.map((line, i) => (
+              <text
+                key={line}
+                x={r.x + r.w / 2}
+                y={r.y + 37 + i * 15}
+                fontSize={12}
+                textAnchor="middle"
+                className={b.tone === "sus" ? "fill-surface" : "fill-ink-muted"}
+              >
+                {line}
+              </text>
+            ))}
+          </g>
+        );
+      })}
+      {(f.arrows ?? []).map(([from, to]) => {
+        const a = rects.get(from);
+        const b = rects.get(to);
+        if (!a || !b) return null;
+        return <Arrow key={`${from}-${to}`} {...arrowBetween(a, b)} />;
+      })}
+      {notes.map((note, i) => (
+        <Label key={note} x={W / 2} y={TOP + rowsTotal + 8 + i * 20} anchor="middle" muted>
+          {note}
+        </Label>
+      ))}
+    </svg>
+  );
+}
+
+function Linha({ f }: { f: SusTimeline }) {
+  const y = 170;
+  const x0 = 50;
+  const step = (W - 2 * x0) / Math.max(1, f.marcos.length - 1);
+  return (
+    <svg viewBox={`0 0 ${W} 330`}>
+      <Label x={14} y={24} strong>
+        {f.heading}
+      </Label>
+      <Arrow x1={20} y1={y} x2={665} y2={y} className="stroke-line-strong fill-line-strong" />
+      {f.marcos.map((m, i) => {
+        const x = x0 + i * step;
+        const up = i % 2 === 0;
+        return (
+          <g key={m.ano}>
+            <line
+              x1={x}
+              y1={y}
+              x2={x}
+              y2={up ? y - 40 : y + 22}
+              strokeWidth={1.2}
+              className="stroke-line-strong"
+            />
+            <circle cx={x} cy={y} r={7} strokeWidth={1.4} className={BOX[m.tone]} />
+            <Label x={x} y={up ? y - 46 : y + 40} anchor="middle" strong>
+              {m.ano}
+            </Label>
+            {m.texto.map((t, j) => (
+              <text
+                key={t}
+                x={x}
+                y={up ? y - 86 + j * 16 : y + 58 + j * 16}
+                fontSize={11}
+                textAnchor="middle"
+                className="fill-ink-muted"
+              >
+                {t}
+              </text>
+            ))}
+          </g>
+        );
+      })}
+      {f.legend.map((l, i) => (
+        <g key={l.label}>
+          <rect x={30 + i * 160} y={292} width={12} height={12} rx={2} className={BOX[l.tone]} />
+          <Label x={48 + i * 160} y={303} muted>
+            {l.label}
+          </Label>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+export function SusFigureDrawing({ kind }: { kind: SusFigureKind }) {
+  const f = SUS_FIGURES[kind];
+  return f.type === "linha" ? <Linha f={f} /> : <Grade f={f} />;
 }

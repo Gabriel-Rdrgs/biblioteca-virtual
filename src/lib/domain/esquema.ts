@@ -1,4 +1,10 @@
 import { z } from "zod";
+import {
+  SUS_FIGURES,
+  SUS_FIGURE_KINDS,
+  describeSusFigure,
+  type SusFigureKind,
+} from "./esquemas-sus";
 
 /**
  * Esquemas próprios dos resumos: desenhos em SVG gerados por código (sem
@@ -136,6 +142,8 @@ export const esquemaSpecSchema = z
     z.object({ kind: z.literal("sus-dois-ministerios") }).strict(),
     /** Quem pagava em 1923, em 1935 e no SUS. */
     z.object({ kind: z.literal("sus-financiamento-caixas") }).strict(),
+    /** Os quadros e linhas do tempo feitos de dados (domain/esquemas-sus). */
+    z.object({ kind: z.enum(SUS_FIGURE_KINDS) }).strict(),
   ])
   .refine((s) => s.kind !== "termos" || new Set(s.pares).size === s.pares.length, "par repetido");
 
@@ -171,6 +179,7 @@ export const AXIS_PANELS = [
  * repete, em frase, tudo o que o desenho mostra.
  */
 export function describeEsquema(spec: EsquemaSpec): string {
+  if (isSusFigureKind(spec.kind)) return describeSusFigure(spec.kind);
   switch (spec.kind) {
     case "posicao":
       return "Corpo de pé, de frente: cabeça e olhos voltados para a frente, membros superiores ao lado do tronco com as palmas voltadas anteriormente (polegares para fora), membros inferiores próximos, pés paralelos com os dedos para a frente.";
@@ -401,5 +410,14 @@ export const ESQUEMA_TITLES: Record<EsquemaKind, string> = {
   "sus-caixas-inamps": "Esquema da assistência previdenciária, das caixas ao INAMPS",
   "sus-acesso-antes-depois": "Esquema do acesso à assistência antes e depois de 1988",
   "sus-dois-ministerios": "Esquema da divisão entre Saúde e Previdência e da direção única do SUS",
+  ...(Object.fromEntries(SUS_FIGURE_KINDS.map((k) => [k, SUS_FIGURES[k].title])) as Record<
+    SusFigureKind,
+    string
+  >),
   "sus-financiamento-caixas": "Esquema de quem financiava a assistência em 1923, 1935 e 1988",
 };
+
+/** O esquema é um dos quadros de dados de IESCG I (domain/esquemas-sus)? */
+export function isSusFigureKind(kind: string): kind is SusFigureKind {
+  return (SUS_FIGURE_KINDS as readonly string[]).includes(kind);
+}
