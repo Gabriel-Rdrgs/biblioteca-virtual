@@ -2912,5 +2912,195 @@
    }
   ],
   "images": []
+ },
+ {
+  "id": "oficial:aes1-nucleo",
+  "slug": "aes1-nucleo",
+  "origin": "oficial",
+  "title": "Núcleo",
+  "description": "Envoltório e poro nuclear, importinas e Ran, lâmina e envelopatias, histonas e nucleossomo, compactação, eucromatina e heterocromatina, cromatina sexual, nucléolo e ribossomos, cromossomo metafásico e cariótipo.",
+  "disciplineId": "aes-1",
+  "areaId": "celula-bioquimica",
+  "collection": "Célula e biomoléculas",
+  "color": "#9c4a35",
+  "sourceNote": "Escrito a partir da aula do eixo (Alberts, Biologia Molecular da Célula, 6ª ed.; Junqueira & Carneiro, Biologia Celular e Molecular), com as páginas na aula. Pendente de revisão da turma.",
+  "cards": [
+   {
+    "id": "aes1-nucleo-01",
+    "kind": "texto",
+    "front": "Quais são as quatro partes do núcleo interfásico?",
+    "back": "**Envoltório nuclear**, **cromatina**, **nucléolo** e **nucleoplasma**.",
+    "axisId": "nucleo"
+   },
+   {
+    "id": "aes1-nucleo-02",
+    "kind": "texto",
+    "front": "Qual membrana do envoltório continua no retículo endoplasmático rugoso?",
+    "back": "A **externa**, que tem ribossomos na face citoplasmática. O espaço perinuclear (30–50 nm) se comunica com a luz do retículo.",
+    "axisId": "nucleo"
+   },
+   {
+    "id": "aes1-nucleo-03",
+    "kind": "texto",
+    "front": "O que fica preso à membrana nuclear interna?",
+    "back": "A **lâmina nuclear** e a cromatina, por proteínas como a **emerina**, o receptor de lamina B e as LAP.",
+    "axisId": "nucleo"
+   },
+   {
+    "id": "aes1-nucleo-04",
+    "kind": "texto",
+    "front": "Como é o complexo de poro?",
+    "back": "Cerca de **30 tipos de nucleoporinas** em muitas cópias, com **dois anéis** de simetria óctupla, um **canal central** com repetições **FG** e uma **cesta** do lado nuclear.",
+    "axisId": "nucleo"
+   },
+   {
+    "id": "aes1-nucleo-05",
+    "kind": "texto",
+    "front": "O que passa livre pelo poro e o que precisa de transporte?",
+    "back": "Passam livres água, íons e moléculas pequenas. Proteínas grandes, RNAs e subunidades do ribossomo vão com **importinas** ou **exportinas**.",
+    "axisId": "nucleo"
+   },
+   {
+    "id": "aes1-nucleo-06",
+    "kind": "texto",
+    "front": "Como é o sinal de localização nuclear?",
+    "back": "Uma sequência **curta**, rica em **lisina e arginina**, reconhecida pela importina. Não é cortada depois da entrada.",
+    "axisId": "nucleo"
+   },
+   {
+    "id": "aes1-nucleo-07",
+    "kind": "texto",
+    "front": "Onde predominam a RanGTP e a RanGDP, e por quê?",
+    "back": "**RanGTP no núcleo** (o GEF fica preso à cromatina) e **RanGDP no citoplasma** (a GAP fica lá).",
+    "axisId": "nucleo"
+   },
+   {
+    "id": "aes1-nucleo-08",
+    "kind": "texto",
+    "front": "O que faz a importina soltar a carga no núcleo?",
+    "back": "A ligação da **RanGTP**. A importina volta ao citoplasma com a RanGTP, onde o GTP é hidrolisado.",
+    "axisId": "nucleo"
+   },
+   {
+    "id": "aes1-nucleo-09",
+    "kind": "texto",
+    "front": "Do que é feita a lâmina nuclear?",
+    "back": "De **laminas**, proteínas da família dos **filamentos intermediários**: tipo B em todas as células; A e C nas diferenciadas.",
+    "axisId": "nucleo"
+   },
+   {
+    "id": "aes1-nucleo-10",
+    "kind": "texto",
+    "front": "O que desmonta o envoltório nuclear na mitose?",
+    "back": "A **fosforilação** das laminas e das proteínas do poro pela **Cdk**. Na telófase, a desfosforilação refaz tudo.",
+    "axisId": "nucleo"
+   },
+   {
+    "id": "aes1-nucleo-11",
+    "kind": "texto",
+    "front": "Qual é a envelopatia da emerina e como se manifesta?",
+    "back": "A **distrofia muscular de Emery-Dreifuss**: contraturas nos calcanhares, cotovelos e pescoço e alterações da **condução cardíaca**.",
+    "axisId": "nucleo"
+   },
+   {
+    "id": "aes1-nucleo-12",
+    "kind": "texto",
+    "front": "Por que o núcleo é basófilo na lâmina corada por HE?",
+    "back": "As histonas não neutralizam todos os **fosfatos do DNA**; a cromatina fica ácida e atrai a **hematoxilina**.",
+    "axisId": "nucleo"
+   },
+   {
+    "id": "aes1-nucleo-13",
+    "kind": "texto",
+    "front": "Quais são as histonas e qual é a de ligação?",
+    "back": "**H2A, H2B, H3 e H4** (do cerne) e **H1**, a histona de ligação, menos conservada. São básicas, ricas em lisina e arginina.",
+    "axisId": "nucleo"
+   },
+   {
+    "id": "aes1-nucleo-14",
+    "kind": "texto",
+    "front": "Como é o nucleossomo?",
+    "back": "Um **octâmero** (tetrâmero H3-H4 + dois dímeros H2A-H2B) com o DNA dando **≈ 1,7 volta**; um a cada **≈ 200 pares de bases**, com o DNA de ligação.",
+    "axisId": "nucleo"
+   },
+   {
+    "id": "aes1-nucleo-15",
+    "kind": "texto",
+    "front": "Quais são os níveis de compactação da cromatina?",
+    "back": "Dupla-hélice (2 nm) → **colar de contas** (10 nm) → **fibra de 30 nm** (com H1) → **alças** → alças enoveladas → **cromossomo metafásico**.",
+    "axisId": "nucleo"
+   },
+   {
+    "id": "aes1-nucleo-16",
+    "kind": "texto",
+    "front": "O que faz a acetilação das histonas?",
+    "back": "**Abre** a cromatina: desenrola a fibra de 30 nm em fibra de 10 nm e favorece a **transcrição**.",
+    "axisId": "nucleo"
+   },
+   {
+    "id": "aes1-nucleo-17",
+    "kind": "texto",
+    "front": "Compare eucromatina e heterocromatina.",
+    "back": "**Eucromatina**: frouxa, clara, transcrita, no centro do núcleo. **Heterocromatina**: compacta, corada, calada, na periferia.",
+    "axisId": "nucleo"
+   },
+   {
+    "id": "aes1-nucleo-18",
+    "kind": "texto",
+    "front": "Heterocromatina constitutiva × facultativa?",
+    "back": "**Constitutiva**: sempre condensada, DNA repetitivo (centrômeros, telômeros). **Facultativa**: condensada em umas células e não em outras (o X inativo).",
+    "axisId": "nucleo"
+   },
+   {
+    "id": "aes1-nucleo-19",
+    "kind": "texto",
+    "front": "O que é a cromatina sexual e onde aparece?",
+    "back": "O **X inativo**, condensado. Aparece como **raquete** no neutrófilo e como grumo junto ao envoltório na mucosa bucal; serve ao diagnóstico citológico do sexo.",
+    "axisId": "nucleo"
+   },
+   {
+    "id": "aes1-nucleo-20",
+    "kind": "texto",
+    "front": "Quais RNAs fazem as RNA-polimerases I, II e III?",
+    "back": "**I**: rRNAs 28S, 18S e 5,8S. **II**: mRNAs. **III**: tRNAs e rRNA 5S.",
+    "axisId": "nucleo"
+   },
+   {
+    "id": "aes1-nucleo-21",
+    "kind": "texto",
+    "front": "Quais são as três regiões do nucléolo?",
+    "back": "**Centro fibrilar** (rDNA, RNA-polimerase I), **componente fibrilar denso** (pré-rRNA sendo processado) e **componente granular** (subunidades).",
+    "axisId": "nucleo"
+   },
+   {
+    "id": "aes1-nucleo-22",
+    "kind": "texto",
+    "front": "Onde ficam as regiões organizadoras do nucléolo no ser humano?",
+    "back": "Nas **constrições secundárias** dos acrocêntricos **13, 14, 15, 21 e 22**.",
+    "axisId": "nucleo"
+   },
+   {
+    "id": "aes1-nucleo-23",
+    "kind": "texto",
+    "front": "Em que é cortado o pré-rRNA 45S, e de onde vem o 5S?",
+    "back": "Em **18S, 5,8S e 28S**. O **5S** é feito pela RNA-polimerase III **fora** do nucléolo.",
+    "axisId": "nucleo"
+   },
+   {
+    "id": "aes1-nucleo-24",
+    "kind": "texto",
+    "front": "Como é o cromossomo metafásico?",
+    "back": "Duas **cromátides-irmãs** unidas pela **coesina**, com **centrômero** e **cinetócoro** (onde o fuso se prende) e **telômeros** (TTAGGG) nas pontas.",
+    "axisId": "nucleo"
+   },
+   {
+    "id": "aes1-nucleo-25",
+    "kind": "texto",
+    "front": "Como se obtém e se lê o cariótipo?",
+    "back": "**Colchicina** para a divisão na metáfase; **tripsina + Giemsa** dão as bandas G. No ser humano, **2n = 46**.",
+    "axisId": "nucleo"
+   }
+  ],
+  "images": []
  }
 ]

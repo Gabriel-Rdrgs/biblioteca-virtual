@@ -7,6 +7,7 @@ import { aes1EndomembranasDiscursivas, aes1EndomembranasObjetivas } from "./aes-
 import { aes1LisossomosDiscursivas, aes1LisossomosObjetivas } from "./aes-1-lisossomos";
 import { aes1MitocondriaDiscursivas, aes1MitocondriaObjetivas } from "./aes-1-mitocondria";
 import { aes1CitoesqueletoDiscursivas, aes1CitoesqueletoObjetivas } from "./aes-1-citoesqueleto";
+import { aes1NucleoDiscursivas, aes1NucleoObjetivas } from "./aes-1-nucleo";
 
 /**
  * AES 1 — Introdução ao Estudo da Medicina: a parte de célula e
@@ -134,6 +135,7 @@ export const aes1Questions: BankQuestion[] = [
   ...aes1LisossomosDiscursivas,
   ...aes1MitocondriaDiscursivas,
   ...aes1CitoesqueletoDiscursivas,
+  ...aes1NucleoDiscursivas,
   ...aes1Objetivas,
   ...aes1MembranaObjetivas,
   ...aes1TransporteObjetivas,
@@ -141,4 +143,5 @@ export const aes1Questions: BankQuestion[] = [
   ...aes1LisossomosObjetivas,
   ...aes1MitocondriaObjetivas,
   ...aes1CitoesqueletoObjetivas,
+  ...aes1NucleoObjetivas,
 ];
