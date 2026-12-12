@@ -3862,5 +3862,385 @@
    }
   ],
   "images": []
+ },
+ {
+  "id": "oficial:iescg-aps-historia-pnab",
+  "slug": "iescg-aps-historia-pnab",
+  "origin": "oficial",
+  "title": "História da APS e PNAB",
+  "description": "Alma-Ata, PACS, PSF, NOB 96, as três PNAB (2006, 2011, 2017), atributos da atenção primária, AB e APS, e o novo cofinanciamento de 2024.",
+  "disciplineId": "iescg-1",
+  "areaId": "sus-aps",
+  "collection": "SUS e atenção primária",
+  "color": "#4a7a54",
+  "sourceNote": "Escrito a partir da aula do eixo: página da OMS sobre Alma-Ata, páginas da Secretaria de Atenção Primária do Ministério da Saúde e os artigos de Melo et al. (2018), Morosini et al. (2018) e Filgueiras e Silva (2011), lidos em 12/12/2026. Pendente de revisão da turma.",
+  "cards": [
+   {
+    "id": "iescg-aps-01",
+    "kind": "texto",
+    "front": "Quem convocou a Conferência de Alma-Ata e quando?",
+    "back": "A **OMS e o UNICEF**, em **setembro de 1978**.",
+    "axisId": "aps-historia-pnab"
+   },
+   {
+    "id": "iescg-aps-02",
+    "kind": "texto",
+    "front": "Que meta Alma-Ata reforçou?",
+    "back": "**Saúde para todos no ano 2000**, com a atenção primária como chave.",
+    "axisId": "aps-historia-pnab"
+   },
+   {
+    "id": "iescg-aps-03",
+    "kind": "texto",
+    "front": "Atenção primária segundo Alma-Ata",
+    "back": "Cuidados **essenciais**, com métodos práticos, científicos e aceitos, **acessíveis a todos**, com **participação** e custo sustentável.",
+    "axisId": "aps-historia-pnab"
+   },
+   {
+    "id": "iescg-aps-04",
+    "kind": "texto",
+    "front": "Alma-Ata: qual o lugar da APS no sistema?",
+    "back": "**Primeiro nível de contato** e **função central** do sistema de saúde.",
+    "axisId": "aps-historia-pnab"
+   },
+   {
+    "id": "iescg-aps-05",
+    "kind": "texto",
+    "front": "Atenção básica e atenção primária são diferentes no Brasil?",
+    "back": "Não: são usadas como **equivalentes**; a PNAB 2017 manteve a equivalência.",
+    "axisId": "aps-historia-pnab"
+   },
+   {
+    "id": "iescg-aps-06",
+    "kind": "texto",
+    "front": "Ano do Programa de Agentes Comunitários de Saúde (PACS)",
+    "back": "Proposto em **mil novecentos e noventa e um** (1991).",
+    "axisId": "aps-historia-pnab"
+   },
+   {
+    "id": "iescg-aps-07",
+    "kind": "texto",
+    "front": "Ano do Programa Saúde da Família (PSF)",
+    "back": "Proposto pelo Ministério em **1994**, para reorganizar o modelo de atenção.",
+    "axisId": "aps-historia-pnab"
+   },
+   {
+    "id": "iescg-aps-08",
+    "kind": "texto",
+    "front": "O que a NOB 96 fez pelo PSF?",
+    "back": "Tornou o PSF **estratégia** de reorientação da APS e criou o **PAB fixo e variável**.",
+    "axisId": "aps-historia-pnab"
+   },
+   {
+    "id": "iescg-aps-09",
+    "kind": "texto",
+    "front": "O que criou a Lei 10.507 de 2002?",
+    "back": "A **profissão de agente comunitário de saúde**.",
+    "axisId": "aps-historia-pnab"
+   },
+   {
+    "id": "iescg-aps-10",
+    "kind": "texto",
+    "front": "Quais são as edições da PNAB?",
+    "back": "**2006** (Pacto pela Saúde), **2011** e **2017**.",
+    "axisId": "aps-historia-pnab"
+   },
+   {
+    "id": "iescg-aps-11",
+    "kind": "texto",
+    "front": "Quando foram criados os Nasf?",
+    "back": "Em **2008**, para ampliar o cuidado com apoio matricial.",
+    "axisId": "aps-historia-pnab"
+   },
+   {
+    "id": "iescg-aps-12",
+    "kind": "texto",
+    "front": "Cite os atributos da atenção primária",
+    "back": "**Primeiro contato**, **integralidade**, **longitudinalidade**, **coordenação**, **abordagem familiar e comunitária**.",
+    "axisId": "aps-historia-pnab"
+   },
+   {
+    "id": "iescg-aps-13",
+    "kind": "texto",
+    "front": "Longitudinalidade",
+    "back": "Acompanhar a **mesma pessoa ao longo do tempo**, com vínculo.",
+    "axisId": "aps-historia-pnab"
+   },
+   {
+    "id": "iescg-aps-14",
+    "kind": "texto",
+    "front": "Coordenação do cuidado",
+    "back": "A APS organiza os **casos e fluxos** do usuário na rede.",
+    "axisId": "aps-historia-pnab"
+   },
+   {
+    "id": "iescg-aps-15",
+    "kind": "texto",
+    "front": "Papéis da APS na rede, nas PNAB",
+    "back": "**Porta de entrada principal**, **coordenadora do cuidado** e **ordenadora da RAS**.",
+    "axisId": "aps-historia-pnab"
+   },
+   {
+    "id": "iescg-aps-16",
+    "kind": "texto",
+    "front": "PNAB 2011: pessoas por equipe",
+    "back": "**Até 4.000**, com média recomendada de **3.000**.",
+    "axisId": "aps-historia-pnab"
+   },
+   {
+    "id": "iescg-aps-17",
+    "kind": "texto",
+    "front": "PNAB 2017: pessoas por equipe",
+    "back": "**De 2.000 a 3.500**, ajustado à vulnerabilidade.",
+    "axisId": "aps-historia-pnab"
+   },
+   {
+    "id": "iescg-aps-18",
+    "kind": "texto",
+    "front": "PNAB 2017: mínimo de ACS por equipe",
+    "back": "**Um**, e não mais quatro.",
+    "axisId": "aps-historia-pnab"
+   },
+   {
+    "id": "iescg-aps-19",
+    "kind": "texto",
+    "front": "PNAB 2006 e 2011: limites de ACS",
+    "back": "**Até 750 pessoas** por ACS e **até 12 ACS** por equipe.",
+    "axisId": "aps-historia-pnab"
+   },
+   {
+    "id": "iescg-aps-20",
+    "kind": "texto",
+    "front": "PNAB 2017: quando é exigida cobertura de 100% por ACS?",
+    "back": "Em **áreas de risco e vulnerabilidade**, com até 750 pessoas por agente.",
+    "axisId": "aps-historia-pnab"
+   },
+   {
+    "id": "iescg-aps-21",
+    "kind": "texto",
+    "front": "PNAB 2017: carga horária dos médicos da eSF",
+    "back": "**Quarenta horas** para todos (a de 2011 admitia 20 ou 30 h).",
+    "axisId": "aps-historia-pnab"
+   },
+   {
+    "id": "iescg-aps-22",
+    "kind": "texto",
+    "front": "Novidades de gestão da PNAB 2017",
+    "back": "**Gerente de UBS**, padrões **essencial e ampliado** e **Nasf-AB**.",
+    "axisId": "aps-historia-pnab"
+   },
+   {
+    "id": "iescg-aps-23",
+    "kind": "texto",
+    "front": "Iniciativas do período da PNAB 2011",
+    "back": "**PMAQ**, **Mais Médicos**, **Requalifica UBS** e **e-SUS AB**.",
+    "axisId": "aps-historia-pnab"
+   },
+   {
+    "id": "iescg-aps-24",
+    "kind": "texto",
+    "front": "Portaria GM/MS 3.493 de 2024",
+    "back": "Nova metodologia de **cofinanciamento federal** da APS.",
+    "axisId": "aps-historia-pnab"
+   },
+   {
+    "id": "iescg-aps-25",
+    "kind": "texto",
+    "front": "Leituras críticas da PNAB 2017",
+    "back": "Melo et al.: **flexibilização** das equipes. Morosini et al.: **relativização da cobertura universal**.",
+    "axisId": "aps-historia-pnab"
+   }
+  ],
+  "images": []
+ },
+ {
+  "id": "oficial:iescg-estrategia-saude-familia",
+  "slug": "iescg-estrategia-saude-familia",
+  "origin": "oficial",
+  "title": "Estratégia Saúde da Família",
+  "description": "Objetivos da ESF, composição e carga horária da eSF, eAP, eSB, eMulti e equipes para populações específicas, parâmetros de pessoas por equipe e componentes do cofinanciamento federal.",
+  "disciplineId": "iescg-1",
+  "areaId": "sus-aps",
+  "collection": "SUS e atenção primária",
+  "color": "#4a7a54",
+  "sourceNote": "Escrito a partir da aula do eixo, com as páginas da Secretaria de Atenção Primária do Ministério da Saúde lidas em 12/12/2026 (PNAB 2017, Portarias GM/MS 635/2023 e 3.493/2024). Pendente de revisão da turma.",
+  "cards": [
+   {
+    "id": "iescg-esf-01",
+    "kind": "texto",
+    "front": "ESF em uma frase",
+    "back": "Modelo **prioritário** da APS: equipe multiprofissional responsável por **pessoas, famílias e território**.",
+    "axisId": "estrategia-saude-familia"
+   },
+   {
+    "id": "iescg-esf-02",
+    "kind": "texto",
+    "front": "Composição mínima da eSF",
+    "back": "**Médico**, **enfermeiro**, **auxiliar ou técnico de enfermagem** e **ACS**.",
+    "axisId": "estrategia-saude-familia"
+   },
+   {
+    "id": "iescg-esf-03",
+    "kind": "texto",
+    "front": "Carga horária na eSF",
+    "back": "**40 horas** para todos; cada profissional em **uma só eSF** no SCNES.",
+    "axisId": "estrategia-saude-familia"
+   },
+   {
+    "id": "iescg-esf-04",
+    "kind": "texto",
+    "front": "Quem pode se vincular à eSF além do mínimo?",
+    "back": "O **ACE**, a **equipe de saúde bucal** e a **eMulti**.",
+    "axisId": "estrategia-saude-familia"
+   },
+   {
+    "id": "iescg-esf-05",
+    "kind": "texto",
+    "front": "Composição da equipe de saúde bucal ligada à eSF",
+    "back": "**Cirurgião-dentista** e **auxiliar ou técnico em saúde bucal**.",
+    "axisId": "estrategia-saude-familia"
+   },
+   {
+    "id": "iescg-esf-06",
+    "kind": "texto",
+    "front": "Composição mínima da eAP",
+    "back": "**Médico e enfermeiro**; pode agregar técnicos, saúde bucal, ACS e ACE.",
+    "axisId": "estrategia-saude-familia"
+   },
+   {
+    "id": "iescg-esf-07",
+    "kind": "texto",
+    "front": "eAP modalidade I",
+    "back": "Profissionais com **20 horas** semanais e população adscrita igual à **metade** da de uma eSF.",
+    "axisId": "estrategia-saude-familia"
+   },
+   {
+    "id": "iescg-esf-08",
+    "kind": "texto",
+    "front": "eAP modalidade II",
+    "back": "Profissionais com **30 horas** semanais e população adscrita de **75%** da de uma eSF.",
+    "axisId": "estrategia-saude-familia"
+   },
+   {
+    "id": "iescg-esf-09",
+    "kind": "texto",
+    "front": "A eAP pode virar eSF?",
+    "back": "Sim: pode ser **reorganizada como eSF**, a pedido ao Ministério.",
+    "axisId": "estrategia-saude-familia"
+   },
+   {
+    "id": "iescg-esf-10",
+    "kind": "texto",
+    "front": "Sigla eSFR",
+    "back": "Equipe de Saúde da Família **ribeirinha e fluvial**.",
+    "axisId": "estrategia-saude-familia"
+   },
+   {
+    "id": "iescg-esf-11",
+    "kind": "texto",
+    "front": "Sigla eCR",
+    "back": "Equipe de **consultório na rua**.",
+    "axisId": "estrategia-saude-familia"
+   },
+   {
+    "id": "iescg-esf-12",
+    "kind": "texto",
+    "front": "Sigla eAPP",
+    "back": "Equipe de **atenção primária prisional**.",
+    "axisId": "estrategia-saude-familia"
+   },
+   {
+    "id": "iescg-esf-13",
+    "kind": "texto",
+    "front": "Norma que instituiu a eMulti",
+    "back": "**Portaria 635 de 2023**, do Ministério da Saúde.",
+    "axisId": "estrategia-saude-familia"
+   },
+   {
+    "id": "iescg-esf-14",
+    "kind": "texto",
+    "front": "eMulti: com quem atua?",
+    "back": "De forma **complementar e integrada** às eSF, eAP, eSFR, eCR e unidades fluviais, com a **mesma população**.",
+    "axisId": "estrategia-saude-familia"
+   },
+   {
+    "id": "iescg-esf-15",
+    "kind": "texto",
+    "front": "eMulti ampliada",
+    "back": "**10 a 12** equipes vinculadas; **300 h** semanais; até **120 h** por categoria.",
+    "axisId": "estrategia-saude-familia"
+   },
+   {
+    "id": "iescg-esf-16",
+    "kind": "texto",
+    "front": "eMulti complementar",
+    "back": "**5 a 9** equipes vinculadas; **200 h** semanais; até **80 h** por categoria.",
+    "axisId": "estrategia-saude-familia"
+   },
+   {
+    "id": "iescg-esf-17",
+    "kind": "texto",
+    "front": "eMulti estratégica",
+    "back": "**1 a 4** equipes vinculadas; **100 h** semanais; até **40 h** por categoria.",
+    "axisId": "estrategia-saude-familia"
+   },
+   {
+    "id": "iescg-esf-18",
+    "kind": "texto",
+    "front": "eMulti continua qual programa?",
+    "back": "O **Nasf**, com mais financiamento, novas especialidades e atendimento remoto.",
+    "axisId": "estrategia-saude-familia"
+   },
+   {
+    "id": "iescg-esf-19",
+    "kind": "texto",
+    "front": "Especialidades médicas incluídas na eMulti em 2023",
+    "back": "**Cardiologia**, **dermatologia**, **endocrinologia**, **hansenologia** e **infectologia**.",
+    "axisId": "estrategia-saude-familia"
+   },
+   {
+    "id": "iescg-esf-20",
+    "kind": "texto",
+    "front": "Parâmetro de pessoas por eSF: município de até 20 mil",
+    "back": "**Dois mil** pessoas vinculadas por eSF nos municípios de **até 20 mil** habitantes (Portaria 3.493 de 2024).",
+    "axisId": "estrategia-saude-familia"
+   },
+   {
+    "id": "iescg-esf-21",
+    "kind": "texto",
+    "front": "Parâmetro de pessoas por eSF: município com mais de 100 mil",
+    "back": "**Três mil** pessoas vinculadas por eSF nos municípios com **mais de 100 mil** habitantes.",
+    "axisId": "estrategia-saude-familia"
+   },
+   {
+    "id": "iescg-esf-22",
+    "kind": "texto",
+    "front": "Componentes do cofinanciamento federal de eSF e eAP",
+    "back": "**Fixo**, **vínculo e acompanhamento territorial** e **qualidade**.",
+    "axisId": "estrategia-saude-familia"
+   },
+   {
+    "id": "iescg-esf-23",
+    "kind": "texto",
+    "front": "Do que depende o componente fixo?",
+    "back": "Da classificação do município pelo **Índice de Equidade e Dimensionamento (IED)**.",
+    "axisId": "estrategia-saude-familia"
+   },
+   {
+    "id": "iescg-esf-24",
+    "kind": "texto",
+    "front": "O que o componente de vínculo considera?",
+    "back": "Crianças, idosos, **BPC** e **Bolsa Família**, cadastro, acompanhamento e **satisfação do usuário**.",
+    "axisId": "estrategia-saude-familia"
+   },
+   {
+    "id": "iescg-esf-25",
+    "kind": "texto",
+    "front": "Resultados atribuídos à ESF pelo Ministério",
+    "back": "Menos **mortalidade infantil**, menos mortes adultas por condições sensíveis à APS e menos **hospitalizações evitáveis**.",
+    "axisId": "estrategia-saude-familia"
+   }
+  ],
+  "images": []
  }
 ]

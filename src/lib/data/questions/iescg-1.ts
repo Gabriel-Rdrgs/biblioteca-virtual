@@ -3,6 +3,8 @@ import { iescgDiscursivas } from "./iescg-1-discursivas";
 import { iescgObjetivas } from "./iescg-1-objetivas";
 import { iescgPrincipiosDiscursivas, iescgPrincipiosObjetivas } from "./iescg-1-principios";
 import { iescgOrganizacaoDiscursivas, iescgOrganizacaoObjetivas } from "./iescg-1-organizacao";
+import { iescgApsDiscursivas, iescgApsObjetivas } from "./iescg-1-aps";
+import { iescgEsfDiscursivas, iescgEsfObjetivas } from "./iescg-1-esf";
 import { iescgReformaDiscursivas, iescgReformaObjetivas } from "./iescg-1-reforma";
 
 /**
@@ -164,4 +166,8 @@ export const iescgQuestions: BankQuestion[] = [
   ...iescgPrincipiosObjetivas,
   ...iescgOrganizacaoDiscursivas,
   ...iescgOrganizacaoObjetivas,
+  ...iescgApsDiscursivas,
+  ...iescgApsObjetivas,
+  ...iescgEsfDiscursivas,
+  ...iescgEsfObjetivas,
 ];

@@ -169,6 +169,11 @@ export const deckUnits: Readonly<Record<string, readonly DeckUnit[]>> = {
       note: "Tema 2 do plano: princípios, diretrizes, gestão, financiamento e controle social.",
       slugs: ["iescg-principios-diretrizes-sus", "iescg-organizacao-gestao-controle-social"],
     },
+    {
+      title: "Atenção primária",
+      note: "Tema 3 do plano: história da APS, PNAB e Estratégia Saúde da Família.",
+      slugs: ["iescg-aps-historia-pnab", "iescg-estrategia-saude-familia"],
+    },
   ],
   "aes-1": [
     {

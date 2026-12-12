@@ -7,6 +7,8 @@ import { susApsHistoriaPoliticas } from "@/lib/data/topicos/aulas/sus-aps-histor
 import { susApsReformaSanitaria } from "@/lib/data/topicos/aulas/sus-aps-reforma-sanitaria";
 import { susApsPrincipiosDiretrizes } from "@/lib/data/topicos/aulas/sus-aps-principios-diretrizes-sus";
 import { susApsOrganizacaoGestao } from "@/lib/data/topicos/aulas/sus-aps-organizacao-gestao-controle-social";
+import { susApsApsHistoriaPnab } from "@/lib/data/topicos/aulas/sus-aps-aps-historia-pnab";
+import { susApsEstrategiaSaudeFamilia } from "@/lib/data/topicos/aulas/sus-aps-estrategia-saude-familia";
 import { lessonCoverage } from "@/lib/domain/lesson-coverage";
 import { BOOK_SHORT } from "@/lib/domain/provenance";
 import { provenanceSchema } from "@/lib/domain/provenance-schema";
@@ -50,6 +52,18 @@ const CASOS: readonly Caso[] = [
     nome: "Organização, gestão e controle social",
     lesson: susApsOrganizacaoGestao,
     deck: "iescg-organizacao-gestao-controle-social",
+    discursivas: 3,
+  },
+  {
+    nome: "História da APS e PNAB",
+    lesson: susApsApsHistoriaPnab,
+    deck: "iescg-aps-historia-pnab",
+    discursivas: 3,
+  },
+  {
+    nome: "Estratégia Saúde da Família",
+    lesson: susApsEstrategiaSaudeFamilia,
+    deck: "iescg-estrategia-saude-familia",
     discursivas: 3,
   },
 ];
