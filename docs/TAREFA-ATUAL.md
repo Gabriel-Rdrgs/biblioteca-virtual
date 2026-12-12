@@ -43,6 +43,8 @@ imagem, esquema ou 3D. Brief do Gabriel de 11/12/2026 (Partes A, B e C).
 
 ## Próximos passos
 
+0. **IESCG I (brief de 12/12):** área `sus-aps` e módulos feitos; piloto `historia-politicas-saude` à espera de acesso às normas (Planalto bloqueia o container; BVS, IBGE e OPAS recusam).
+
 1. Ajustes do Gabriel no piloto (esquemas, escolha das fotos, legendas).
 2. Demais aulas de anatomia (hoje só `irrigacao-ms`, abaixo da meta), um eixo por ciclo, com
    manifesto do `render-atlas`.
@@ -68,10 +70,10 @@ imagem, esquema ou 3D. Brief do Gabriel de 11/12/2026 (Partes A, B e C).
 
 ## Registro de andamento
 
-| Data       | Quem   | O que foi feito                                                                                                                                           | Próximo passo                       |
-| ---------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| 11/12/2026 | Claude | Eixo endomembranas: aula (13 seções, 8 esquemas, 2 fotos do Commons), 20 questões e 25 cartões; capas e fotos no R2. Check verde (741); e2e 32/32.        | Gabriel aprova; lisossomos          |
-| 12/12/2026 | Claude | Eixo lisossomos e peroxissomos: aula (13 seções, 7 esquemas, 4 fotos do Commons), 20 questões e 25 cartões. Check verde (758); e2e 32/32.                 | Gabriel aprova; mitocôndria         |
-| 12/12/2026 | Claude | Eixo mitocôndria: aula (14 seções, 9 esquemas, 5 fotos do Commons), 20 questões e 25 cartões; fotos no R2. Check verde (776); e2e 32/32.                  | Gabriel aprova; citoesqueleto       |
-| 12/12/2026 | Claude | Eixo citoesqueleto: aula (13 seções, 11 esquemas, 7 fotos do Commons), 20 questões e 25 cartões; fotos no R2. Check verde (797); e2e 32/32.               | Gabriel aprova; núcleo              |
-| 12/12/2026 | Claude | Eixo núcleo (último da citologia): aula (14 seções, 9 esquemas, 8 fotos do Commons), 20 questões e 25 cartões; fotos no R2. Check verde (816); e2e 32/32. | Gabriel aprova; trocar chaves do R2 |
+| Data       | Quem   | O que foi feito                                                                                                                                                          | Próximo passo                       |
+| ---------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- |
+| 12/12/2026 | Claude | Eixo lisossomos e peroxissomos: aula (13 seções, 7 esquemas, 4 fotos do Commons), 20 questões e 25 cartões. Check verde (758); e2e 32/32.                                | Gabriel aprova; mitocôndria         |
+| 12/12/2026 | Claude | Eixo mitocôndria: aula (14 seções, 9 esquemas, 5 fotos do Commons), 20 questões e 25 cartões; fotos no R2. Check verde (776); e2e 32/32.                                 | Gabriel aprova; citoesqueleto       |
+| 12/12/2026 | Claude | Eixo citoesqueleto: aula (13 seções, 11 esquemas, 7 fotos do Commons), 20 questões e 25 cartões; fotos no R2. Check verde (797); e2e 32/32.                              | Gabriel aprova; núcleo              |
+| 12/12/2026 | Claude | Eixo núcleo (último da citologia): aula (14 seções, 9 esquemas, 8 fotos do Commons), 20 questões e 25 cartões; fotos no R2. Check verde (816); e2e 32/32.                | Gabriel aprova; trocar chaves do R2 |
+| 12/12/2026 | Claude | IESCG I: área `sus-aps` (18 eixos) e 7 módulos pelos temas do plano. Check verde (816); e2e módulos 14/14. Piloto parado: o Planalto só abre com cabeçalho de navegador. | Gabriel libera a busca; piloto      |
