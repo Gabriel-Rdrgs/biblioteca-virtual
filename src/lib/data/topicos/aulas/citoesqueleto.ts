@@ -163,6 +163,11 @@ export const citoesqueleto: Lesson = {
       slug: "celula-bioquimica-membrana-plasmatica",
       why: "O córtex de actina e a espectrina sustentam a membrana por baixo",
     },
+    {
+      kind: "topico",
+      slug: "celula-bioquimica-nucleo",
+      why: "As laminas do núcleo são filamentos intermediários, e o fuso puxa os cromossomos pelo cinetócoro",
+    },
   ],
   sources: S,
   blocks: [

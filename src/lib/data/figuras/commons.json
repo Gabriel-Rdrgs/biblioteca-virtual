@@ -189,6 +189,73 @@
       "template": "PD-author",
       "width": 960,
       "height": 1197
+    },
+    {
+      "id": "citologia-envoltorio-poros-met",
+      "commons": "Mammalian pancreatic tissue, nuclear pores and rough endoplasmic reticulum.jpg",
+      "author": "Louisa Howard, Dartmouth Electron Microscope Facility",
+      "license": "Domínio público",
+      "template": "PD-author",
+      "width": 1200,
+      "height": 900
+    },
+    {
+      "id": "citologia-poros-nucleares-met",
+      "commons": "Mammalian pancreatic acinar cell, nuclear pores -TEM.jpg",
+      "author": "Louisa Howard, Dartmouth Electron Microscope Facility",
+      "license": "Domínio público",
+      "template": "PD-author",
+      "width": 960,
+      "height": 720
+    },
+    {
+      "id": "citologia-nucleolo-met",
+      "commons": "NucleolusNCc.jpg",
+      "author": "Orlov I, Schertel A, Zuber G, Klaholz B, Drillien R, Weiss E, Schultz P, Spehner D",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "template": "cc-by-sa-4.0",
+      "width": 960,
+      "height": 704
+    },
+    {
+      "id": "citologia-nucleossomos-met",
+      "commons": "Chromatin nucleofilaments (detail).png",
+      "author": "Chris Woodcock (imagem original); recorte de Gouttegd",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "template": "cc-by-sa-3.0",
+      "width": 960,
+      "height": 576
+    },
+    {
+      "id": "citologia-cariotipo-bandas",
+      "commons": "Human karyotype with bands and sub-bands (simple).png",
+      "author": "Mikael Häggström",
+      "license": "CC0",
+      "template": "cc-zero",
+      "width": 1200,
+      "height": 1951
+    },
+    {
+      "id": "citologia-hela-nucleolos",
+      "commons": "HeLa-Tubulin-HSP60-Fibrillarin-DNA.jpg",
+      "author": "GerryShaw",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "template": "cc-by-sa-4.0",
+      "width": 960,
+      "height": 963
+    },
+    {
+      "id": "citologia-mitose-painel",
+      "commons": "Mitosepanel.jpg",
+      "author": "Steffen Dietzel",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+      "template": "cc-by-2.5",
+      "width": 1200,
+      "height": 281
     }
   ]
 }

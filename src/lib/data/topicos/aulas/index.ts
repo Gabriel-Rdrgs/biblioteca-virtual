@@ -34,6 +34,7 @@ import { endomembranas } from "./endomembranas";
 import { lisossomosPeroxissomos } from "./lisossomos-peroxissomos";
 import { mitocondria } from "./mitocondria";
 import { citoesqueleto } from "./citoesqueleto";
+import { nucleo } from "./nucleo";
 import { irrigacaoMs } from "./irrigacao-ms";
 
 /**
@@ -69,6 +70,7 @@ export const lessons: readonly Lesson[] = [
   lisossomosPeroxissomos,
   mitocondria,
   citoesqueleto,
+  nucleo,
 ];
 
 const BY_AXIS = new Map(lessons.map((l) => [`${l.areaId}/${l.axisId}`, l]));
