@@ -6,6 +6,7 @@ import { celulaOrganelasMembrana } from "@/lib/data/topicos/aulas/celula-organel
 import { endomembranas } from "@/lib/data/topicos/aulas/endomembranas";
 import { lisossomosPeroxissomos } from "@/lib/data/topicos/aulas/lisossomos-peroxissomos";
 import { mitocondria } from "@/lib/data/topicos/aulas/mitocondria";
+import { citoesqueleto } from "@/lib/data/topicos/aulas/citoesqueleto";
 import { membranaPlasmatica } from "@/lib/data/topicos/aulas/membrana-plasmatica";
 import { transporteHomeostase } from "@/lib/data/topicos/aulas/transporte-homeostase";
 import { COVERAGE_TARGET, lessonCoverage } from "@/lib/domain/lesson-coverage";
@@ -75,6 +76,14 @@ const CASOS: readonly Caso[] = [
     nome: "Mitocôndria",
     lesson: mitocondria,
     deck: "aes1-mitocondria",
+    dificuldade: [5, 7, 5],
+    discursivas: 3,
+    cartoes: 25,
+  },
+  {
+    nome: "Citoesqueleto",
+    lesson: citoesqueleto,
+    deck: "aes1-citoesqueleto",
     dificuldade: [5, 7, 5],
     discursivas: 3,
     cartoes: 25,

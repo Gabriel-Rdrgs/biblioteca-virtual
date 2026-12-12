@@ -2722,5 +2722,195 @@
    }
   ],
   "images": []
+ },
+ {
+  "id": "oficial:aes1-citoesqueleto",
+  "slug": "aes1-citoesqueleto",
+  "origin": "oficial",
+  "title": "Citoesqueleto",
+  "description": "Os três filamentos, microtúbulos e instabilidade dinâmica, colchicina e taxol, centrossomo, cinesina e dineína, cílios e Kartagener, actina e seus nucleadores, sarcômero e ciclo da miosina, músculo liso e filamentos intermediários.",
+  "disciplineId": "aes-1",
+  "areaId": "celula-bioquimica",
+  "collection": "Célula e biomoléculas",
+  "color": "#9c4a35",
+  "sourceNote": "Escrito a partir da aula do eixo (Alberts, Biologia Molecular da Célula, 6ª ed.; Junqueira & Carneiro, Biologia Celular e Molecular), com as páginas na aula. Pendente de revisão da turma.",
+  "cards": [
+   {
+    "id": "aes1-citoesqueleto-01",
+    "kind": "texto",
+    "front": "Quais são os três filamentos do citoesqueleto, do mais fino ao mais grosso?",
+    "back": "**Filamento de actina** (5–8 nm), **filamento intermediário** (≈ 10 nm) e **microtúbulo** (≈ 25 nm, oco).",
+    "axisId": "citoesqueleto"
+   },
+   {
+    "id": "aes1-citoesqueleto-02",
+    "kind": "texto",
+    "front": "Que nucleotídeo cada filamento usa?",
+    "back": "Actina: **ATP**. Microtúbulo: **GTP** (na tubulina β). Filamento intermediário: **nenhum**.",
+    "axisId": "citoesqueleto"
+   },
+   {
+    "id": "aes1-citoesqueleto-03",
+    "kind": "texto",
+    "front": "Quais filamentos têm polaridade e motores?",
+    "back": "Actina (motoras: **miosinas**) e microtúbulo (**cinesinas** e **dineínas**). O filamento intermediário não tem polaridade nem motor.",
+    "axisId": "citoesqueleto"
+   },
+   {
+    "id": "aes1-citoesqueleto-04",
+    "kind": "texto",
+    "front": "Como é formado o microtúbulo?",
+    "back": "Dímeros de **tubulina α e β** enfileirados em **protofilamentos**; **13 protofilamentos** fecham um tubo oco.",
+    "axisId": "citoesqueleto"
+   },
+   {
+    "id": "aes1-citoesqueleto-05",
+    "kind": "texto",
+    "front": "Qual subunidade da tubulina fica em cada ponta do microtúbulo?",
+    "back": "Na ponta **−**, a **α**; na ponta **+**, a **β**, onde o microtúbulo cresce mais rápido.",
+    "axisId": "citoesqueleto"
+   },
+   {
+    "id": "aes1-citoesqueleto-06",
+    "kind": "texto",
+    "front": "O que é a instabilidade dinâmica?",
+    "back": "O microtúbulo alterna crescimento e encolhimento: com **capa de GTP** cresce; ao perdê-la, sofre **catástrofe** (encolhe); ao recuperá-la, **resgate**.",
+    "axisId": "citoesqueleto"
+   },
+   {
+    "id": "aes1-citoesqueleto-07",
+    "kind": "texto",
+    "front": "Por que um microtúbulo sem capa de GTP encolhe?",
+    "back": "Os protofilamentos com **GDP** se **curvam para fora** e se soltam uns dos outros.",
+    "axisId": "citoesqueleto"
+   },
+   {
+    "id": "aes1-citoesqueleto-08",
+    "kind": "texto",
+    "front": "Colchicina e taxol: o que cada um faz no microtúbulo?",
+    "back": "**Colchicina** desmonta (impede a adição na ponta +). **Taxol** (paclitaxel) estabiliza. Os dois param a mitose.",
+    "axisId": "citoesqueleto"
+   },
+   {
+    "id": "aes1-citoesqueleto-09",
+    "kind": "texto",
+    "front": "Por que a quimioterapia com paclitaxel causa efeitos na medula, no intestino e no cabelo?",
+    "back": "Porque mata as células que se **dividem muito**, que dependem do fuso: as tumorais e as normais da **medula óssea**, do **intestino** e do **folículo piloso**.",
+    "axisId": "citoesqueleto"
+   },
+   {
+    "id": "aes1-citoesqueleto-10",
+    "kind": "texto",
+    "front": "O que é o centrossomo?",
+    "back": "O **centro organizador de microtúbulos**: dois **centríolos em ângulo reto** e o **material pericentriolar** com anéis de **γ-tubulina**; prende as pontas −.",
+    "axisId": "citoesqueleto"
+   },
+   {
+    "id": "aes1-citoesqueleto-11",
+    "kind": "texto",
+    "front": "Como é o centríolo em corte?",
+    "back": "**9 trincas** de microtúbulos (27 no total), **sem par central**. O **corpúsculo basal** tem a mesma estrutura.",
+    "axisId": "citoesqueleto"
+   },
+   {
+    "id": "aes1-citoesqueleto-12",
+    "kind": "texto",
+    "front": "Para onde andam a cinesina e a dineína?",
+    "back": "**Cinesina** → ponta **+** (periferia). **Dineína** → ponta **−** (centro).",
+    "axisId": "citoesqueleto"
+   },
+   {
+    "id": "aes1-citoesqueleto-13",
+    "kind": "texto",
+    "front": "Transporte anterógrado e retrógrado no axônio: qual motor faz cada um?",
+    "back": "**Anterógrado** (para o terminal): **cinesina**. **Retrógrado** (para o corpo celular): **dineína**.",
+    "axisId": "citoesqueleto"
+   },
+   {
+    "id": "aes1-citoesqueleto-14",
+    "kind": "texto",
+    "front": "O que acontece com o RE e o Golgi quando o nocodazol desmonta os microtúbulos?",
+    "back": "O **RE se retrai** para perto do núcleo e o **Golgi se fragmenta**: os motores perderam os trilhos.",
+    "axisId": "citoesqueleto"
+   },
+   {
+    "id": "aes1-citoesqueleto-15",
+    "kind": "texto",
+    "front": "Qual é o arranjo do axonema?",
+    "back": "**9 + 2**: nove pares de microtúbulos em anel em torno de dois centrais, com **braços de dineína**, **nexina** e **raios**.",
+    "axisId": "citoesqueleto"
+   },
+   {
+    "id": "aes1-citoesqueleto-16",
+    "kind": "texto",
+    "front": "Como o cílio se dobra?",
+    "back": "A **dineína** faz um par deslizar sobre o vizinho; presos pela **nexina**, os pares não escorregam e o deslizamento vira **curvatura**.",
+    "axisId": "citoesqueleto"
+   },
+   {
+    "id": "aes1-citoesqueleto-17",
+    "kind": "texto",
+    "front": "O que é a síndrome de Kartagener?",
+    "back": "**Discinesia ciliar primária**: faltam os **braços de dineína**. Infecções respiratórias, sinusite, **esterilidade masculina** e **situs inversus**.",
+    "axisId": "citoesqueleto"
+   },
+   {
+    "id": "aes1-citoesqueleto-18",
+    "kind": "texto",
+    "front": "O que é o cílio primário?",
+    "back": "Um cílio curto e **imóvel** que funciona como **antena**: os receptores do olfato e o segmento externo dos cones e bastonetes são cílios primários modificados.",
+    "axisId": "citoesqueleto"
+   },
+   {
+    "id": "aes1-citoesqueleto-19",
+    "kind": "texto",
+    "front": "Arp2/3 e formina: que estrutura de actina cada um faz?",
+    "back": "**Arp2/3**: ramos a **70°**, **rede** (lamelipódio, córtex). **Formina**: filamento **reto**, **feixes** (filopódio, fibras de estresse, anel contrátil).",
+    "axisId": "citoesqueleto"
+   },
+   {
+    "id": "aes1-citoesqueleto-20",
+    "kind": "texto",
+    "front": "Citocalasina, faloidina e latrunculina: efeito na actina?",
+    "back": "**Citocalasina** (fungos): impede a polimerização. **Faloidina** (Amanita): estabiliza e marca a actina. **Latrunculina** (esponjas): desmonta.",
+    "axisId": "citoesqueleto"
+   },
+   {
+    "id": "aes1-citoesqueleto-21",
+    "kind": "texto",
+    "front": "O que muda no sarcômero durante a contração?",
+    "back": "As **linhas Z se aproximam**, a **banda I** e a zona central encurtam; a **banda A não muda**. Os filamentos **deslizam**, não encurtam.",
+    "axisId": "citoesqueleto"
+   },
+   {
+    "id": "aes1-citoesqueleto-22",
+    "kind": "texto",
+    "front": "Qual é o papel do Ca²⁺ na contração do músculo esquelético?",
+    "back": "Liberado do **retículo sarcoplasmático**, liga-se à **troponina C**; a troponina I solta a actina e a **tropomiosina** libera os sítios para a miosina.",
+    "axisId": "citoesqueleto"
+   },
+   {
+    "id": "aes1-citoesqueleto-23",
+    "kind": "texto",
+    "front": "Qual é o papel do ATP no ciclo da miosina?",
+    "back": "O ATP **solta** a cabeça da actina; sua **hidrólise engatilha** a cabeça. Sem ATP, a cabeça fica presa: **rigor** (rigor mortis).",
+    "axisId": "citoesqueleto"
+   },
+   {
+    "id": "aes1-citoesqueleto-24",
+    "kind": "texto",
+    "front": "Como o músculo liso dispara a contração sem troponina?",
+    "back": "Ca²⁺ + **calmodulina** ativam a **cinase da cadeia leve da miosina**, que fosforila a miosina. **Corpos densos** fazem o papel das linhas Z; contração **lenta**.",
+    "axisId": "citoesqueleto"
+   },
+   {
+    "id": "aes1-citoesqueleto-25",
+    "kind": "texto",
+    "front": "Que filamento intermediário marca cada tecido?",
+    "back": "**Queratina**: epitélio (carcinomas). **Vimentina**: mesênquima. **Desmina**: músculo. **GFAP**: glia. **Neurofilamentos**: neurônio. **Laminas**: núcleo.",
+    "axisId": "citoesqueleto"
+   }
+  ],
+  "images": []
  }
 ]

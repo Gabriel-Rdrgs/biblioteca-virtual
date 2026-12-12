@@ -169,6 +169,7 @@ export const deckUnits: Readonly<Record<string, readonly DeckUnit[]>> = {
         "aes1-endomembranas",
         "aes1-lisossomos-peroxissomos",
         "aes1-mitocondria",
+        "aes1-citoesqueleto",
       ],
     },
   ],
