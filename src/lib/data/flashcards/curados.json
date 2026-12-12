@@ -2532,5 +2532,195 @@
    }
   ],
   "images": []
+ },
+ {
+  "id": "oficial:aes1-mitocondria",
+  "slug": "aes1-mitocondria",
+  "origin": "oficial",
+  "title": "Mitocôndria",
+  "description": "Membranas e cristas, glicólise e ciclo de Krebs, cadeia respiratória, quimiosmose e ATP-sintase, desacopladores e cianeto, importação de proteínas, DNA mitocondrial, herança materna e endossimbiose.",
+  "disciplineId": "aes-1",
+  "areaId": "celula-bioquimica",
+  "collection": "Célula e biomoléculas",
+  "color": "#9c4a35",
+  "sourceNote": "Escrito a partir da aula do eixo (Alberts, Biologia Molecular da Célula, 6ª ed.; Junqueira & Carneiro, Biologia Celular e Molecular), com as páginas na aula. Pendente de revisão da turma.",
+  "cards": [
+   {
+    "id": "aes1-mitocondria-01",
+    "kind": "texto",
+    "front": "Quais são os quatro compartimentos da mitocôndria?",
+    "back": "**Membrana externa**, **espaço intermembranas**, **membrana interna** (dobrada em cristas) e **matriz**.",
+    "axisId": "mitocondria"
+   },
+   {
+    "id": "aes1-mitocondria-02",
+    "kind": "texto",
+    "front": "O que torna a membrana externa da mitocôndria permeável?",
+    "back": "As **porinas**, canais que deixam passar moléculas de até cerca de **5.000 dáltons**. A externa também tem colesterol, como a membrana da célula.",
+    "axisId": "mitocondria"
+   },
+   {
+    "id": "aes1-mitocondria-03",
+    "kind": "texto",
+    "front": "Que lipídeo marca a membrana interna e para que serve?",
+    "back": "A **cardiolipina**, fosfolipídeo com quatro ácidos graxos que ajuda a tornar a membrana **impermeável a íons**. Lembra a membrana de bactéria.",
+    "axisId": "mitocondria"
+   },
+   {
+    "id": "aes1-mitocondria-04",
+    "kind": "texto",
+    "front": "Em que células as cristas são tubulares?",
+    "back": "Nas células que **fazem esteroides**, como as da **adrenal** (Junqueira).",
+    "axisId": "mitocondria"
+   },
+   {
+    "id": "aes1-mitocondria-05",
+    "kind": "texto",
+    "front": "O que são os corpúsculos elementares?",
+    "back": "Partículas de cerca de **10 nm** na face da membrana interna voltada para a matriz: são a cabeça (F1) da **ATP-sintase**.",
+    "axisId": "mitocondria"
+   },
+   {
+    "id": "aes1-mitocondria-06",
+    "kind": "texto",
+    "front": "Cite três lugares onde as mitocôndrias se concentram perto de quem gasta ATP.",
+    "back": "Entre as **miofibrilas** do músculo estriado; na **peça intermediária** do espermatozoide; na base dos **cílios**; entre as dobras basais do **túbulo renal**.",
+    "axisId": "mitocondria"
+   },
+   {
+    "id": "aes1-mitocondria-07",
+    "kind": "texto",
+    "front": "Onde ocorrem a glicólise, o ciclo de Krebs e a cadeia respiratória?",
+    "back": "Glicólise no **citosol**; Krebs (e β-oxidação) na **matriz**; cadeia e ATP-sintase na **membrana interna**.",
+    "axisId": "mitocondria"
+   },
+   {
+    "id": "aes1-mitocondria-08",
+    "kind": "texto",
+    "front": "Quanto ATP a glicólise rende por glicose, e precisa de O₂?",
+    "back": "**2 ATP**, sem oxigênio. Sem O₂, a célula para aí e faz **fermentação**.",
+    "axisId": "mitocondria"
+   },
+   {
+    "id": "aes1-mitocondria-09",
+    "kind": "texto",
+    "front": "Como o piruvato entra no ciclo de Krebs?",
+    "back": "Na matriz, o **complexo da piruvato-desidrogenase** tira um **CO₂** e o liga à coenzima A: forma **acetil-CoA**, que se junta ao oxalacetato (citrato).",
+    "axisId": "mitocondria"
+   },
+   {
+    "id": "aes1-mitocondria-10",
+    "kind": "texto",
+    "front": "O ciclo de Krebs consome O₂?",
+    "back": "**Não.** Ele solta CO₂ e enche **NADH** e **FADH₂**. Só a etapa final da cadeia, no **complexo IV**, consome oxigênio.",
+    "axisId": "mitocondria"
+   },
+   {
+    "id": "aes1-mitocondria-11",
+    "kind": "texto",
+    "front": "Qual é o caminho dos elétrons do NADH na cadeia?",
+    "back": "**NADH → I → ubiquinona (Q) → III → citocromo c → IV → O₂**, que vira água.",
+    "axisId": "mitocondria"
+   },
+   {
+    "id": "aes1-mitocondria-12",
+    "kind": "texto",
+    "front": "Quais complexos bombeiam prótons, e qual não bombeia?",
+    "back": "Bombeiam **I, III e IV**. O **II** (succinato-desidrogenase, que recebe do FADH₂) **não bombeia**.",
+    "axisId": "mitocondria"
+   },
+   {
+    "id": "aes1-mitocondria-13",
+    "kind": "texto",
+    "front": "Para onde os prótons são bombeados e como fica a matriz?",
+    "back": "Da matriz para o **espaço intermembranas**. A matriz fica com **pH perto de 8** e **negativa**: cerca de **180 mV** de força próton-motriz (Alberts).",
+    "axisId": "mitocondria"
+   },
+   {
+    "id": "aes1-mitocondria-14",
+    "kind": "texto",
+    "front": "O que é a teoria quimiosmótica?",
+    "back": "A energia dos elétrons vira um **gradiente de prótons**; os prótons voltam à matriz pela **ATP-sintase**, que usa esse fluxo para fazer ATP.",
+    "axisId": "mitocondria"
+   },
+   {
+    "id": "aes1-mitocondria-15",
+    "kind": "texto",
+    "front": "Quais são as partes da ATP-sintase?",
+    "back": "**Fo** na membrana: anel de subunidades **c** (8 nos mamíferos) + subunidade **a**. **F1** na matriz: **3 α + 3 β**. Haste central (gira) e haste lateral (estator).",
+    "axisId": "mitocondria"
+   },
+   {
+    "id": "aes1-mitocondria-16",
+    "kind": "texto",
+    "front": "Quantos ATP por volta faz a ATP-sintase e a que velocidade gira?",
+    "back": "**3 ATP por volta**, a cerca de **8.000 rpm**; cerca de **3 prótons por ATP**.",
+    "axisId": "mitocondria"
+   },
+   {
+    "id": "aes1-mitocondria-17",
+    "kind": "texto",
+    "front": "Quanto ATP sai de uma glicose em cada livro?",
+    "back": "**Junqueira: 38** (2 + 36). **Alberts: cerca de 30** (NADH ≈ 2,5 ATP; FADH₂ ≈ 1,5).",
+    "axisId": "mitocondria"
+   },
+   {
+    "id": "aes1-mitocondria-18",
+    "kind": "texto",
+    "front": "Como o ATP feito na matriz chega ao citosol?",
+    "back": "Por uma transportadora da membrana interna que **troca ATP que sai por ADP que entra**, empurrada pelo gradiente.",
+    "axisId": "mitocondria"
+   },
+   {
+    "id": "aes1-mitocondria-19",
+    "kind": "texto",
+    "front": "O que é desacoplar a respiração? Dê dois exemplos.",
+    "back": "Os prótons voltam por outro caminho, sem passar pela ATP-sintase: o **O₂ consumido sobe**, o **ATP cai** e sobra **calor**. Ex.: **termogenina** (gordura parda) e **dinitrofenol**.",
+    "axisId": "mitocondria"
+   },
+   {
+    "id": "aes1-mitocondria-20",
+    "kind": "texto",
+    "front": "Como age o cianeto?",
+    "back": "Liga-se ao ferro do heme da **citocromo c oxidase** (complexo IV): a cadeia **para**, o consumo de O₂ cai e não há ATP, mesmo com oxigênio.",
+    "axisId": "mitocondria"
+   },
+   {
+    "id": "aes1-mitocondria-21",
+    "kind": "texto",
+    "front": "Como uma proteína do núcleo entra na matriz?",
+    "back": "Feita em ribossomo livre com **sinal N-terminal positivo**; a **hsp70** a mantém **desdobrada**; passa pelo **TOM** e pelo **TIM23**, puxada pelo **potencial** e pela hsp70 de dentro; a **peptidase** corta o sinal e a **hsp60** ajuda a dobrar.",
+    "axisId": "mitocondria"
+   },
+   {
+    "id": "aes1-mitocondria-22",
+    "kind": "texto",
+    "front": "O que o DNA mitocondrial humano codifica?",
+    "back": "**37 genes** em **16.569** nucleotídeos (Junqueira): **13 proteínas** da cadeia e da ATP-sintase, **22 tRNAs** e **2 rRNAs**. Sem íntrons; UGA = triptofano. Cerca de mil proteínas vêm do núcleo.",
+    "axisId": "mitocondria"
+   },
+   {
+    "id": "aes1-mitocondria-23",
+    "kind": "texto",
+    "front": "Por que a herança mitocondrial é materna?",
+    "back": "As mitocôndrias do zigoto vêm do **óvulo** (cerca de 100 mil cópias de DNAmt); as do **espermatozoide são eliminadas**. A mãe passa a filhos e filhas; só as filhas passam adiante.",
+    "axisId": "mitocondria"
+   },
+   {
+    "id": "aes1-mitocondria-24",
+    "kind": "texto",
+    "front": "O que é heteroplasmia e por que importa?",
+    "back": "Mistura de DNA mitocondrial **normal e mutado** na mesma célula, repartida **ao acaso** nas divisões. Acima de um **limiar**, a célula falha: sintomas variam; músculo e nervo sofrem mais.",
+    "axisId": "mitocondria"
+   },
+   {
+    "id": "aes1-mitocondria-25",
+    "kind": "texto",
+    "front": "Cite três evidências da origem endossimbiótica da mitocôndria.",
+    "back": "**DNA circular** próprio; **ribossomos de tipo bacteriano** (inibidos pelo cloranfenicol); **divisão por fissão**; membrana interna parecida com a de bactéria. Ancestral: **α-proteobactéria** (Alberts).",
+    "axisId": "mitocondria"
+   }
+  ],
+  "images": []
  }
 ]
