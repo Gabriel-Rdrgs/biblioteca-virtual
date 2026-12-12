@@ -5,6 +5,7 @@ import { aes1Questions } from "@/lib/data/questions/aes-1";
 import { celulaOrganelasMembrana } from "@/lib/data/topicos/aulas/celula-organelas-membrana";
 import { endomembranas } from "@/lib/data/topicos/aulas/endomembranas";
 import { lisossomosPeroxissomos } from "@/lib/data/topicos/aulas/lisossomos-peroxissomos";
+import { mitocondria } from "@/lib/data/topicos/aulas/mitocondria";
 import { membranaPlasmatica } from "@/lib/data/topicos/aulas/membrana-plasmatica";
 import { transporteHomeostase } from "@/lib/data/topicos/aulas/transporte-homeostase";
 import { COVERAGE_TARGET, lessonCoverage } from "@/lib/domain/lesson-coverage";
@@ -66,6 +67,14 @@ const CASOS: readonly Caso[] = [
     nome: "Lisossomos, peroxissomos e autofagia",
     lesson: lisossomosPeroxissomos,
     deck: "aes1-lisossomos-peroxissomos",
+    dificuldade: [5, 7, 5],
+    discursivas: 3,
+    cartoes: 25,
+  },
+  {
+    nome: "Mitocôndria",
+    lesson: mitocondria,
+    deck: "aes1-mitocondria",
     dificuldade: [5, 7, 5],
     discursivas: 3,
     cartoes: 25,
