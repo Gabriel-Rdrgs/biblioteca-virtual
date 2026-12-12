@@ -83,12 +83,12 @@ export const anatomiaReferenciaisObjetivas: BankQuestion[] = [
     options: {
       a: "extensão, no plano frontal, porque a perna se move posteriormente.",
       b: "flexão, no plano frontal, em torno de um eixo anteroposterior.",
-      c: "flexão, no plano sagital, em torno de um eixo transverso, com a perna movendo-se posteriormente.",
+      c: "flexão, no plano sagital, em torno de um eixo laterolateral (transverso), com a perna movendo-se posteriormente.",
       d: "extensão, no plano sagital, porque o ângulo entre coxa e perna aumenta.",
     },
     answer: "c",
     explanation:
-      "Flexão é diminuir o ângulo entre as partes e ocorre no plano sagital, em torno de um eixo transverso. O joelho é a exceção: girado 180° em relação às articulações de cima, flete para trás. A e D chamam de extensão um movimento que diminui o ângulo. B dá o plano e o eixo da abdução.",
+      "Flexão é diminuir o ângulo entre as partes e ocorre no plano sagital, em torno de um eixo laterolateral (transverso). O joelho é a exceção: girado 180° em relação às articulações de cima, flete para trás. A e D chamam de extensão um movimento que diminui o ângulo. B dá o plano e o eixo da abdução.",
     provenance: [S.movimentos],
   },
   {
@@ -308,7 +308,7 @@ export const anatomiaReferenciaisDiscursivas: BankQuestion[] = [
         prompt:
           "Nomeie os movimentos testados e indique o plano e o eixo da flexão, da extensão e da flexão lateral.",
         expected: [
-          "Olhar para o chão é flexão; olhar para o teto é extensão: plano sagital, eixo transverso.",
+          "Olhar para o chão é flexão; olhar para o teto é extensão: plano sagital, eixo laterolateral (transverso).",
           "Flexão diminui o ângulo entre as partes; extensão aumenta (retifica).",
           "Encostar a orelha no ombro é flexão lateral: forma especial de abdução do pescoço e do tronco, no plano frontal, em torno de eixo anteroposterior.",
           "Olhar para cada lado é rotação, em torno do eixo longitudinal.",

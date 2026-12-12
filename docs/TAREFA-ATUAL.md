@@ -67,10 +67,10 @@ imagem, esquema ou 3D. Brief do Gabriel de 11/12/2026 (Partes A, B e C).
 
 ## Registro de andamento
 
-| Data       | Quem   | O que foi feito                                                                                                                                             | Próximo passo                   |
-| ---------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| 11/12/2026 | Claude | Fase 4 (piloto): bloco `esquema`, regra de cobertura e referenciais com 6 esquemas, 15 renders e corpo 3D. Check verde (667); e2e 20/20.                    | Gabriel revisa o piloto         |
-| 11/12/2026 | Claude | AES 1: módulos M1–M5 pela ementa, área `celula-bioquimica` e piloto do eixo de célula (aula, 6 esquemas, 15 questões, 26 cartões). Check verde (683).       | Gabriel aprova o piloto         |
-| 11/12/2026 | Claude | Citologia de AES 1 em 3 módulos e 8 eixos; aula de membrana (14 seções, 4 esquemas novos), 20 questões e 26 cartões. Check verde (698).                     | Gabriel aprova; eixo transporte |
-| 11/12/2026 | Claude | Eixo transporte: aula (15 seções, 9 esquemas, 3 fotos do Commons), 20 questões e 25 cartões; campo de conhecimento nos eixos. Check verde (724); e2e 32/32. | Gabriel aprova; endomembranas   |
-| 11/12/2026 | Claude | Eixo endomembranas: aula (13 seções, 8 esquemas, 2 fotos do Commons), 20 questões e 25 cartões; capas e fotos no R2. Check verde (741); e2e 32/32.          | Gabriel aprova; lisossomos      |
+| Data       | Quem   | O que foi feito                                                                                                                                                          | Próximo passo                   |
+| ---------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------- |
+| 11/12/2026 | Cline  | Terminologia do piloto: a questão do joelho (`anat-ref-o4`), o gabarito, a rubrica da `anat-ref-d3` e o quiz dizem "eixo laterolateral (transverso)". Check verde (667). | Gabriel revisa o piloto         |
+| 11/12/2026 | Claude | AES 1: módulos M1–M5 pela ementa, área `celula-bioquimica` e piloto do eixo de célula (aula, 6 esquemas, 15 questões, 26 cartões). Check verde (683).                    | Gabriel aprova o piloto         |
+| 11/12/2026 | Claude | Citologia de AES 1 em 3 módulos e 8 eixos; aula de membrana (14 seções, 4 esquemas novos), 20 questões e 26 cartões. Check verde (698).                                  | Gabriel aprova; eixo transporte |
+| 11/12/2026 | Claude | Eixo transporte: aula (15 seções, 9 esquemas, 3 fotos do Commons), 20 questões e 25 cartões; campo de conhecimento nos eixos. Check verde (724); e2e 32/32.              | Gabriel aprova; endomembranas   |
+| 11/12/2026 | Claude | Eixo endomembranas: aula (13 seções, 8 esquemas, 2 fotos do Commons), 20 questões e 25 cartões; capas e fotos no R2. Check verde (741); e2e 32/32.                       | Gabriel aprova; lisossomos      |
