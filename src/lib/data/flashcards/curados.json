@@ -3102,5 +3102,195 @@
    }
   ],
   "images": []
+ },
+ {
+  "id": "oficial:iescg-historia-politicas-saude",
+  "slug": "iescg-historia-politicas-saude",
+  "origin": "oficial",
+  "title": "História das políticas de saúde",
+  "description": "Caixas de 1923, institutos, Ministério da Saúde, INPS, Sistema Nacional de Saúde, SINPAS e INAMPS, AIS e SUDS, Constituição de 1988, Leis 8.080 e 8.142, extinção do INAMPS e a EC 140/2026.",
+  "disciplineId": "iescg-1",
+  "areaId": "sus-aps",
+  "collection": "SUS e atenção primária",
+  "color": "#4a7a54",
+  "sourceNote": "Escrito a partir da aula do eixo, com o texto oficial das normas (Planalto, consulta em 12/12/2026); o dispositivo de cada uma está na aula. Pendente de revisão da turma.",
+  "cards": [
+   {
+    "id": "iescg-hist-01",
+    "kind": "texto",
+    "front": "Que norma de 1923 é chamada de Lei Eloy Chaves?",
+    "back": "O **Decreto nº 4.682, de 24 de janeiro de 1923**.",
+    "axisId": "historia-politicas-saude"
+   },
+   {
+    "id": "iescg-hist-02",
+    "kind": "texto",
+    "front": "O que a Lei Eloy Chaves criou?",
+    "back": "Uma **caixa de aposentadoria e pensões em cada empresa de estrada de ferro**, para os empregados dela.",
+    "axisId": "historia-politicas-saude"
+   },
+   {
+    "id": "iescg-hist-03",
+    "kind": "texto",
+    "front": "Quais benefícios a caixa de 1923 dava ao ferroviário contribuinte?",
+    "back": "**Socorros médicos** (para ele e a família sob o mesmo teto), **medicamentos** a preço especial, **aposentadoria** e **pensão** aos herdeiros.",
+    "axisId": "historia-politicas-saude"
+   },
+   {
+    "id": "iescg-hist-04",
+    "kind": "texto",
+    "front": "De onde vinha o dinheiro da caixa de 1923?",
+    "back": "**3% do salário** do empregado, **1% da renda bruta** da empresa e um **acréscimo de 1,5% nas tarifas**, além de joias, multas e juros.",
+    "axisId": "historia-politicas-saude"
+   },
+   {
+    "id": "iescg-hist-05",
+    "kind": "texto",
+    "front": "Como a Lei 159/1935 dividia o custeio dos institutos e caixas?",
+    "back": "Contribuição **igual e obrigatória** de **empregados, empregadores e União**.",
+    "axisId": "historia-politicas-saude"
+   },
+   {
+    "id": "iescg-hist-06",
+    "kind": "texto",
+    "front": "Lei 378/1937: o que mudou no ministério da área?",
+    "back": "O Ministério da Educação e Saúde Pública passou a se chamar **Ministério da Educação e Saúde**, com a saúde pública e a assistência médico-social.",
+    "axisId": "historia-politicas-saude"
+   },
+   {
+    "id": "iescg-hist-07",
+    "kind": "texto",
+    "front": "Em que ano e por qual lei foi criado o Ministério da Saúde?",
+    "back": "**1953**, pela **Lei nº 1.920**.",
+    "axisId": "historia-politicas-saude"
+   },
+   {
+    "id": "iescg-hist-08",
+    "kind": "texto",
+    "front": "O que é a LOPS?",
+    "back": "A **Lei Orgânica da Previdência Social** (Lei nº 3.807/1960), que reuniu as regras da previdência; segurado era quem exercia emprego ou atividade remunerada.",
+    "axisId": "historia-politicas-saude"
+   },
+   {
+    "id": "iescg-hist-09",
+    "kind": "texto",
+    "front": "O que fez o Decreto-Lei 72/1966?",
+    "back": "**Unificou os institutos de aposentadoria e pensões** no **INPS**.",
+    "axisId": "historia-politicas-saude"
+   },
+   {
+    "id": "iescg-hist-10",
+    "kind": "texto",
+    "front": "Sigla INPS",
+    "back": "**Instituto Nacional de Previdência Social** (1966).",
+    "axisId": "historia-politicas-saude"
+   },
+   {
+    "id": "iescg-hist-11",
+    "kind": "texto",
+    "front": "Lei 6.229/1975: o que cabia ao Ministério da Saúde?",
+    "back": "A **política nacional de saúde** e, sobretudo, as **ações de interesse coletivo**.",
+    "axisId": "historia-politicas-saude"
+   },
+   {
+    "id": "iescg-hist-12",
+    "kind": "texto",
+    "front": "Lei 6.229/1975: o que cabia ao Ministério da Previdência?",
+    "back": "Principalmente o **atendimento médico-assistencial individualizado**.",
+    "axisId": "historia-politicas-saude"
+   },
+   {
+    "id": "iescg-hist-13",
+    "kind": "texto",
+    "front": "Qual lei criou o SINPAS e o INAMPS?",
+    "back": "A **Lei nº 6.439, de 1º de setembro de 1977**.",
+    "axisId": "historia-politicas-saude"
+   },
+   {
+    "id": "iescg-hist-14",
+    "kind": "texto",
+    "front": "Sigla INAMPS",
+    "back": "**Instituto Nacional de Assistência Médica da Previdência Social**.",
+    "axisId": "historia-politicas-saude"
+   },
+   {
+    "id": "iescg-hist-15",
+    "kind": "texto",
+    "front": "A quem o INAMPS prestava assistência, em regra?",
+    "back": "Aos **segurados e dependentes** (urbanos, servidores, rurais), com **programas especiais** para populações carentes de certas regiões.",
+    "axisId": "historia-politicas-saude"
+   },
+   {
+    "id": "iescg-hist-16",
+    "kind": "texto",
+    "front": "O que foram as AIS?",
+    "back": "As **Ações Integradas de Saúde**: a previdência repassava recursos para estados e municípios prestarem cuidados, sobretudo ambulatoriais.",
+    "axisId": "historia-politicas-saude"
+   },
+   {
+    "id": "iescg-hist-17",
+    "kind": "texto",
+    "front": "Sigla SUDS e norma que o criou",
+    "back": "**Sistemas Unificados e Descentralizados de Saúde** nos Estados; **Decreto nº 94.657/1987**.",
+    "axisId": "historia-politicas-saude"
+   },
+   {
+    "id": "iescg-hist-18",
+    "kind": "texto",
+    "front": "CF/1988, art. 194: o que a seguridade social reúne?",
+    "back": "**Saúde**, **previdência** e **assistência social**.",
+    "axisId": "historia-politicas-saude"
+   },
+   {
+    "id": "iescg-hist-19",
+    "kind": "texto",
+    "front": "CF/1988, art. 196: complete — “A saúde é direito de todos e…”",
+    "back": "“…**dever do Estado**”, com **acesso universal e igualitário**.",
+    "axisId": "historia-politicas-saude"
+   },
+   {
+    "id": "iescg-hist-20",
+    "kind": "texto",
+    "front": "CF/1988, art. 198: quais são os incisos (diretrizes)?",
+    "back": "I **descentralização** com direção única; II **atendimento integral**; III **participação da comunidade**; IV (EC 140/2026) **atuação obrigatória de ACS e ACE**.",
+    "axisId": "historia-politicas-saude"
+   },
+   {
+    "id": "iescg-hist-21",
+    "kind": "texto",
+    "front": "CF/1988, art. 199, § 1º: como o privado entra no SUS?",
+    "back": "De forma **complementar**, por **contrato ou convênio**, com **preferência às filantrópicas** e sem fins lucrativos.",
+    "axisId": "historia-politicas-saude"
+   },
+   {
+    "id": "iescg-hist-22",
+    "kind": "texto",
+    "front": "O que fez o Decreto 99.060/1990?",
+    "back": "**Vinculou o INAMPS ao Ministério da Saúde** (março de 1990).",
+    "axisId": "historia-politicas-saude"
+   },
+   {
+    "id": "iescg-hist-23",
+    "kind": "texto",
+    "front": "Quando e por qual lei o INAMPS foi extinto?",
+    "back": "Em **1993**, pela **Lei nº 8.689**; as funções passaram às três esferas do SUS.",
+    "axisId": "historia-politicas-saude"
+   },
+   {
+    "id": "iescg-hist-24",
+    "kind": "texto",
+    "front": "Lei 8.080, art. 9º: quem dirige o SUS em cada esfera?",
+    "back": "**União**: Ministério da Saúde; **estados e DF**: secretaria de saúde; **municípios**: secretaria municipal.",
+    "axisId": "historia-politicas-saude"
+   },
+   {
+    "id": "iescg-hist-25",
+    "kind": "texto",
+    "front": "O que a EC 140/2026 proibiu sobre os agentes comunitários?",
+    "back": "A **contratação temporária ou terceirizada** de ACS e ACE, salvo **emergência em saúde pública**.",
+    "axisId": "historia-politicas-saude"
+   }
+  ],
+  "images": []
  }
 ]

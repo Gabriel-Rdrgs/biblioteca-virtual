@@ -158,6 +158,13 @@ export const deckUnits: Readonly<Record<string, readonly DeckUnit[]>> = {
       ],
     },
   ],
+  "iescg-1": [
+    {
+      title: "Do passado ao SUS",
+      note: "Tema 1 do plano: história das políticas de saúde e Reforma Sanitária.",
+      slugs: ["iescg-historia-politicas-saude"],
+    },
+  ],
   "aes-1": [
     {
       title: "Citologia I: a célula e a membrana",
