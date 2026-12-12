@@ -83,6 +83,16 @@ export const BOOK_SHORT: Readonly<Record<string, string>> = {
   "decreto-lei-3832-1941": "Decreto-Lei nº 3.832/1941",
   "oliveira-1999-iapb-sindicato": "Oliveira, Rev. Sociol. Polít., 1999",
   "hochman-2011-vacinacao-variola": "Hochman, Ciênc. saúde coletiva, 2011",
+  "oms-declaracao-alma-ata-1978": "Declaração de Alma-Ata (OMS, 1978)",
+  "ms-pagina-esf": "Ministério da Saúde, página “ESF”",
+  "ms-pagina-esf-equipe": "Ministério da Saúde, página “Equipe de Saúde da Família”",
+  "ms-pagina-eap": "Ministério da Saúde, página “eAP”",
+  "ms-pagina-emulti": "Ministério da Saúde, páginas “eMulti”",
+  "ms-faq-cofinanciamento-aps": "Ministério da Saúde, FAQ do cofinanciamento da APS",
+  "ms-pagina-esf-legislacao": "Ministério da Saúde, legislação da ESF",
+  "melo-2018-mudancas-pnab": "Melo et al., Saúde Debate, 2018",
+  "morosini-2018-pnab-2017": "Morosini et al., Saúde Debate, 2018",
+  "filgueiras-2011-acs": "Filgueiras e Silva, Physis, 2011",
 };
 
 /** "Moore, 9ª ed., cap. 3 — Plexo braquial · Quadro 3.8 · PDF p. 291". */
