@@ -43,7 +43,7 @@ imagem, esquema ou 3D. Brief do Gabriel de 11/12/2026 (Partes A, B e C).
 
 ## Próximos passos
 
-0. **IESCG I (brief de 12/12):** T1 e T2 prontos (história, Reforma Sanitária, princípios, organização) para o Gabriel revisar em `/topicos?materia=iescg-1`; próximo lote: T3 (APS, PNAB, ESF). A BVS (portarias) ainda recusa o container; slides das professoras usados como roteiro.
+0. **IESCG I (brief de 12/12):** T1, T2 e T3 prontos (história, Reforma, princípios, organização, APS e PNAB, ESF) para o Gabriel revisar em `/topicos?materia=iescg-1`; próximo lote: T5 (equidade e populações). A BVS (portarias) ainda recusa o container; slides das professoras usados como roteiro.
 
 1. Ajustes do Gabriel no piloto (esquemas, escolha das fotos, legendas).
 2. Demais aulas de anatomia (hoje só `irrigacao-ms`, abaixo da meta), um eixo por ciclo, com
@@ -70,10 +70,10 @@ imagem, esquema ou 3D. Brief do Gabriel de 11/12/2026 (Partes A, B e C).
 
 ## Registro de andamento
 
-| Data       | Quem   | O que foi feito                                                                                                                                                                                    | Próximo passo                       |
-| ---------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| 12/12/2026 | Claude | Eixo citoesqueleto: aula (13 seções, 11 esquemas, 7 fotos do Commons), 20 questões e 25 cartões; fotos no R2. Check verde (797); e2e 32/32.                                                        | Gabriel aprova; núcleo              |
-| 12/12/2026 | Claude | Eixo núcleo (último da citologia): aula (14 seções, 9 esquemas, 8 fotos do Commons), 20 questões e 25 cartões; fotos no R2. Check verde (816); e2e 32/32.                                          | Gabriel aprova; trocar chaves do R2 |
-| 12/12/2026 | Claude | IESCG I: área `sus-aps` (18 eixos) e 7 módulos pelos temas do plano. Check verde (816); e2e módulos 14/14. Piloto parado: o Planalto só abre com cabeçalho de navegador.                           | Gabriel libera a busca; piloto      |
-| 12/12/2026 | Claude | Piloto IESCG I (história das políticas): aula com 5 esquemas, 10 objetivas, 2 discursivas, 25 cartões e 16 fontes abertas. Check verde (833); e2e 66 ok, 4 de simulados já falhavam.               | Gabriel revisa o piloto; lote T1–T2 |
-| 12/12/2026 | Claude | IESCG I lote T1–T2: aulas de Reforma Sanitária, princípios e organização (17 quadros novos), 30 objetivas, 8 discursivas, 75 cartões; piloto ampliado com os slides. Check verde (883); e2e 52 ok. | Gabriel revisa; lote T3 (PNAB)      |
+| Data       | Quem   | O que foi feito                                                                                                                                                                                           | Próximo passo                       |
+| ---------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| 12/12/2026 | Claude | Eixo núcleo (último da citologia): aula (14 seções, 9 esquemas, 8 fotos do Commons), 20 questões e 25 cartões; fotos no R2. Check verde (816); e2e 32/32.                                                 | Gabriel aprova; trocar chaves do R2 |
+| 12/12/2026 | Claude | IESCG I: área `sus-aps` (18 eixos) e 7 módulos pelos temas do plano. Check verde (816); e2e módulos 14/14. Piloto parado: o Planalto só abre com cabeçalho de navegador.                                  | Gabriel libera a busca; piloto      |
+| 12/12/2026 | Claude | Piloto IESCG I (história das políticas): aula com 5 esquemas, 10 objetivas, 2 discursivas, 25 cartões e 16 fontes abertas. Check verde (833); e2e 66 ok, 4 de simulados já falhavam.                      | Gabriel revisa o piloto; lote T1–T2 |
+| 12/12/2026 | Claude | IESCG I lote T1–T2: aulas de Reforma Sanitária, princípios e organização (17 quadros novos), 30 objetivas, 8 discursivas, 75 cartões; piloto ampliado com os slides. Check verde (883); e2e 52 ok.        | Gabriel revisa; lote T3 (PNAB)      |
+| 12/12/2026 | Claude | IESCG I lote T3: aulas de APS e PNAB e de ESF (9 quadros), 20 objetivas, 6 discursivas, 50 cartões; fontes: páginas da SAPS, OMS e 3 artigos (portarias seguem bloqueadas). Check verde (915); e2e 52 ok. | Gabriel revisa; lote T5             |
