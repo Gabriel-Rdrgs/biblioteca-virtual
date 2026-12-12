@@ -154,6 +154,11 @@ export const celulaOrganelasMembrana: Lesson = {
   next: [
     {
       kind: "topico",
+      slug: "celula-bioquimica-endomembranas",
+      why: "A seção 3 em profundidade: sinal, retículo, Golgi e via secretora",
+    },
+    {
+      kind: "topico",
       slug: "biologia-celular-transcricao-traducao",
       why: "O núcleo e os ribossomos em ação: do gene à proteína (AES 2)",
     },

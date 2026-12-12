@@ -290,6 +290,11 @@ export const transporteHomeostase: Lesson = {
       slug: "celula-bioquimica-celula-organelas-membrana",
       why: "A visão geral da célula: lisossomos, endossomos e mitocôndria, onde o transporte continua",
     },
+    {
+      kind: "topico",
+      slug: "celula-bioquimica-endomembranas",
+      why: "Para onde vão as vesículas: retículo, Golgi e via secretora",
+    },
   ],
   sources: S,
   blocks: [

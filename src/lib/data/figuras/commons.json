@@ -28,6 +28,24 @@
       "template": "cc-by-sa-3.0",
       "width": 800,
       "height": 749
+    },
+    {
+      "id": "citologia-acinar-pancreas-met",
+      "commons": "Pancreatic acinar cells - TEM.jpg",
+      "author": "Louisa Howard, Dartmouth Electron Microscope Facility",
+      "license": "Domínio público",
+      "template": "PD-author",
+      "width": 640,
+      "height": 480
+    },
+    {
+      "id": "citologia-leucocito-golgi-met",
+      "commons": "Human leukocyte, showing golgi - TEM.jpg",
+      "author": "Louisa Howard, Dartmouth Electron Microscope Facility",
+      "license": "Domínio público",
+      "template": "PD-author",
+      "width": 640,
+      "height": 480
     }
   ]
 }
