@@ -51,6 +51,17 @@ const SPECS: EsquemaSpec[] = [
   { kind: "dna-mitocondrial" },
   { kind: "heranca-mitocondrial" },
   { kind: "endossimbiose" },
+  { kind: "tres-filamentos" },
+  { kind: "microtubulo-estrutura" },
+  { kind: "instabilidade-dinamica" },
+  { kind: "centrossomo" },
+  { kind: "motores-microtubulo" },
+  { kind: "axonema" },
+  { kind: "actina-dinamica" },
+  { kind: "sarcomero" },
+  { kind: "ciclo-miosina" },
+  { kind: "filamento-intermediario" },
+  { kind: "migracao-celular" },
 ];
 
 describe("Esquema", () => {

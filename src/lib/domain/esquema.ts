@@ -105,6 +105,17 @@ export const esquemaSpecSchema = z
     z.object({ kind: z.literal("dna-mitocondrial") }).strict(),
     z.object({ kind: z.literal("heranca-mitocondrial") }).strict(),
     z.object({ kind: z.literal("endossimbiose") }).strict(),
+    z.object({ kind: z.literal("tres-filamentos") }).strict(),
+    z.object({ kind: z.literal("microtubulo-estrutura") }).strict(),
+    z.object({ kind: z.literal("instabilidade-dinamica") }).strict(),
+    z.object({ kind: z.literal("centrossomo") }).strict(),
+    z.object({ kind: z.literal("motores-microtubulo") }).strict(),
+    z.object({ kind: z.literal("axonema") }).strict(),
+    z.object({ kind: z.literal("actina-dinamica") }).strict(),
+    z.object({ kind: z.literal("sarcomero") }).strict(),
+    z.object({ kind: z.literal("ciclo-miosina") }).strict(),
+    z.object({ kind: z.literal("filamento-intermediario") }).strict(),
+    z.object({ kind: z.literal("migracao-celular") }).strict(),
   ])
   .refine((s) => s.kind !== "termos" || new Set(s.pares).size === s.pares.length, "par repetido");
 
@@ -242,6 +253,28 @@ export function describeEsquema(spec: EsquemaSpec): string {
       return "À esquerda, um óvulo com muitas mitocôndrias, algumas com DNA mutado: a mistura de DNA normal e mutado na mesma célula é a heteroplasmia. As mitocôndrias do espermatozoide são eliminadas, por isso o DNA mitocondrial vem da mãe. Nas divisões, as mitocôndrias se repartem ao acaso, e as células filhas recebem proporções diferentes: com poucas mutadas não há sintoma; acima de um limiar, a célula falha. A mãe passa a todos os filhos, mas só as filhas passam adiante; músculo e nervo, que gastam muito ATP, são os mais afetados.";
     case "endossimbiose":
       return "Três etapas da origem da mitocôndria. Primeiro, uma célula ancestral engloba uma bactéria aeróbia. Depois, a bactéria passa a viver dentro de uma vesícula, sem ser digerida. Por fim, vira mitocôndria e transfere a maior parte de seus genes para o núcleo. A membrana externa lembra a da célula hospedeira; a interna, com cardiolipina e a cadeia respiratória, lembra a da bactéria. Indícios: DNA circular, ribossomos de tipo bacteriano, divisão por fissão e sensibilidade a antibióticos.";
+    case "tres-filamentos":
+      return "Os três filamentos do citoesqueleto lado a lado, em corte e de lado. O filamento de actina é o mais fino (cerca de 5 a 8 nanômetros), feito de actina globular, polar, com ATP e motores do tipo miosina; dá forma, sustenta o córtex e move a célula. O microtúbulo é um tubo oco de cerca de 25 nanômetros, feito de tubulina α e β, polar, com GTP e motores cinesina e dineína; faz o transporte, o fuso e os cílios. O filamento intermediário, de cerca de 10 nanômetros, é um cabo de proteínas fibrosas, sem polaridade, sem nucleotídeo e sem motor; dá resistência mecânica.";
+    case "microtubulo-estrutura":
+      return "Da esquerda para a direita: o dímero de tubulina α e β, com GTP no β; os dímeros empilhados formam um protofilamento, com o α voltado para a extremidade menos e o β para a mais; treze protofilamentos lado a lado fecham um tubo oco. A extremidade menos fica presa ao centrossomo e a mais cresce mais rápido. À direita, o corte mostra os treze protofilamentos em anel, com cerca de 25 nanômetros.";
+    case "instabilidade-dinamica":
+      return "Três momentos do mesmo microtúbulo. Crescendo, ele tem na ponta uma capa de tubulina com GTP, cujos protofilamentos ficam retos e se ligam bem. Se a capa some, porque o GTP foi hidrolisado antes de chegar tubulina nova, acontece a catástrofe: os protofilamentos com GDP se curvam para fora e se soltam, e o microtúbulo encolhe depressa. Se a ponta recupera a capa, acontece o resgate e ele volta a crescer.";
+    case "centrossomo":
+      return "À esquerda, o centrossomo junto ao núcleo: dois centríolos em ângulo reto envoltos pelo material pericentriolar, que tem os anéis de γ-tubulina. Dele saem microtúbulos em todas as direções, com a extremidade menos presa no centro e a mais crescendo para a periferia. À direita, o centríolo em corte: nove trincas de microtúbulos em anel, sem par central. O corpúsculo basal, na base dos cílios e flagelos, tem a mesma estrutura.";
+    case "motores-microtubulo":
+      return "Um axônio entre o corpo celular e o terminal, com um microtúbulo cuja extremidade menos fica no corpo celular e a mais no terminal. A cinesina anda para a extremidade mais levando carga até o terminal, o transporte anterógrado; a dineína anda para a extremidade menos e traz carga de volta ao corpo celular, o transporte retrógrado. As duas gastam ATP; quem anda sobre a actina são as miosinas.";
+    case "axonema":
+      return "O corte de um cílio. Dentro da membrana, nove pares de microtúbulos fundidos formam um anel em torno de dois microtúbulos centrais separados, o arranjo 9 + 2. De cada par saem dois braços de dineína, que gastam ATP; os raios ligam os pares ao centro e a nexina une cada par ao vizinho. Como os pares não podem deslizar livremente, o puxão da dineína curva o cílio. Sem os braços de dineína, o cílio fica parado, como na síndrome de Kartagener.";
+    case "actina-dinamica":
+      return "No alto, monômeros de actina com ATP entram na extremidade mais do filamento e saem pela menos: no rolamento, o filamento mantém o tamanho e parece andar. Embaixo, duas formas de começar filamentos novos: o complexo Arp2/3 se prende ao lado de um filamento e abre um ramo a cerca de 70 graus, formando a rede do lamelipódio e do córtex; a formina fica na ponta mais e alonga um filamento reto, formando feixes como os do filopódio, das fibras de estresse e do anel contrátil.";
+    case "sarcomero":
+      return "Um sarcômero relaxado em cima e contraído embaixo, entre duas linhas Z. Os filamentos finos de actina, com tropomiosina e troponina, saem das linhas Z; os grossos de miosina II ficam no meio, formando a banda A, com as cabeças voltadas para os dois lados. Na contração, as linhas Z se aproximam e a banda I e a zona central encurtam, mas a banda A não muda: os filamentos não encurtam, deslizam uns sobre os outros.";
+    case "ciclo-miosina":
+      return "Quatro quadros do ciclo da cabeça da miosina sobre a actina. No primeiro, sem ATP, a cabeça está presa à actina (estado de rigor). No segundo, o ATP se liga e a cabeça se solta. No terceiro, a hidrólise do ATP em ADP e fosfato engatilha a cabeça, que se move cerca de 5 nanômetros adiante. No quarto, a cabeça se liga de novo, solta o fosfato e dá o golpe de força, puxando o filamento de actina; depois sai o ADP e o ciclo recomeça. Sem ATP a cabeça não se solta, o que explica o rigor mortis.";
+    case "filamento-intermediario":
+      return "A montagem do filamento intermediário em quatro linhas. O monômero é um bastão em α-hélice com duas pontas globulares. Dois monômeros se enrolam lado a lado em super-hélice e formam o dímero. Dois dímeros se juntam em sentidos opostos e formam o tetrâmero, que por isso não tem extremidade mais nem menos. Oito tetrâmeros lado a lado formam o filamento, um cabo de cerca de 10 nanômetros, forte e que estica sem romper.";
+    case "migracao-celular":
+      return "A mesma célula em três etapas sobre o substrato. Na protrusão, a actina polimeriza na frente e empurra a membrana, formando lamelipódio e filopódio. Na adesão, a frente se prende ao substrato. Na tração, a actina e a miosina contraem e puxam a parte de trás. É assim que o neutrófilo persegue uma bactéria.";
     case "orientacao":
       return "À esquerda, a radiografia de frente: o lado direito do paciente aparece à esquerda de quem lê. À direita, o corte axial visto dos pés da maca, com o paciente em decúbito dorsal: de novo, a direita do paciente fica à esquerda da tela, a face anterior para cima e a posterior, junto da maca, para baixo.";
   }
@@ -296,4 +329,15 @@ export const ESQUEMA_TITLES: Record<EsquemaKind, string> = {
   "dna-mitocondrial": "Esquema do DNA mitocondrial",
   "heranca-mitocondrial": "Esquema da herança materna e da heteroplasmia",
   endossimbiose: "Esquema da origem endossimbiótica da mitocôndria",
+  "tres-filamentos": "Esquema dos três filamentos do citoesqueleto",
+  "microtubulo-estrutura": "Esquema da estrutura do microtúbulo",
+  "instabilidade-dinamica": "Esquema da instabilidade dinâmica do microtúbulo",
+  centrossomo: "Esquema do centrossomo e do centríolo",
+  "motores-microtubulo": "Esquema das proteínas motoras no microtúbulo",
+  axonema: "Esquema do axonema 9 + 2 do cílio",
+  "actina-dinamica": "Esquema da polimerização da actina",
+  sarcomero: "Esquema do sarcômero relaxado e contraído",
+  "ciclo-miosina": "Esquema do ciclo da miosina",
+  "filamento-intermediario": "Esquema da montagem do filamento intermediário",
+  "migracao-celular": "Esquema da migração celular",
 };
