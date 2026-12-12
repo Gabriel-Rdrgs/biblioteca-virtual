@@ -278,6 +278,104 @@ export const bookDisciplines: readonly BookDisciplineLink[] = [
     priority: 2,
   },
 
+  // Normas e documentos abertos de IESCG I (fonte das aulas de SUS e APS).
+  {
+    bookId: "constituicao-federal-1988",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "decreto-4682-1923-eloy-chaves",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "lei-159-1935",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "lei-378-1937",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "lei-1920-1953",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "lei-3807-1960-lops",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "decreto-lei-72-1966",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "lei-6229-1975",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "lei-6439-1977-sinpas",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "decreto-94657-1987-suds",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "lei-8080-1990",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "lei-8142-1990",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "decreto-99060-1990",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "lei-8689-1993",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "emenda-constitucional-140-2026",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "carvalho-2013-saude-publica-no-brasil",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+
   // ----------------------------------------------------------------- HM I
   {
     bookId: "codigo-de-etica-medica-2019",

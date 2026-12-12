@@ -57,6 +57,23 @@ export const BOOK_SHORT: Readonly<Record<string, string>> = {
   "histologia-basica-junqueira": "Junqueira, Histologia Básica, 10ª ed.",
   "biologia-de-campbell": "Campbell, Biologia",
   "microbiologia-tortora": "Tortora, Funke & Case, Microbiologia, 12ª ed.",
+  // IESCG I: normas e documentos abertos (sem página: a citação é o artigo).
+  "constituicao-federal-1988": "CF/1988",
+  "decreto-4682-1923-eloy-chaves": "Decreto nº 4.682/1923 (Lei Eloy Chaves)",
+  "lei-159-1935": "Lei nº 159/1935",
+  "lei-378-1937": "Lei nº 378/1937",
+  "lei-1920-1953": "Lei nº 1.920/1953",
+  "lei-3807-1960-lops": "Lei nº 3.807/1960 (LOPS)",
+  "decreto-lei-72-1966": "Decreto-Lei nº 72/1966",
+  "lei-6229-1975": "Lei nº 6.229/1975",
+  "lei-6439-1977-sinpas": "Lei nº 6.439/1977 (SINPAS)",
+  "decreto-94657-1987-suds": "Decreto nº 94.657/1987 (SUDS)",
+  "lei-8080-1990": "Lei nº 8.080/1990",
+  "lei-8142-1990": "Lei nº 8.142/1990",
+  "decreto-99060-1990": "Decreto nº 99.060/1990",
+  "lei-8689-1993": "Lei nº 8.689/1993",
+  "emenda-constitucional-140-2026": "EC nº 140/2026",
+  "carvalho-2013-saude-publica-no-brasil": "Carvalho, Estud. av., 2013",
 };
 
 /** "Moore, 9ª ed., cap. 3 — Plexo braquial · Quadro 3.8 · PDF p. 291". */

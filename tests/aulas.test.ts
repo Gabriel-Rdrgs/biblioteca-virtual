@@ -21,6 +21,7 @@ import { resolveLink } from "@/lib/topic-links";
  */
 
 const bookIds = new Set(books.map((b) => b.id));
+const booksById = new Map(books.map((b) => [b.id, b]));
 // Páginas do PDF do Moore 9ª ed. na biblioteca.
 const MOORE_PAGES = 1454;
 
@@ -87,6 +88,13 @@ describe("cada aula", () => {
       for (const [key, p] of Object.entries(lesson.sources)) {
         expect(provenanceSchema.safeParse(p).success, key).toBe(true);
         expect(bookIds.has(p.book), key).toBe(true);
+        // Documento aberto, sem PDF na biblioteca (lei, portaria): não há
+        // página, e a citação é o dispositivo ("art. 196", "§ 1º").
+        if (!booksById.get(p.book)?.file && booksById.get(p.book)?.accessType === "public") {
+          expect(p.page, key).toBeUndefined();
+          expect(p.locator, key).toBeTruthy();
+          continue;
+        }
         expect(p.page, key).toBeGreaterThan(0);
         expect(p.page, key).toBeLessThanOrEqual(MOORE_PAGES);
       }
@@ -129,7 +137,9 @@ describe("a aula de irrigação do membro superior", () => {
       expect(q.options[q.answer], q.id).toBeTruthy();
       expect(new Set(Object.values(q.options)).size, q.id).toBe(4);
     }
-    const letters = new Set(anatomiaAulasObjetivas.map((q) => (q.kind === "objetiva" ? q.answer : "")));
+    const letters = new Set(
+      anatomiaAulasObjetivas.map((q) => (q.kind === "objetiva" ? q.answer : "")),
+    );
     expect([...letters].sort()).toEqual(["a", "b", "c", "d"]);
   });
 });
@@ -174,8 +184,12 @@ describe("a aula de referenciais anatômicos", () => {
     expect(anatomiaReferenciaisDiscursivas).toHaveLength(3);
     for (const q of anatomiaReferenciaisDiscursivas) {
       if (q.kind !== "discursiva") throw new Error(`${q.id} não é discursiva`);
-      expect(q.items.reduce((sum, item) => sum + item.points, 0), q.id).toBe(q.points);
-      for (const item of q.items) expect(item.expected.length, `${q.id}${item.label}`).toBeGreaterThan(1);
+      expect(
+        q.items.reduce((sum, item) => sum + item.points, 0),
+        q.id,
+      ).toBe(q.points);
+      for (const item of q.items)
+        expect(item.expected.length, `${q.id}${item.label}`).toBeGreaterThan(1);
     }
   });
 
@@ -196,6 +210,8 @@ describe("a aula de referenciais anatômicos", () => {
 
   it("a aula de irrigação, sem pontos escritos, não ganha a revisão rápida", () => {
     const topic = getTopic("anatomia-irrigacao-ms")!;
-    expect(topic.summary.some((b) => b.type === "secao" && b.title === "Revisão rápida")).toBe(false);
+    expect(topic.summary.some((b) => b.type === "secao" && b.title === "Revisão rápida")).toBe(
+      false,
+    );
   });
 });

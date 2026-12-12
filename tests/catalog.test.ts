@@ -61,7 +61,10 @@ describe("catalogue integrity", () => {
   it("only lets class-posted books skip the plan and always with a file", () => {
     for (const book of books) {
       if (book.provenance.sourceKind !== "acervo_da_turma") continue;
-      expect(book.file, `sem arquivo: ${book.id}`).toBeDefined();
+      // Ou o arquivo que a turma postou, ou um documento aberto (lei, portaria,
+      // artigo de acesso livre) com o link oficial.
+      const openDocument = book.accessType === "public" && Boolean(book.externalUrl);
+      expect(Boolean(book.file) || openDocument, `sem arquivo nem link: ${book.id}`).toBe(true);
       const links = bookDisciplines.filter((l) => l.bookId === book.id);
       expect(links.length).toBeGreaterThan(0);
       expect(links.every((l) => l.bibliographyType === "acervo_da_turma")).toBe(true);
