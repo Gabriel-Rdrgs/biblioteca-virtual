@@ -62,6 +62,15 @@ const SPECS: EsquemaSpec[] = [
   { kind: "ciclo-miosina" },
   { kind: "filamento-intermediario" },
   { kind: "migracao-celular" },
+  { kind: "nucleo-interfasico" },
+  { kind: "complexo-poro" },
+  { kind: "transporte-nuclear" },
+  { kind: "nucleossomo" },
+  { kind: "compactacao-cromatina" },
+  { kind: "eucromatina-heterocromatina" },
+  { kind: "nucleolo-ribossomos" },
+  { kind: "cromossomo-metafasico" },
+  { kind: "envoltorio-mitose" },
 ];
 
 describe("Esquema", () => {

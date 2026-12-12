@@ -116,6 +116,15 @@ export const esquemaSpecSchema = z
     z.object({ kind: z.literal("ciclo-miosina") }).strict(),
     z.object({ kind: z.literal("filamento-intermediario") }).strict(),
     z.object({ kind: z.literal("migracao-celular") }).strict(),
+    z.object({ kind: z.literal("nucleo-interfasico") }).strict(),
+    z.object({ kind: z.literal("complexo-poro") }).strict(),
+    z.object({ kind: z.literal("transporte-nuclear") }).strict(),
+    z.object({ kind: z.literal("nucleossomo") }).strict(),
+    z.object({ kind: z.literal("compactacao-cromatina") }).strict(),
+    z.object({ kind: z.literal("eucromatina-heterocromatina") }).strict(),
+    z.object({ kind: z.literal("nucleolo-ribossomos") }).strict(),
+    z.object({ kind: z.literal("cromossomo-metafasico") }).strict(),
+    z.object({ kind: z.literal("envoltorio-mitose") }).strict(),
   ])
   .refine((s) => s.kind !== "termos" || new Set(s.pares).size === s.pares.length, "par repetido");
 
@@ -275,6 +284,24 @@ export function describeEsquema(spec: EsquemaSpec): string {
       return "A montagem do filamento intermediário em quatro linhas. O monômero é um bastão em α-hélice com duas pontas globulares. Dois monômeros se enrolam lado a lado em super-hélice e formam o dímero. Dois dímeros se juntam em sentidos opostos e formam o tetrâmero, que por isso não tem extremidade mais nem menos. Oito tetrâmeros lado a lado formam o filamento, um cabo de cerca de 10 nanômetros, forte e que estica sem romper.";
     case "migracao-celular":
       return "A mesma célula em três etapas sobre o substrato. Na protrusão, a actina polimeriza na frente e empurra a membrana, formando lamelipódio e filopódio. Na adesão, a frente se prende ao substrato. Na tração, a actina e a miosina contraem e puxam a parte de trás. É assim que o neutrófilo persegue uma bactéria.";
+    case "nucleo-interfasico":
+      return "O núcleo em intérfase. O envoltório tem duas membranas separadas pelo espaço perinuclear; a externa tem ribossomos e continua no retículo endoplasmático rugoso. Junto à membrana interna corre a lâmina nuclear. As duas membranas se fundem nos poros, ocupados pelos complexos de poro. Dentro, a heterocromatina, condensada, fica na periferia, e a eucromatina, frouxa, no interior. O nucléolo, sem membrana, mostra três regiões: o centro fibrilar, o componente fibrilar denso e o granular.";
+    case "complexo-poro":
+      return "O complexo de poro em corte, entre o citoplasma em cima e o núcleo embaixo. Nas bordas do poro, as membranas externa e interna se fundem. Dois anéis de proteína, um citoplasmático e um nuclear, delimitam o canal central, preenchido por nucleoporinas com repetições de fenilalanina e glicina (FG). Do anel citoplasmático saem filamentos para o citosol; do nuclear sai uma estrutura em cesta. Moléculas pequenas passam livres; as grandes precisam de receptores.";
+    case "transporte-nuclear":
+      return "À esquerda, a importação: no citoplasma a importina reconhece o sinal de localização nuclear, rico em lisina e arginina, e atravessa o poro com a carga; no núcleo a RanGTP se liga à importina e faz a carga se soltar, e a importina volta ao citoplasma junto com a Ran. À direita, a exportação: no núcleo a exportina se liga à carga e à RanGTP, atravessa o poro e, no citoplasma, o GTP é hidrolisado com a ajuda da GAP, e tudo se separa. A Ran fica com GTP no núcleo e com GDP no citoplasma, e isso dá o sentido do transporte.";
+    case "nucleossomo":
+      return "À esquerda, o octâmero de histonas: um tetrâmero de H3 e H4 no centro e um dímero de H2A e H2B de cada lado. No meio, a partícula do nucleossomo: cerca de 147 pares de bases de DNA dão 1,7 volta em torno do octâmero; as caudas das histonas saem para fora e recebem acetilação, metilação e fosforilação; a histona H1 se liga onde o DNA entra e sai. Embaixo, o colar de contas, com um nucleossomo a cada cerca de 200 pares de bases, ligados pelo DNA de ligação.";
+    case "compactacao-cromatina":
+      return "Seis níveis da esquerda para a direita: a dupla-hélice de DNA, com 2 nanômetros; o colar de contas de nucleossomos, com 10; a fibra de 30 nanômetros, formada com a histona H1; as alças presas a um eixo de proteínas, de cerca de 300 nanômetros; as alças enoveladas, de cerca de 700; e o cromossomo metafásico, o grau máximo. No cromossomo mitótico, o DNA fica cerca de 7 mil vezes mais curto.";
+    case "eucromatina-heterocromatina":
+      return "Em cima, à esquerda, a eucromatina ativa, com nucleossomos espaçados e histonas acetiladas: a fibra se abre e deixa a RNA-polimerase chegar; à direita, a heterocromatina, com nucleossomos compactados e genes desligados. A acetilação abre a cromatina e a retirada do acetil a fecha. Embaixo, os dois tipos de heterocromatina: a constitutiva, sempre condensada, de DNA repetitivo dos centrômeros, telômeros e constrições secundárias; e a facultativa, como um dos cromossomos X da mulher, inativado ao acaso no embrião, que no neutrófilo aparece como um apêndice em forma de raquete.";
+    case "nucleolo-ribossomos":
+      return "O nucléolo em três camadas concêntricas. No centro fibrilar estão o DNA ribossômico, em muitas cópias, e a RNA-polimerase I. No componente fibrilar denso, o pré-rRNA 45S recém-transcrito é cortado pelas snoRNP em rRNA 18S, 5,8S e 28S. No componente granular, esses RNAs se juntam a proteínas importadas do citoplasma e ao rRNA 5S, feito fora do nucléolo, e formam as subunidades 40S (com o 18S) e 60S (com o 28S, o 5,8S e o 5S), que saem separadas pelos poros.";
+    case "cromossomo-metafasico":
+      return "À esquerda, um cromossomo metafásico com duas cromátides-irmãs, cada uma com uma molécula de DNA. No centrômero, a constrição primária, de DNA satélite, a coesina mantém as cromátides unidas, e de cada lado fica um cinetócoro, onde se prendem os microtúbulos do fuso. Nas pontas, os telômeros, com a sequência TTAGGG repetida. Mais abaixo, uma constrição secundária, que em alguns cromossomos contém a região organizadora do nucléolo. À direita, a classificação pela posição do centrômero: metacêntrico, submetacêntrico, acrocêntrico e telocêntrico.";
+    case "envoltorio-mitose":
+      return "Três momentos. Na intérfase, o núcleo tem o envoltório e a lâmina inteiros. No início da mitose, a cinase dependente de ciclina fosforila as laminas e as proteínas do poro: a lâmina se desfaz e o envoltório se fragmenta, deixando os cromossomos livres no citoplasma. Na telófase, as laminas são desfosforiladas e o envoltório e a lâmina se refazem em volta de cada conjunto de cromossomos, nas duas células-filhas.";
     case "orientacao":
       return "À esquerda, a radiografia de frente: o lado direito do paciente aparece à esquerda de quem lê. À direita, o corte axial visto dos pés da maca, com o paciente em decúbito dorsal: de novo, a direita do paciente fica à esquerda da tela, a face anterior para cima e a posterior, junto da maca, para baixo.";
   }
@@ -340,4 +367,13 @@ export const ESQUEMA_TITLES: Record<EsquemaKind, string> = {
   "ciclo-miosina": "Esquema do ciclo da miosina",
   "filamento-intermediario": "Esquema da montagem do filamento intermediário",
   "migracao-celular": "Esquema da migração celular",
+  "nucleo-interfasico": "Esquema do núcleo interfásico",
+  "complexo-poro": "Esquema do complexo de poro nuclear",
+  "transporte-nuclear": "Esquema do transporte entre núcleo e citoplasma",
+  nucleossomo: "Esquema do nucleossomo",
+  "compactacao-cromatina": "Esquema dos níveis de compactação da cromatina",
+  "eucromatina-heterocromatina": "Esquema da eucromatina e da heterocromatina",
+  "nucleolo-ribossomos": "Esquema do nucléolo e da produção de ribossomos",
+  "cromossomo-metafasico": "Esquema do cromossomo metafásico",
+  "envoltorio-mitose": "Esquema do envoltório nuclear na mitose",
 };
