@@ -85,6 +85,54 @@
       "template": "cc-by-2.5",
       "width": 1200,
       "height": 1252
+    },
+    {
+      "id": "citologia-mitocondria-met",
+      "commons": "Mitochondria, mammalian lung - TEM.jpg",
+      "author": "Louisa Howard, Dartmouth Electron Microscope Facility",
+      "license": "Domínio público",
+      "template": "PD-author",
+      "width": 960,
+      "height": 720
+    },
+    {
+      "id": "citologia-mitocondrias-hela-rede",
+      "commons": "Mitochondria in living HeLa cells.jpg",
+      "author": "8x57is",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "template": "cc-by-sa-4.0",
+      "width": 1200,
+      "height": 1013
+    },
+    {
+      "id": "citologia-mitocondrias-musculo-met",
+      "commons": "Electronic microscopy picture of a muscle.jpg",
+      "author": "Giolicc",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "template": "cc-by-4.0",
+      "width": 960,
+      "height": 960
+    },
+    {
+      "id": "citologia-mitocondrias-reticulo-met",
+      "commons": "Clara cell lung - TEM.jpg",
+      "author": "Louisa Howard, Dartmouth Electron Microscope Facility",
+      "license": "Domínio público",
+      "template": "PD-author",
+      "width": 1200,
+      "height": 900
+    },
+    {
+      "id": "citologia-fibras-vermelhas-rasgadas",
+      "commons": "Ragged red fibres - gtc - very high mag.jpg",
+      "author": "Nephron",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "template": "cc-by-sa-3.0",
+      "width": 960,
+      "height": 640
     }
   ]
 }

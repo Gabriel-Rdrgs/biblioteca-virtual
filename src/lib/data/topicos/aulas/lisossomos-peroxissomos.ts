@@ -197,6 +197,11 @@ export const lisossomosPeroxissomos: Lesson = {
       slug: "celula-bioquimica-homeostase-transporte",
       why: "A endocitose vista pela membrana: pinocitose, fagocitose e receptores",
     },
+    {
+      kind: "topico",
+      slug: "celula-bioquimica-mitocondria",
+      why: "A organela que a mitofagia recicla e que também oxida ácidos graxos, agora usando O₂ para fazer ATP",
+    },
   ],
   sources: S,
   blocks: [
