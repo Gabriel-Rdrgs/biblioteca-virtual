@@ -74,6 +74,15 @@ export const BOOK_SHORT: Readonly<Record<string, string>> = {
   "lei-8689-1993": "Lei nº 8.689/1993",
   "emenda-constitucional-140-2026": "EC nº 140/2026",
   "carvalho-2013-saude-publica-no-brasil": "Carvalho, Estud. av., 2013",
+  "decreto-7508-2011": "Decreto nº 7.508/2011",
+  "lei-complementar-141-2012": "LC nº 141/2012",
+  "lei-12401-2011": "Lei nº 12.401/2011",
+  "lei-12466-2011": "Lei nº 12.466/2011",
+  "ms-pagina-sus-estrutura-principios": "Ministério da Saúde, página “SUS” (gov.br)",
+  "paiva-teixeira-2014-reforma-sanitaria": "Paiva e Teixeira, Hist. ciênc. saúde-Manguinhos, 2014",
+  "decreto-lei-3832-1941": "Decreto-Lei nº 3.832/1941",
+  "oliveira-1999-iapb-sindicato": "Oliveira, Rev. Sociol. Polít., 1999",
+  "hochman-2011-vacinacao-variola": "Hochman, Ciênc. saúde coletiva, 2011",
 };
 
 /** "Moore, 9ª ed., cap. 3 — Plexo braquial · Quadro 3.8 · PDF p. 291". */

@@ -376,6 +376,60 @@ export const bookDisciplines: readonly BookDisciplineLink[] = [
     priority: 3,
   },
 
+  {
+    bookId: "decreto-7508-2011",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "lei-complementar-141-2012",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "lei-12401-2011",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "lei-12466-2011",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "ms-pagina-sus-estrutura-principios",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "paiva-teixeira-2014-reforma-sanitaria",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "decreto-lei-3832-1941",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "oliveira-1999-iapb-sindicato",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "hochman-2011-vacinacao-variola",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
   // ----------------------------------------------------------------- HM I
   {
     bookId: "codigo-de-etica-medica-2019",
