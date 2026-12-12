@@ -76,6 +76,20 @@ export const esquemaSpecSchema = z
     z.object({ kind: z.literal("potencial-acao") }).strict(),
     /** Fagocitose, pinocitose e endocitose mediada por receptor. */
     z.object({ kind: z.literal("endocitose") }).strict(),
+    /** A hipótese do sinal: PRS, receptor, translócon e peptidase sinal. */
+    z.object({ kind: z.literal("sinal-srp") }).strict(),
+    /** Proteína solúvel, de passagem única e de múltipla passagem no RE. */
+    z.object({ kind: z.literal("topologia-membrana") }).strict(),
+    /** O bloco de 14 açúcares e o ciclo da calnexina. */
+    z.object({ kind: z.literal("glicosilacao-calnexina") }).strict(),
+    /** Ida por COPII, volta por COPI e o receptor de KDEL. */
+    z.object({ kind: z.literal("copii-copi") }).strict(),
+    /** As cisternas do Golgi, de cis a trans, e o que cada uma faz. */
+    z.object({ kind: z.literal("golgi-compartimentos") }).strict(),
+    /** Rab, SNAREs e NSF na fusão de vesículas. */
+    z.object({ kind: z.literal("fusao-snare") }).strict(),
+    /** Secreção constitutiva e regulada numa célula polarizada. */
+    z.object({ kind: z.literal("secrecao-regulada") }).strict(),
   ])
   .refine((s) => s.kind !== "termos" || new Set(s.pares).size === s.pares.length, "par repetido");
 
@@ -169,6 +183,20 @@ export function describeEsquema(spec: EsquemaSpec): string {
       return "Gráfico do potencial de membrana no tempo, em alguns milissegundos. 1: repouso perto de menos 70 milivolts, canais de sódio fechados. 2: um estímulo leva a membrana ao limiar; os canais de sódio controlados por voltagem abrem, o sódio entra e despolariza mais, abrindo mais canais. 3: o pico chega perto do potencial de equilíbrio do sódio, positivo. 4: os canais de sódio se inativam e os de potássio abrem; o potássio sai e a membrana volta a ficar negativa, passando um pouco do repouso. 5: período refratário, enquanto os canais de sódio inativados ainda não podem reabrir.";
     case "endocitose":
       return "Três formas de a célula englobar material. Na fagocitose, pseudópodos abraçam uma partícula grande, como uma bactéria, e formam um fagossomo. Na pinocitose, a membrana se afunda e forma uma vesícula pequena com líquido e o que estiver dissolvido nele. Na endocitose mediada por receptor, o ligante se prende a receptores reunidos numa depressão revestida de proteína, que se fecha numa vesícula: é seletiva, traz muita molécula com pouca água, como a transferrina que leva ferro.";
+    case "sinal-srp":
+      return "Quatro momentos sobre a membrana do retículo endoplasmático, com o citosol em cima e o lúmen embaixo. 1: num ribossomo livre, a sequência sinal, um trecho apolar do começo da cadeia, sai do ribossomo. 2: a partícula de reconhecimento de sinal (PRS) prende o sinal e pausa a tradução. 3: a PRS encontra o seu receptor na membrana do RE e entrega o ribossomo ao translócon (Sec61); com a hidrólise de GTP, a PRS se solta e a tradução recomeça. 4: a cadeia entra no lúmen pelo poro enquanto é feita; a peptidase sinal corta o sinal, e no lúmen a chaperona BiP ajuda a dobrar.";
+    case "topologia-membrana":
+      return "Três proteínas e a membrana do retículo, com o citosol em cima e o lúmen embaixo. A proteína solúvel tem o sinal no começo, que é cortado, e fica inteira no lúmen, a caminho da secreção. A de passagem única tem, depois do sinal, uma sequência de parada da transferência: uma hélice apolar que fica presa na membrana, com a ponta N no lúmen e a ponta C no citosol. A de múltipla passagem alterna sinais de início e de parada e cruza a membrana várias vezes. O lúmen equivale ao lado de fora da célula, e o lado de cada trecho, decidido no RE, não muda depois.";
+    case "glicosilacao-calnexina":
+      return "A glicosilação ligada ao nitrogênio no retículo. 1: um bloco pronto de 14 açúcares (2 N-acetilglicosaminas, 9 manoses e 3 glicoses) passa de um lipídeo, o dolicol, para uma asparagina da cadeia, pela oligossacaril transferase. 2: duas glicoses são retiradas e sobra uma. 3: a calnexina, uma lectina da membrana do RE, segura a proteína pela glicose que sobrou e a ajuda a dobrar. 4: a última glicose sai e a proteína é solta; se dobrou, segue para o Golgi; se não, uma glicosiltransferase devolve uma glicose e o ciclo recomeça. Se demorar demais, uma manosidase lenta tira manoses, e a cadeia volta ao citosol pelo translócon, recebe ubiquitina e é destruída no proteassomo.";
+    case "copii-copi":
+      return "O retículo à esquerda, o compartimento intermediário RE-Golgi no meio e a face cis do Golgi à direita. Na ida, vesículas com capa de COPII (montada pela GTPase Sar1) saem dos sítios de saída do RE e se fundem no compartimento intermediário, que segue ao Golgi por microtúbulos. Na volta, vesículas com capa de COPI (montada pela ARF) levam de volta ao RE o que escapou: o receptor de KDEL prende no Golgi, onde o pH é mais ácido, as proteínas solúveis do RE com essa marca, como a BiP, e as solta no RE, de pH neutro. As proteínas de membrana do RE voltam pela marca KKXX.";
+    case "golgi-compartimentos":
+      return "Uma pilha do Golgi, de baixo para cima. A rede cis, perto do retículo e do núcleo, recebe o que vem do RE, devolve o que escapou por vesículas COPI e marca com manose-6-fosfato as enzimas que vão ao lisossomo. A cisterna cis tira manoses. A cisterna média tira manoses e põe N-acetilglicosamina. A cisterna trans põe galactose e ácido siálico, e é ali e na rede trans que ocorre a sulfatação. A rede trans separa a carga para três destinos: lisossomo, grânulos de secreção e membrana plasmática.";
+    case "fusao-snare":
+      return "A fusão de uma vesícula com a membrana-alvo em três passos. 1: uma GTPase Rab na vesícula, com suas proteínas de ancoragem, prende a vesícula ao alvo certo. 2: a SNARE da vesícula (v-SNARE) se enrola com as SNAREs do alvo (t-SNAREs) num feixe de quatro hélices, que puxa as duas membranas até se tocarem. 3: as membranas se fundem e o conteúdo sai do outro lado; depois, a ATPase NSF gasta ATP para desenrolar as SNAREs e reaproveitá-las.";
+    case "secrecao-regulada":
+      return "Uma célula secretora polarizada, com o lúmen da glândula em cima. Na base, o núcleo cercado de retículo rugoso; acima dele, o Golgi. Na via constitutiva, pequenas vesículas saem do Golgi o tempo todo e se fundem com a membrana sem esperar sinal, como o colágeno do fibroblasto e as proteínas do soro do hepatócito. Na via regulada, grânulos imaturos viram grânulos maduros, com o conteúdo cada vez mais concentrado, acumulam no ápice e só se fundem com a membrana quando chega o sinal, em geral a subida do cálcio no citosol: enzimas digestivas, hormônios e neurotransmissores.";
     case "orientacao":
       return "À esquerda, a radiografia de frente: o lado direito do paciente aparece à esquerda de quem lê. À direita, o corte axial visto dos pés da maca, com o paciente em decúbito dorsal: de novo, a direita do paciente fica à esquerda da tela, a face anterior para cima e a posterior, junto da maca, para baixo.";
   }
@@ -201,4 +229,11 @@ export const ESQUEMA_TITLES: Record<EsquemaKind, string> = {
   "potencial-membrana": "Esquema da origem do potencial de repouso",
   "potencial-acao": "Esquema do potencial de ação",
   endocitose: "Esquema da fagocitose, pinocitose e endocitose mediada por receptor",
+  "sinal-srp": "Esquema da hipótese do sinal: PRS e translócon",
+  "topologia-membrana": "Esquema da topologia das proteínas feitas no retículo",
+  "glicosilacao-calnexina": "Esquema da glicosilação N-ligada e do ciclo da calnexina",
+  "copii-copi": "Esquema do transporte entre retículo e Golgi por COPII e COPI",
+  "golgi-compartimentos": "Esquema dos compartimentos do Golgi",
+  "fusao-snare": "Esquema da fusão de vesículas por Rab e SNAREs",
+  "secrecao-regulada": "Esquema da secreção constitutiva e da regulada",
 };

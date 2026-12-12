@@ -29,6 +29,13 @@ const SPECS: EsquemaSpec[] = [
   { kind: "potencial-membrana" },
   { kind: "potencial-acao" },
   { kind: "endocitose" },
+  { kind: "sinal-srp" },
+  { kind: "topologia-membrana" },
+  { kind: "glicosilacao-calnexina" },
+  { kind: "copii-copi" },
+  { kind: "golgi-compartimentos" },
+  { kind: "fusao-snare" },
+  { kind: "secrecao-regulada" },
 ];
 
 describe("Esquema", () => {
