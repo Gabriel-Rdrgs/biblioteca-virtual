@@ -14,6 +14,7 @@ import { Arrow, Label } from "./esquema-pecas";
 import { CellDrawing, isCellKind } from "./esquemas-celula";
 import { MembraneDrawing, isMembraneKind } from "./esquemas-membrana";
 import { EndomembraneDrawing, isEndomembraneKind } from "./esquemas-endomembranas";
+import { LysosomeDrawing, isLysosomeKind } from "./esquemas-lisossomos";
 import { TransportDrawing, isTransportKind } from "./esquemas-transporte";
 
 /**
@@ -508,6 +509,7 @@ function Drawing({ spec }: { spec: EsquemaSpec }) {
   if (isMembraneKind(spec.kind)) return <MembraneDrawing kind={spec.kind} />;
   if (isTransportKind(spec.kind)) return <TransportDrawing kind={spec.kind} />;
   if (isEndomembraneKind(spec.kind)) return <EndomembraneDrawing kind={spec.kind} />;
+  if (isLysosomeKind(spec.kind)) return <LysosomeDrawing kind={spec.kind} />;
   switch (spec.kind) {
     case "posicao":
       return <Posicao />;

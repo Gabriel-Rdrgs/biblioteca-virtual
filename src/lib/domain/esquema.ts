@@ -90,6 +90,13 @@ export const esquemaSpecSchema = z
     z.object({ kind: z.literal("fusao-snare") }).strict(),
     /** Secreção constitutiva e regulada numa célula polarizada. */
     z.object({ kind: z.literal("secrecao-regulada") }).strict(),
+    z.object({ kind: z.literal("lisossomo-estrutura") }).strict(),
+    z.object({ kind: z.literal("vias-lisossomo") }).strict(),
+    z.object({ kind: z.literal("endossomo-maturacao") }).strict(),
+    z.object({ kind: z.literal("destinos-receptores") }).strict(),
+    z.object({ kind: z.literal("autofagia") }).strict(),
+    z.object({ kind: z.literal("proteassomo") }).strict(),
+    z.object({ kind: z.literal("peroxissomo") }).strict(),
   ])
   .refine((s) => s.kind !== "termos" || new Set(s.pares).size === s.pares.length, "par repetido");
 
@@ -197,6 +204,20 @@ export function describeEsquema(spec: EsquemaSpec): string {
       return "A fusão de uma vesícula com a membrana-alvo em três passos. 1: uma GTPase Rab na vesícula, com suas proteínas de ancoragem, prende a vesícula ao alvo certo. 2: a SNARE da vesícula (v-SNARE) se enrola com as SNAREs do alvo (t-SNAREs) num feixe de quatro hélices, que puxa as duas membranas até se tocarem. 3: as membranas se fundem e o conteúdo sai do outro lado; depois, a ATPase NSF gasta ATP para desenrolar as SNAREs e reaproveitá-las.";
     case "secrecao-regulada":
       return "Uma célula secretora polarizada, com o lúmen da glândula em cima. Na base, o núcleo cercado de retículo rugoso; acima dele, o Golgi. Na via constitutiva, pequenas vesículas saem do Golgi o tempo todo e se fundem com a membrana sem esperar sinal, como o colágeno do fibroblasto e as proteínas do soro do hepatócito. Na via regulada, grânulos imaturos viram grânulos maduros, com o conteúdo cada vez mais concentrado, acumulam no ápice e só se fundem com a membrana quando chega o sinal, em geral a subida do cálcio no citosol: enzimas digestivas, hormônios e neurotransmissores.";
+    case "lisossomo-estrutura":
+      return "Um lisossomo e o citosol em volta. Dentro, o pH fica entre 4,5 e 5 e há cerca de 40 hidrolases ácidas; fora, o citosol tem pH perto de 7,2. A bomba de prótons, uma ATPase do tipo V, gasta ATP para jogar H⁺ para dentro e manter o lúmen ácido. Transportadoras da membrana devolvem ao citosol os aminoácidos, açúcares e nucleotídeos da digestão, para serem reusados. As proteínas da membrana têm muitos açúcares voltados para o lúmen, que as protegem das próprias enzimas. Se uma enzima escapar, o pH neutro do citosol a deixa quase inativa: é a dupla proteção.";
+    case "vias-lisossomo":
+      return "As quatro vias que levam material ao lisossomo, no centro. Pela endocitose, vesículas da membrana plasmática chegam ao endossomo precoce, que amadurece em endossomo tardio cheio de vesículas internas e se funde com o lisossomo. Pela macropinocitose, grandes bolsas de líquido seguem o mesmo destino. Pela fagocitose, uma partícula grande, como uma bactéria, fica num fagossomo que se funde com o lisossomo. Pela autofagia, uma membrana dupla envolve parte da própria célula, como uma mitocôndria velha, e forma o autofagossomo. Em todas, as hidrolases vêm da rede trans do Golgi, marcadas com manose-6-fosfato.";
+    case "endossomo-maturacao":
+      return "O caminho da vesícula endocítica até o lisossomo. A vesícula de clatrina perde a capa e se funde ao endossomo precoce, perto da membrana, com pH perto de 6,5: ali muitos ligantes se soltam dos receptores, e os receptores voltam à superfície por túbulos de reciclagem. O endossomo precoce amadurece em endossomo tardio, mais fundo e mais ácido (pH perto de 6), com vesículas internas: é o corpo multivesicular. Vesículas da rede trans do Golgi trazem hidrolases presas ao receptor de manose-6-fosfato; no meio ácido a enzima se solta e o receptor volta ao Golgi. O endossomo tardio se funde com o lisossomo, de pH perto de 5 e já sem o receptor de manose-6-fosfato.";
+    case "destinos-receptores":
+      return "Três receptores que entram pela mesma via e têm destinos diferentes. O receptor de LDL solta a partícula no endossomo ácido e volta à membrana, enquanto a LDL segue ao lisossomo e libera colesterol. O receptor de transferrina segura a transferrina, que perde o ferro no meio ácido e volta presa ao receptor, para se soltar só no pH neutro do lado de fora. O receptor de EGF, depois de ativado, recebe ubiquitina, vai para as vesículas internas do endossomo tardio e é destruído no lisossomo junto com o EGF: a célula fica com menos receptor e responde menos, a regulação negativa.";
+    case "autofagia":
+      return "A autofagia em cinco passos, da esquerda para a direita. 1: na falta de nutrientes, a cinase mTORC1 se desliga e libera o início. 2: uma membrana em crescente, o fagóforo, que cresce com vesículas que trazem a proteína ATG9, envolve a carga, aqui uma mitocôndria. 3: a membrana se fecha e forma o autofagossomo, de membrana dupla. 4: a membrana externa se funde com o lisossomo por SNAREs, e a vesícula interna fica solta dentro do autolisossomo. 5: as hidrolases digerem a membrana interna e a carga, e os produtos voltam ao citosol. Pode ser seletiva, para mitocôndrias danificadas ou micróbios, ou não seletiva, quando a célula passa fome.";
+    case "proteassomo":
+      return "À esquerda, a marcação: a enzima E1 ativa a ubiquitina gastando ATP, a E2 a recebe, e a E3 reconhece a proteína-alvo e transfere a ubiquitina para ela; repetido, isso forma uma cadeia de ubiquitinas. À direita, o proteassomo 26S: um cilindro central, o 20S, feito de quatro anéis de sete subunidades (dois α nas pontas e dois β no meio, onde ficam os sítios que cortam), com uma tampa 19S em cada ponta. A tampa reconhece a cadeia, tira a ubiquitina para reuso e desdobra a proteína gastando ATP; a cadeia entra no cilindro e sai em peptídeos curtos, que viram aminoácidos no citosol.";
+    case "peroxissomo":
+      return "Um peroxissomo, de membrana simples, sem DNA nem ribossomos, às vezes com um cristaloide de enzima no centro. As oxidases usam oxigênio para tirar hidrogênio de um substrato e formam peróxido de hidrogênio (RH₂ + O₂ → R + H₂O₂); a catalase decompõe o peróxido (2 H₂O₂ → 2 H₂O + O₂) ou o usa para oxidar outras moléculas, como o etanol. Acima, a entrada de proteínas: a sequência de três aminoácidos na ponta C (SKL) é reconhecida pelo receptor Pex5 no citosol, que leva a proteína já dobrada para dentro e volta. À direita, as funções: β-oxidação dos ácidos graxos de cadeia muito longa, primeiro passo dos plasmalogênios da mielina e destoxificação no fígado e no rim.";
     case "orientacao":
       return "À esquerda, a radiografia de frente: o lado direito do paciente aparece à esquerda de quem lê. À direita, o corte axial visto dos pés da maca, com o paciente em decúbito dorsal: de novo, a direita do paciente fica à esquerda da tela, a face anterior para cima e a posterior, junto da maca, para baixo.";
   }
@@ -236,4 +257,11 @@ export const ESQUEMA_TITLES: Record<EsquemaKind, string> = {
   "golgi-compartimentos": "Esquema dos compartimentos do Golgi",
   "fusao-snare": "Esquema da fusão de vesículas por Rab e SNAREs",
   "secrecao-regulada": "Esquema da secreção constitutiva e da regulada",
+  "lisossomo-estrutura": "Esquema do lisossomo e da dupla proteção",
+  "vias-lisossomo": "Esquema das vias que levam material ao lisossomo",
+  "endossomo-maturacao": "Esquema da maturação dos endossomos",
+  "destinos-receptores": "Esquema dos destinos dos receptores endocitados",
+  autofagia: "Esquema das etapas da autofagia",
+  proteassomo: "Esquema da ubiquitina e do proteassomo",
+  peroxissomo: "Esquema do peroxissomo: reações e importação",
 };

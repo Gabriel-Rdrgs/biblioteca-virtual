@@ -36,6 +36,13 @@ const SPECS: EsquemaSpec[] = [
   { kind: "golgi-compartimentos" },
   { kind: "fusao-snare" },
   { kind: "secrecao-regulada" },
+  { kind: "lisossomo-estrutura" },
+  { kind: "vias-lisossomo" },
+  { kind: "endossomo-maturacao" },
+  { kind: "destinos-receptores" },
+  { kind: "autofagia" },
+  { kind: "proteassomo" },
+  { kind: "peroxissomo" },
 ];
 
 describe("Esquema", () => {
