@@ -192,6 +192,11 @@ export const mitocondria: Lesson = {
   next: [
     {
       kind: "topico",
+      slug: "celula-bioquimica-citoesqueleto",
+      why: "Quem gasta o ATP: a miosina do músculo, a cinesina e a dineína dos trilhos e dos cílios",
+    },
+    {
+      kind: "topico",
       slug: "celula-bioquimica-lisossomos-peroxissomos",
       why: "O outro forno da célula: o peroxissomo também oxida ácidos graxos, e a mitofagia leva mitocôndrias velhas ao lisossomo",
     },

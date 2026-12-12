@@ -133,6 +133,62 @@
       "template": "cc-by-sa-3.0",
       "width": 960,
       "height": 640
+    },
+    {
+      "id": "citologia-celulas-fluorescentes",
+      "commons": "FluorescentCells.jpg",
+      "author": "National Institutes of Health (imagem de exemplo do ImageJ)",
+      "license": "Domínio público",
+      "template": "PD-USGov",
+      "width": 960,
+      "height": 960
+    },
+    {
+      "id": "citologia-microtubulos-fibroblasto",
+      "commons": "Microtubules in Primary Mouse Embryonic Fibroblasts.png",
+      "author": "Howard Vindin",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "template": "cc-by-4.0",
+      "width": 960,
+      "height": 960
+    },
+    {
+      "id": "citologia-actina-neuroblastoma",
+      "commons": "Actin Filaments in a Neuroblastoma cell Line.png",
+      "author": "Howard Vindin",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "template": "cc-by-4.0",
+      "width": 960,
+      "height": 960
+    },
+    {
+      "id": "citologia-cilios-corte-met",
+      "commons": "Bronchiolar area cilia cross-sections 2.jpg",
+      "author": "Louisa Howard, Michael Binder",
+      "license": "Domínio público",
+      "template": "PD-author",
+      "width": 1200,
+      "height": 967
+    },
+    {
+      "id": "citologia-musculo-esqueletico-met",
+      "commons": "Human skeletal muscle tissue 2 - TEM.jpg",
+      "author": "Louisa Howard",
+      "license": "Domínio público",
+      "template": "PD-author",
+      "width": 1200,
+      "height": 893
+    },
+    {
+      "id": "citologia-centriolo-met",
+      "commons": "Spindle centriole - embryonic brain mouse - TEM.jpg",
+      "author": "Louisa Howard, Miguel Marin-Padilla",
+      "license": "Domínio público",
+      "template": "PD-author",
+      "width": 960,
+      "height": 1197
     }
   ]
 }
