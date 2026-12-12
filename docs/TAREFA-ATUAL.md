@@ -43,7 +43,7 @@ imagem, esquema ou 3D. Brief do Gabriel de 11/12/2026 (Partes A, B e C).
 
 ## Próximos passos
 
-0. **IESCG I (brief de 12/12):** área `sus-aps` e módulos feitos; piloto `historia-politicas-saude` à espera de acesso às normas (Planalto bloqueia o container; BVS, IBGE e OPAS recusam).
+0. **IESCG I (brief de 12/12):** piloto `historia-politicas-saude` pronto em `/topicos/sus-aps-historia-politicas-saude` para o Gabriel revisar; depois, lotes T1–T2, T3, T5, T6, T4, T7 e PIC. A BVS (portarias) ainda recusa o container.
 
 1. Ajustes do Gabriel no piloto (esquemas, escolha das fotos, legendas).
 2. Demais aulas de anatomia (hoje só `irrigacao-ms`, abaixo da meta), um eixo por ciclo, com
@@ -70,10 +70,10 @@ imagem, esquema ou 3D. Brief do Gabriel de 11/12/2026 (Partes A, B e C).
 
 ## Registro de andamento
 
-| Data       | Quem   | O que foi feito                                                                                                                                                          | Próximo passo                       |
-| ---------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- |
-| 12/12/2026 | Claude | Eixo lisossomos e peroxissomos: aula (13 seções, 7 esquemas, 4 fotos do Commons), 20 questões e 25 cartões. Check verde (758); e2e 32/32.                                | Gabriel aprova; mitocôndria         |
-| 12/12/2026 | Claude | Eixo mitocôndria: aula (14 seções, 9 esquemas, 5 fotos do Commons), 20 questões e 25 cartões; fotos no R2. Check verde (776); e2e 32/32.                                 | Gabriel aprova; citoesqueleto       |
-| 12/12/2026 | Claude | Eixo citoesqueleto: aula (13 seções, 11 esquemas, 7 fotos do Commons), 20 questões e 25 cartões; fotos no R2. Check verde (797); e2e 32/32.                              | Gabriel aprova; núcleo              |
-| 12/12/2026 | Claude | Eixo núcleo (último da citologia): aula (14 seções, 9 esquemas, 8 fotos do Commons), 20 questões e 25 cartões; fotos no R2. Check verde (816); e2e 32/32.                | Gabriel aprova; trocar chaves do R2 |
-| 12/12/2026 | Claude | IESCG I: área `sus-aps` (18 eixos) e 7 módulos pelos temas do plano. Check verde (816); e2e módulos 14/14. Piloto parado: o Planalto só abre com cabeçalho de navegador. | Gabriel libera a busca; piloto      |
+| Data       | Quem   | O que foi feito                                                                                                                                                                      | Próximo passo                       |
+| ---------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- |
+| 12/12/2026 | Claude | Eixo mitocôndria: aula (14 seções, 9 esquemas, 5 fotos do Commons), 20 questões e 25 cartões; fotos no R2. Check verde (776); e2e 32/32.                                             | Gabriel aprova; citoesqueleto       |
+| 12/12/2026 | Claude | Eixo citoesqueleto: aula (13 seções, 11 esquemas, 7 fotos do Commons), 20 questões e 25 cartões; fotos no R2. Check verde (797); e2e 32/32.                                          | Gabriel aprova; núcleo              |
+| 12/12/2026 | Claude | Eixo núcleo (último da citologia): aula (14 seções, 9 esquemas, 8 fotos do Commons), 20 questões e 25 cartões; fotos no R2. Check verde (816); e2e 32/32.                            | Gabriel aprova; trocar chaves do R2 |
+| 12/12/2026 | Claude | IESCG I: área `sus-aps` (18 eixos) e 7 módulos pelos temas do plano. Check verde (816); e2e módulos 14/14. Piloto parado: o Planalto só abre com cabeçalho de navegador.             | Gabriel libera a busca; piloto      |
+| 12/12/2026 | Claude | Piloto IESCG I (história das políticas): aula com 5 esquemas, 10 objetivas, 2 discursivas, 25 cartões e 16 fontes abertas. Check verde (833); e2e 66 ok, 4 de simulados já falhavam. | Gabriel revisa o piloto; lote T1–T2 |
