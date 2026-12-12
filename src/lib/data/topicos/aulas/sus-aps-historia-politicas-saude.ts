@@ -36,6 +36,22 @@ export const HISTORIA_SRC = {
   carvSesp: carvalho("Sesp e Piass", "seção inicial"),
   carvAtores: carvalho("Os protagonistas da Reforma Sanitária", "movimentos e prefeituras"),
   carvAis: carvalho("AIS, SUDS e VIII Conferência", "seção inicial, parágrafos finais"),
+  hochman: {
+    book: "hochman-2011-vacinacao-variola",
+    section: "A varíola e sua erradicação no Brasil",
+    locator: "introdução e seção sobre a Primeira República",
+  },
+  oliveiraIaps: {
+    book: "oliveira-1999-iapb-sindicato",
+    section: "Institutos por categoria e por setor; o IAPB",
+    locator: "seções iniciais",
+  },
+  oliveiraLops: {
+    book: "oliveira-1999-iapb-sindicato",
+    section: "Tentativas de unificação e a LOPS",
+    locator: "seção sobre a unificação",
+  },
+  dl3832: norma("decreto-lei-3832-1941", "Associados do IAPM", "art. 1º"),
 
   // 1923-1937
   eloyArt1: norma("decreto-4682-1923-eloy-chaves", "Criação das caixas", "art. 1º"),
@@ -108,12 +124,30 @@ const blocks: SummaryBlock[] = [
     text: "No fim do século XIX e no começo do XX, quem adoecia e não podia pagar dependia da **filantropia**, muitas vezes religiosa: instituições e médicos atendiam por caridade. O Estado agia em situações coletivas, como **epidemias**, saneamento e vacinação (a grande campanha contra a varíola no Rio de Janeiro é o exemplo clássico), e cuidava de algumas doenças, como a doença mental, a hanseníase e a tuberculose.",
   },
   {
+    type: "subsecao",
+    title: "Oswaldo Cruz e a Revolta da Vacina",
+  },
+  {
+    type: "texto",
+    text: "No governo Rodrigues Alves, o médico **Oswaldo Cruz** dirigiu a saúde pública federal (de 1903 a 1909) e comandou campanhas contra a febre amarela, a varíola e a peste bubônica no Rio de Janeiro, então capital. Em 1904, a cidade registrou quase **sete mil casos de varíola**. Oswaldo Cruz levou ao Congresso o projeto que restabelecia a **vacinação obrigatória**, aprovado em **outubro de 1904** depois de debates acalorados. A lei trazia cláusulas duras: multa para quem recusasse e exigência de atestado de vacina para matrícula escolar, emprego público, casamento e viagem, além da entrada dos serviços de saúde nas casas.",
+  },
+  {
+    type: "texto",
+    text: "Entre **10 e 16 de novembro de 1904**, a **Revolta da Vacina** parou a cidade, com estado de sítio e repressão. Os historiadores lembram que a revolta juntou motivos diferentes, e não só a vacina. Ainda assim, as campanhas iniciadas em 1904 tiveram papel importante na queda dos casos de varíola nas décadas seguintes.",
+  },
+  {
+    type: "destaque",
+    tone: "prova",
+    title: "Modelo campanhista",
+    text: "É o nome que se dá a esse jeito de fazer saúde pública: **campanhas** dirigidas a uma doença, com medidas obrigatórias e, muitas vezes, **autoritárias**. A lição para a UBS de hoje é que medida de saúde imposta sem diálogo gera resistência; o SUS escolheu a **participação** como diretriz.",
+  },
+  {
     type: "destaque",
     tone: "prova",
     title: "Saúde pública × assistência médica",
     text: "Guarde a separação que atravessa toda a história até o SUS: de um lado, a **saúde pública** (ações coletivas, campanhas, controle de doenças), tarefa do Estado; de outro, a **assistência médica individual**, que era da caridade, do bolso de quem podia pagar e, a partir de 1923, da previdência.",
   },
-  fontes(S.carvFilantropia),
+  fontes(S.carvFilantropia, S.hochman),
 
   { type: "secao", title: "2. 1923: as caixas dos ferroviários" },
   {
@@ -152,20 +186,30 @@ const blocks: SummaryBlock[] = [
   { type: "secao", title: "3. Anos 1930: institutos, caixas e dois ministérios" },
   {
     type: "texto",
-    text: "Nos anos 1930, ao lado das caixas surgem os **institutos de aposentadoria e pensões**. A Lei nº 159, de 30 de dezembro de 1935, mostra como eram custeados: a contribuição de **empregados, empregadores e União** devia ser **igual e obrigatória**. O empregado pagava de **3% a 8%** do salário, conforme a situação de cada instituto ou caixa, e o percentual era fixado pelo ministro do Trabalho, Indústria e Comércio; o empregador entrava com uma quota igual à dos seus empregados.",
+    text: "Depois de 1930, no governo Vargas, surgem os **institutos de aposentadoria e pensões (IAPs)**. A diferença para as caixas está na unidade: a caixa era **de uma empresa**; o instituto reunia **uma categoria profissional** inteira em todo o país, como os **marítimos** (IAPM, regido pelo Decreto 22.872, de 29 de junho de 1933), os comerciários e os **bancários** (IAPB, criado pelo Decreto 24.615, de 9 de julho de 1934). O dos **industriários** (IAPI) rompeu com a divisão por categoria e juntou todo um setor econômico.",
+  },
+  {
+    type: "destaque",
+    tone: "atencao",
+    title: "Previdência desigual",
+    text: "Cada instituto tinha seus benefícios e sua capacidade de pagar. A assistência médica, nos primeiros decretos, era opcional (o IAPB “poderá manter” serviços médicos), e a qualidade dependia da força de cada categoria. Isso **reforçava desigualdades** entre trabalhadores, e quem não tinha categoria organizada nem emprego formal ficava de fora.",
+  },
+  {
+    type: "texto",
+    text: "A Lei nº 159, de 30 de dezembro de 1935, mostra como eram custeados: a contribuição de **empregados, empregadores e União** devia ser **igual e obrigatória**. O empregado pagava de **3% a 8%** do salário, conforme a situação de cada instituto ou caixa, e o percentual era fixado pelo ministro do Trabalho, Indústria e Comércio; o empregador entrava com uma quota igual à dos seus empregados.",
   },
   {
     type: "texto",
     text: "Enquanto a previdência ficava com o Ministério do Trabalho, a saúde pública estava em outro lugar. A Lei nº 378, de 13 de janeiro de 1937, rebatizou o Ministério da Educação e Saúde Pública como **Ministério da Educação e Saúde** e lhe deu a administração da educação, da **saúde pública** e da assistência médico-social. Duas estruturas, dois públicos: o segurado era assunto do Trabalho; a coletividade, da Saúde.",
   },
-  fontes(S.l159Art1, S.l159Art2, S.l159Art3, S.l378, S.carvFilantropia),
+  fontes(S.oliveiraIaps, S.dl3832, S.l159Art1, S.l159Art2, S.l159Art3, S.l378, S.carvFilantropia),
 
   { type: "secao", title: "4. 1953 a 1966: Ministério da Saúde, LOPS e INPS" },
   {
     type: "lista",
     items: [
       "**1953 · Ministério da Saúde.** A Lei nº 1.920, de 25 de julho de 1953, criou o Ministério da Saúde, encarregado dos problemas da saúde humana, e o antigo ministério passou a se chamar Ministério da Educação e Cultura.",
-      "**1960 · LOPS.** A Lei nº 3.807, de 26 de agosto de 1960 (Lei Orgânica da Previdência Social), reuniu as regras da previdência. Ela definia como segurados todos os que exerciam emprego ou atividade remunerada no país, com exceções, e incluía entre as finalidades a prestação de serviços de proteção à saúde. O Planalto registra que a LOPS foi revogada pela Lei nº 15.257, de 2025.",
+      "**1960 · LOPS.** A Lei nº 3.807, de 26 de agosto de 1960 (Lei Orgânica da Previdência Social), reuniu as regras da previdência. Ela definia como segurados todos os que exerciam emprego ou atividade remunerada no país, com exceções, e incluía entre as finalidades a prestação de serviços de proteção à saúde. Sem unificar os institutos, **uniformizou contribuições e benefícios** e deu a cada instituto uma administração com número igual de empregados, empregadores e governo. O Planalto registra que a LOPS foi revogada pela Lei nº 15.257, de 2025.",
       "**1966 · INPS.** O Decreto-Lei nº 72, de 21 de novembro de 1966, **unificou os institutos de aposentadoria e pensões** no **Instituto Nacional de Previdência Social (INPS)**, autarquia da União dirigida por um presidente indicado pelo ministro do Trabalho e Previdência Social. O decreto-lei foi editado com base no Ato Institucional nº 2.",
     ],
   },
@@ -181,7 +225,7 @@ const blocks: SummaryBlock[] = [
     title: "Um modelo à parte: o Sesp",
     text: "Durante a Segunda Guerra, para atender populações ligadas à extração de borracha e manganês, foram criados os **Serviços Especiais de Saúde Pública (Sesp)**, com apoio dos Estados Unidos, depois transformados em fundação. Juntavam atenção à saúde e saneamento, com equipe multiprofissional, e foram muitas vezes o único serviço de saúde no Norte e no Nordeste.",
   },
-  fontes(S.l1920, S.lops, S.dl72, S.carvSesp),
+  fontes(S.l1920, S.lops, S.oliveiraLops, S.dl72, S.carvSesp),
 
   { type: "secao", title: "5. 1975 e 1977: Sistema Nacional de Saúde e INAMPS" },
   {
@@ -370,7 +414,9 @@ const blocks: SummaryBlock[] = [
     lines: [
       "Pergunta-chave: quem tinha direito? quem pagava? quem prestava?",
       "Até 1923: filantropia + Estado nas epidemias e campanhas",
+      "1903–1909 Oswaldo Cruz; out. 1904 vacina obrigatória; 10–16 nov. Revolta",
       "1923 Dec. 4.682 (Eloy Chaves): 1 caixa por ferrovia; 3% + 1% + tarifas",
+      "Anos 30: IAPs por categoria (IAPM 1933, IAPB 1934); IAPI por setor",
       "1935 Lei 159: institutos e caixas; empregado = empregador = União",
       "1937 Lei 378: Min. da Educação e Saúde (saúde pública)",
       "1953 Lei 1.920: Ministério da Saúde",
