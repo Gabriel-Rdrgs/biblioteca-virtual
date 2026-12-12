@@ -46,6 +46,45 @@
       "template": "PD-author",
       "width": 640,
       "height": 480
+    },
+    {
+      "id": "citologia-peroxissomos-fluorescencia",
+      "commons": "Peroxisome in rat neonatal cardiomyocyte.jpg",
+      "author": "Evgeniy Ukraine",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "template": "cc-by-sa-4.0",
+      "width": 960,
+      "height": 720
+    },
+    {
+      "id": "citologia-lipofuscina-hepatocito",
+      "commons": "Histology of hepatocyte lipofuscin.jpg",
+      "author": "Mikael Häggström",
+      "license": "CC0",
+      "template": "cc-zero",
+      "width": 269,
+      "height": 226
+    },
+    {
+      "id": "citologia-endocitose-hela",
+      "commons": "HeLa cell endocytic pathway labeled for EGFR and transferrin.jpg",
+      "author": "Matthew R G Russell",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "template": "cc-by-3.0",
+      "width": 1200,
+      "height": 1292
+    },
+    {
+      "id": "citologia-neutrofilo-fagocitose-mev",
+      "commons": "Neutrophil with anthrax copy.jpg",
+      "author": "Volker Brinkmann (PLoS Pathogens)",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+      "template": "cc-by-2.5",
+      "width": 1,
+      "height": 1
     }
   ]
 }

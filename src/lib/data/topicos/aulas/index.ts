@@ -31,6 +31,7 @@ import { celulaOrganelasMembrana } from "./celula-organelas-membrana";
 import { membranaPlasmatica } from "./membrana-plasmatica";
 import { transporteHomeostase } from "./transporte-homeostase";
 import { endomembranas } from "./endomembranas";
+import { lisossomosPeroxissomos } from "./lisossomos-peroxissomos";
 import { irrigacaoMs } from "./irrigacao-ms";
 
 /**
@@ -63,6 +64,7 @@ export const lessons: readonly Lesson[] = [
   membranaPlasmatica,
   transporteHomeostase,
   endomembranas,
+  lisossomosPeroxissomos,
 ];
 
 const BY_AXIS = new Map(lessons.map((l) => [`${l.areaId}/${l.axisId}`, l]));

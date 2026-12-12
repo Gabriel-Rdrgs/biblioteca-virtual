@@ -418,6 +418,11 @@ export const endomembranas: Lesson = {
     },
     {
       kind: "topico",
+      slug: "celula-bioquimica-lisossomos-peroxissomos",
+      why: "O destino da manose-6-fosfato: lisossomos, endossomos e autofagia",
+    },
+    {
+      kind: "topico",
       slug: "celula-bioquimica-celula-organelas-membrana",
       why: "A visão geral da célula: lisossomos, peroxissomos e mitocôndria",
     },
