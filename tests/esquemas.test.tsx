@@ -71,6 +71,11 @@ const SPECS: EsquemaSpec[] = [
   { kind: "nucleolo-ribossomos" },
   { kind: "cromossomo-metafasico" },
   { kind: "envoltorio-mitose" },
+  { kind: "sus-linha-tempo" },
+  { kind: "sus-caixas-inamps" },
+  { kind: "sus-acesso-antes-depois" },
+  { kind: "sus-dois-ministerios" },
+  { kind: "sus-financiamento-caixas" },
 ];
 
 describe("Esquema", () => {

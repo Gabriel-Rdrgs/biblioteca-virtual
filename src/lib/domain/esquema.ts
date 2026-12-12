@@ -125,6 +125,17 @@ export const esquemaSpecSchema = z
     z.object({ kind: z.literal("nucleolo-ribossomos") }).strict(),
     z.object({ kind: z.literal("cromossomo-metafasico") }).strict(),
     z.object({ kind: z.literal("envoltorio-mitose") }).strict(),
+    // IESCG I (SUS e atenção primária): linhas do tempo e quadros das normas.
+    /** Os marcos de 1923 a 1993, da caixa ferroviária ao fim do INAMPS. */
+    z.object({ kind: z.literal("sus-linha-tempo") }).strict(),
+    /** CAPs → institutos → INPS → INAMPS → Ministério da Saúde → extinção. */
+    z.object({ kind: z.literal("sus-caixas-inamps") }).strict(),
+    /** Quem era atendido onde antes de 1988 e depois. */
+    z.object({ kind: z.literal("sus-acesso-antes-depois") }).strict(),
+    /** Saúde × Previdência em 1975 e a direção única por esfera depois de 1990. */
+    z.object({ kind: z.literal("sus-dois-ministerios") }).strict(),
+    /** Quem pagava em 1923, em 1935 e no SUS. */
+    z.object({ kind: z.literal("sus-financiamento-caixas") }).strict(),
   ])
   .refine((s) => s.kind !== "termos" || new Set(s.pares).size === s.pares.length, "par repetido");
 
@@ -300,6 +311,16 @@ export function describeEsquema(spec: EsquemaSpec): string {
       return "O nucléolo em três camadas concêntricas. No centro fibrilar estão o DNA ribossômico, em muitas cópias, e a RNA-polimerase I. No componente fibrilar denso, o pré-rRNA 45S recém-transcrito é cortado pelas snoRNP em rRNA 18S, 5,8S e 28S. No componente granular, esses RNAs se juntam a proteínas importadas do citoplasma e ao rRNA 5S, feito fora do nucléolo, e formam as subunidades 40S (com o 18S) e 60S (com o 28S, o 5,8S e o 5S), que saem separadas pelos poros.";
     case "cromossomo-metafasico":
       return "À esquerda, um cromossomo metafásico com duas cromátides-irmãs, cada uma com uma molécula de DNA. No centrômero, a constrição primária, de DNA satélite, a coesina mantém as cromátides unidas, e de cada lado fica um cinetócoro, onde se prendem os microtúbulos do fuso. Nas pontas, os telômeros, com a sequência TTAGGG repetida. Mais abaixo, uma constrição secundária, que em alguns cromossomos contém a região organizadora do nucléolo. À direita, a classificação pela posição do centrômero: metacêntrico, submetacêntrico, acrocêntrico e telocêntrico.";
+    case "sus-linha-tempo":
+      return "Linha do tempo de 1923 a 1993. 1923: caixas de aposentadoria e pensões dos ferroviários. 1935: institutos e caixas com contribuição igual de empregados, empregadores e União. 1953: criado o Ministério da Saúde. 1966: o INPS unifica os institutos. 1975: Sistema Nacional de Saúde. 1977: o SINPAS cria o INAMPS. 1987: SUDS nos estados. 1988: a Constituição faz da saúde um direito de todos. 1990: Leis 8.080 e 8.142. 1993: o INAMPS é extinto. As cores separam previdência, saúde pública, transição e SUS.";
+    case "sus-caixas-inamps":
+      return "Seis caixas em sequência: as caixas de aposentadoria e pensões, uma por empresa ferroviária, em 1923; os institutos e caixas custeados por empregado, empregador e União, em 1935; o INPS, que unifica os institutos, em 1966; o INAMPS, encarregado da assistência médica no SINPAS, em 1977; o INAMPS passado da Previdência para o Ministério da Saúde, em 1990; e o INAMPS extinto, com as funções passadas às três esferas do SUS, em 1993. Até 1990, o direito era do contribuinte e da família.";
+    case "sus-acesso-antes-depois":
+      return "À esquerda, antes de 1988: o trabalhador com registro contribuía e era atendido pelo INAMPS, em serviços próprios e contratados, com a família; empresas grandes e quem podia pagar usavam planos e serviço particular; quem não tinha registro nem renda dependia da filantropia, e o Estado agia em campanhas, epidemias e algumas doenças. À direita, depois de 1988: todos têm o SUS, direito de todos e dever do Estado, com acesso universal e igualitário (art. 196); o privado é livre e pode entrar no SUS de forma complementar, por contrato ou convênio, com preferência às filantrópicas (art. 199, § 1º).";
+    case "sus-dois-ministerios":
+      return "Em cima, a divisão da Lei 6.229 de 1975: o Ministério da Saúde com a política nacional e as ações de interesse coletivo; o da Previdência e Assistência Social com o atendimento médico-assistencial individualizado. As duas setas convergem no Sistema Único de Saúde, com direção única em cada esfera de governo (Lei 8.080, art. 9º): na União, o Ministério da Saúde; nos estados e no DF, a secretaria de saúde; nos municípios, a secretaria municipal.";
+    case "sus-financiamento-caixas":
+      return "Três colunas. Em 1923, a caixa ferroviária: o empregado pagava 3% do salário, a empresa 1% da renda bruta, e somava-se um acréscimo de 1,5% nas tarifas (Decreto 4.682, art. 3º). Em 1935, institutos e caixas: o empregado pagava de 3% a 8%, o empregador o mesmo valor e a União uma parte igual (Lei 159, arts. 1º a 3º). Em 1988, o SUS: financiado pelo orçamento da seguridade social, da União, dos estados, do DF e dos municípios, além de outras fontes (CF, art. 198, § 1º). Antes, o direito acompanhava a contribuição; depois, vem da cidadania.";
     case "envoltorio-mitose":
       return "Três momentos. Na intérfase, o núcleo tem o envoltório e a lâmina inteiros. No início da mitose, a cinase dependente de ciclina fosforila as laminas e as proteínas do poro: a lâmina se desfaz e o envoltório se fragmenta, deixando os cromossomos livres no citoplasma. Na telófase, as laminas são desfosforiladas e o envoltório e a lâmina se refazem em volta de cada conjunto de cromossomos, nas duas células-filhas.";
     case "orientacao":
@@ -376,4 +397,9 @@ export const ESQUEMA_TITLES: Record<EsquemaKind, string> = {
   "nucleolo-ribossomos": "Esquema do nucléolo e da produção de ribossomos",
   "cromossomo-metafasico": "Esquema do cromossomo metafásico",
   "envoltorio-mitose": "Esquema do envoltório nuclear na mitose",
+  "sus-linha-tempo": "Esquema da linha do tempo das políticas de saúde, de 1923 a 1993",
+  "sus-caixas-inamps": "Esquema da assistência previdenciária, das caixas ao INAMPS",
+  "sus-acesso-antes-depois": "Esquema do acesso à assistência antes e depois de 1988",
+  "sus-dois-ministerios": "Esquema da divisão entre Saúde e Previdência e da direção única do SUS",
+  "sus-financiamento-caixas": "Esquema de quem financiava a assistência em 1923, 1935 e 1988",
 };

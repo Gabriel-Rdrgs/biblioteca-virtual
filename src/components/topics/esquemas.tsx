@@ -17,6 +17,7 @@ import { EndomembraneDrawing, isEndomembraneKind } from "./esquemas-endomembrana
 import { LysosomeDrawing, isLysosomeKind } from "./esquemas-lisossomos";
 import { CytoskeletonDrawing, isCytoskeletonKind } from "./esquemas-citoesqueleto";
 import { NucleusDrawing, isNucleusKind } from "./esquemas-nucleo";
+import { SusDrawing, isSusKind } from "./esquemas-sus";
 import { MitochondriaDrawing, isMitochondriaKind } from "./esquemas-mitocondria";
 import { TransportDrawing, isTransportKind } from "./esquemas-transporte";
 
@@ -516,6 +517,7 @@ function Drawing({ spec }: { spec: EsquemaSpec }) {
   if (isMitochondriaKind(spec.kind)) return <MitochondriaDrawing kind={spec.kind} />;
   if (isCytoskeletonKind(spec.kind)) return <CytoskeletonDrawing kind={spec.kind} />;
   if (isNucleusKind(spec.kind)) return <NucleusDrawing kind={spec.kind} />;
+  if (isSusKind(spec.kind)) return <SusDrawing kind={spec.kind} />;
   switch (spec.kind) {
     case "posicao":
       return <Posicao />;
