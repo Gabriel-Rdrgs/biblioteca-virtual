@@ -166,6 +166,7 @@ export const deckUnits: Readonly<Record<string, readonly DeckUnit[]>> = {
         "aes1-celula-organelas-membrana",
         "aes1-membrana-plasmatica",
         "aes1-homeostase-transporte",
+        "aes1-endomembranas",
       ],
     },
   ],

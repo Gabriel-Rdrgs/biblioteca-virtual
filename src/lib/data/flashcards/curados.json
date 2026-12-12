@@ -2152,5 +2152,195 @@
    }
   ],
   "images": []
+ },
+ {
+  "id": "oficial:aes1-endomembranas",
+  "slug": "aes1-endomembranas",
+  "origin": "oficial",
+  "title": "Retículo, Golgi e via secretora",
+  "description": "Sequência sinal e PRS, translócon e topologia, glicosilação e controle de qualidade, retículo liso, COPII e COPI, Golgi, SNAREs, manose-6-fosfato e secreção constitutiva e regulada.",
+  "disciplineId": "aes-1",
+  "areaId": "celula-bioquimica",
+  "collection": "Célula e biomoléculas",
+  "color": "#9c4a35",
+  "sourceNote": "Escrito a partir da aula do eixo (Alberts, Biologia Molecular da Célula, 6ª ed.; Junqueira & Carneiro, Biologia Celular e Molecular), com as páginas na aula. Pendente de revisão da turma.",
+  "cards": [
+   {
+    "id": "aes1-endomembranas-01",
+    "kind": "texto",
+    "front": "Proteínas feitas em ribossomos livres × presas ao RER.",
+    "back": "**Livres:** citosol, núcleo, mitocôndria, peroxissomo (importação depois de prontas). **RER:** do próprio RE, Golgi, lisossomo, membrana plasmática e secreção (entram enquanto são feitas).",
+    "axisId": "endomembranas"
+   },
+   {
+    "id": "aes1-endomembranas-02",
+    "kind": "texto",
+    "front": "O que torna o RER basófilo no HE?",
+    "back": "O **RNA dos ribossomos**. Em células que secretam muita proteína, a base fica roxa: o **ergastoplasma**; no neurônio, os **corpúsculos de Nissl**.",
+    "axisId": "endomembranas"
+   },
+   {
+    "id": "aes1-endomembranas-03",
+    "kind": "texto",
+    "front": "Como o RER e o REL aparecem ao microscópio eletrônico?",
+    "back": "**RER:** cisternas achatadas paralelas com ribossomos na face citosólica. **REL:** túbulos e vesículas sem ribossomos, contínuos com o RER.",
+    "axisId": "endomembranas"
+   },
+   {
+    "id": "aes1-endomembranas-04",
+    "kind": "texto",
+    "front": "O que é a sequência sinal do RE?",
+    "back": "Um trecho no começo da cadeia com miolo de aminoácidos **apolares**. É **necessária e suficiente** para levar a proteína ao RE e costuma ser cortada pela **peptidase sinal**.",
+    "axisId": "endomembranas"
+   },
+   {
+    "id": "aes1-endomembranas-05",
+    "kind": "texto",
+    "front": "O que faz a PRS (partícula de reconhecimento de sinal)?",
+    "back": "Prende a sequência sinal assim que ela sai do ribossomo, **pausa a tradução** e leva o ribossomo ao **receptor da PRS** no RE; com **GTP**, se solta e a tradução recomeça.",
+    "axisId": "endomembranas"
+   },
+   {
+    "id": "aes1-endomembranas-06",
+    "kind": "texto",
+    "front": "Translócon do RE: nome e detalhes.",
+    "back": "**Sec61**, de 3 subunidades. Fechado, uma **hélice-plugue** e um anel hidrofóbico vedam o poro (o Ca²⁺ não vaza). Abre-se também **de lado** para soltar hélices na bicamada.",
+    "axisId": "endomembranas"
+   },
+   {
+    "id": "aes1-endomembranas-07",
+    "kind": "texto",
+    "front": "Sequência de parada da transferência.",
+    "back": "Hélice hidrofóbica que **trava** no translócon e fica na membrana. Com sinal N-terminal cortado: proteína de passagem única com **N no lúmen** e **C no citosol**.",
+    "axisId": "endomembranas"
+   },
+   {
+    "id": "aes1-endomembranas-08",
+    "kind": "texto",
+    "front": "Por que o lúmen do RE equivale ao lado de fora da célula?",
+    "back": "Porque as vesículas só brotam e se fundem, sem inverter a membrana: o que fica voltado para o lúmen (ponta N, açúcares, GPI) acaba na **face externa** da membrana plasmática.",
+    "axisId": "endomembranas"
+   },
+   {
+    "id": "aes1-endomembranas-09",
+    "kind": "texto",
+    "front": "BiP e PDI: o que fazem no lúmen do RE?",
+    "back": "**BiP** (hsp70): segura a cadeia que entra e ajuda a dobrar; tem a marca KDEL. **PDI**: forma e refaz **pontes dissulfeto**, que não se formam no citosol redutor.",
+    "axisId": "endomembranas"
+   },
+   {
+    "id": "aes1-endomembranas-10",
+    "kind": "texto",
+    "front": "O bloco da glicosilação N-ligada.",
+    "back": "**14 açúcares**: 2 N-acetilglicosaminas, 9 manoses, 3 glicoses. Vem pronto no **dolicol** e a oligossacaril transferase o passa a uma **asparagina** (Asn-X-Ser/Thr, X ≠ Pro).",
+    "axisId": "endomembranas"
+   },
+   {
+    "id": "aes1-endomembranas-11",
+    "kind": "texto",
+    "front": "O ciclo da calnexina.",
+    "back": "Saem 2 glicoses; a **calnexina** segura a proteína pela glicose que sobra; sai a última e ela é solta. Mal dobrada? A **glicosiltransferase** devolve 1 glicose e o ciclo recomeça.",
+    "axisId": "endomembranas"
+   },
+   {
+    "id": "aes1-endomembranas-12",
+    "kind": "texto",
+    "front": "O que acontece com a proteína que nunca dobra no RE?",
+    "back": "Uma **manosidase lenta** (o cronômetro) a marca; ela volta ao citosol pelo translócon (**retrotranslocação**), ganha **ubiquitina** e é destruída no **proteassomo**.",
+    "axisId": "endomembranas"
+   },
+   {
+    "id": "aes1-endomembranas-13",
+    "kind": "texto",
+    "front": "Fibrose cística e o RE.",
+    "back": "Na mutação mais comum, o **CFTR** dobra um pouco errado e é **retido e destruído** pelo controle de qualidade do RE, embora ainda pudesse funcionar.",
+    "axisId": "endomembranas"
+   },
+   {
+    "id": "aes1-endomembranas-14",
+    "kind": "texto",
+    "front": "Os três sensores da resposta à proteína desenovelada (UPR).",
+    "back": "**IRE1**: emenda um mRNA no citosol. **PERK**: fosforila um fator de início e freia a tradução. **ATF6**: vai ao Golgi, é cortado e o pedaço ativa genes no núcleo.",
+    "axisId": "endomembranas"
+   },
+   {
+    "id": "aes1-endomembranas-15",
+    "kind": "texto",
+    "front": "Funções do retículo liso.",
+    "back": "Lipídeos de membrana, colesterol e **esteroides**; **desintoxicação** (P450); conjugação da bilirrubina; **glicose-6-fosfatase** (glicogenólise no fígado); reserva de **Ca²⁺**.",
+    "axisId": "endomembranas"
+   },
+   {
+    "id": "aes1-endomembranas-16",
+    "kind": "texto",
+    "front": "Barbitúricos e tolerância.",
+    "back": "Fazem o **REL do hepatócito crescer**, com mais enzimas de desintoxicação; a droga é eliminada mais depressa e a mesma dose faz menos efeito.",
+    "axisId": "endomembranas"
+   },
+   {
+    "id": "aes1-endomembranas-17",
+    "kind": "texto",
+    "front": "Crigler-Najjar.",
+    "back": "Falta da **glicuronil-transferase** do REL: a bilirrubina não é conjugada (não fica solúvel) e há **icterícia**.",
+    "axisId": "endomembranas"
+   },
+   {
+    "id": "aes1-endomembranas-18",
+    "kind": "texto",
+    "front": "COPII × COPI × clatrina.",
+    "back": "**COPII** (Sar1): RE → Golgi. **COPI** (ARF): Golgi → RE e entre cisternas (retrógrado). **Clatrina** + AP + dinamina: endocitose e rede trans → endossomos.",
+    "axisId": "endomembranas"
+   },
+   {
+    "id": "aes1-endomembranas-19",
+    "kind": "texto",
+    "front": "KDEL e KKXX.",
+    "back": "Sinais de **recuperação para o RE**. **KDEL** (Lys-Asp-Glu-Leu): proteínas solúveis, como a BiP; o receptor as prende no Golgi (pH ácido) e solta no RE (pH neutro). **KKXX**: proteínas de membrana.",
+    "axisId": "endomembranas"
+   },
+   {
+    "id": "aes1-endomembranas-20",
+    "kind": "texto",
+    "front": "O que cada parte do Golgi faz com as cadeias de açúcar?",
+    "back": "**Rede cis:** marca a manose-6-fosfato. **Cis e média:** tiram manoses e põem N-acetilglicosamina. **Trans:** põem galactose e ácido siálico. **Rede trans:** separa os destinos.",
+    "axisId": "endomembranas"
+   },
+   {
+    "id": "aes1-endomembranas-21",
+    "kind": "texto",
+    "front": "Cadeias complexas × ricas em manose; para que serve a Endo H?",
+    "back": "**Complexas:** processadas no Golgi (galactose, ácido siálico). **Ricas em manose:** quase sem processamento. A **Endo H** só corta as ricas em manose: resistência indica passagem pelo Golgi.",
+    "axisId": "endomembranas"
+   },
+   {
+    "id": "aes1-endomembranas-22",
+    "kind": "texto",
+    "front": "Rab, SNAREs e NSF.",
+    "back": "**Rab:** endereço da vesícula (ancora no alvo certo). **v-SNARE + t-SNAREs:** feixe de 4 hélices que funde as membranas. **NSF + ATP:** desenrola as SNAREs para reúso.",
+    "axisId": "endomembranas"
+   },
+   {
+    "id": "aes1-endomembranas-23",
+    "kind": "texto",
+    "front": "Manose-6-fosfato: onde é posta, lida e solta?",
+    "back": "Posta na **rede cis** (GlcNAc-fosfotransferase); lida pelo **receptor de M6P na rede trans** (pH ≈ 6,5); solta no **endossomo** (pH ≈ 6), e o receptor volta.",
+    "axisId": "endomembranas"
+   },
+   {
+    "id": "aes1-endomembranas-24",
+    "kind": "texto",
+    "front": "Doença de inclusão celular.",
+    "back": "Falta a **GlcNAc-fosfotransferase**: nenhuma hidrolase ganha M6P, todas são **secretadas** (aparecem no sangue) e os lisossomos acumulam inclusões. Recessiva; hepatócitos poupados.",
+    "axisId": "endomembranas"
+   },
+   {
+    "id": "aes1-endomembranas-25",
+    "kind": "texto",
+    "front": "Via constitutiva × regulada.",
+    "back": "**Constitutiva:** toda célula, sem sinal (colágeno, proteínas do soro). **Regulada:** grânulos concentrados que esperam o sinal, em geral **Ca²⁺** (enzimas, hormônios, neurotransmissores); pró-insulina vira insulina no grânulo.",
+    "axisId": "endomembranas"
+   }
+  ],
+  "images": []
  }
 ]

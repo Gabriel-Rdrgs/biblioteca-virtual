@@ -3,6 +3,7 @@ import { seedDecks } from "@/lib/data/flashcards";
 import { bankQuestions } from "@/lib/data/questions";
 import { aes1Questions } from "@/lib/data/questions/aes-1";
 import { celulaOrganelasMembrana } from "@/lib/data/topicos/aulas/celula-organelas-membrana";
+import { endomembranas } from "@/lib/data/topicos/aulas/endomembranas";
 import { membranaPlasmatica } from "@/lib/data/topicos/aulas/membrana-plasmatica";
 import { transporteHomeostase } from "@/lib/data/topicos/aulas/transporte-homeostase";
 import { COVERAGE_TARGET, lessonCoverage } from "@/lib/domain/lesson-coverage";
@@ -48,6 +49,14 @@ const CASOS: readonly Caso[] = [
     nome: "Transporte e homeostase",
     lesson: transporteHomeostase,
     deck: "aes1-homeostase-transporte",
+    dificuldade: [5, 7, 5],
+    discursivas: 3,
+    cartoes: 25,
+  },
+  {
+    nome: "Retículo, Golgi e via secretora",
+    lesson: endomembranas,
+    deck: "aes1-endomembranas",
     dificuldade: [5, 7, 5],
     discursivas: 3,
     cartoes: 25,

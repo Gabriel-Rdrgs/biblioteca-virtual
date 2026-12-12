@@ -3,6 +3,7 @@ import { aes1Discursivas } from "./aes-1-discursivas";
 import { aes1MembranaDiscursivas, aes1MembranaObjetivas } from "./aes-1-membrana";
 import { aes1Objetivas } from "./aes-1-objetivas";
 import { aes1TransporteDiscursivas, aes1TransporteObjetivas } from "./aes-1-transporte";
+import { aes1EndomembranasDiscursivas, aes1EndomembranasObjetivas } from "./aes-1-endomembranas";
 
 /**
  * AES 1 — Introdução ao Estudo da Medicina: a parte de célula e
@@ -126,7 +127,9 @@ export const aes1Questions: BankQuestion[] = [
   ...aes1Discursivas,
   ...aes1MembranaDiscursivas,
   ...aes1TransporteDiscursivas,
+  ...aes1EndomembranasDiscursivas,
   ...aes1Objetivas,
   ...aes1MembranaObjetivas,
   ...aes1TransporteObjetivas,
+  ...aes1EndomembranasObjetivas,
 ];
