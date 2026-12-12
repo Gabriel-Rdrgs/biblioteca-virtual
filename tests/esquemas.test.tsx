@@ -43,6 +43,14 @@ const SPECS: EsquemaSpec[] = [
   { kind: "autofagia" },
   { kind: "proteassomo" },
   { kind: "peroxissomo" },
+  { kind: "respiracao-etapas" },
+  { kind: "cadeia-respiratoria" },
+  { kind: "atp-sintase" },
+  { kind: "desacopladores" },
+  { kind: "importacao-mitocondrial" },
+  { kind: "dna-mitocondrial" },
+  { kind: "heranca-mitocondrial" },
+  { kind: "endossimbiose" },
 ];
 
 describe("Esquema", () => {

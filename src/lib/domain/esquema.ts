@@ -97,6 +97,14 @@ export const esquemaSpecSchema = z
     z.object({ kind: z.literal("autofagia") }).strict(),
     z.object({ kind: z.literal("proteassomo") }).strict(),
     z.object({ kind: z.literal("peroxissomo") }).strict(),
+    z.object({ kind: z.literal("respiracao-etapas") }).strict(),
+    z.object({ kind: z.literal("cadeia-respiratoria") }).strict(),
+    z.object({ kind: z.literal("atp-sintase") }).strict(),
+    z.object({ kind: z.literal("desacopladores") }).strict(),
+    z.object({ kind: z.literal("importacao-mitocondrial") }).strict(),
+    z.object({ kind: z.literal("dna-mitocondrial") }).strict(),
+    z.object({ kind: z.literal("heranca-mitocondrial") }).strict(),
+    z.object({ kind: z.literal("endossimbiose") }).strict(),
   ])
   .refine((s) => s.kind !== "termos" || new Set(s.pares).size === s.pares.length, "par repetido");
 
@@ -218,6 +226,22 @@ export function describeEsquema(spec: EsquemaSpec): string {
       return "À esquerda, a marcação: a enzima E1 ativa a ubiquitina gastando ATP, a E2 a recebe, e a E3 reconhece a proteína-alvo e transfere a ubiquitina para ela; repetido, isso forma uma cadeia de ubiquitinas. À direita, o proteassomo 26S: um cilindro central, o 20S, feito de quatro anéis de sete subunidades (dois α nas pontas e dois β no meio, onde ficam os sítios que cortam), com uma tampa 19S em cada ponta. A tampa reconhece a cadeia, tira a ubiquitina para reuso e desdobra a proteína gastando ATP; a cadeia entra no cilindro e sai em peptídeos curtos, que viram aminoácidos no citosol.";
     case "peroxissomo":
       return "Um peroxissomo, de membrana simples, sem DNA nem ribossomos, às vezes com um cristaloide de enzima no centro. As oxidases usam oxigênio para tirar hidrogênio de um substrato e formam peróxido de hidrogênio (RH₂ + O₂ → R + H₂O₂); a catalase decompõe o peróxido (2 H₂O₂ → 2 H₂O + O₂) ou o usa para oxidar outras moléculas, como o etanol. Acima, a entrada de proteínas: a sequência de três aminoácidos na ponta C (SKL) é reconhecida pelo receptor Pex5 no citosol, que leva a proteína já dobrada para dentro e volta. À direita, as funções: β-oxidação dos ácidos graxos de cadeia muito longa, primeiro passo dos plasmalogênios da mielina e destoxificação no fígado e no rim.";
+    case "respiracao-etapas":
+      return "Da glicose ao ATP em etapas. No citosol, a glicólise quebra a glicose em duas moléculas de piruvato e rende só 2 ATP, sem precisar de oxigênio. O piruvato entra na mitocôndria e vira acetil-CoA, liberando CO₂; os ácidos graxos também viram acetil-CoA pela β-oxidação, na matriz. O acetil-CoA entra no ciclo de Krebs, que solta CO₂ e enche os transportadores de elétrons NADH e FADH₂. Esses elétrons vão para a cadeia respiratória da membrana interna, onde o oxigênio vira água e a ATP-sintase produz a maior parte do ATP.";
+    case "cadeia-respiratoria":
+      return "A membrana interna da mitocôndria em faixa horizontal, com o espaço intermembranas em cima e a matriz embaixo. Os elétrons do NADH entram pelo complexo I; os do succinato, pelo complexo II. Os dois passam os elétrons à ubiquinona (Q), que os leva ao complexo III; o citocromo c, uma proteína pequena do lado de fora, leva-os ao complexo IV, onde o oxigênio recebe quatro elétrons e quatro prótons e vira duas moléculas de água. Os complexos I, III e IV bombeiam prótons da matriz para o espaço intermembranas; o II não bombeia. À direita, a ATP-sintase deixa os prótons voltarem à matriz e usa esse fluxo para fazer ATP. O cianeto bloqueia o complexo IV.";
+    case "atp-sintase":
+      return "A ATP-sintase atravessando a membrana interna. Na membrana fica a parte Fo: um anel de subunidades c (oito nos mamíferos) ao lado da subunidade a. Os prótons do espaço da crista entram por um meio-canal da subunidade a, prendem-se ao anel, giram com ele e saem para a matriz por outro meio-canal: o anel gira como uma turbina. A haste central, presa ao anel, gira dentro da cabeça F1, na matriz, formada por três subunidades α e três β alternadas; a haste lateral segura a cabeça para que ela não gire junto. A cada volta, cada β muda de forma e as três juntas produzem três ATP a partir de ADP e fosfato.";
+    case "desacopladores":
+      return "Três painéis da membrana interna. No primeiro, acoplado, a cadeia bombeia prótons e eles voltam pela ATP-sintase, que faz ATP. No segundo, desacoplado, os prótons voltam por outro caminho, a termogenina (proteína desacopladora) da gordura parda ou o dinitrofenol, e a energia do gradiente sai como calor, com pouco ATP. No terceiro, bloqueado, o cianeto prende o complexo IV: os elétrons param, não há bombeamento, nem gradiente, nem ATP.";
+    case "importacao-mitocondrial":
+      return "Uma proteína feita no citosol entrando na matriz. No citosol, a chaperona hsp70 a mantém desdobrada, gastando ATP. A ponta inicial tem um sinal em hélice com cargas positivas, reconhecido pelo complexo TOM da membrana externa. A cadeia passa pelo TOM e, num ponto de contato entre as membranas, pelo TIM23 da membrana interna; o potencial elétrico da membrana interna, com a matriz negativa, puxa o sinal positivo. Na matriz, outra hsp70 puxa a cadeia gastando ATP, uma peptidase corta o sinal e a hsp60 ajuda a proteína a se dobrar.";
+    case "dna-mitocondrial":
+      return "O DNA mitocondrial humano como um anel de cerca de 16.600 pares de bases, presente em várias cópias. Ele codifica 13 proteínas, todas partes da cadeia respiratória ou da ATP-sintase, 2 RNAs ribossômicos e 22 RNAs transportadores; quase não tem trecho não codificador e não tem íntrons. Cerca de mil outras proteínas da mitocôndria vêm do núcleo, como as enzimas do ciclo de Krebs e a DNA-polimerase. O código genético é um pouco diferente (UGA lê triptofano, e não parada) e o ribossomo, de tipo bacteriano, é inibido pelo cloranfenicol.";
+    case "heranca-mitocondrial":
+      return "À esquerda, um óvulo com muitas mitocôndrias, algumas com DNA mutado: a mistura de DNA normal e mutado na mesma célula é a heteroplasmia. As mitocôndrias do espermatozoide são eliminadas, por isso o DNA mitocondrial vem da mãe. Nas divisões, as mitocôndrias se repartem ao acaso, e as células filhas recebem proporções diferentes: com poucas mutadas não há sintoma; acima de um limiar, a célula falha. A mãe passa a todos os filhos, mas só as filhas passam adiante; músculo e nervo, que gastam muito ATP, são os mais afetados.";
+    case "endossimbiose":
+      return "Três etapas da origem da mitocôndria. Primeiro, uma célula ancestral engloba uma bactéria aeróbia. Depois, a bactéria passa a viver dentro de uma vesícula, sem ser digerida. Por fim, vira mitocôndria e transfere a maior parte de seus genes para o núcleo. A membrana externa lembra a da célula hospedeira; a interna, com cardiolipina e a cadeia respiratória, lembra a da bactéria. Indícios: DNA circular, ribossomos de tipo bacteriano, divisão por fissão e sensibilidade a antibióticos.";
     case "orientacao":
       return "À esquerda, a radiografia de frente: o lado direito do paciente aparece à esquerda de quem lê. À direita, o corte axial visto dos pés da maca, com o paciente em decúbito dorsal: de novo, a direita do paciente fica à esquerda da tela, a face anterior para cima e a posterior, junto da maca, para baixo.";
   }
@@ -264,4 +288,12 @@ export const ESQUEMA_TITLES: Record<EsquemaKind, string> = {
   autofagia: "Esquema das etapas da autofagia",
   proteassomo: "Esquema da ubiquitina e do proteassomo",
   peroxissomo: "Esquema do peroxissomo: reações e importação",
+  "respiracao-etapas": "Esquema das etapas da respiração celular",
+  "cadeia-respiratoria": "Esquema da cadeia respiratória",
+  "atp-sintase": "Esquema da ATP-sintase",
+  desacopladores: "Esquema dos desacopladores e do bloqueio da cadeia",
+  "importacao-mitocondrial": "Esquema da importação de proteínas pela mitocôndria",
+  "dna-mitocondrial": "Esquema do DNA mitocondrial",
+  "heranca-mitocondrial": "Esquema da herança materna e da heteroplasmia",
+  endossimbiose: "Esquema da origem endossimbiótica da mitocôndria",
 };
