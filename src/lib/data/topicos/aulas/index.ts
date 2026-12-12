@@ -36,6 +36,7 @@ import { mitocondria } from "./mitocondria";
 import { citoesqueleto } from "./citoesqueleto";
 import { nucleo } from "./nucleo";
 import { irrigacaoMs } from "./irrigacao-ms";
+import { susApsHistoriaPoliticas } from "./sus-aps-historia-politicas-saude";
 
 /**
  * As aulas escritas. Cada uma é o resumo de um eixo do banco
@@ -71,6 +72,7 @@ export const lessons: readonly Lesson[] = [
   mitocondria,
   citoesqueleto,
   nucleo,
+  susApsHistoriaPoliticas,
 ];
 
 const BY_AXIS = new Map(lessons.map((l) => [`${l.areaId}/${l.axisId}`, l]));
