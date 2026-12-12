@@ -2342,5 +2342,195 @@
    }
   ],
   "images": []
+ },
+ {
+  "id": "oficial:aes1-lisossomos-peroxissomos",
+  "slug": "aes1-lisossomos-peroxissomos",
+  "origin": "oficial",
+  "title": "Lisossomos, peroxissomos e autofagia",
+  "description": "Lisossomo e dupla proteção, as quatro vias de entrada, endocitose mediada por receptor (LDL, transferrina, EGF), endossomos, fagocitose, autofagia, ubiquitina e proteassomo, e o peroxissomo com suas doenças.",
+  "disciplineId": "aes-1",
+  "areaId": "celula-bioquimica",
+  "collection": "Célula e biomoléculas",
+  "color": "#9c4a35",
+  "sourceNote": "Escrito a partir da aula do eixo (Alberts, Biologia Molecular da Célula, 6ª ed.; Junqueira & Carneiro, Biologia Celular e Molecular), com as páginas na aula. Pendente de revisão da turma.",
+  "cards": [
+   {
+    "id": "aes1-lisossomos-01",
+    "kind": "texto",
+    "front": "Por que as hidrolases do lisossomo se chamam ácidas, e qual o pH do lúmen?",
+    "back": "Funcionam melhor em meio ácido. O lisossomo mantém **pH 4,5–5** com uma **bomba de H⁺ (ATPase tipo V)** que gasta ATP; o citosol fica perto de **7,2**.",
+    "axisId": "lisossomos-peroxissomos"
+   },
+   {
+    "id": "aes1-lisossomos-02",
+    "kind": "texto",
+    "front": "Qual enzima marca o lisossomo na citoquímica?",
+    "back": "A **fosfatase ácida**. Foi com ela que os lisossomos, descobertos por fracionamento, passaram a ser vistos ao microscópio.",
+    "axisId": "lisossomos-peroxissomos"
+   },
+   {
+    "id": "aes1-lisossomos-03",
+    "kind": "texto",
+    "front": "Dupla proteção da célula contra as próprias hidrolases.",
+    "back": "1. A **membrana**, com proteínas muito glicosiladas (LAMP, LIMP) cujos açúcares voltados ao lúmen as protegem. 2. O **pH neutro do citosol**, onde as hidrolases quase não funcionam.",
+    "axisId": "lisossomos-peroxissomos"
+   },
+   {
+    "id": "aes1-lisossomos-04",
+    "kind": "texto",
+    "front": "Que doenças vêm da falta de transportadoras do lisossomo?",
+    "back": "**Cistinose** (falta a cistinosina, transportadora de cistina; lesa sobretudo o rim) e **doença de Salla** (falta a sialina, transportadora de ácido siálico).",
+    "axisId": "lisossomos-peroxissomos"
+   },
+   {
+    "id": "aes1-lisossomos-05",
+    "kind": "texto",
+    "front": "As quatro vias que levam material ao lisossomo.",
+    "back": "**Endocitose**, **macropinocitose**, **fagocitose** e **autofagia**. As três primeiras trazem material de fora; a autofagia, partes da própria célula.",
+    "axisId": "lisossomos-peroxissomos"
+   },
+   {
+    "id": "aes1-lisossomos-06",
+    "kind": "texto",
+    "front": "Fossa revestida: que proteínas a formam e quanto da membrana ela ocupa?",
+    "back": "**Clatrina** com a adaptadora **AP2**, que prende a carga. Num fibroblasto, as fossas são cerca de **2%** da superfície e formam ~2.500 vesículas por minuto.",
+    "axisId": "lisossomos-peroxissomos"
+   },
+   {
+    "id": "aes1-lisossomos-07",
+    "kind": "texto",
+    "front": "Cavéolas: o que são e o que entra por elas?",
+    "back": "Invaginações sem clatrina, feitas de **caveolinas** em balsas lipídicas. Por elas entram **SV40**, **papilomavírus** e a **toxina colérica**; servem também à transcitose no endotélio.",
+    "axisId": "lisossomos-peroxissomos"
+   },
+   {
+    "id": "aes1-lisossomos-08",
+    "kind": "texto",
+    "front": "Por que a endocitose mediada por receptor é tão eficiente?",
+    "back": "O receptor **concentra** a carga nas fossas antes da vesícula fechar: a célula traz muita molécula com pouco líquido, **mais de 100 vezes** melhor que a pinocitose comum.",
+    "axisId": "lisossomos-peroxissomos"
+   },
+   {
+    "id": "aes1-lisossomos-09",
+    "kind": "texto",
+    "front": "Caminho da LDL na célula.",
+    "back": "apoB liga o **receptor de LDL** → fossa de clatrina → endossomo: no **pH ácido a LDL se solta** → **receptor volta** à membrana → LDL vai ao **lisossomo** → **colesterol livre**.",
+    "axisId": "lisossomos-peroxissomos"
+   },
+   {
+    "id": "aes1-lisossomos-10",
+    "kind": "texto",
+    "front": "Hipercolesterolemia familiar.",
+    "back": "Receptor de LDL **ausente ou defeituoso** (num dos tipos, liga a LDL mas não vai às fossas). A LDL fica no sangue → **aterosclerose e infarto precoces**.",
+    "axisId": "lisossomos-peroxissomos"
+   },
+   {
+    "id": "aes1-lisossomos-11",
+    "kind": "texto",
+    "front": "O vaivém da transferrina.",
+    "back": "No endossomo ácido o **ferro se solta**, mas a transferrina sem ferro **fica presa ao receptor** e volta à superfície; só se solta no **pH neutro** de fora.",
+    "axisId": "lisossomos-peroxissomos"
+   },
+   {
+    "id": "aes1-lisossomos-12",
+    "kind": "texto",
+    "front": "O que é regulação negativa (infrarregulação) do receptor de EGF?",
+    "back": "O receptor ativado recebe **ubiquitina**, vai às **vesículas internas** do endossomo tardio (ESCRT) e é **destruído no lisossomo** com o EGF: menos receptor, menos resposta. Explica alguns casos de **tolerância a fármacos**.",
+    "axisId": "lisossomos-peroxissomos"
+   },
+   {
+    "id": "aes1-lisossomos-13",
+    "kind": "texto",
+    "front": "pH ao longo da via endocítica (Junqueira).",
+    "back": "Endossomo precoce **6,5** → endossomo tardio **6,0** → lisossomo **~5** (fagolisossomo 4,5–5).",
+    "axisId": "lisossomos-peroxissomos"
+   },
+   {
+    "id": "aes1-lisossomos-14",
+    "kind": "texto",
+    "front": "Endossomo tardio × lisossomo.",
+    "back": "O tardio é **multivesicular** (ESCRT, lipídeo **LBPA**), pH ~6, e ainda recebe hidrolases presas ao **receptor de M6P**. O lisossomo é mais ácido (~5) e **não tem receptor de M6P**.",
+    "axisId": "lisossomos-peroxissomos"
+   },
+   {
+    "id": "aes1-lisossomos-15",
+    "kind": "texto",
+    "front": "GLUT4 e insulina: que compartimento está envolvido?",
+    "back": "**Endossomos de reciclagem** estocam o GLUT4 no músculo e no tecido adiposo; a **insulina** faz as vesículas se fundirem com a membrana e a célula capta mais glicose.",
+    "axisId": "lisossomos-peroxissomos"
+   },
+   {
+    "id": "aes1-lisossomos-16",
+    "kind": "texto",
+    "front": "Fagocitose × pinocitose.",
+    "back": "Fagocitose: partículas grandes (≥ ~0,5 µm), **precisa de gatilho** (receptores Fc, complemento, fosfatidilserina), feita por **macrófagos e neutrófilos**, com pseudópodos de actina. Pinocitose: líquido, **contínua** em quase toda célula.",
+    "axisId": "lisossomos-peroxissomos"
+   },
+   {
+    "id": "aes1-lisossomos-17",
+    "kind": "texto",
+    "front": "Sinal \"me coma\" das células em apoptose.",
+    "back": "A **fosfatidilserina** passa para a face externa da membrana. Células sadias exibem sinais de \"não me coma\".",
+    "axisId": "lisossomos-peroxissomos"
+   },
+   {
+    "id": "aes1-lisossomos-18",
+    "kind": "texto",
+    "front": "Corpo residual e lipofuscina.",
+    "back": "Restos que o lisossomo não digere. Em células que não se dividem (**neurônio, músculo cardíaco**) formam grânulos **pardos** de **lipofuscina**, que aumentam com a idade.",
+    "axisId": "lisossomos-peroxissomos"
+   },
+   {
+    "id": "aes1-lisossomos-19",
+    "kind": "texto",
+    "front": "Doença de Pompe.",
+    "back": "Falta a **glicosidase lisossômica** que digere glicogênio → **glicogênio** acumulado nos lisossomos, sobretudo no **fígado e no músculo**; começa nos primeiros anos.",
+    "axisId": "lisossomos-peroxissomos"
+   },
+   {
+    "id": "aes1-lisossomos-20",
+    "kind": "texto",
+    "front": "As cinco etapas da autofagia.",
+    "back": "1. **Indução** (mTORC1 se desliga na fome). 2. **Fagóforo** cresce (vesículas com ATG9). 3. **Autofagossomo** fechado, de **membrana dupla**. 4. **Fusão** com o lisossomo (SNAREs) → autolisossomo. 5. **Digestão**.",
+    "axisId": "lisossomos-peroxissomos"
+   },
+   {
+    "id": "aes1-lisossomos-21",
+    "kind": "texto",
+    "front": "Mitofagia: Pink1 e Parkin.",
+    "back": "A mitocôndria que perde o gradiente acumula **Pink1**, que chama a ubiquitina ligase **Parkin**; a organela é engolida por autofagia. Mutações → **Parkinson de início precoce**.",
+    "axisId": "lisossomos-peroxissomos"
+   },
+   {
+    "id": "aes1-lisossomos-22",
+    "kind": "texto",
+    "front": "Ubiquitina: o que é e como é posta.",
+    "back": "Polipeptídeo de **76 aminoácidos** preso às **lisinas** do alvo. **E1** ativa (ATP) → **E2** recebe → **E3** escolhe o alvo. A cadeia de **poliubiquitina** é a marca de destruição.",
+    "axisId": "lisossomos-peroxissomos"
+   },
+   {
+    "id": "aes1-lisossomos-23",
+    "kind": "texto",
+    "front": "Estrutura do proteassomo 26S.",
+    "back": "Cilindro **20S** de quatro anéis de sete: **α-β-β-α** (os **β** cortam, por dentro) + uma tampa **19S** em cada ponta, que tira a ubiquitina (reuso) e **desdobra** a proteína com ATP.",
+    "axisId": "lisossomos-peroxissomos"
+   },
+   {
+    "id": "aes1-lisossomos-24",
+    "kind": "texto",
+    "front": "As reações do peroxissomo.",
+    "back": "**Oxidases:** RH₂ + O₂ → R + H₂O₂. **Catalase:** 2 H₂O₂ → 2 H₂O + O₂, ou usa o H₂O₂ para oxidar etanol, formaldeído e ácido fórmico (fígado e rim).",
+    "axisId": "lisossomos-peroxissomos"
+   },
+   {
+    "id": "aes1-lisossomos-25",
+    "kind": "texto",
+    "front": "Peroxissomo: importação, funções e doenças.",
+    "back": "Sinal **SKL na ponta C** → receptor **Pex5** → poro de peroxinas; entra **já dobrada**. Funções: **β-oxidação** (cadeia muito longa), **plasmalogênios** (mielina). **Zellweger:** peroxissomos vazios. **Adrenoleucodistrofia:** ligada ao X.",
+    "axisId": "lisossomos-peroxissomos"
+   }
+  ],
+  "images": []
  }
 ]
