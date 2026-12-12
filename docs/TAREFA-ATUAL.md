@@ -36,9 +36,9 @@ imagem, esquema ou 3D. Brief do Gabriel de 11/12/2026 (Partes A, B e C).
   Claude em 11/12); (2) revisar o piloto em `/topicos/anatomia-referenciais`; (3) revisar as aulas
   de transporte (`/topicos/celula-bioquimica-homeostase-transporte`), de endomembranas
   (`/topicos/celula-bioquimica-endomembranas`) de lisossomos
-  (`/topicos/celula-bioquimica-lisossomos-peroxissomos`) e de mitocôndria (`/topicos/celula-bioquimica-mitocondria`); (4) trocar as chaves do R2 ao fim da citologia.
+  (`/topicos/celula-bioquimica-lisossomos-peroxissomos`) de mitocôndria (`/topicos/celula-bioquimica-mitocondria`) e de citoesqueleto (`/topicos/celula-bioquimica-citoesqueleto`); (4) trocar as chaves do R2 ao fim da citologia.
 - **Citologia de AES 1:** um eixo por ciclo. Feitos: visão geral, membrana, transporte,
-  endomembranas, lisossomos e peroxissomos, mitocôndria. Próximo: citoesqueleto. Fotos com licença livre vêm do manifesto
+  endomembranas, lisossomos e peroxissomos, mitocôndria, citoesqueleto. Próximo: núcleo, o último eixo. Fotos com licença livre vêm do manifesto
   `src/lib/data/figuras/commons.json`.
 
 ## Próximos passos
@@ -68,10 +68,10 @@ imagem, esquema ou 3D. Brief do Gabriel de 11/12/2026 (Partes A, B e C).
 
 ## Registro de andamento
 
-| Data       | Quem   | O que foi feito                                                                                                                                             | Próximo passo                   |
-| ---------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| 11/12/2026 | Claude | Citologia de AES 1 em 3 módulos e 8 eixos; aula de membrana (14 seções, 4 esquemas novos), 20 questões e 26 cartões. Check verde (698).                     | Gabriel aprova; eixo transporte |
-| 11/12/2026 | Claude | Eixo transporte: aula (15 seções, 9 esquemas, 3 fotos do Commons), 20 questões e 25 cartões; campo de conhecimento nos eixos. Check verde (724); e2e 32/32. | Gabriel aprova; endomembranas   |
-| 11/12/2026 | Claude | Eixo endomembranas: aula (13 seções, 8 esquemas, 2 fotos do Commons), 20 questões e 25 cartões; capas e fotos no R2. Check verde (741); e2e 32/32.          | Gabriel aprova; lisossomos      |
-| 12/12/2026 | Claude | Eixo lisossomos e peroxissomos: aula (13 seções, 7 esquemas, 4 fotos do Commons), 20 questões e 25 cartões. Check verde (758); e2e 32/32.                   | Gabriel aprova; mitocôndria     |
-| 12/12/2026 | Claude | Eixo mitocôndria: aula (14 seções, 9 esquemas, 5 fotos do Commons), 20 questões e 25 cartões; fotos no R2. Check verde (776); e2e 32/32.                    | Gabriel aprova; citoesqueleto   |
+| Data       | Quem   | O que foi feito                                                                                                                                             | Próximo passo                 |
+| ---------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| 11/12/2026 | Claude | Eixo transporte: aula (15 seções, 9 esquemas, 3 fotos do Commons), 20 questões e 25 cartões; campo de conhecimento nos eixos. Check verde (724); e2e 32/32. | Gabriel aprova; endomembranas |
+| 11/12/2026 | Claude | Eixo endomembranas: aula (13 seções, 8 esquemas, 2 fotos do Commons), 20 questões e 25 cartões; capas e fotos no R2. Check verde (741); e2e 32/32.          | Gabriel aprova; lisossomos    |
+| 12/12/2026 | Claude | Eixo lisossomos e peroxissomos: aula (13 seções, 7 esquemas, 4 fotos do Commons), 20 questões e 25 cartões. Check verde (758); e2e 32/32.                   | Gabriel aprova; mitocôndria   |
+| 12/12/2026 | Claude | Eixo mitocôndria: aula (14 seções, 9 esquemas, 5 fotos do Commons), 20 questões e 25 cartões; fotos no R2. Check verde (776); e2e 32/32.                    | Gabriel aprova; citoesqueleto |
+| 12/12/2026 | Claude | Eixo citoesqueleto: aula (13 seções, 11 esquemas, 7 fotos do Commons), 20 questões e 25 cartões; fotos no R2. Check verde (797); e2e 32/32.                 | Gabriel aprova; núcleo        |
