@@ -4,6 +4,9 @@ import { seedDecks } from "@/lib/data/flashcards";
 import { bankQuestions } from "@/lib/data/questions";
 import { iescgArea, iescgQuestions } from "@/lib/data/questions/iescg-1";
 import { susApsHistoriaPoliticas } from "@/lib/data/topicos/aulas/sus-aps-historia-politicas-saude";
+import { susApsReformaSanitaria } from "@/lib/data/topicos/aulas/sus-aps-reforma-sanitaria";
+import { susApsPrincipiosDiretrizes } from "@/lib/data/topicos/aulas/sus-aps-principios-diretrizes-sus";
+import { susApsOrganizacaoGestao } from "@/lib/data/topicos/aulas/sus-aps-organizacao-gestao-controle-social";
 import { lessonCoverage } from "@/lib/domain/lesson-coverage";
 import { BOOK_SHORT } from "@/lib/domain/provenance";
 import { provenanceSchema } from "@/lib/domain/provenance-schema";
@@ -30,6 +33,24 @@ const CASOS: readonly Caso[] = [
     lesson: susApsHistoriaPoliticas,
     deck: "iescg-historia-politicas-saude",
     discursivas: 2,
+  },
+  {
+    nome: "Reforma Sanitária",
+    lesson: susApsReformaSanitaria,
+    deck: "iescg-reforma-sanitaria",
+    discursivas: 2,
+  },
+  {
+    nome: "Princípios e diretrizes do SUS",
+    lesson: susApsPrincipiosDiretrizes,
+    deck: "iescg-principios-diretrizes-sus",
+    discursivas: 3,
+  },
+  {
+    nome: "Organização, gestão e controle social",
+    lesson: susApsOrganizacaoGestao,
+    deck: "iescg-organizacao-gestao-controle-social",
+    discursivas: 3,
   },
 ];
 

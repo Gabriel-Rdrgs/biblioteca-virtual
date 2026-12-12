@@ -3292,5 +3292,575 @@
    }
   ],
   "images": []
+ },
+ {
+  "id": "oficial:iescg-reforma-sanitaria",
+  "slug": "iescg-reforma-sanitaria",
+  "origin": "oficial",
+  "title": "Reforma Sanitária",
+  "description": "O sistema dividido dos anos 1970, Cebes, Abrasco, Piass, simpósio de 1979, movimentos sociais, Conasp e AIS, 8ª Conferência, propostas que viraram norma e leituras da Reforma.",
+  "disciplineId": "iescg-1",
+  "areaId": "sus-aps",
+  "collection": "SUS e atenção primária",
+  "color": "#4a7a54",
+  "sourceNote": "Escrito a partir da aula do eixo: Paiva e Teixeira (2014) e Carvalho (2013), artigos lidos na SciELO, e as normas no texto oficial do Planalto (consulta em 12/12/2026). Pendente de revisão da turma.",
+  "cards": [
+   {
+    "id": "iescg-rs-01",
+    "kind": "texto",
+    "front": "Reforma Sanitária e SUS são a mesma coisa?",
+    "back": "Não. A **Reforma** é o movimento e o processo; o **SUS** é o sistema criado pela Constituição de 1988 e pelas Leis 8.080 e 8.142.",
+    "axisId": "reforma-sanitaria"
+   },
+   {
+    "id": "iescg-rs-02",
+    "kind": "texto",
+    "front": "Qual era a “duplicidade” do sistema antes da Reforma?",
+    "back": "**Medicina previdenciária** para trabalhadores formais × **saúde pública** do Ministério da Saúde para os pobres e as zonas rurais.",
+    "axisId": "reforma-sanitaria"
+   },
+   {
+    "id": "iescg-rs-03",
+    "kind": "texto",
+    "front": "Como o INPS pagava os prestadores privados nos anos 1970?",
+    "back": "Por **unidade de serviço**, modelo associado a procedimentos desnecessários e fraude.",
+    "axisId": "reforma-sanitaria"
+   },
+   {
+    "id": "iescg-rs-04",
+    "kind": "texto",
+    "front": "Sigla Cebes",
+    "back": "**Centro Brasileiro de Estudos de Saúde** (1976).",
+    "axisId": "reforma-sanitaria"
+   },
+   {
+    "id": "iescg-rs-05",
+    "kind": "texto",
+    "front": "Que revista o Cebes foi criado para editar?",
+    "back": "A **Saúde em Debate**.",
+    "axisId": "reforma-sanitaria"
+   },
+   {
+    "id": "iescg-rs-06",
+    "kind": "texto",
+    "front": "Sigla Abrasco (na criação, em 1979)",
+    "back": "**Associação Brasileira de Pós-graduação em Saúde Coletiva**.",
+    "axisId": "reforma-sanitaria"
+   },
+   {
+    "id": "iescg-rs-07",
+    "kind": "texto",
+    "front": "O que foi o Piass (1976)?",
+    "back": "O **Programa de Interiorização de Ações de Saúde e Saneamento**: atenção primária no interior, com pessoal auxiliar local.",
+    "axisId": "reforma-sanitaria"
+   },
+   {
+    "id": "iescg-rs-08",
+    "kind": "texto",
+    "front": "Em que evento de 1979 o movimento aprovou seu primeiro programa?",
+    "back": "No **1º Simpósio sobre Política Nacional de Saúde**, na Câmara dos Deputados.",
+    "axisId": "reforma-sanitaria"
+   },
+   {
+    "id": "iescg-rs-09",
+    "kind": "texto",
+    "front": "Cite três propostas do documento de 1979.",
+    "back": "**Direito universal**; descentralização, regionalização e hierarquização; **participação popular**; integrar previdência e saúde pública; Estado regulador; determinantes intersetoriais.",
+    "axisId": "reforma-sanitaria"
+   },
+   {
+    "id": "iescg-rs-10",
+    "kind": "texto",
+    "front": "Que dois movimentos sociais engrossaram a Reforma?",
+    "back": "O **movimento popular** (periferias, Igreja) e o **movimento médico** (sindicatos, greves).",
+    "axisId": "reforma-sanitaria"
+   },
+   {
+    "id": "iescg-rs-11",
+    "kind": "texto",
+    "front": "O que foi o movimento municipalista de saúde?",
+    "back": "Prefeituras que, a partir de 1976, assumiram a saúde da população sem cobertura, com sanitaristas e universidades.",
+    "axisId": "reforma-sanitaria"
+   },
+   {
+    "id": "iescg-rs-12",
+    "kind": "texto",
+    "front": "Tema da 7ª Conferência Nacional de Saúde (1980)",
+    "back": "Extensão das ações de saúde por meio dos **serviços básicos**.",
+    "axisId": "reforma-sanitaria"
+   },
+   {
+    "id": "iescg-rs-13",
+    "kind": "texto",
+    "front": "O que o Conasp mudou no pagamento dos hospitais?",
+    "back": "Abandonou a **unidade de serviço** e passou a pagar de forma agregada.",
+    "axisId": "reforma-sanitaria"
+   },
+   {
+    "id": "iescg-rs-14",
+    "kind": "texto",
+    "front": "O que eram as Ações Integradas de Saúde (AIS)?",
+    "back": "Medidas do INAMPS para reduzir gastos com o privado e **interligar as redes públicas** das três esferas.",
+    "axisId": "reforma-sanitaria"
+   },
+   {
+    "id": "iescg-rs-15",
+    "kind": "texto",
+    "front": "Que exigência das AIS antecipou o controle social?",
+    "back": "**Conselhos de saúde com participação comunitária** em cada município, como condição de adesão.",
+    "axisId": "reforma-sanitaria"
+   },
+   {
+    "id": "iescg-rs-16",
+    "kind": "texto",
+    "front": "Quando a 8ª Conferência foi convocada e quando aconteceu?",
+    "back": "Convocada em **julho de 1985**; realizada a partir de **março de 1986**, em Brasília.",
+    "axisId": "reforma-sanitaria"
+   },
+   {
+    "id": "iescg-rs-17",
+    "kind": "texto",
+    "front": "Quantos participantes teve a 8ª Conferência?",
+    "back": "**Quase cinco mil**, cerca de **mil** delegados.",
+    "axisId": "reforma-sanitaria"
+   },
+   {
+    "id": "iescg-rs-18",
+    "kind": "texto",
+    "front": "Os três temas da 8ª Conferência",
+    "back": "**Saúde como dever do Estado e direito do cidadão**; **reformulação do sistema**; **financiamento**.",
+    "axisId": "reforma-sanitaria"
+   },
+   {
+    "id": "iescg-rs-19",
+    "kind": "texto",
+    "front": "O que a 8ª Conferência aprovou?",
+    "back": "Fortalecer o **setor público**, cobrir **todos** e unir previdência e saúde pública num **sistema único**.",
+    "axisId": "reforma-sanitaria"
+   },
+   {
+    "id": "iescg-rs-20",
+    "kind": "texto",
+    "front": "Onde a proposta de Estado regulador virou norma?",
+    "back": "**CF, art. 197**: relevância pública; regulamentação, fiscalização e controle pelo poder público.",
+    "axisId": "reforma-sanitaria"
+   },
+   {
+    "id": "iescg-rs-21",
+    "kind": "texto",
+    "front": "Onde a participação popular virou norma?",
+    "back": "**CF, art. 198, III**, e **Lei 8.142, art. 1º** (conferências e conselhos).",
+    "axisId": "reforma-sanitaria"
+   },
+   {
+    "id": "iescg-rs-22",
+    "kind": "texto",
+    "front": "Por que se diz que o SUS nasceu de um acordo?",
+    "back": "Porque nem todas as propostas passaram: o **financiamento** ficou mal definido, num acordo entre conservadores e progressistas.",
+    "axisId": "reforma-sanitaria"
+   },
+   {
+    "id": "iescg-rs-23",
+    "kind": "texto",
+    "front": "Leitura de Campos (1988) sobre a Reforma",
+    "back": "**Continuidade**: elite técnica ocupa o Estado e muda políticas sem mudar a estrutura.",
+    "axisId": "reforma-sanitaria"
+   },
+   {
+    "id": "iescg-rs-24",
+    "kind": "texto",
+    "front": "Os cinco níveis da Reforma segundo Paim (2008)",
+    "back": "**Ideia, proposta, projeto, movimento e processo**.",
+    "axisId": "reforma-sanitaria"
+   },
+   {
+    "id": "iescg-rs-25",
+    "kind": "texto",
+    "front": "Leitura de Fleury (2009)",
+    "back": "Reforma **inconclusa**: não fez da saúde um bem público.",
+    "axisId": "reforma-sanitaria"
+   }
+  ],
+  "images": []
+ },
+ {
+  "id": "oficial:iescg-principios-diretrizes-sus",
+  "slug": "iescg-principios-diretrizes-sus",
+  "origin": "oficial",
+  "title": "Princípios e diretrizes do SUS",
+  "description": "Art. 196 e 198 da Constituição, art. 2º, 3º e 7º da Lei 8.080, equidade no Decreto 7.508, a classificação do Ministério e as armadilhas entre universalidade, igualdade, equidade, descentralização e regionalização.",
+  "disciplineId": "iescg-1",
+  "areaId": "sus-aps",
+  "collection": "SUS e atenção primária",
+  "color": "#4a7a54",
+  "sourceNote": "Escrito a partir da aula do eixo, com o texto oficial das normas (Planalto) e a página do SUS no gov.br, lidos em 12/12/2026. Pendente de revisão da turma.",
+  "cards": [
+   {
+    "id": "iescg-pd-01",
+    "kind": "texto",
+    "front": "CF, art. 198: como a Constituição chama seus itens?",
+    "back": "**Diretrizes**.",
+    "axisId": "principios-diretrizes-sus"
+   },
+   {
+    "id": "iescg-pd-02",
+    "kind": "texto",
+    "front": "Lei 8.080, art. 7º: como a lei chama seus itens?",
+    "back": "**Princípios** (16 incisos hoje).",
+    "axisId": "principios-diretrizes-sus"
+   },
+   {
+    "id": "iescg-pd-03",
+    "kind": "texto",
+    "front": "CF, art. 198, I",
+    "back": "**Descentralização**, com **direção única** em cada esfera de governo.",
+    "axisId": "principios-diretrizes-sus"
+   },
+   {
+    "id": "iescg-pd-04",
+    "kind": "texto",
+    "front": "CF, art. 198, II",
+    "back": "**Atendimento integral**, com **prioridade para as atividades preventivas**, sem prejuízo dos serviços assistenciais.",
+    "axisId": "principios-diretrizes-sus"
+   },
+   {
+    "id": "iescg-pd-05",
+    "kind": "texto",
+    "front": "CF, art. 198, III",
+    "back": "**Participação da comunidade**.",
+    "axisId": "principios-diretrizes-sus"
+   },
+   {
+    "id": "iescg-pd-06",
+    "kind": "texto",
+    "front": "CF, art. 198, IV (EC 140 de 2026)",
+    "back": "Atuação **obrigatória e permanente** de **ACS e ACE**, atividade essencial ao SUS e exclusiva de Estado.",
+    "axisId": "principios-diretrizes-sus"
+   },
+   {
+    "id": "iescg-pd-07",
+    "kind": "texto",
+    "front": "Lei 8.080, art. 2º: o dever do Estado exclui o das pessoas?",
+    "back": "Não: **não exclui** o das pessoas, da família, das empresas e da sociedade.",
+    "axisId": "principios-diretrizes-sus"
+   },
+   {
+    "id": "iescg-pd-08",
+    "kind": "texto",
+    "front": "Lei 8.080, art. 3º: que determinante foi incluído em 2013?",
+    "back": "A **atividade física**.",
+    "axisId": "principios-diretrizes-sus"
+   },
+   {
+    "id": "iescg-pd-09",
+    "kind": "texto",
+    "front": "Art. 7º, I",
+    "back": "**Universalidade** de acesso aos serviços em todos os níveis de assistência.",
+    "axisId": "principios-diretrizes-sus"
+   },
+   {
+    "id": "iescg-pd-10",
+    "kind": "texto",
+    "front": "Art. 7º, II: definição legal de integralidade",
+    "back": "Conjunto **articulado e contínuo** de ações **preventivas e curativas**, **individuais e coletivas**, em todos os níveis de complexidade.",
+    "axisId": "principios-diretrizes-sus"
+   },
+   {
+    "id": "iescg-pd-11",
+    "kind": "texto",
+    "front": "Art. 7º, IV",
+    "back": "**Igualdade** da assistência, sem **preconceitos ou privilégios** de qualquer espécie.",
+    "axisId": "principios-diretrizes-sus"
+   },
+   {
+    "id": "iescg-pd-12",
+    "kind": "texto",
+    "front": "Art. 7º, VII",
+    "back": "Usar a **epidemiologia** para definir **prioridades**, alocar recursos e orientar programas.",
+    "axisId": "principios-diretrizes-sus"
+   },
+   {
+    "id": "iescg-pd-13",
+    "kind": "texto",
+    "front": "Art. 7º, IX: descentralização com quais ênfases?",
+    "back": "**a)** nos **municípios**; **b)** **regionalização e hierarquização** da rede.",
+    "axisId": "principios-diretrizes-sus"
+   },
+   {
+    "id": "iescg-pd-14",
+    "kind": "texto",
+    "front": "Art. 7º, XVI (2025)",
+    "back": "**Atenção humanizada**.",
+    "axisId": "principios-diretrizes-sus"
+   },
+   {
+    "id": "iescg-pd-15",
+    "kind": "texto",
+    "front": "Os princípios do art. 7º valem para o privado conveniado?",
+    "back": "Sim: o caput inclui os **serviços privados contratados ou conveniados** que integram o SUS.",
+    "axisId": "principios-diretrizes-sus"
+   },
+   {
+    "id": "iescg-pd-16",
+    "kind": "texto",
+    "front": "A equidade está no art. 7º da Lei 8.080?",
+    "back": "**Não.** Aparece no **Decreto 7.508, art. 13, I**, e na classificação do Ministério.",
+    "axisId": "principios-diretrizes-sus"
+   },
+   {
+    "id": "iescg-pd-17",
+    "kind": "texto",
+    "front": "Equidade, segundo o Ministério da Saúde",
+    "back": "Tratar de forma diferente necessidades diferentes, **investindo mais onde a carência é maior**.",
+    "axisId": "principios-diretrizes-sus"
+   },
+   {
+    "id": "iescg-pd-18",
+    "kind": "texto",
+    "front": "Princípios (doutrinários) na página do Ministério",
+    "back": "**Universalização**, **equidade** e **integralidade**.",
+    "axisId": "principios-diretrizes-sus"
+   },
+   {
+    "id": "iescg-pd-19",
+    "kind": "texto",
+    "front": "Princípios organizativos na página do Ministério",
+    "back": "**Regionalização e hierarquização**; **descentralização e comando único**; **participação popular**.",
+    "axisId": "principios-diretrizes-sus"
+   },
+   {
+    "id": "iescg-pd-20",
+    "kind": "texto",
+    "front": "Universalidade × igualdade",
+    "back": "Universalidade: **quem** tem acesso (todos). Igualdade: **como** é a assistência (sem privilégio).",
+    "axisId": "principios-diretrizes-sus"
+   },
+   {
+    "id": "iescg-pd-21",
+    "kind": "texto",
+    "front": "Descentralizar × regionalizar",
+    "back": "Descentralizar: redistribuir responsabilidade **entre esferas**. Regionalizar: organizar serviços **no espaço**.",
+    "axisId": "principios-diretrizes-sus"
+   },
+   {
+    "id": "iescg-pd-22",
+    "kind": "texto",
+    "front": "Decreto 7.508, art. 11: como se ordena o acesso?",
+    "back": "Pela **atenção primária**, pela **gravidade do risco** e, depois, pela **ordem de chegada**.",
+    "axisId": "principios-diretrizes-sus"
+   },
+   {
+    "id": "iescg-pd-23",
+    "kind": "texto",
+    "front": "Lei 8.080, art. 8º",
+    "back": "Serviços organizados de forma **regionalizada e hierarquizada**, em **níveis de complexidade crescente**.",
+    "axisId": "principios-diretrizes-sus"
+   },
+   {
+    "id": "iescg-pd-24",
+    "kind": "texto",
+    "front": "Classificação de Carvalho (2013)",
+    "back": "Princípios **tecnoassistenciais** (do cuidado) e **tecnogerenciais** (da gestão).",
+    "axisId": "principios-diretrizes-sus"
+   },
+   {
+    "id": "iescg-pd-25",
+    "kind": "texto",
+    "front": "Lei 8.080, art. 5º, III: o que entrou em 2026?",
+    "back": "O **estímulo ao autocuidado responsável**.",
+    "axisId": "principios-diretrizes-sus"
+   }
+  ],
+  "images": []
+ },
+ {
+  "id": "oficial:iescg-organizacao-gestao-controle-social",
+  "slug": "iescg-organizacao-gestao-controle-social",
+  "origin": "oficial",
+  "title": "Organização, gestão e controle social",
+  "description": "Rede de atenção, portas de entrada e região de saúde (Decreto 7.508), gestores e comissões intergestores, competências das três esferas, pisos de financiamento, repasses fundo a fundo, conselhos e conferências e a Conitec.",
+  "disciplineId": "iescg-1",
+  "areaId": "sus-aps",
+  "collection": "SUS e atenção primária",
+  "color": "#4a7a54",
+  "sourceNote": "Escrito a partir da aula do eixo, com o texto oficial das normas lido no Planalto em 12/12/2026. Pendente de revisão da turma.",
+  "cards": [
+   {
+    "id": "iescg-og-01",
+    "kind": "texto",
+    "front": "Rede de atenção à saúde (Decreto 7.508, art. 2º, VI)",
+    "back": "Ações e serviços **articulados em níveis de complexidade crescente** para garantir a **integralidade**.",
+    "axisId": "organizacao-gestao-controle-social"
+   },
+   {
+    "id": "iescg-og-02",
+    "kind": "texto",
+    "front": "Portas de entrada do SUS (Decreto 7.508, art. 9º)",
+    "back": "**Atenção primária**; **urgência e emergência**; **atenção psicossocial**; **especiais de acesso aberto**.",
+    "axisId": "organizacao-gestao-controle-social"
+   },
+   {
+    "id": "iescg-og-03",
+    "kind": "texto",
+    "front": "Quem ordena o acesso no SUS?",
+    "back": "A **atenção primária** (Decreto 7.508, art. 11).",
+    "axisId": "organizacao-gestao-controle-social"
+   },
+   {
+    "id": "iescg-og-04",
+    "kind": "texto",
+    "front": "Critérios de ordenação do acesso",
+    "back": "**Gravidade do risco** individual e coletivo e, depois, **ordem de chegada**.",
+    "axisId": "organizacao-gestao-controle-social"
+   },
+   {
+    "id": "iescg-og-05",
+    "kind": "texto",
+    "front": "Região de saúde: definição",
+    "back": "Espaço contínuo de **municípios limítrofes**, com identidades e transportes compartilhados, para integrar as ações.",
+    "axisId": "organizacao-gestao-controle-social"
+   },
+   {
+    "id": "iescg-og-06",
+    "kind": "texto",
+    "front": "Quem institui a região de saúde?",
+    "back": "O **estado**, em articulação com os **municípios**, seguindo diretrizes da CIT.",
+    "axisId": "organizacao-gestao-controle-social"
+   },
+   {
+    "id": "iescg-og-07",
+    "kind": "texto",
+    "front": "Serviços mínimos de uma região de saúde",
+    "back": "**Atenção primária**, **urgência**, **psicossocial**, **ambulatorial especializada e hospitalar** e **vigilância em saúde**.",
+    "axisId": "organizacao-gestao-controle-social"
+   },
+   {
+    "id": "iescg-og-08",
+    "kind": "texto",
+    "front": "Sigla COAP",
+    "back": "**Contrato Organizativo da Ação Pública da Saúde**: o acordo entre os entes da região.",
+    "axisId": "organizacao-gestao-controle-social"
+   },
+   {
+    "id": "iescg-og-09",
+    "kind": "texto",
+    "front": "RENASES × RENAME",
+    "back": "RENASES: **ações e serviços** do SUS. RENAME: **medicamentos** essenciais.",
+    "axisId": "organizacao-gestao-controle-social"
+   },
+   {
+    "id": "iescg-og-10",
+    "kind": "texto",
+    "front": "CIT, CIB e CIR",
+    "back": "Comissões **intergestores**: tripartite (nacional), bipartite (estadual) e regional. Só gestores, para **pactuar**.",
+    "axisId": "organizacao-gestao-controle-social"
+   },
+   {
+    "id": "iescg-og-11",
+    "kind": "texto",
+    "front": "Conass, Conasems e Cosems",
+    "back": "Representam os **secretários estaduais**, as **secretarias municipais** e os **municípios em cada estado**.",
+    "axisId": "organizacao-gestao-controle-social"
+   },
+   {
+    "id": "iescg-og-12",
+    "kind": "texto",
+    "front": "Comissão intergestores × conselho de saúde",
+    "back": "Comissão: **só gestores**, pactuação. Conselho: com **usuários**, deliberativo, **fiscaliza**.",
+    "axisId": "organizacao-gestao-controle-social"
+   },
+   {
+    "id": "iescg-og-13",
+    "kind": "texto",
+    "front": "O que compete à direção municipal do SUS? (art. 18)",
+    "back": "**Planejar, gerir e executar** os serviços; executar as **vigilâncias**, saúde do trabalhador e saúde bucal.",
+    "axisId": "organizacao-gestao-controle-social"
+   },
+   {
+    "id": "iescg-og-14",
+    "kind": "texto",
+    "front": "O que compete à direção estadual? (art. 17)",
+    "back": "**Descentralizar** para os municípios, dar **apoio técnico e financeiro** e **executar supletivamente**.",
+    "axisId": "organizacao-gestao-controle-social"
+   },
+   {
+    "id": "iescg-og-15",
+    "kind": "texto",
+    "front": "O que compete à União? (art. 16)",
+    "back": "**Formular e coordenar** políticas nacionais, vigilância de **portos, aeroportos e fronteiras**, cooperação e **auditoria**.",
+    "axisId": "organizacao-gestao-controle-social"
+   },
+   {
+    "id": "iescg-og-16",
+    "kind": "texto",
+    "front": "Mínimo da União em saúde, hoje",
+    "back": "**15% da receita corrente líquida** (CF, art. 198, § 2º, I; EC 86 de 2015).",
+    "axisId": "organizacao-gestao-controle-social"
+   },
+   {
+    "id": "iescg-og-17",
+    "kind": "texto",
+    "front": "Mínimo de estados e municípios (LC 141)",
+    "back": "Estados e DF: **12%**. Municípios e DF: **15%**.",
+    "axisId": "organizacao-gestao-controle-social"
+   },
+   {
+    "id": "iescg-og-18",
+    "kind": "texto",
+    "front": "O que a EC 126 de 2022 fez com o art. 110 do ADCT?",
+    "back": "**Revogou**: acabou a regra do mínimo da saúde do Novo Regime Fiscal (EC 95).",
+    "axisId": "organizacao-gestao-controle-social"
+   },
+   {
+    "id": "iescg-og-19",
+    "kind": "texto",
+    "front": "Como o dinheiro federal chega aos municípios?",
+    "back": "Do **Fundo Nacional de Saúde**, **regular e automático**, ao menos **70%** para os municípios (Lei 8.142).",
+    "axisId": "organizacao-gestao-controle-social"
+   },
+   {
+    "id": "iescg-og-20",
+    "kind": "texto",
+    "front": "Requisitos para receber os repasses (Lei 8.142, art. 4º)",
+    "back": "**Fundo**, **conselho** paritário, **plano**, **relatório de gestão**, **contrapartida** e comissão do **plano de carreira**.",
+    "axisId": "organizacao-gestao-controle-social"
+   },
+   {
+    "id": "iescg-og-21",
+    "kind": "texto",
+    "front": "Se o município não cumpre os requisitos da Lei 8.142?",
+    "back": "Os recursos passam a ser **administrados pelo estado**.",
+    "axisId": "organizacao-gestao-controle-social"
+   },
+   {
+    "id": "iescg-og-22",
+    "kind": "texto",
+    "front": "Conselho de saúde: características",
+    "back": "**Permanente** e **deliberativo**; governo, prestadores, profissionais e usuários; decisões **homologadas** pelo chefe do poder.",
+    "axisId": "organizacao-gestao-controle-social"
+   },
+   {
+    "id": "iescg-og-23",
+    "kind": "texto",
+    "front": "Conferência de saúde: periodicidade e papel",
+    "back": "A cada **quatro anos**; **avalia** a situação e **propõe diretrizes**.",
+    "axisId": "organizacao-gestao-controle-social"
+   },
+   {
+    "id": "iescg-og-24",
+    "kind": "texto",
+    "front": "Paridade dos usuários nos conselhos",
+    "back": "Usuários = **metade**: paritários com o **conjunto dos demais** segmentos.",
+    "axisId": "organizacao-gestao-controle-social"
+   },
+   {
+    "id": "iescg-og-25",
+    "kind": "texto",
+    "front": "Quem decide incorporar tecnologia no SUS?",
+    "back": "O **Ministério da Saúde**, assessorado pela **Conitec**.",
+    "axisId": "organizacao-gestao-controle-social"
+   }
+  ],
+  "images": []
  }
 ]

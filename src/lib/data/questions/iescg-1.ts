@@ -1,6 +1,9 @@
 import type { BankQuestion, QuestionArea } from "@/lib/domain/exam-types";
 import { iescgDiscursivas } from "./iescg-1-discursivas";
 import { iescgObjetivas } from "./iescg-1-objetivas";
+import { iescgPrincipiosDiscursivas, iescgPrincipiosObjetivas } from "./iescg-1-principios";
+import { iescgOrganizacaoDiscursivas, iescgOrganizacaoObjetivas } from "./iescg-1-organizacao";
+import { iescgReformaDiscursivas, iescgReformaObjetivas } from "./iescg-1-reforma";
 
 /**
  * IESCG I — SUS e atenção primária, área única da unidade.
@@ -152,4 +155,13 @@ export const iescgArea: QuestionArea = {
   figures: [],
 };
 
-export const iescgQuestions: BankQuestion[] = [...iescgDiscursivas, ...iescgObjetivas];
+export const iescgQuestions: BankQuestion[] = [
+  ...iescgDiscursivas,
+  ...iescgObjetivas,
+  ...iescgReformaDiscursivas,
+  ...iescgReformaObjetivas,
+  ...iescgPrincipiosDiscursivas,
+  ...iescgPrincipiosObjetivas,
+  ...iescgOrganizacaoDiscursivas,
+  ...iescgOrganizacaoObjetivas,
+];

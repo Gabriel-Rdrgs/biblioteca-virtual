@@ -162,7 +162,12 @@ export const deckUnits: Readonly<Record<string, readonly DeckUnit[]>> = {
     {
       title: "Do passado ao SUS",
       note: "Tema 1 do plano: história das políticas de saúde e Reforma Sanitária.",
-      slugs: ["iescg-historia-politicas-saude"],
+      slugs: ["iescg-historia-politicas-saude", "iescg-reforma-sanitaria"],
+    },
+    {
+      title: "O SUS por dentro",
+      note: "Tema 2 do plano: princípios, diretrizes, gestão, financiamento e controle social.",
+      slugs: ["iescg-principios-diretrizes-sus", "iescg-organizacao-gestao-controle-social"],
     },
   ],
   "aes-1": [
