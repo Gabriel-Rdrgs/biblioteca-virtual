@@ -200,3 +200,63 @@ histo-medula-espinal-01,histologia,medula-espinal,objetiva,0,0,0,0,0,0,1,substâ
 histo-medula-espinal-02,histologia,medula-espinal,objetiva,0,0,0,1,0,1,1,neurônios motores do corno ventral
 histo-medula-espinal-03,histologia,medula-espinal,objetiva,0,0,0,1,0,1,1,epêndima do canal central
 histo-medula-espinal-04,histologia,medula-espinal,objetiva,1,1,0,2,1,5,3,gânglio da raiz dorsal x gânglio autônomo
+paras-d1,parasitologia,introducao,discursiva,1,1,1,2,0,5,3,"conceitos de hospedeiro, vetor, monoxeno e heteroxeno aplicados a três parasitos"
+paras-d2,parasitologia,giardia-amebiase,discursiva,2,2,1,2,0,7,4,Giardia pela figura; esteatorreia sem sangue pelo mecanismo; exames seriados
+paras-d3,parasitologia,giardia-amebiase,discursiva,2,2,1,2,1,8,5,"estágios de E. histolytica, via porta ao fígado, lesão da mucosa e E. dispar"
+paras-d4,parasitologia,malaria-chagas,discursiva,2,2,2,2,0,8,5,"ciclo do P. vivax na figura, febre terçã e recaída por abandono da primaquina"
+paras-d5,parasitologia,malaria-chagas,discursiva,2,1,1,2,1,7,4,"triatomíneo, sinal de Romaña, transmissão pelas fezes; diagnóstico por fase"
+paras-d6,parasitologia,leishmania-toxo,discursiva,2,1,1,2,1,7,4,"leishmaniose tegumentar: vetor, ciclo, diagnóstico e forma mucosa tardia"
+paras-d7,parasitologia,leishmania-toxo,discursiva,2,2,1,2,1,8,5,"ciclo do Toxoplasma, vias de infecção e interpretação da sorologia na gestante"
+paras-d8,parasitologia,tricomoniase,discursiva,1,1,1,2,1,6,4,"Trichomonas: morfologia, transmissão, pH vaginal e tratamento do parceiro"
+paras-d9,parasitologia,tenia,discursiva,2,2,1,2,1,8,5,escólex e proglotes das tênias; teníase x cisticercose na mesma família
+paras-d10,parasitologia,esquistossomose,discursiva,2,2,1,2,0,7,4,ciclo do S. mansoni e hipertensão portal pré-sinusoidal com função preservada
+paras-d11,parasitologia,larva-migrans,discursiva,2,1,1,2,0,6,4,"larva migrans cutânea: ciclo no cão, hospedeiro acidental, exame de fezes inútil"
+paras-d12,parasitologia,ascaris-enterobius,discursiva,2,2,1,2,0,7,4,"ciclo do Ascaris, síndrome de Loeffler, oclusão e ovos não embrionados"
+paras-d13,parasitologia,ascaris-enterobius,discursiva,2,1,1,2,0,6,4,"Enterobius pela fita adesiva, autoinfecção e tratamento dos conviventes"
+paras-d14,parasitologia,ancilostoma-strongyloides,discursiva,2,2,1,2,1,8,5,"ciclo dos ancilostomídeos, cápsula bucal e mecanismo da anemia ferropriva"
+paras-d15,parasitologia,ancilostoma-strongyloides,discursiva,2,2,2,2,1,9,5,"autoinfecção do Strongyloides, hiperinfecção com sepse, Baermann e prevenção"
+paras-o16,parasitologia,introducao,objetiva,1,1,1,1,0,4,3,cão como reservatório de zoonose
+paras-o17,parasitologia,introducao,objetiva,0,1,0,2,0,3,2,vetor e tipos de ciclo em afirmações I-IV
+paras-o18,parasitologia,introducao,objetiva,1,0,1,0,0,2,2,comensalismo; o enunciado diz que não há dano
+paras-o19,parasitologia,giardia-amebiase,objetiva,0,1,1,1,0,3,2,cisto de Giardia na figura (fezes formadas)
+paras-o20,parasitologia,giardia-amebiase,objetiva,1,1,1,1,0,4,3,intolerância à lactose após giardíase
+paras-o21,parasitologia,giardia-amebiase,objetiva,1,0,0,0,1,2,2,três amostras seriadas
+paras-o22,parasitologia,giardia-amebiase,objetiva,1,1,1,0,0,3,2,trofozoíto hematófago sugere E. histolytica
+paras-o23,parasitologia,giardia-amebiase,objetiva,1,1,1,1,0,4,3,úlcera em botão de camisa pelo mecanismo
+paras-o24,parasitologia,giardia-amebiase,objetiva,1,1,1,1,1,5,3,abscesso amebiano: via porta e amebicida tecidual + luminal
+paras-o25,parasitologia,malaria-chagas,objetiva,2,1,1,1,1,6,4,sequestro de hemácias no P. falciparum explica a ausência de formas maduras
+paras-o26,parasitologia,malaria-chagas,objetiva,0,0,0,1,0,1,1,gota espessa
+paras-o27,parasitologia,malaria-chagas,objetiva,1,1,1,1,0,4,3,gametócitos em crescente de P. falciparum na figura
+paras-o28,parasitologia,malaria-chagas,objetiva,0,0,0,0,0,0,1,alvo dos mosquiteiros: Anopheles
+paras-o29,parasitologia,malaria-chagas,objetiva,1,1,1,1,1,5,3,"Chagas aguda por via oral (açaí), tripomastigota na figura"
+paras-o30,parasitologia,malaria-chagas,objetiva,1,0,1,0,0,2,2,megaesôfago e megacólon por destruição dos plexos
+paras-o31,parasitologia,malaria-chagas,objetiva,1,1,1,1,0,4,3,sorologia por dois métodos na fase crônica
+paras-o32,parasitologia,leishmania-toxo,objetiva,1,1,1,0,1,4,3,"leishmaniose visceral: agente, vetor e reservatório"
+paras-o33,parasitologia,leishmania-toxo,objetiva,0,0,0,1,0,1,1,amastigota descrita no enunciado
+paras-o34,parasitologia,leishmania-toxo,objetiva,1,1,1,0,1,4,3,leishmaniose mucosa anos após a úlcera
+paras-o35,parasitologia,leishmania-toxo,objetiva,1,1,1,1,0,4,3,neurotoxoplasmose por reativação na AIDS
+paras-o36,parasitologia,leishmania-toxo,objetiva,1,1,0,2,1,5,3,prevenção da toxoplasmose na gestante em afirmações
+paras-o37,parasitologia,leishmania-toxo,objetiva,1,1,1,1,0,4,3,toxoplasmose congênita na infecção primária
+paras-o38,parasitologia,tricomoniase,objetiva,0,0,0,0,0,0,1,Trichomonas sem cisto
+paras-o39,parasitologia,tricomoniase,objetiva,0,0,0,0,0,0,1,tratar o parceiro; a alternativa certa se explica
+paras-o40,parasitologia,tricomoniase,objetiva,0,0,0,1,1,2,2,hidrogenossomo descrito no enunciado
+paras-o41,parasitologia,tenia,objetiva,0,1,0,2,0,3,2,escólex com ganchos na figura; combinações espécie x hospedeiro
+paras-o42,parasitologia,tenia,objetiva,1,1,1,2,1,6,4,T. saginata pelas ramificações e pela carne; ovos não dão cisticerco
+paras-o43,parasitologia,tenia,objetiva,2,1,1,1,0,5,3,cisticercose em vegetariana pela ingestão de ovos de um portador
+paras-o44,parasitologia,tenia,objetiva,1,0,0,0,1,2,2,ovos de Taenia indistinguíveis
+paras-o45,parasitologia,esquistossomose,objetiva,0,1,1,0,0,2,2,ovo de S. mansoni na figura e hábitat do adulto
+paras-o46,parasitologia,esquistossomose,objetiva,1,1,1,2,0,5,3,Biomphalaria e cercária (miracídio como distrator)
+paras-o47,parasitologia,esquistossomose,objetiva,1,1,1,1,1,5,3,febre de Katayama em quem não vive em área endêmica
+paras-o48,parasitologia,esquistossomose,objetiva,0,0,1,1,1,3,2,Kato-Katz pela descrição
+paras-o49,parasitologia,esquistossomose,objetiva,0,1,0,2,0,3,2,esquistossomose em afirmações I-IV
+paras-o50,parasitologia,larva-migrans,objetiva,1,0,1,1,1,4,3,larva migrans cutânea x Toxocara
+paras-o51,parasitologia,larva-migrans,objetiva,1,1,0,1,0,3,2,por que o exame de fezes é negativo na larva migrans
+paras-o52,parasitologia,ascaris-enterobius,objetiva,0,1,0,1,0,2,2,ovo mamilonado de Ascaris
+paras-o53,parasitologia,ascaris-enterobius,objetiva,1,1,1,1,0,4,3,migração errática de Ascaris para o colédoco
+paras-o54,parasitologia,ascaris-enterobius,objetiva,1,1,1,0,1,4,3,vulvovaginite por Enterobius
+paras-o55,parasitologia,ascaris-enterobius,objetiva,1,1,1,0,0,3,2,reinfecção na enterobíase e tratamento da família
+paras-o56,parasitologia,ancilostoma-strongyloides,objetiva,0,0,0,2,1,3,2,cápsula bucal: Ancylostoma x Necator (ordem trocada)
+paras-o57,parasitologia,ancilostoma-strongyloides,objetiva,1,0,1,1,0,3,2,anemia ferropriva por espoliação
+paras-o58,parasitologia,ancilostoma-strongyloides,objetiva,0,0,1,1,1,3,2,Baermann pela descrição do aparelho
+paras-o59,parasitologia,ancilostoma-strongyloides,objetiva,1,1,0,1,1,4,3,por que Strongyloides sai como larva
+paras-o60,parasitologia,ancilostoma-strongyloides,objetiva,1,2,0,2,1,6,4,ancilostomídeos x Strongyloides em afirmações I-IV

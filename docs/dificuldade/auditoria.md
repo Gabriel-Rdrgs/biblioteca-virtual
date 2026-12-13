@@ -40,3 +40,17 @@ epimísio/perimísio/endomísio, limitante elástica interna/externa, epitélio 
 queratinizado) passaram de D1 para D2, porque essa troca é a confusão típica. Observação para o
 Gabriel: faltam questões de histologia de nível 4 e 5 (caso, comparação entre lâminas, integração
 com fisiologia).
+
+## Parasitologia (60 questões; amostra de 8)
+
+| Arquivo                   | Amostra                       | Divergências de 1 nível | De 2 ou mais |
+| ------------------------- | ----------------------------- | ----------------------- | ------------ |
+| parasitologia-objetivas   | paras-o34, o38, o49, o46, o53 | paras-o49 (2→3)         | 0            |
+| parasitologia-discursivas | paras-d13, d8, d10            | nenhuma                 | 0            |
+
+Resultado: 1 de 8 (12,5%) diverge em 1 nível e nenhuma em 2 ou mais; os arquivos ficam.
+
+Eixo com mais de 60% num nível, relido e confirmado: `leishmania-toxo` (5 de 8 em Média: casos
+clínicos com reconhecimento de padrão e sorologia). As discursivas do caderno de parasitologia ficam
+entre Difícil e Muito difícil: cada uma pede ciclo, mecanismo e conduta a partir de um caso com
+figura, com 8 a 10 ideias esperadas.

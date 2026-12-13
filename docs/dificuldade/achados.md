@@ -20,3 +20,8 @@ termina em dois-pontos e o comando repete a pergunta):
 | histo-tireoide-02        | Enunciado "a tireoide armazena o hormônio:" seguido do comando "Onde?"                                               | Gartner, tireoide           |
 | histo-aorta-03           | Enunciado "São exemplos de artérias elásticas (condutoras):" sem caso, e o comando "Assinale a alternativa correta:" | Gartner, artérias elásticas |
 | histo-cortex-cerebral-02 | Enunciado "Sobre a organização do córtex cerebral:" sem conteúdo próprio                                             | Gartner, córtex cerebral    |
+
+## Parasitologia (60 questões)
+
+Nenhum achado: gabaritos e explicações coerentes com o enunciado. Itens que dependem das figuras
+(f1 a f22) não puderam ser conferidos sem a imagem.

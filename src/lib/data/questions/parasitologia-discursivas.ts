@@ -11,6 +11,7 @@ export const parasitologiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "paras-d1",
+    difficulty: 3,
     areaId: "parasitologia",
     axisId: "introducao",
     topic: "Introdução à Parasitologia",
@@ -47,6 +48,7 @@ export const parasitologiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "paras-d2",
+    difficulty: 4,
     areaId: "parasitologia",
     axisId: "giardia-amebiase",
     topic: "Giardíase",
@@ -83,6 +85,7 @@ export const parasitologiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "paras-d3",
+    difficulty: 5,
     areaId: "parasitologia",
     axisId: "giardia-amebiase",
     topic: "Amebíase",
@@ -120,6 +123,7 @@ export const parasitologiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "paras-d4",
+    difficulty: 5,
     areaId: "parasitologia",
     axisId: "malaria-chagas",
     topic: "Malária",
@@ -157,6 +161,7 @@ export const parasitologiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "paras-d5",
+    difficulty: 4,
     areaId: "parasitologia",
     axisId: "malaria-chagas",
     topic: "Doença de Chagas",
@@ -194,6 +199,7 @@ export const parasitologiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "paras-d6",
+    difficulty: 4,
     areaId: "parasitologia",
     axisId: "leishmania-toxo",
     topic: "Leishmaniose",
@@ -230,6 +236,7 @@ export const parasitologiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "paras-d7",
+    difficulty: 5,
     areaId: "parasitologia",
     axisId: "leishmania-toxo",
     topic: "Toxoplasmose",
@@ -267,6 +274,7 @@ export const parasitologiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "paras-d8",
+    difficulty: 4,
     areaId: "parasitologia",
     axisId: "tricomoniase",
     topic: "Tricomoníase",
@@ -303,6 +311,7 @@ export const parasitologiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "paras-d9",
+    difficulty: 5,
     areaId: "parasitologia",
     axisId: "tenia",
     topic: "Teníase e cisticercose",
@@ -340,6 +349,7 @@ export const parasitologiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "paras-d10",
+    difficulty: 4,
     areaId: "parasitologia",
     axisId: "esquistossomose",
     topic: "Esquistossomose",
@@ -377,6 +387,7 @@ export const parasitologiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "paras-d11",
+    difficulty: 4,
     areaId: "parasitologia",
     axisId: "larva-migrans",
     topic: "Larva migrans cutânea",
@@ -413,6 +424,7 @@ export const parasitologiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "paras-d12",
+    difficulty: 4,
     areaId: "parasitologia",
     axisId: "ascaris-enterobius",
     topic: "Ascaridíase",
@@ -449,6 +461,7 @@ export const parasitologiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "paras-d13",
+    difficulty: 4,
     areaId: "parasitologia",
     axisId: "ascaris-enterobius",
     topic: "Enterobíase",
@@ -486,6 +499,7 @@ export const parasitologiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "paras-d14",
+    difficulty: 5,
     areaId: "parasitologia",
     axisId: "ancilostoma-strongyloides",
     topic: "Ancilostomíase",
@@ -520,6 +534,7 @@ export const parasitologiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "paras-d15",
+    difficulty: 5,
     areaId: "parasitologia",
     axisId: "ancilostoma-strongyloides",
     topic: "Estrongiloidíase",
