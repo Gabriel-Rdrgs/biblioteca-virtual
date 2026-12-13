@@ -98,8 +98,8 @@ interface QuestionBase {
   readonly reviewStatus?: ContentReview;
   /** De onde vem o gabarito (livro, capítulo, página). */
   readonly provenance?: readonly Provenance[];
-  /** 1 reconhecer, 2 entender, 3 aplicar/integrar — para filtrar e dosar a sessão. */
-  readonly difficulty?: 1 | 2 | 3;
+  /** 1 Muito fácil, 2 Fácil, 3 Média, 4 Difícil, 5 Muito difícil (rubrica A–E, soma 0–10). */
+  readonly difficulty?: 1 | 2 | 3 | 4 | 5;
 }
 
 /**
