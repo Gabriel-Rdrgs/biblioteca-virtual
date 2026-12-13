@@ -40,6 +40,12 @@ import { susApsPrincipiosDiretrizes } from "./sus-aps-principios-diretrizes-sus"
 import { susApsOrganizacaoGestao } from "./sus-aps-organizacao-gestao-controle-social";
 import { susApsApsHistoriaPnab } from "./sus-aps-aps-historia-pnab";
 import { susApsEstrategiaSaudeFamilia } from "./sus-aps-estrategia-saude-familia";
+import { susApsDesigualdadesDeterminantes } from "./sus-aps-desigualdades-determinantes";
+import { susApsSaudePopulacaoNegra } from "./sus-aps-saude-populacao-negra";
+import { susApsSaudeIndigena } from "./sus-aps-saude-indigena";
+import { susApsPopulacoesCampoFlorestaAguas } from "./sus-aps-populacoes-campo-floresta-aguas";
+import { susApsPessoaComDeficiencia } from "./sus-aps-pessoa-com-deficiencia";
+import { susApsSaudeTrabalhador } from "./sus-aps-saude-trabalhador";
 import { susApsHistoriaPoliticas } from "./sus-aps-historia-politicas-saude";
 import { susApsReformaSanitaria } from "./sus-aps-reforma-sanitaria";
 
@@ -83,6 +89,12 @@ export const lessons: readonly Lesson[] = [
   susApsOrganizacaoGestao,
   susApsApsHistoriaPnab,
   susApsEstrategiaSaudeFamilia,
+  susApsDesigualdadesDeterminantes,
+  susApsSaudePopulacaoNegra,
+  susApsSaudeIndigena,
+  susApsPopulacoesCampoFlorestaAguas,
+  susApsPessoaComDeficiencia,
+  susApsSaudeTrabalhador,
 ];
 
 const BY_AXIS = new Map(lessons.map((l) => [`${l.areaId}/${l.axisId}`, l]));
