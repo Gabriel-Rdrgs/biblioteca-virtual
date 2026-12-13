@@ -5,6 +5,12 @@ import { iescgPrincipiosDiscursivas, iescgPrincipiosObjetivas } from "./iescg-1-
 import { iescgOrganizacaoDiscursivas, iescgOrganizacaoObjetivas } from "./iescg-1-organizacao";
 import { iescgApsDiscursivas, iescgApsObjetivas } from "./iescg-1-aps";
 import { iescgEsfDiscursivas, iescgEsfObjetivas } from "./iescg-1-esf";
+import { iescgDssDiscursivas, iescgDssObjetivas } from "./iescg-1-dss";
+import { iescgNegraDiscursivas, iescgNegraObjetivas } from "./iescg-1-negra";
+import { iescgIndigenaDiscursivas, iescgIndigenaObjetivas } from "./iescg-1-indigena";
+import { iescgCfaDiscursivas, iescgCfaObjetivas } from "./iescg-1-cfa";
+import { iescgPcdDiscursivas, iescgPcdObjetivas } from "./iescg-1-pcd";
+import { iescgTrabDiscursivas, iescgTrabObjetivas } from "./iescg-1-trab";
 import { iescgReformaDiscursivas, iescgReformaObjetivas } from "./iescg-1-reforma";
 
 /**
@@ -170,4 +176,16 @@ export const iescgQuestions: BankQuestion[] = [
   ...iescgApsObjetivas,
   ...iescgEsfDiscursivas,
   ...iescgEsfObjetivas,
+  ...iescgDssDiscursivas,
+  ...iescgDssObjetivas,
+  ...iescgNegraDiscursivas,
+  ...iescgNegraObjetivas,
+  ...iescgIndigenaDiscursivas,
+  ...iescgIndigenaObjetivas,
+  ...iescgCfaDiscursivas,
+  ...iescgCfaObjetivas,
+  ...iescgPcdDiscursivas,
+  ...iescgPcdObjetivas,
+  ...iescgTrabDiscursivas,
+  ...iescgTrabObjetivas,
 ];

@@ -4242,5 +4242,1145 @@
    }
   ],
   "images": []
+ },
+ {
+  "id": "oficial:iescg-desigualdades-determinantes",
+  "slug": "iescg-desigualdades-determinantes",
+  "origin": "oficial",
+  "title": "Desigualdades e determinantes sociais",
+  "description": "Determinantes sociais (CNDSS), modelo de Dahlgren e Whitehead, desigualdade e iniquidade, equidade, políticas para populações específicas e população em situação de rua.",
+  "disciplineId": "iescg-1",
+  "areaId": "sus-aps",
+  "collection": "SUS e atenção primária",
+  "color": "#4a7a54",
+  "sourceNote": "Escrito a partir da aula do eixo: Buss e Pellegrini Filho (2007), Lei 8.080, Decreto 7.053/2009 e páginas de equidade do Ministério da Saúde, lidos em 12/12/2026. Pendente de revisão da turma.",
+  "cards": [
+   {
+    "id": "iescg-dss-01",
+    "kind": "texto",
+    "front": "DSS segundo a CNDSS",
+    "back": "Fatores **sociais, econômicos, culturais, étnico-raciais, psicológicos e comportamentais** que influenciam a saúde e seus fatores de risco.",
+    "axisId": "desigualdades-determinantes"
+   },
+   {
+    "id": "iescg-dss-02",
+    "kind": "texto",
+    "front": "DSS segundo a OMS, em uma frase",
+    "back": "As **condições sociais** em que as pessoas **vivem e trabalham**.",
+    "axisId": "desigualdades-determinantes"
+   },
+   {
+    "id": "iescg-dss-03",
+    "kind": "texto",
+    "front": "Quando e como foi criada a CNDSS?",
+    "back": "Por **decreto presidencial**, em **13 de março de 2006**, com mandato de dois anos.",
+    "axisId": "desigualdades-determinantes"
+   },
+   {
+    "id": "iescg-dss-04",
+    "kind": "texto",
+    "front": "Lei 8.080, art. 3º: o que os níveis de saúde expressam?",
+    "back": "A **organização social e econômica** do país.",
+    "axisId": "desigualdades-determinantes"
+   },
+   {
+    "id": "iescg-dss-05",
+    "kind": "texto",
+    "front": "Camada central do modelo de Dahlgren e Whitehead",
+    "back": "O **indivíduo**: idade, sexo e fatores genéticos.",
+    "axisId": "desigualdades-determinantes"
+   },
+   {
+    "id": "iescg-dss-06",
+    "kind": "texto",
+    "front": "Segunda camada de Dahlgren e Whitehead",
+    "back": "O **estilo de vida**: comportamentos individuais.",
+    "axisId": "desigualdades-determinantes"
+   },
+   {
+    "id": "iescg-dss-07",
+    "kind": "texto",
+    "front": "Terceira camada de Dahlgren e Whitehead",
+    "back": "As **redes sociais e comunitárias** de apoio.",
+    "axisId": "desigualdades-determinantes"
+   },
+   {
+    "id": "iescg-dss-08",
+    "kind": "texto",
+    "front": "Quarta camada de Dahlgren e Whitehead",
+    "back": "As **condições de vida e de trabalho**: alimentos, ambientes e serviços essenciais.",
+    "axisId": "desigualdades-determinantes"
+   },
+   {
+    "id": "iescg-dss-09",
+    "kind": "texto",
+    "front": "Camada externa de Dahlgren e Whitehead",
+    "back": "Os **macrodeterminantes**: condições econômicas, culturais e ambientais da sociedade.",
+    "axisId": "desigualdades-determinantes"
+   },
+   {
+    "id": "iescg-dss-10",
+    "kind": "texto",
+    "front": "Desigualdade em saúde",
+    "back": "**Diferença observável** entre grupos no acesso, no cuidado ou no resultado.",
+    "axisId": "desigualdades-determinantes"
+   },
+   {
+    "id": "iescg-dss-11",
+    "kind": "texto",
+    "front": "Iniquidade em saúde (Whitehead)",
+    "back": "Desigualdade sistemática e relevante que é **evitável, injusta e desnecessária**.",
+    "axisId": "desigualdades-determinantes"
+   },
+   {
+    "id": "iescg-dss-12",
+    "kind": "texto",
+    "front": "Toda desigualdade é iniquidade?",
+    "back": "Não: só a **evitável e injusta**; diferenças ligadas à idade, por exemplo, são esperadas.",
+    "axisId": "desigualdades-determinantes"
+   },
+   {
+    "id": "iescg-dss-13",
+    "kind": "texto",
+    "front": "Por que fumo e dieta não explicam tudo?",
+    "back": "As diferenças de mortalidade entre classes **persistem** mesmo controlando esses fatores.",
+    "axisId": "desigualdades-determinantes"
+   },
+   {
+    "id": "iescg-dss-14",
+    "kind": "texto",
+    "front": "Níveis de intervenção sobre os DSS",
+    "back": "**Micro**, **intermediário** e **macro**.",
+    "axisId": "desigualdades-determinantes"
+   },
+   {
+    "id": "iescg-dss-15",
+    "kind": "texto",
+    "front": "Equidade segundo o Ministério da Saúde",
+    "back": "Respeitar **necessidades e especificidades** de cada grupo, reconhecendo os **determinantes sociais**.",
+    "axisId": "desigualdades-determinantes"
+   },
+   {
+    "id": "iescg-dss-16",
+    "kind": "texto",
+    "front": "Equidade × igualdade",
+    "back": "Igualdade: **mesmo tratamento**. Equidade: **mais a quem precisa mais**.",
+    "axisId": "desigualdades-determinantes"
+   },
+   {
+    "id": "iescg-dss-17",
+    "kind": "texto",
+    "front": "Onde a equidade aparece na norma do SUS?",
+    "back": "No **Decreto 7.508, art. 13, I**; não no art. 7º da Lei 8.080.",
+    "axisId": "desigualdades-determinantes"
+   },
+   {
+    "id": "iescg-dss-18",
+    "kind": "texto",
+    "front": "Políticas específicas ferem a universalidade?",
+    "back": "Não: são estratégias **dentro do SUS universal** para remover barreiras.",
+    "axisId": "desigualdades-determinantes"
+   },
+   {
+    "id": "iescg-dss-19",
+    "kind": "texto",
+    "front": "Norma da política para a população em situação de rua",
+    "back": "**Decreto 7.053 de 2009**.",
+    "axisId": "desigualdades-determinantes"
+   },
+   {
+    "id": "iescg-dss-20",
+    "kind": "texto",
+    "front": "Definição de população em situação de rua (Decreto 7.053)",
+    "back": "Grupo heterogêneo com **pobreza extrema**, **vínculos familiares rompidos** e **sem moradia regular**, que usa ruas e áreas degradadas.",
+    "axisId": "desigualdades-determinantes"
+   },
+   {
+    "id": "iescg-dss-21",
+    "kind": "texto",
+    "front": "Princípios da política para a população de rua (além de igualdade e equidade)",
+    "back": "Dignidade, convivência familiar e comunitária, cidadania, **atendimento humanizado e universalizado**, respeito às diferenças.",
+    "axisId": "desigualdades-determinantes"
+   },
+   {
+    "id": "iescg-dss-22",
+    "kind": "texto",
+    "front": "Objetivo da política para a população de rua na saúde",
+    "back": "Acesso **amplo, simplificado e seguro** aos serviços.",
+    "axisId": "desigualdades-determinantes"
+   },
+   {
+    "id": "iescg-dss-23",
+    "kind": "texto",
+    "front": "Equipe da APS para a população em situação de rua",
+    "back": "**Consultório na rua (eCR)**.",
+    "axisId": "desigualdades-determinantes"
+   },
+   {
+    "id": "iescg-dss-24",
+    "kind": "texto",
+    "front": "Por que o campo raça/cor importa para a equidade?",
+    "back": "Sem o dado, a **iniquidade fica invisível** nos indicadores.",
+    "axisId": "desigualdades-determinantes"
+   },
+   {
+    "id": "iescg-dss-25",
+    "kind": "texto",
+    "front": "Exemplo de iniquidade no território",
+    "back": "Mais mortes de crianças por **diarreia** onde **falta saneamento**: evitável e injusta.",
+    "axisId": "desigualdades-determinantes"
+   }
+  ],
+  "images": []
+ },
+ {
+  "id": "oficial:iescg-saude-populacao-negra",
+  "slug": "iescg-saude-populacao-negra",
+  "origin": "oficial",
+  "title": "Saúde da população negra",
+  "description": "PNSIPN (Portaria 992/2009), marca, objetivo e diretrizes, Estatuto da Igualdade Racial, racismo institucional, quesito raça/cor (Portaria 344/2017) e condições de saúde em destaque.",
+  "disciplineId": "iescg-1",
+  "areaId": "sus-aps",
+  "collection": "SUS e atenção primária",
+  "color": "#4a7a54",
+  "sourceNote": "Escrito a partir da aula do eixo: publicação oficial da PNSIPN (3ª ed., 2017) e Lei 12.288/2010, lidas em 12/12/2026. Pendente de revisão da turma.",
+  "cards": [
+   {
+    "id": "iescg-pn-01",
+    "kind": "texto",
+    "front": "Sigla PNSIPN",
+    "back": "**Política Nacional de Saúde Integral da População Negra**.",
+    "axisId": "saude-populacao-negra"
+   },
+   {
+    "id": "iescg-pn-02",
+    "kind": "texto",
+    "front": "Norma que instituiu a PNSIPN",
+    "back": "**Portaria 992**, de 13 de maio de 2009.",
+    "axisId": "saude-populacao-negra"
+   },
+   {
+    "id": "iescg-pn-03",
+    "kind": "texto",
+    "front": "Marca da PNSIPN",
+    "back": "Reconhecer o **racismo**, as **desigualdades étnico-raciais** e o **racismo institucional** como **determinantes sociais**, para a equidade.",
+    "axisId": "saude-populacao-negra"
+   },
+   {
+    "id": "iescg-pn-04",
+    "kind": "texto",
+    "front": "Objetivo geral da PNSIPN",
+    "back": "Saúde integral da população negra, **reduzindo desigualdades** e **combatendo o racismo** nos serviços do SUS.",
+    "axisId": "saude-populacao-negra"
+   },
+   {
+    "id": "iescg-pn-05",
+    "kind": "texto",
+    "front": "Princípio organizativo da PNSIPN",
+    "back": "A **transversalidade**: atravessar e reforçar as demais políticas de saúde.",
+    "axisId": "saude-populacao-negra"
+   },
+   {
+    "id": "iescg-pn-06",
+    "kind": "texto",
+    "front": "Lei que deu força de lei à PNSIPN",
+    "back": "O **Estatuto da Igualdade Racial**, Lei 12.288 de 2010.",
+    "axisId": "saude-populacao-negra"
+   },
+   {
+    "id": "iescg-pn-07",
+    "kind": "texto",
+    "front": "Estatuto da Igualdade Racial, art. 7º",
+    "back": "O conjunto das ações de saúde para a população negra **constitui a PNSIPN**.",
+    "axisId": "saude-populacao-negra"
+   },
+   {
+    "id": "iescg-pn-08",
+    "kind": "texto",
+    "front": "O que o Estatuto prevê para quilombolas?",
+    "back": "**Incentivos específicos**: ambiente, saneamento, segurança alimentar e atenção integral.",
+    "axisId": "saude-populacao-negra"
+   },
+   {
+    "id": "iescg-pn-09",
+    "kind": "texto",
+    "front": "Racismo institucional",
+    "back": "Racismo nas **práticas das instituições**: discriminação, estereótipos, omissão, desvalorização.",
+    "axisId": "saude-populacao-negra"
+   },
+   {
+    "id": "iescg-pn-10",
+    "kind": "texto",
+    "front": "Racismo institucional depende de intenção declarada?",
+    "back": "Não: aparece nas **rotinas e nos resultados**.",
+    "axisId": "saude-populacao-negra"
+   },
+   {
+    "id": "iescg-pn-11",
+    "kind": "texto",
+    "front": "Diretriz da PNSIPN sobre formação",
+    "back": "Incluir **racismo e saúde da população negra** na formação e na educação permanente dos trabalhadores.",
+    "axisId": "saude-populacao-negra"
+   },
+   {
+    "id": "iescg-pn-12",
+    "kind": "texto",
+    "front": "Diretriz da PNSIPN sobre saberes",
+    "back": "Reconhecer saberes populares, inclusive das **religiões de matriz africana**.",
+    "axisId": "saude-populacao-negra"
+   },
+   {
+    "id": "iescg-pn-13",
+    "kind": "texto",
+    "front": "Diretriz da PNSIPN sobre participação",
+    "back": "Fortalecer o **movimento social negro** no controle social.",
+    "axisId": "saude-populacao-negra"
+   },
+   {
+    "id": "iescg-pn-14",
+    "kind": "texto",
+    "front": "Norma que tornou obrigatório o quesito raça/cor",
+    "back": "**Portaria 344**, de 1º de fevereiro de 2017.",
+    "axisId": "saude-populacao-negra"
+   },
+   {
+    "id": "iescg-pn-15",
+    "kind": "texto",
+    "front": "Como se coleta a raça/cor no SUS?",
+    "back": "Por **autodeclaração** do usuário, nas categorias do IBGE.",
+    "axisId": "saude-populacao-negra"
+   },
+   {
+    "id": "iescg-pn-16",
+    "kind": "texto",
+    "front": "Categorias de raça/cor do IBGE no SUS",
+    "back": "**Branca, preta, amarela, parda e indígena**.",
+    "axisId": "saude-populacao-negra"
+   },
+   {
+    "id": "iescg-pn-17",
+    "kind": "texto",
+    "front": "Raça/cor de recém-nascido ou de quem não pode declarar",
+    "back": "Declarada pela **família ou responsável**.",
+    "axisId": "saude-populacao-negra"
+   },
+   {
+    "id": "iescg-pn-18",
+    "kind": "texto",
+    "front": "Raça/cor quando não há responsável",
+    "back": "Preenchida pelo **profissional** que atende.",
+    "axisId": "saude-populacao-negra"
+   },
+   {
+    "id": "iescg-pn-19",
+    "kind": "texto",
+    "front": "Gene da anemia falciforme: frequência na população negra (publicação de 2017)",
+    "back": "Entre **6% e 10%**, contra 2% a 6% na população geral.",
+    "axisId": "saude-populacao-negra"
+   },
+   {
+    "id": "iescg-pn-20",
+    "kind": "texto",
+    "front": "Diabetes tipo 2 na população negra (publicação de 2017)",
+    "back": "Mais frequente: homens negros **9% a mais**; mulheres negras cerca de **50% a mais**.",
+    "axisId": "saude-populacao-negra"
+   },
+   {
+    "id": "iescg-pn-21",
+    "kind": "texto",
+    "front": "Hipertensão na população negra, segundo a PNSIPN",
+    "back": "Tende a ser **mais complicada** em pessoas negras.",
+    "axisId": "saude-populacao-negra"
+   },
+   {
+    "id": "iescg-pn-22",
+    "kind": "texto",
+    "front": "Deficiência de G6PD",
+    "back": "Distúrbio genético **ligado ao X** que causa **anemia hemolítica**.",
+    "axisId": "saude-populacao-negra"
+   },
+   {
+    "id": "iescg-pn-23",
+    "kind": "texto",
+    "front": "Antecedente de 2004 da PNSIPN",
+    "back": "**Comitê Técnico de Saúde da População Negra** no Ministério.",
+    "axisId": "saude-populacao-negra"
+   },
+   {
+    "id": "iescg-pn-24",
+    "kind": "texto",
+    "front": "Plano operativo de 2017 da PNSIPN",
+    "back": "O **III Plano Operativo** (2017–2019), aprovado na **CIT**.",
+    "axisId": "saude-populacao-negra"
+   },
+   {
+    "id": "iescg-pn-25",
+    "kind": "texto",
+    "front": "A PNSIPN cria serviço exclusivo para negros?",
+    "back": "Não: é **transversal dentro do SUS** universal.",
+    "axisId": "saude-populacao-negra"
+   }
+  ],
+  "images": []
+ },
+ {
+  "id": "oficial:iescg-saude-indigena",
+  "slug": "iescg-saude-indigena",
+  "origin": "oficial",
+  "title": "Saúde indígena",
+  "description": "Subsistema de Atenção à Saúde Indígena (Lei 9.836/1999, arts. 19-A a 19-H da Lei 8.080), financiamento, DSEI, Sesai, EMSI, AIS, Aisan, Casai, Condisi e diálogo intercultural.",
+  "disciplineId": "iescg-1",
+  "areaId": "sus-aps",
+  "collection": "SUS e atenção primária",
+  "color": "#4a7a54",
+  "sourceNote": "Escrito a partir da aula do eixo: Lei 8.080 compilada (Planalto) e notícia oficial do Ministério da Saúde sobre a Sesai (19/10/2026), lidas em 12/12/2026. Pendente de revisão da turma.",
+  "cards": [
+   {
+    "id": "iescg-ind-01",
+    "kind": "texto",
+    "front": "Lei que criou o Subsistema de Atenção à Saúde Indígena",
+    "back": "**Lei 9.836 de 1999**, que incluiu os arts. 19-A a 19-H na Lei 8.080.",
+    "axisId": "saude-indigena"
+   },
+   {
+    "id": "iescg-ind-02",
+    "kind": "texto",
+    "front": "Sigla SasiSUS",
+    "back": "**Subsistema de Atenção à Saúde Indígena** do SUS.",
+    "axisId": "saude-indigena"
+   },
+   {
+    "id": "iescg-ind-03",
+    "kind": "texto",
+    "front": "O subsistema fica fora do SUS?",
+    "back": "Não: é **componente do SUS** (art. 19-B).",
+    "axisId": "saude-indigena"
+   },
+   {
+    "id": "iescg-ind-04",
+    "kind": "texto",
+    "front": "Quem financia o subsistema?",
+    "back": "A **União**, com recursos próprios (art. 19-C).",
+    "axisId": "saude-indigena"
+   },
+   {
+    "id": "iescg-ind-05",
+    "kind": "texto",
+    "front": "Papel de estados e municípios na saúde indígena",
+    "back": "Atuação **complementar** (art. 19-E).",
+    "axisId": "saude-indigena"
+   },
+   {
+    "id": "iescg-ind-06",
+    "kind": "texto",
+    "front": "Como o subsistema se organiza? (art. 19-G)",
+    "back": "**Descentralizado, hierarquizado e regionalizado**, como o SUS.",
+    "axisId": "saude-indigena"
+   },
+   {
+    "id": "iescg-ind-07",
+    "kind": "texto",
+    "front": "Base do subsistema",
+    "back": "Os **Distritos Sanitários Especiais Indígenas (DSEI)**.",
+    "axisId": "saude-indigena"
+   },
+   {
+    "id": "iescg-ind-08",
+    "kind": "texto",
+    "front": "Quantos DSEI existem (2026)?",
+    "back": "**Trinta e quatro** distritos.",
+    "axisId": "saude-indigena"
+   },
+   {
+    "id": "iescg-ind-09",
+    "kind": "texto",
+    "front": "Como os DSEI são delimitados?",
+    "back": "Por critérios **territoriais, populacionais e socioculturais**, não por estados.",
+    "axisId": "saude-indigena"
+   },
+   {
+    "id": "iescg-ind-10",
+    "kind": "texto",
+    "front": "Papel do restante do SUS para os indígenas",
+    "back": "**Retaguarda e referência** em todos os níveis, sem discriminação.",
+    "axisId": "saude-indigena"
+   },
+   {
+    "id": "iescg-ind-11",
+    "kind": "texto",
+    "front": "Abordagem exigida pelo art. 19-F",
+    "back": "**Diferenciada e global**: cultura, saneamento, nutrição, habitação, meio ambiente, terras.",
+    "axisId": "saude-indigena"
+   },
+   {
+    "id": "iescg-ind-12",
+    "kind": "texto",
+    "front": "Participação indígena (art. 19-H)",
+    "back": "Nos conselhos de saúde **nacional, estaduais e municipais**.",
+    "axisId": "saude-indigena"
+   },
+   {
+    "id": "iescg-ind-13",
+    "kind": "texto",
+    "front": "Sigla Sesai",
+    "back": "**Secretaria de Saúde Indígena**, do Ministério da Saúde.",
+    "axisId": "saude-indigena"
+   },
+   {
+    "id": "iescg-ind-14",
+    "kind": "texto",
+    "front": "Quando a Sesai foi criada e quem ela substituiu?",
+    "back": "Em **2010**; antes, a **Funasa** geria os serviços.",
+    "axisId": "saude-indigena"
+   },
+   {
+    "id": "iescg-ind-15",
+    "kind": "texto",
+    "front": "Sigla EMSI",
+    "back": "**Equipe Multidisciplinar de Saúde Indígena**.",
+    "axisId": "saude-indigena"
+   },
+   {
+    "id": "iescg-ind-16",
+    "kind": "texto",
+    "front": "AIS e Aisan",
+    "back": "Agentes **indígenas** de **saúde** e de **saneamento**.",
+    "axisId": "saude-indigena"
+   },
+   {
+    "id": "iescg-ind-17",
+    "kind": "texto",
+    "front": "Sigla Casai",
+    "back": "**Casa de Saúde Indígena**: acolhe o indígena em tratamento fora da aldeia.",
+    "axisId": "saude-indigena"
+   },
+   {
+    "id": "iescg-ind-18",
+    "kind": "texto",
+    "front": "Sigla Condisi",
+    "back": "**Conselho Distrital de Saúde Indígena**: controle social no distrito.",
+    "axisId": "saude-indigena"
+   },
+   {
+    "id": "iescg-ind-19",
+    "kind": "texto",
+    "front": "Quantos indígenas aldeados a Sesai atende (2026)?",
+    "back": "**Mais de 830 mil**.",
+    "axisId": "saude-indigena"
+   },
+   {
+    "id": "iescg-ind-20",
+    "kind": "texto",
+    "front": "O que a Lei 14.021 de 2020 exigiu da rede do SUS?",
+    "back": "Registrar a **raça ou cor**, identificando os indígenas atendidos.",
+    "axisId": "saude-indigena"
+   },
+   {
+    "id": "iescg-ind-21",
+    "kind": "texto",
+    "front": "Lei 14.021 de 2020: emergências",
+    "back": "A União garante **recursos adicionais** ao subsistema.",
+    "axisId": "saude-indigena"
+   },
+   {
+    "id": "iescg-ind-22",
+    "kind": "texto",
+    "front": "Lei 14.021 de 2020: atenção fora do território",
+    "back": "A União cria **financiamento específico** para atenção secundária e terciária.",
+    "axisId": "saude-indigena"
+   },
+   {
+    "id": "iescg-ind-23",
+    "kind": "texto",
+    "front": "Diálogo intercultural",
+    "back": "Considerar as **práticas próprias de saúde** do povo junto à medicina ocidental.",
+    "axisId": "saude-indigena"
+   },
+   {
+    "id": "iescg-ind-24",
+    "kind": "texto",
+    "front": "Por que saneamento é ação da Sesai?",
+    "back": "**Água segura** previne doenças diarreicas nos territórios.",
+    "axisId": "saude-indigena"
+   },
+   {
+    "id": "iescg-ind-25",
+    "kind": "texto",
+    "front": "Logística em áreas indígenas de difícil acesso",
+    "back": "Viagens por **rios, estradas e avião**; o **clima** interfere.",
+    "axisId": "saude-indigena"
+   }
+  ],
+  "images": []
+ },
+ {
+  "id": "oficial:iescg-populacoes-campo-floresta-aguas",
+  "slug": "iescg-populacoes-campo-floresta-aguas",
+  "origin": "oficial",
+  "title": "Campo, floresta e águas",
+  "description": "PNSIPCFA (Portarias 2.866/2011 e 2.311/2014), territorialidade, povos e comunidades tradicionais, barreiras de acesso e respostas do SUS.",
+  "disciplineId": "iescg-1",
+  "areaId": "sus-aps",
+  "collection": "SUS e atenção primária",
+  "color": "#4a7a54",
+  "sourceNote": "Escrito a partir da aula do eixo: páginas do Ministério da Saúde sobre povos e comunidades tradicionais, ESF e saúde do trabalhador, lidas em 12/12/2026. Pendente de revisão da turma.",
+  "cards": [
+   {
+    "id": "iescg-cfa-01",
+    "kind": "texto",
+    "front": "Sigla PNSIPCFA",
+    "back": "Política Nacional de Saúde Integral das Populações do **Campo, da Floresta e das Águas**.",
+    "axisId": "populacoes-campo-floresta-aguas"
+   },
+   {
+    "id": "iescg-cfa-02",
+    "kind": "texto",
+    "front": "Portaria que criou a política (campo e floresta)",
+    "back": "**Portaria 2.866 de 2011**.",
+    "axisId": "populacoes-campo-floresta-aguas"
+   },
+   {
+    "id": "iescg-cfa-03",
+    "kind": "texto",
+    "front": "Portaria que incluiu as águas",
+    "back": "**Portaria 2.311 de 2014**.",
+    "axisId": "populacoes-campo-floresta-aguas"
+   },
+   {
+    "id": "iescg-cfa-04",
+    "kind": "texto",
+    "front": "Quem são as populações do campo",
+    "back": "Agricultores familiares, **assentados**, camponeses.",
+    "axisId": "populacoes-campo-floresta-aguas"
+   },
+   {
+    "id": "iescg-cfa-05",
+    "kind": "texto",
+    "front": "Quem são as populações da floresta",
+    "back": "**Extrativistas** e povos e comunidades tradicionais.",
+    "axisId": "populacoes-campo-floresta-aguas"
+   },
+   {
+    "id": "iescg-cfa-06",
+    "kind": "texto",
+    "front": "Quem são as populações das águas",
+    "back": "**Ribeirinhos** e **pescadores artesanais**.",
+    "axisId": "populacoes-campo-floresta-aguas"
+   },
+   {
+    "id": "iescg-cfa-07",
+    "kind": "texto",
+    "front": "O que une essas populações?",
+    "back": "**Modo de vida ligado à natureza** e **territorialidade**.",
+    "axisId": "populacoes-campo-floresta-aguas"
+   },
+   {
+    "id": "iescg-cfa-08",
+    "kind": "texto",
+    "front": "Territorialidade",
+    "back": "Sentimento de **pertença** e identidade com um modo de vida ancestral e atual.",
+    "axisId": "populacoes-campo-floresta-aguas"
+   },
+   {
+    "id": "iescg-cfa-09",
+    "kind": "texto",
+    "front": "Essas populações vivem só no campo?",
+    "back": "Não: em **todos os biomas**, no campo e nas **cidades**.",
+    "axisId": "populacoes-campo-floresta-aguas"
+   },
+   {
+    "id": "iescg-cfa-10",
+    "kind": "texto",
+    "front": "Elas trabalham só na terra?",
+    "back": "Não: também são assalariados, comerciantes, trabalhadores do transporte e da saúde.",
+    "axisId": "populacoes-campo-floresta-aguas"
+   },
+   {
+    "id": "iescg-cfa-11",
+    "kind": "texto",
+    "front": "Decreto da política dos povos e comunidades tradicionais",
+    "back": "**Decreto 6.040 de 2007**.",
+    "axisId": "populacoes-campo-floresta-aguas"
+   },
+   {
+    "id": "iescg-cfa-12",
+    "kind": "texto",
+    "front": "Povos tradicionais segundo o Decreto 6.040",
+    "back": "Grupos **culturalmente diferenciados**, que se **reconhecem** como tais e usam o **território** para se reproduzir.",
+    "axisId": "populacoes-campo-floresta-aguas"
+   },
+   {
+    "id": "iescg-cfa-13",
+    "kind": "texto",
+    "front": "Decreto com a lista de povos tradicionais",
+    "back": "**Decreto 8.750 de 2016**, atualizado em 2023.",
+    "axisId": "populacoes-campo-floresta-aguas"
+   },
+   {
+    "id": "iescg-cfa-14",
+    "kind": "texto",
+    "front": "Cite povos tradicionais reconhecidos",
+    "back": "Quilombolas, indígenas, ribeirinhos, pescadores artesanais, quebradeiras de coco babaçu, ciganos, caiçaras.",
+    "axisId": "populacoes-campo-floresta-aguas"
+   },
+   {
+    "id": "iescg-cfa-15",
+    "kind": "texto",
+    "front": "Política com diretrizes para quilombolas e povos de terreiro",
+    "back": "A **PNSIPN**, ao lado da PNSIPCFA.",
+    "axisId": "populacoes-campo-floresta-aguas"
+   },
+   {
+    "id": "iescg-cfa-16",
+    "kind": "texto",
+    "front": "Barreira: distância",
+    "back": "Serviço longe; transporte por **barco** ou **estrada precária**.",
+    "axisId": "populacoes-campo-floresta-aguas"
+   },
+   {
+    "id": "iescg-cfa-17",
+    "kind": "texto",
+    "front": "Barreira: sazonalidade",
+    "back": "**Cheias e secas** mudam o acesso ao longo do ano.",
+    "axisId": "populacoes-campo-floresta-aguas"
+   },
+   {
+    "id": "iescg-cfa-18",
+    "kind": "texto",
+    "front": "Risco do trabalho rural em destaque",
+    "back": "Exposição a **agrotóxicos**.",
+    "axisId": "populacoes-campo-floresta-aguas"
+   },
+   {
+    "id": "iescg-cfa-19",
+    "kind": "texto",
+    "front": "Sigla VSPEA",
+    "back": "Vigilância em Saúde das **Populações Expostas a Agrotóxicos**.",
+    "axisId": "populacoes-campo-floresta-aguas"
+   },
+   {
+    "id": "iescg-cfa-20",
+    "kind": "texto",
+    "front": "Equipe da APS para ribeirinhos",
+    "back": "**eSFR**: Saúde da Família ribeirinha e fluvial.",
+    "axisId": "populacoes-campo-floresta-aguas"
+   },
+   {
+    "id": "iescg-cfa-21",
+    "kind": "texto",
+    "front": "Saúde bucal para populações isoladas",
+    "back": "**Unidades odontológicas móveis** das equipes de saúde bucal.",
+    "axisId": "populacoes-campo-floresta-aguas"
+   },
+   {
+    "id": "iescg-cfa-22",
+    "kind": "texto",
+    "front": "Trabalhador rural informal é atendido pela saúde do trabalhador?",
+    "back": "Sim: vale para **qualquer vínculo**.",
+    "axisId": "populacoes-campo-floresta-aguas"
+   },
+   {
+    "id": "iescg-cfa-23",
+    "kind": "texto",
+    "front": "Determinantes da Lei 8.080 que pesam no campo",
+    "back": "**Saneamento** e **meio ambiente** (art. 3º).",
+    "axisId": "populacoes-campo-floresta-aguas"
+   },
+   {
+    "id": "iescg-cfa-24",
+    "kind": "texto",
+    "front": "Como planejar a oferta em área ribeirinha?",
+    "back": "Pelo **calendário das águas**, com equipe que chega ao território.",
+    "axisId": "populacoes-campo-floresta-aguas"
+   },
+   {
+    "id": "iescg-cfa-25",
+    "kind": "texto",
+    "front": "A PNSIPCFA atende a maioria dos povos tradicionais?",
+    "back": "Sim, segundo o Ministério, por causa da **relação com a natureza**.",
+    "axisId": "populacoes-campo-floresta-aguas"
+   }
+  ],
+  "images": []
+ },
+ {
+  "id": "oficial:iescg-pessoa-com-deficiencia",
+  "slug": "iescg-pessoa-com-deficiencia",
+  "origin": "oficial",
+  "title": "Pessoa com deficiência",
+  "description": "Lei Brasileira de Inclusão (Lei 13.146/2015): conceito, avaliação biopsicossocial, seis tipos de barreira e direito à saúde; PNAISPD (Portaria 1.526/2023), CER e oficinas ortopédicas.",
+  "disciplineId": "iescg-1",
+  "areaId": "sus-aps",
+  "collection": "SUS e atenção primária",
+  "color": "#4a7a54",
+  "sourceNote": "Escrito a partir da aula do eixo: Lei 13.146/2015 (Planalto) e página e FAQ do Ministério da Saúde, lidas em 12/12/2026. Pendente de revisão da turma.",
+  "cards": [
+   {
+    "id": "iescg-pcd-01",
+    "kind": "texto",
+    "front": "Número da Lei Brasileira de Inclusão",
+    "back": "**Lei 13.146 de 2015**.",
+    "axisId": "pessoa-com-deficiencia"
+   },
+   {
+    "id": "iescg-pcd-02",
+    "kind": "texto",
+    "front": "Pessoa com deficiência segundo a LBI",
+    "back": "Impedimento de **longo prazo** que, em **interação com barreiras**, pode obstruir a participação plena.",
+    "axisId": "pessoa-com-deficiencia"
+   },
+   {
+    "id": "iescg-pcd-03",
+    "kind": "texto",
+    "front": "Tipos de impedimento na LBI",
+    "back": "**Físico, mental, intelectual ou sensorial**.",
+    "axisId": "pessoa-com-deficiencia"
+   },
+   {
+    "id": "iescg-pcd-04",
+    "kind": "texto",
+    "front": "Como é a avaliação da deficiência?",
+    "back": "**Biopsicossocial**, por equipe **multiprofissional e interdisciplinar**.",
+    "axisId": "pessoa-com-deficiencia"
+   },
+   {
+    "id": "iescg-pcd-05",
+    "kind": "texto",
+    "front": "Dimensões da avaliação biopsicossocial",
+    "back": "Corpo; fatores **socioambientais, psicológicos e pessoais**; atividades; **participação**.",
+    "axisId": "pessoa-com-deficiencia"
+   },
+   {
+    "id": "iescg-pcd-06",
+    "kind": "texto",
+    "front": "Mudança de paradigma da LBI",
+    "back": "Da visão **só médica** para a visão **biopsicossocial** e de direitos.",
+    "axisId": "pessoa-com-deficiencia"
+   },
+   {
+    "id": "iescg-pcd-07",
+    "kind": "texto",
+    "front": "Barreira urbanística",
+    "back": "Nas **vias e espaços públicos** abertos ao público.",
+    "axisId": "pessoa-com-deficiencia"
+   },
+   {
+    "id": "iescg-pcd-08",
+    "kind": "texto",
+    "front": "Barreira arquitetônica",
+    "back": "Nos **edifícios** públicos e privados.",
+    "axisId": "pessoa-com-deficiencia"
+   },
+   {
+    "id": "iescg-pcd-09",
+    "kind": "texto",
+    "front": "Barreira nos transportes",
+    "back": "Nos **sistemas e meios de transporte**.",
+    "axisId": "pessoa-com-deficiencia"
+   },
+   {
+    "id": "iescg-pcd-10",
+    "kind": "texto",
+    "front": "Barreira nas comunicações e na informação",
+    "back": "Impede **expressar ou receber mensagens** e informações.",
+    "axisId": "pessoa-com-deficiencia"
+   },
+   {
+    "id": "iescg-pcd-11",
+    "kind": "texto",
+    "front": "Barreira atitudinal",
+    "back": "**Atitudes ou comportamentos** que impedem a participação em igualdade.",
+    "axisId": "pessoa-com-deficiencia"
+   },
+   {
+    "id": "iescg-pcd-12",
+    "kind": "texto",
+    "front": "Barreira tecnológica",
+    "back": "Impede o **acesso às tecnologias**.",
+    "axisId": "pessoa-com-deficiencia"
+   },
+   {
+    "id": "iescg-pcd-13",
+    "kind": "texto",
+    "front": "Formas de comunicação citadas pela LBI",
+    "back": "**Libras**, **Braille**, comunicação tátil, caracteres ampliados, linguagem simples.",
+    "axisId": "pessoa-com-deficiencia"
+   },
+   {
+    "id": "iescg-pcd-14",
+    "kind": "texto",
+    "front": "LBI, art. 18: direito à saúde",
+    "back": "**Atenção integral em todos os níveis**, com acesso universal e igualitário.",
+    "axisId": "pessoa-com-deficiencia"
+   },
+   {
+    "id": "iescg-pcd-15",
+    "kind": "texto",
+    "front": "A pessoa com deficiência participa das políticas de saúde?",
+    "back": "Sim: a LBI **assegura** sua participação (art. 18, § 1º).",
+    "axisId": "pessoa-com-deficiencia"
+   },
+   {
+    "id": "iescg-pcd-16",
+    "kind": "texto",
+    "front": "Sigla PNAISPD",
+    "back": "Política Nacional de **Atenção Integral** à Saúde da Pessoa com Deficiência.",
+    "axisId": "pessoa-com-deficiencia"
+   },
+   {
+    "id": "iescg-pcd-17",
+    "kind": "texto",
+    "front": "Portaria que atualizou a PNAISPD",
+    "back": "**Portaria 1.526 de 2023**.",
+    "axisId": "pessoa-com-deficiencia"
+   },
+   {
+    "id": "iescg-pcd-18",
+    "kind": "texto",
+    "front": "Quantos eixos tem a PNAISPD?",
+    "back": "**Oito** eixos de atuação.",
+    "axisId": "pessoa-com-deficiencia"
+   },
+   {
+    "id": "iescg-pcd-19",
+    "kind": "texto",
+    "front": "Sigla CER",
+    "back": "**Centro Especializado em Reabilitação**.",
+    "axisId": "pessoa-com-deficiencia"
+   },
+   {
+    "id": "iescg-pcd-20",
+    "kind": "texto",
+    "front": "O que o CER faz?",
+    "back": "Diagnóstico, **reabilitação interdisciplinar** e **tecnologia assistiva**.",
+    "axisId": "pessoa-com-deficiencia"
+   },
+   {
+    "id": "iescg-pcd-21",
+    "kind": "texto",
+    "front": "Tipos de CER habilitados",
+    "back": "**CER II, III e IV**.",
+    "axisId": "pessoa-com-deficiencia"
+   },
+   {
+    "id": "iescg-pcd-22",
+    "kind": "texto",
+    "front": "Oficina ortopédica",
+    "back": "Fornece, adapta e mantém **órteses, próteses** e meios de locomoção.",
+    "axisId": "pessoa-com-deficiencia"
+   },
+   {
+    "id": "iescg-pcd-23",
+    "kind": "texto",
+    "front": "Sigla PTS",
+    "back": "**Projeto terapêutico singular**.",
+    "axisId": "pessoa-com-deficiencia"
+   },
+   {
+    "id": "iescg-pcd-24",
+    "kind": "texto",
+    "front": "Onde a reabilitação pode ser ofertada?",
+    "back": "Em **qualquer ponto** da rede; concentra-se nos CER, de abrangência regional.",
+    "axisId": "pessoa-com-deficiencia"
+   },
+   {
+    "id": "iescg-pcd-25",
+    "kind": "texto",
+    "front": "A pessoa com deficiência deve ir só a centro especializado?",
+    "back": "Não: tem direito ao cuidado na **atenção primária** como todos.",
+    "axisId": "pessoa-com-deficiencia"
+   }
+  ],
+  "images": []
+ },
+ {
+  "id": "oficial:iescg-saude-trabalhador",
+  "slug": "iescg-saude-trabalhador",
+  "origin": "oficial",
+  "title": "Saúde do trabalhador",
+  "description": "Trabalho como determinante, CF art. 200, Lei 8.080 art. 6º § 3º e art. 18, quem é trabalhador para o SUS, PNSTT, Renastt e Cerest.",
+  "disciplineId": "iescg-1",
+  "areaId": "sus-aps",
+  "collection": "SUS e atenção primária",
+  "color": "#4a7a54",
+  "sourceNote": "Escrito a partir da aula do eixo: CF e Lei 8.080 (Planalto) e páginas do Ministério da Saúde sobre saúde do trabalhador, Renastt e Cerest, lidas em 12/12/2026. Pendente de revisão da turma.",
+  "cards": [
+   {
+    "id": "iescg-trab-01",
+    "kind": "texto",
+    "front": "O trabalho é determinante da saúde?",
+    "back": "Sim: o Ministério o trata como **determinante social da saúde**.",
+    "axisId": "saude-trabalhador"
+   },
+   {
+    "id": "iescg-trab-02",
+    "kind": "texto",
+    "front": "CF, art. 200, II, sobre o trabalhador",
+    "back": "O SUS **executa** as ações de **saúde do trabalhador**.",
+    "axisId": "saude-trabalhador"
+   },
+   {
+    "id": "iescg-trab-03",
+    "kind": "texto",
+    "front": "CF, art. 200, VIII",
+    "back": "Colaborar na proteção do **meio ambiente**, inclusive o **do trabalho**.",
+    "axisId": "saude-trabalhador"
+   },
+   {
+    "id": "iescg-trab-04",
+    "kind": "texto",
+    "front": "Lei 8.080: onde está a saúde do trabalhador no campo de atuação?",
+    "back": "**Art. 6º, I, c**, definida no **§ 3º**.",
+    "axisId": "saude-trabalhador"
+   },
+   {
+    "id": "iescg-trab-05",
+    "kind": "texto",
+    "front": "Definição legal de saúde do trabalhador",
+    "back": "Ações de **vigilância** para promover, proteger, **recuperar e reabilitar** quem adoece pelo trabalho.",
+    "axisId": "saude-trabalhador"
+   },
+   {
+    "id": "iescg-trab-06",
+    "kind": "texto",
+    "front": "Art. 6º, § 3º, I",
+    "back": "**Assistência** à vítima de acidente ou doença do trabalho.",
+    "axisId": "saude-trabalhador"
+   },
+   {
+    "id": "iescg-trab-07",
+    "kind": "texto",
+    "front": "Art. 6º, § 3º, V",
+    "back": "**Informar** trabalhador, sindicato e empresas sobre riscos e resultados.",
+    "axisId": "saude-trabalhador"
+   },
+   {
+    "id": "iescg-trab-08",
+    "kind": "texto",
+    "front": "Art. 6º, § 3º, VII",
+    "back": "**Revisão periódica** da lista de doenças do trabalho, com os sindicatos.",
+    "axisId": "saude-trabalhador"
+   },
+   {
+    "id": "iescg-trab-09",
+    "kind": "texto",
+    "front": "Art. 6º, § 3º, VIII",
+    "back": "Sindicato pode pedir **interdição** diante de **risco iminente**.",
+    "axisId": "saude-trabalhador"
+   },
+   {
+    "id": "iescg-trab-10",
+    "kind": "texto",
+    "front": "Quem executa a saúde do trabalhador no município?",
+    "back": "A **direção municipal** do SUS (art. 18, IV, e).",
+    "axisId": "saude-trabalhador"
+   },
+   {
+    "id": "iescg-trab-11",
+    "kind": "texto",
+    "front": "Quem é trabalhador para o SUS?",
+    "back": "**Qualquer vínculo**: formal, informal, autônomo, doméstico, desempregado, aposentado.",
+    "axisId": "saude-trabalhador"
+   },
+   {
+    "id": "iescg-trab-12",
+    "kind": "texto",
+    "front": "Trabalhador desempregado é atendido pela saúde do trabalhador?",
+    "back": "Sim, se tem **doença relacionada ao trabalho**.",
+    "axisId": "saude-trabalhador"
+   },
+   {
+    "id": "iescg-trab-13",
+    "kind": "texto",
+    "front": "Visão monocausal do adoecimento",
+    "back": "Rejeitada: depende das **condições de vida** e do trabalho, não de um agente só.",
+    "axisId": "saude-trabalhador"
+   },
+   {
+    "id": "iescg-trab-14",
+    "kind": "texto",
+    "front": "Sigla PNSTT",
+    "back": "Política Nacional de Saúde do **Trabalhador e da Trabalhadora**.",
+    "axisId": "saude-trabalhador"
+   },
+   {
+    "id": "iescg-trab-15",
+    "kind": "texto",
+    "front": "Sigla Renastt",
+    "back": "Rede Nacional de Atenção Integral à Saúde do **Trabalhador e da Trabalhadora**.",
+    "axisId": "saude-trabalhador"
+   },
+   {
+    "id": "iescg-trab-16",
+    "kind": "texto",
+    "front": "Principal componente da Renastt",
+    "back": "O **Cerest**.",
+    "axisId": "saude-trabalhador"
+   },
+   {
+    "id": "iescg-trab-17",
+    "kind": "texto",
+    "front": "Sigla Cerest",
+    "back": "**Centro de Referência em Saúde do Trabalhador**.",
+    "axisId": "saude-trabalhador"
+   },
+   {
+    "id": "iescg-trab-18",
+    "kind": "texto",
+    "front": "Quantos Cerest habilitados (página consultada em 12/12/2026)?",
+    "back": "**Duzentos e quinze**: 26 estaduais, 1 distrital e 185 regionais ou municipais.",
+    "axisId": "saude-trabalhador"
+   },
+   {
+    "id": "iescg-trab-19",
+    "kind": "texto",
+    "front": "O que o Cerest faz?",
+    "back": "**Assistência especializada** e **vigilância** dos agravos do trabalho.",
+    "axisId": "saude-trabalhador"
+   },
+   {
+    "id": "iescg-trab-20",
+    "kind": "texto",
+    "front": "O que o Cerest não faz?",
+    "back": "**Emergência** e exames **admissionais, demissionais, periódicos** e de mudança de função.",
+    "axisId": "saude-trabalhador"
+   },
+   {
+    "id": "iescg-trab-21",
+    "kind": "texto",
+    "front": "Quem encaminha ao Cerest?",
+    "back": "A **rede básica** (atenção primária), entre outros.",
+    "axisId": "saude-trabalhador"
+   },
+   {
+    "id": "iescg-trab-22",
+    "kind": "texto",
+    "front": "Pergunta-chave da anamnese do trabalhador",
+    "back": "“**Em que você trabalha?**”",
+    "axisId": "saude-trabalhador"
+   },
+   {
+    "id": "iescg-trab-23",
+    "kind": "texto",
+    "front": "Previdência × SUS no cuidado ao trabalhador",
+    "back": "Previdência e Trabalho: sobretudo **formais**. SUS: **todos**.",
+    "axisId": "saude-trabalhador"
+   },
+   {
+    "id": "iescg-trab-24",
+    "kind": "texto",
+    "front": "Camada do modelo de Dahlgren e Whitehead ligada ao trabalho",
+    "back": "**Condições de vida e de trabalho**.",
+    "axisId": "saude-trabalhador"
+   },
+   {
+    "id": "iescg-trab-25",
+    "kind": "texto",
+    "front": "Cobertura dos Cerest (página consultada)",
+    "back": "**3.981 municípios** e **70,7%** das regiões de saúde.",
+    "axisId": "saude-trabalhador"
+   }
+  ],
+  "images": []
  }
 ]

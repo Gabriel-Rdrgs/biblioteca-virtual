@@ -174,6 +174,18 @@ export const deckUnits: Readonly<Record<string, readonly DeckUnit[]>> = {
       note: "Tema 3 do plano: história da APS, PNAB e Estratégia Saúde da Família.",
       slugs: ["iescg-aps-historia-pnab", "iescg-estrategia-saude-familia"],
     },
+    {
+      title: "Equidade e populações",
+      note: "Tema 5 do plano: determinantes sociais, populações vulneráveis e saúde do trabalhador.",
+      slugs: [
+        "iescg-desigualdades-determinantes",
+        "iescg-saude-populacao-negra",
+        "iescg-saude-indigena",
+        "iescg-populacoes-campo-floresta-aguas",
+        "iescg-pessoa-com-deficiencia",
+        "iescg-saude-trabalhador",
+      ],
+    },
   ],
   "aes-1": [
     {
