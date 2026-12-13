@@ -11,6 +11,7 @@ export const aesDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "aes-d1",
+    difficulty: 4,
     areaId: "biologia-celular",
     axisId: "genoma",
     topic: "Genoma",
@@ -46,6 +47,7 @@ export const aesDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "aes-d2",
+    difficulty: 4,
     areaId: "biologia-celular",
     axisId: "replicacao",
     topic: "Replicação",
@@ -79,6 +81,7 @@ export const aesDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "aes-d3",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "transcricao-traducao",
     topic: "Transcrição e tradução",
@@ -112,6 +115,7 @@ export const aesDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "aes-d4",
+    difficulty: 4,
     areaId: "biologia-celular",
     axisId: "regulacao-epigenetica",
     topic: "Regulação e epigenética",
@@ -144,6 +148,7 @@ export const aesDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "aes-d5",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "regulacao-epigenetica",
     topic: "Regulação e epigenética",
@@ -176,6 +181,7 @@ export const aesDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "aes-d6",
+    difficulty: 5,
     areaId: "biologia-celular",
     axisId: "regulacao-epigenetica",
     topic: "Regulação e epigenética",
@@ -211,6 +217,7 @@ export const aesDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "aes-d7",
+    difficulty: 4,
     areaId: "biologia-celular",
     axisId: "regulacao-epigenetica",
     topic: "Regulação e epigenética",
@@ -244,6 +251,7 @@ export const aesDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "aes-d8",
+    difficulty: 4,
     areaId: "biologia-celular",
     axisId: "celulas-tronco",
     topic: "Células-tronco e adaptações",
@@ -278,6 +286,7 @@ export const aesDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "aes-d9",
+    difficulty: 4,
     areaId: "biologia-celular",
     axisId: "celulas-tronco",
     topic: "Células-tronco e adaptações",
@@ -312,6 +321,7 @@ export const aesDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "aes-d10",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "celulas-tronco",
     topic: "Adaptações celulares",
@@ -340,6 +350,7 @@ export const aesDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "aes-d11",
+    difficulty: 5,
     areaId: "biologia-celular",
     axisId: "ciclo-neoplasia",
     topic: "Ciclo celular e neoplasia",
@@ -374,6 +385,7 @@ export const aesDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "aes-d12",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "ciclo-neoplasia",
     topic: "Ciclo celular e neoplasia",
@@ -406,6 +418,7 @@ export const aesDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "aes-d13",
+    difficulty: 5,
     areaId: "biologia-celular",
     axisId: "senescencia-apoptose",
     topic: "Senescência e apoptose",
@@ -440,6 +453,7 @@ export const aesDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "aes-d14",
+    difficulty: 4,
     areaId: "biologia-celular",
     axisId: "senescencia-apoptose",
     topic: "Senescência e apoptose",
@@ -472,6 +486,7 @@ export const aesDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "aes-d15",
+    difficulty: 4,
     areaId: "biologia-celular",
     axisId: "senescencia-apoptose",
     topic: "Senescência e apoptose",

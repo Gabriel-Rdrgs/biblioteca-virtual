@@ -9,6 +9,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o16",
+    difficulty: 1,
     areaId: "anatomia",
     axisId: "referenciais",
     topic: "Referenciais anatômicos",
@@ -28,6 +29,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o17",
+    difficulty: 3,
     areaId: "anatomia",
     axisId: "referenciais",
     topic: "Referenciais anatômicos",
@@ -48,6 +50,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o18",
+    difficulty: 2,
     areaId: "anatomia",
     axisId: "referenciais",
     topic: "Referenciais anatômicos",
@@ -67,6 +70,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o19",
+    difficulty: 1,
     areaId: "anatomia",
     axisId: "referenciais",
     topic: "Referenciais anatômicos",
@@ -86,6 +90,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o20",
+    difficulty: 1,
     areaId: "anatomia",
     axisId: "osteologia-geral",
     topic: "Osteologia geral",
@@ -105,6 +110,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o21",
+    difficulty: 2,
     areaId: "anatomia",
     axisId: "osteologia-geral",
     topic: "Osteologia geral",
@@ -124,6 +130,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o22",
+    difficulty: 2,
     areaId: "anatomia",
     axisId: "osteologia-geral",
     topic: "Osteologia geral",
@@ -144,6 +151,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o23",
+    difficulty: 1,
     areaId: "anatomia",
     axisId: "osteologia-geral",
     topic: "Remodelação óssea",
@@ -163,6 +171,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o24",
+    difficulty: 3,
     areaId: "anatomia",
     axisId: "osteologia-geral",
     topic: "Remodelação óssea",
@@ -182,6 +191,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o25",
+    difficulty: 2,
     areaId: "anatomia",
     axisId: "cranio",
     topic: "Osteologia do crânio",
@@ -202,6 +212,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o26",
+    difficulty: 2,
     areaId: "anatomia",
     axisId: "cranio",
     topic: "Osteologia do crânio",
@@ -222,6 +233,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o27",
+    difficulty: 2,
     areaId: "anatomia",
     axisId: "cranio",
     topic: "Osteologia do crânio",
@@ -241,6 +253,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o28",
+    difficulty: 2,
     areaId: "anatomia",
     axisId: "cranio",
     topic: "Osteologia do crânio",
@@ -261,6 +274,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o29",
+    difficulty: 1,
     areaId: "anatomia",
     axisId: "cranio",
     topic: "Osteologia do crânio",
@@ -280,6 +294,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o30",
+    difficulty: 2,
     areaId: "anatomia",
     axisId: "cranio",
     topic: "Osteologia do crânio",
@@ -299,6 +314,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o31",
+    difficulty: 2,
     areaId: "anatomia",
     axisId: "contracao",
     topic: "Contração muscular",
@@ -318,6 +334,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o32",
+    difficulty: 2,
     areaId: "anatomia",
     axisId: "contracao",
     topic: "Contração muscular",
@@ -337,6 +354,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o33",
+    difficulty: 3,
     areaId: "anatomia",
     axisId: "contracao",
     topic: "Contração muscular",
@@ -356,6 +374,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o34",
+    difficulty: 1,
     areaId: "anatomia",
     axisId: "contracao",
     topic: "Contração muscular",
@@ -375,6 +394,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o35",
+    difficulty: 1,
     areaId: "anatomia",
     axisId: "contracao",
     topic: "Contração muscular",
@@ -394,6 +414,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o36",
+    difficulty: 2,
     areaId: "anatomia",
     axisId: "miologia",
     topic: "Miologia da face",
@@ -414,6 +435,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o37",
+    difficulty: 2,
     areaId: "anatomia",
     axisId: "miologia",
     topic: "Miologia da face",
@@ -433,6 +455,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o38",
+    difficulty: 2,
     areaId: "anatomia",
     axisId: "miologia",
     topic: "Miologia da face",
@@ -452,6 +475,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o39",
+    difficulty: 1,
     areaId: "anatomia",
     axisId: "miologia",
     topic: "Miologia da face",
@@ -471,6 +495,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o40",
+    difficulty: 2,
     areaId: "anatomia",
     axisId: "miologia",
     topic: "Miologia do pescoço",
@@ -490,6 +515,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o41",
+    difficulty: 2,
     areaId: "anatomia",
     axisId: "miologia",
     topic: "Miologia do pescoço",
@@ -509,6 +535,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o42",
+    difficulty: 1,
     areaId: "anatomia",
     axisId: "miologia",
     topic: "Miologia do pescoço",
@@ -528,6 +555,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o43",
+    difficulty: 2,
     areaId: "anatomia",
     axisId: "coluna",
     topic: "Coluna vertebral",
@@ -543,6 +571,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o44",
+    difficulty: 3,
     areaId: "anatomia",
     axisId: "coluna",
     topic: "Coluna vertebral",
@@ -564,6 +593,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o45",
+    difficulty: 3,
     areaId: "anatomia",
     axisId: "coluna",
     topic: "Coluna vertebral",
@@ -584,6 +614,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o46",
+    difficulty: 3,
     areaId: "anatomia",
     axisId: "coluna",
     topic: "Coluna vertebral",
@@ -603,6 +634,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o47",
+    difficulty: 1,
     areaId: "anatomia",
     axisId: "coluna",
     topic: "Coluna vertebral",
@@ -622,6 +654,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o48",
+    difficulty: 3,
     areaId: "anatomia",
     axisId: "coluna",
     topic: "Coluna vertebral",
@@ -641,6 +674,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o49",
+    difficulty: 2,
     areaId: "anatomia",
     axisId: "dorso",
     topic: "Músculos do dorso",
@@ -661,6 +695,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o50",
+    difficulty: 2,
     areaId: "anatomia",
     axisId: "dorso",
     topic: "Músculos do dorso",
@@ -680,6 +715,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o51",
+    difficulty: 2,
     areaId: "anatomia",
     axisId: "dorso",
     topic: "Músculos do dorso",
@@ -700,6 +736,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o52",
+    difficulty: 2,
     areaId: "anatomia",
     axisId: "dorso",
     topic: "Músculos do dorso",
@@ -719,6 +756,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o53",
+    difficulty: 1,
     areaId: "anatomia",
     axisId: "parede-abdominal",
     topic: "Parede abdominal",
@@ -738,6 +776,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o54",
+    difficulty: 2,
     areaId: "anatomia",
     axisId: "parede-abdominal",
     topic: "Parede abdominal",
@@ -758,6 +797,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o55",
+    difficulty: 1,
     areaId: "anatomia",
     axisId: "parede-abdominal",
     topic: "Parede abdominal",
@@ -777,6 +817,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o56",
+    difficulty: 2,
     areaId: "anatomia",
     axisId: "parede-abdominal",
     topic: "Parede abdominal",
@@ -796,6 +837,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o57",
+    difficulty: 3,
     areaId: "anatomia",
     axisId: "parede-abdominal",
     topic: "Parede abdominal",
@@ -816,6 +858,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o58",
+    difficulty: 1,
     areaId: "anatomia",
     axisId: "assoalho-pelvico",
     topic: "Assoalho pélvico",
@@ -836,6 +879,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o59",
+    difficulty: 2,
     areaId: "anatomia",
     axisId: "assoalho-pelvico",
     topic: "Assoalho pélvico",
@@ -855,6 +899,7 @@ export const anatomiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "anat-o60",
+    difficulty: 2,
     areaId: "anatomia",
     axisId: "assoalho-pelvico",
     topic: "Assoalho pélvico",

@@ -47,7 +47,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-tra-o02",
     topic: "Tonicidade",
-    difficulty: 1,
+    difficulty: 2,
     stem: "Por engano, uma amostra de sangue é diluída em água destilada em vez de soro fisiológico.",
     command: "O que acontece com as hemácias?",
     options: {
@@ -65,7 +65,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-tra-o03",
     topic: "Transportadoras e canais",
-    difficulty: 1,
+    difficulty: 2,
     stem: "Duas proteínas de membrana são comparadas: a primeira forma um poro e deixa passar milhões de íons por segundo; a segunda liga o soluto e muda de forma para soltá-lo do outro lado.",
     command: "Qual afirmação está correta?",
     options: {
@@ -83,7 +83,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-tra-o04",
     topic: "Bomba de Na⁺/K⁺",
-    difficulty: 1,
+    difficulty: 2,
     stem: "A Na⁺/K⁺-ATPase está presente em quase todas as células animais.",
     command: "A cada molécula de ATP hidrolisada, a bomba:",
     options: {
@@ -119,7 +119,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-tra-o06",
     topic: "Difusão facilitada",
-    difficulty: 2,
+    difficulty: 3,
     stem: "Medindo a entrada de glicose em hemácias, o grupo aumenta aos poucos a concentração de glicose fora. A velocidade sobe no início e, a partir de certo ponto, quase não muda mais. A L-glicose, nas mesmas condições, quase não entra.",
     command: "Esses dados indicam que a glicose entra por:",
     options: {
@@ -137,7 +137,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-tra-o07",
     topic: "Cinética do transporte",
-    difficulty: 2,
+    difficulty: 3,
     stem: "O GLUT1 da hemácia tem Kt de cerca de 6 mM para a D-glicose e de cerca de 30 mM para a D-galactose.",
     command: "O que esses valores indicam?",
     options: {
@@ -155,7 +155,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-tra-o08",
     topic: "Transporte ativo secundário",
-    difficulty: 2,
+    difficulty: 3,
     stem: "Um enterócito é tratado com ouabaína, que bloqueia a bomba de Na⁺/K⁺. Depois de alguns minutos, a absorção de glicose pelo ápice da célula cai muito.",
     command: "Por que a absorção cai, se a bomba não transporta glicose?",
     options: {
@@ -173,7 +173,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-tra-o09",
     topic: "Bombas",
-    difficulty: 2,
+    difficulty: 1,
     stem: "Os lisossomos mantêm o interior ácido, com pH perto de 5, enquanto o citosol fica perto de 7,2.",
     command: "Que bomba é responsável por isso?",
     options: {
@@ -191,7 +191,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-tra-o10",
     topic: "Aquaporinas",
-    difficulty: 2,
+    difficulty: 3,
     stem: "Um paciente elimina grandes volumes de urina diluída, mesmo com níveis normais de vasopressina. O sequenciamento mostra mutação no gene de uma proteína do ducto coletor.",
     command: "Que proteína é a mais provável?",
     options: {
@@ -227,7 +227,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-tra-o12",
     topic: "Equação de Nernst",
-    difficulty: 3,
+    difficulty: 4,
     stem: "Num experimento, a concentração de K⁺ fora de uma célula é elevada de 5 mM para 50 mM, com 140 mM dentro. A membrana em repouso é quase só permeável ao K⁺. (Use: a 37 °C, V = 61,5 mV × log(fora/dentro).)",
     command: "O que acontece com o potencial de repouso?",
     options: {
@@ -263,7 +263,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-tra-o14",
     topic: "Potencial de ação",
-    difficulty: 3,
+    difficulty: 2,
     stem: "Logo depois de um potencial de ação, um segundo estímulo, mesmo forte, não dispara outro potencial naquele trecho do axônio.",
     command: "Qual a explicação?",
     options: {
@@ -299,7 +299,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-tra-o16",
     topic: "Transportadores ABC",
-    difficulty: 3,
+    difficulty: 2,
     stem: "Um tumor tratado com doxorrubicina passa a resistir também a vinblastina e a outros quimioterápicos que nunca recebeu.",
     command: "Que mecanismo explica melhor essa resistência múltipla?",
     options: {
@@ -338,7 +338,7 @@ const discursivas: DiscursiveQuestion[] = [
     ...disc,
     id: "aes1-tra-d01",
     topic: "Classificação do transporte",
-    difficulty: 2,
+    difficulty: 3,
     stem: "No estudo de casos, o grupo precisa explicar por que entram na célula o O₂, a glicose e o Na⁺, e como o Na⁺ volta a sair.",
     items: [
       {
@@ -404,7 +404,7 @@ const discursivas: DiscursiveQuestion[] = [
     ...disc,
     id: "aes1-tra-d03",
     topic: "Do nervo ao músculo",
-    difficulty: 3,
+    difficulty: 4,
     stem: "Uma pessoa decide mexer o dedo. O impulso desce pelo nervo motor e o músculo contrai.",
     items: [
       {

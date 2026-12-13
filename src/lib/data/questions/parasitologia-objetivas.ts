@@ -10,6 +10,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o16",
+    difficulty: 3,
     areaId: "parasitologia",
     axisId: "introducao",
     topic: "Introdução à Parasitologia",
@@ -29,6 +30,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o17",
+    difficulty: 2,
     areaId: "parasitologia",
     axisId: "introducao",
     topic: "Introdução à Parasitologia",
@@ -49,6 +51,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o18",
+    difficulty: 2,
     areaId: "parasitologia",
     axisId: "introducao",
     topic: "Introdução à Parasitologia",
@@ -68,6 +71,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o19",
+    difficulty: 2,
     areaId: "parasitologia",
     axisId: "giardia-amebiase",
     topic: "Giardíase",
@@ -88,6 +92,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o20",
+    difficulty: 3,
     areaId: "parasitologia",
     axisId: "giardia-amebiase",
     topic: "Giardíase",
@@ -107,6 +112,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o21",
+    difficulty: 2,
     areaId: "parasitologia",
     axisId: "giardia-amebiase",
     topic: "Giardíase",
@@ -126,6 +132,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o22",
+    difficulty: 2,
     areaId: "parasitologia",
     axisId: "giardia-amebiase",
     topic: "Amebíase",
@@ -145,6 +152,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o23",
+    difficulty: 3,
     areaId: "parasitologia",
     axisId: "giardia-amebiase",
     topic: "Amebíase",
@@ -164,6 +172,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o24",
+    difficulty: 3,
     areaId: "parasitologia",
     axisId: "giardia-amebiase",
     topic: "Amebíase",
@@ -183,6 +192,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o25",
+    difficulty: 4,
     areaId: "parasitologia",
     axisId: "malaria-chagas",
     topic: "Malária",
@@ -203,6 +213,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o26",
+    difficulty: 1,
     areaId: "parasitologia",
     axisId: "malaria-chagas",
     topic: "Malária",
@@ -222,6 +233,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o27",
+    difficulty: 3,
     areaId: "parasitologia",
     axisId: "malaria-chagas",
     topic: "Malária",
@@ -242,6 +254,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o28",
+    difficulty: 1,
     areaId: "parasitologia",
     axisId: "malaria-chagas",
     topic: "Malária",
@@ -261,6 +274,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o29",
+    difficulty: 3,
     areaId: "parasitologia",
     axisId: "malaria-chagas",
     topic: "Doença de Chagas",
@@ -281,6 +295,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o30",
+    difficulty: 2,
     areaId: "parasitologia",
     axisId: "malaria-chagas",
     topic: "Doença de Chagas",
@@ -300,6 +315,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o31",
+    difficulty: 3,
     areaId: "parasitologia",
     axisId: "malaria-chagas",
     topic: "Doença de Chagas",
@@ -319,6 +335,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o32",
+    difficulty: 3,
     areaId: "parasitologia",
     axisId: "leishmania-toxo",
     topic: "Leishmaniose",
@@ -338,6 +355,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o33",
+    difficulty: 1,
     areaId: "parasitologia",
     axisId: "leishmania-toxo",
     topic: "Leishmaniose",
@@ -357,6 +375,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o34",
+    difficulty: 3,
     areaId: "parasitologia",
     axisId: "leishmania-toxo",
     topic: "Leishmaniose",
@@ -376,6 +395,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o35",
+    difficulty: 3,
     areaId: "parasitologia",
     axisId: "leishmania-toxo",
     topic: "Toxoplasmose",
@@ -395,6 +415,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o36",
+    difficulty: 3,
     areaId: "parasitologia",
     axisId: "leishmania-toxo",
     topic: "Toxoplasmose",
@@ -415,6 +436,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o37",
+    difficulty: 3,
     areaId: "parasitologia",
     axisId: "leishmania-toxo",
     topic: "Toxoplasmose",
@@ -434,6 +456,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o38",
+    difficulty: 1,
     areaId: "parasitologia",
     axisId: "tricomoniase",
     topic: "Tricomoníase",
@@ -453,6 +476,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o39",
+    difficulty: 1,
     areaId: "parasitologia",
     axisId: "tricomoniase",
     topic: "Tricomoníase",
@@ -472,6 +496,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o40",
+    difficulty: 2,
     areaId: "parasitologia",
     axisId: "tricomoniase",
     topic: "Tricomoníase",
@@ -491,6 +516,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o41",
+    difficulty: 2,
     areaId: "parasitologia",
     axisId: "tenia",
     topic: "Teníase e cisticercose",
@@ -511,6 +537,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o42",
+    difficulty: 4,
     areaId: "parasitologia",
     axisId: "tenia",
     topic: "Teníase e cisticercose",
@@ -530,6 +557,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o43",
+    difficulty: 3,
     areaId: "parasitologia",
     axisId: "tenia",
     topic: "Teníase e cisticercose",
@@ -550,6 +578,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o44",
+    difficulty: 2,
     areaId: "parasitologia",
     axisId: "tenia",
     topic: "Teníase e cisticercose",
@@ -569,6 +598,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o45",
+    difficulty: 2,
     areaId: "parasitologia",
     axisId: "esquistossomose",
     topic: "Esquistossomose",
@@ -589,6 +619,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o46",
+    difficulty: 3,
     areaId: "parasitologia",
     axisId: "esquistossomose",
     topic: "Esquistossomose",
@@ -608,6 +639,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o47",
+    difficulty: 3,
     areaId: "parasitologia",
     axisId: "esquistossomose",
     topic: "Esquistossomose",
@@ -627,6 +659,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o48",
+    difficulty: 2,
     areaId: "parasitologia",
     axisId: "esquistossomose",
     topic: "Esquistossomose",
@@ -647,6 +680,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o49",
+    difficulty: 2,
     areaId: "parasitologia",
     axisId: "esquistossomose",
     topic: "Esquistossomose",
@@ -667,6 +701,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o50",
+    difficulty: 3,
     areaId: "parasitologia",
     axisId: "larva-migrans",
     topic: "Larva migrans cutânea",
@@ -686,6 +721,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o51",
+    difficulty: 2,
     areaId: "parasitologia",
     axisId: "larva-migrans",
     topic: "Larva migrans cutânea",
@@ -705,6 +741,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o52",
+    difficulty: 2,
     areaId: "parasitologia",
     axisId: "ascaris-enterobius",
     topic: "Ascaridíase",
@@ -725,6 +762,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o53",
+    difficulty: 3,
     areaId: "parasitologia",
     axisId: "ascaris-enterobius",
     topic: "Ascaridíase",
@@ -744,6 +782,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o54",
+    difficulty: 3,
     areaId: "parasitologia",
     axisId: "ascaris-enterobius",
     topic: "Enterobíase",
@@ -763,6 +802,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o55",
+    difficulty: 2,
     areaId: "parasitologia",
     axisId: "ascaris-enterobius",
     topic: "Enterobíase",
@@ -782,6 +822,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o56",
+    difficulty: 2,
     areaId: "parasitologia",
     axisId: "ancilostoma-strongyloides",
     topic: "Ancilostomíase",
@@ -802,6 +843,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o57",
+    difficulty: 2,
     areaId: "parasitologia",
     axisId: "ancilostoma-strongyloides",
     topic: "Ancilostomíase",
@@ -821,6 +863,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o58",
+    difficulty: 2,
     areaId: "parasitologia",
     axisId: "ancilostoma-strongyloides",
     topic: "Estrongiloidíase",
@@ -841,6 +884,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o59",
+    difficulty: 3,
     areaId: "parasitologia",
     axisId: "ancilostoma-strongyloides",
     topic: "Estrongiloidíase",
@@ -860,6 +904,7 @@ export const parasitologiaObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "paras-o60",
+    difficulty: 4,
     areaId: "parasitologia",
     axisId: "ancilostoma-strongyloides",
     topic: "Estrongiloidíase",

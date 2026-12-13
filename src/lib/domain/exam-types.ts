@@ -1,3 +1,4 @@
+import { type DifficultyLevel } from "./difficulty";
 import { type KnowledgeField } from "./knowledge-fields";
 /**
  * Model for the question bank and for the simulados built on top of it.
@@ -98,8 +99,14 @@ interface QuestionBase {
   readonly reviewStatus?: ContentReview;
   /** De onde vem o gabarito (livro, capítulo, página). */
   readonly provenance?: readonly Provenance[];
-  /** 1 Muito fácil, 2 Fácil, 3 Média, 4 Difícil, 5 Muito difícil (rubrica A–E, soma 0–10). */
-  readonly difficulty?: 1 | 2 | 3 | 4 | 5;
+  /**
+   * Dificuldade editorial, de 1 (muito fácil) a 5 (muito difícil), estimada
+   * pela rubrica de docs/DIFICULDADE.md para um aluno do 1º período que
+   * estudou o conteúdo (não é a taxa de acerto real). Opcional no tipo para
+   * não travar quem escreve conteúdo novo, mas o teste de dados exige o
+   * campo em toda questão do banco.
+   */
+  readonly difficulty?: DifficultyLevel;
 }
 
 /**

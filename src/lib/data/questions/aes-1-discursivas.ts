@@ -20,7 +20,7 @@ const celula: DiscursiveQuestion[] = [
     ...base,
     id: "aes1-cel-d01",
     topic: "Via secretora e lisossomo",
-    difficulty: 2,
+    difficulty: 4,
     stem: 'Uma criança tem acúmulo progressivo de material não digerido dentro dos lisossomos de várias células. O estudo mostra que as hidrolases lisossômicas são fabricadas normalmente, mas saem da célula por exocitose em vez de chegar aos lisossomos. A família pergunta por que uma enzima "normal" vai para o lugar errado.',
     items: [
       {
@@ -53,7 +53,7 @@ const celula: DiscursiveQuestion[] = [
     ...base,
     id: "aes1-cel-d02",
     topic: "Doenças das organelas",
-    difficulty: 3,
+    difficulty: 4,
     stem: "No ambulatório de genética, dois meninos têm doença hereditária de peroxissomo. No primeiro, com síndrome de Zellweger, os peroxissomos do fígado estão vazios e as enzimas aparecem no citosol. No segundo, com adrenoleucodistrofia ligada ao X, os peroxissomos têm as enzimas, mas acumulam-se ácidos graxos saturados de cadeia muito longa. Uma terceira família tem miopatia por mutação no DNA mitocondrial, com gravidade diferente entre irmãos.",
     items: [
       {

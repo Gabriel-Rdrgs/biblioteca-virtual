@@ -18,6 +18,7 @@ import {
 } from "@/lib/exam-storage";
 import { feedErrorQueue, recordAnswer, recordSession } from "@/lib/study-log";
 import { cn } from "@/lib/utils";
+import { DifficultyBadge } from "./difficulty-badge";
 import { ExamResultView } from "./exam-result";
 import { Button } from "@/components/ui/primitives";
 
@@ -280,6 +281,7 @@ export function ExamRunner({ loaded }: { loaded: LoadedExam }) {
             <span className="font-display text-primary text-2xl font-semibold">
               {placed.number}
             </span>
+            <DifficultyBadge level={placed.question.difficulty} />
             <span className="text-ink-faint text-xs tracking-[0.1em] uppercase">
               {placed.question.topic}
             </span>
@@ -442,6 +444,7 @@ export function ExamRunner({ loaded }: { loaded: LoadedExam }) {
               <article key={question.id} className="glass rounded-hero p-5 sm:p-6">
                 <div className="flex items-center gap-2">
                   <span className="font-display text-primary text-xl font-semibold">{number}</span>
+                  <DifficultyBadge level={question.difficulty} />
                   <span className="text-ink-faint text-xs tracking-[0.1em] uppercase">
                     {question.topic}
                   </span>

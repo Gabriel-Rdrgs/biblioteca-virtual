@@ -9,6 +9,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o16",
+    difficulty: 2,
     areaId: "biologia-celular",
     axisId: "genoma",
     topic: "Genoma",
@@ -28,6 +29,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o17",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "genoma",
     topic: "Genoma",
@@ -47,6 +49,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o18",
+    difficulty: 2,
     areaId: "biologia-celular",
     axisId: "replicacao",
     topic: "Replicação",
@@ -66,6 +69,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o19",
+    difficulty: 1,
     areaId: "biologia-celular",
     axisId: "replicacao",
     topic: "Replicação",
@@ -85,6 +89,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o20",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "replicacao",
     topic: "Replicação",
@@ -105,6 +110,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o21",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "replicacao",
     topic: "Replicação",
@@ -124,6 +130,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o22",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "transcricao-traducao",
     topic: "Transcrição e tradução",
@@ -143,6 +150,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o23",
+    difficulty: 2,
     areaId: "biologia-celular",
     axisId: "transcricao-traducao",
     topic: "Transcrição e tradução",
@@ -162,6 +170,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o24",
+    difficulty: 2,
     areaId: "biologia-celular",
     axisId: "transcricao-traducao",
     topic: "Transcrição e tradução",
@@ -181,6 +190,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o25",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "regulacao-epigenetica",
     topic: "Regulação e epigenética",
@@ -200,6 +210,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o26",
+    difficulty: 2,
     areaId: "biologia-celular",
     axisId: "transcricao-traducao",
     topic: "Código genético",
@@ -220,6 +231,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o27",
+    difficulty: 2,
     areaId: "biologia-celular",
     axisId: "transcricao-traducao",
     topic: "Transcrição e tradução",
@@ -239,6 +251,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o28",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "transcricao-traducao",
     topic: "Tipos de mutação",
@@ -259,6 +272,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o29",
+    difficulty: 2,
     areaId: "biologia-celular",
     axisId: "regulacao-epigenetica",
     topic: "Regulação e epigenética",
@@ -278,6 +292,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o30",
+    difficulty: 4,
     areaId: "biologia-celular",
     axisId: "regulacao-epigenetica",
     topic: "Regulação e epigenética",
@@ -297,6 +312,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o31",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "regulacao-epigenetica",
     topic: "Regulação e epigenética",
@@ -316,6 +332,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o32",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "regulacao-epigenetica",
     topic: "Regulação e epigenética",
@@ -335,6 +352,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o33",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "regulacao-epigenetica",
     topic: "Regulação e epigenética",
@@ -354,6 +372,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o34",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "regulacao-epigenetica",
     topic: "Regulação e epigenética",
@@ -373,6 +392,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o35",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "regulacao-epigenetica",
     topic: "Regulação e epigenética",
@@ -392,6 +412,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o36",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "celulas-tronco",
     topic: "Células-tronco",
@@ -411,6 +432,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o37",
+    difficulty: 2,
     areaId: "biologia-celular",
     axisId: "celulas-tronco",
     topic: "Diferenciação celular",
@@ -430,6 +452,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o38",
+    difficulty: 2,
     areaId: "biologia-celular",
     axisId: "celulas-tronco",
     topic: "Células-tronco",
@@ -449,6 +472,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o39",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "celulas-tronco",
     topic: "Células-tronco",
@@ -468,6 +492,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o40",
+    difficulty: 2,
     areaId: "biologia-celular",
     axisId: "celulas-tronco",
     topic: "Adaptações celulares",
@@ -487,6 +512,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o41",
+    difficulty: 2,
     areaId: "biologia-celular",
     axisId: "celulas-tronco",
     topic: "Adaptações celulares",
@@ -506,6 +532,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o42",
+    difficulty: 2,
     areaId: "biologia-celular",
     axisId: "celulas-tronco",
     topic: "Adaptações celulares",
@@ -525,6 +552,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o43",
+    difficulty: 1,
     areaId: "biologia-celular",
     axisId: "ciclo-neoplasia",
     topic: "Ciclo celular",
@@ -544,6 +572,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o44",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "ciclo-neoplasia",
     topic: "Ciclo celular e neoplasia",
@@ -564,6 +593,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o45",
+    difficulty: 2,
     areaId: "biologia-celular",
     axisId: "ciclo-neoplasia",
     topic: "Ciclo celular e neoplasia",
@@ -583,6 +613,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o46",
+    difficulty: 2,
     areaId: "biologia-celular",
     axisId: "ciclo-neoplasia",
     topic: "Neoplasia",
@@ -602,6 +633,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o47",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "ciclo-neoplasia",
     topic: "Neoplasia",
@@ -621,6 +653,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o48",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "senescencia-apoptose",
     topic: "Senescência",
@@ -640,6 +673,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o49",
+    difficulty: 4,
     areaId: "biologia-celular",
     axisId: "senescencia-apoptose",
     topic: "Telômeros",
@@ -659,6 +693,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o50",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "senescencia-apoptose",
     topic: "Apoptose",
@@ -678,6 +713,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o51",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "senescencia-apoptose",
     topic: "Apoptose",
@@ -697,6 +733,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o52",
+    difficulty: 1,
     areaId: "biologia-celular",
     axisId: "senescencia-apoptose",
     topic: "Apoptose",
@@ -716,6 +753,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o53",
+    difficulty: 4,
     areaId: "biologia-celular",
     axisId: "senescencia-apoptose",
     topic: "Apoptose",
@@ -735,6 +773,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o54",
+    difficulty: 2,
     areaId: "biologia-celular",
     axisId: "senescencia-apoptose",
     topic: "Apoptose",
@@ -755,6 +794,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o55",
+    difficulty: 2,
     areaId: "biologia-celular",
     axisId: "senescencia-apoptose",
     topic: "Apoptose e necrose",
@@ -774,6 +814,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o56",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "senescencia-apoptose",
     topic: "Apoptose e neoplasia",
@@ -793,6 +834,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o57",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "senescencia-apoptose",
     topic: "Sinalização de morte",
@@ -812,6 +854,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o58",
+    difficulty: 4,
     areaId: "biologia-celular",
     axisId: "senescencia-apoptose",
     topic: "Apoptose",
@@ -831,6 +874,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o59",
+    difficulty: 3,
     areaId: "biologia-celular",
     axisId: "regulacao-epigenetica",
     topic: "Regulação e epigenética",
@@ -851,6 +895,7 @@ export const aesObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "aes-o60",
+    difficulty: 2,
     areaId: "biologia-celular",
     axisId: "celulas-tronco",
     topic: "Renovação dos tecidos",

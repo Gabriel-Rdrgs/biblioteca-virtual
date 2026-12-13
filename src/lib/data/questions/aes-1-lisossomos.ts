@@ -25,12 +25,12 @@ const disc = {
 } as const;
 
 const objetivas: ObjectiveQuestion[] = [
-  // ------------------------------------------------ dificuldade 1
+  // ------------------------------------------------ bloco 1 da escala antiga de dificuldade (1 a 3)
   {
     ...obj,
     id: "aes1-lis-o01",
     topic: "pH do lisossomo",
-    difficulty: 1,
+    difficulty: 2,
     stem: "As hidrolases lisossômicas são chamadas de hidrolases ácidas.",
     command: "Qual é a faixa de pH do lúmen do lisossomo e o que a mantém?",
     options: {
@@ -48,7 +48,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-lis-o02",
     topic: "Peroxissomo",
-    difficulty: 1,
+    difficulty: 2,
     stem: "Numa eletromicrografia de hepatócito, o aluno identifica uma vesícula de membrana simples, com centro cristalino, sem DNA nem ribossomos.",
     command: "Qual enzima é a marca dessa organela?",
     options: {
@@ -102,7 +102,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-lis-o05",
     topic: "Lipofuscina",
-    difficulty: 1,
+    difficulty: 2,
     stem: "Na lâmina de miocárdio de uma pessoa idosa aparecem grânulos pardo-amarelados perto do núcleo das fibras.",
     command: "O que são esses grânulos?",
     options: {
@@ -117,12 +117,12 @@ const objetivas: ObjectiveQuestion[] = [
     provenance: [S.jcResiduais],
   },
 
-  // ------------------------------------------------ dificuldade 2
+  // ------------------------------------------------ bloco 2 da escala antiga de dificuldade (1 a 3)
   {
     ...obj,
     id: "aes1-lis-o06",
     topic: "Dupla proteção",
-    difficulty: 2,
+    difficulty: 3,
     stem: "Num experimento, um lisossomo se rompe e algumas hidrolases caem no citosol, mas a célula sobrevive.",
     command: "O que melhor explica isso?",
     options: {
@@ -140,7 +140,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-lis-o07",
     topic: "Endossomo tardio e lisossomo",
-    difficulty: 2,
+    difficulty: 4,
     stem: "Ao estudar uma organela da via endocítica com anticorpos, o pesquisador encontra hidrolases ácidas, pH perto de 5 e nenhum receptor de manose-6-fosfato.",
     command: "Qual é a organela?",
     options: {
@@ -176,7 +176,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-lis-o09",
     topic: "Regulação negativa",
-    difficulty: 2,
+    difficulty: 3,
     stem: "Depois de horas de exposição a EGF, uma linhagem de células passa a responder menos ao mesmo fator, porque há menos receptor na superfície.",
     command: "Qual mecanismo explica a queda do número de receptores?",
     options: {
@@ -245,12 +245,12 @@ const objetivas: ObjectiveQuestion[] = [
     provenance: [S.jcProteassomo, S.jcUbiquitina],
   },
 
-  // ------------------------------------------------ dificuldade 3
+  // ------------------------------------------------ bloco 3 da escala antiga de dificuldade (1 a 3)
   {
     ...obj,
     id: "aes1-lis-o13",
     topic: "Hipercolesterolemia familiar",
-    difficulty: 3,
+    difficulty: 4,
     stem: "Um homem de 28 anos tem infarto. A LDL do sangue está muito alta. Nos seus fibroblastos, o receptor de LDL é feito e chega à membrana, prende a LDL normalmente, mas fica espalhado fora das fossas revestidas.",
     command: "O que acontece com a LDL nessas células?",
     options: {
@@ -268,7 +268,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-lis-o14",
     topic: "Síndrome de Zellweger",
-    difficulty: 3,
+    difficulty: 2,
     stem: "Um recém-nascido tem lesões no cérebro, no fígado e nos rins e morre pouco depois do nascimento. A biópsia mostra peroxissomos vazios e as enzimas peroxissomais no citosol.",
     command: "Qual é o defeito mais provável?",
     options: {
@@ -343,7 +343,7 @@ const discursivas: DiscursiveQuestion[] = [
     ...disc,
     id: "aes1-lis-d01",
     topic: "O caminho da LDL",
-    difficulty: 2,
+    difficulty: 3,
     stem: "Uma célula precisa de colesterol e o capta do sangue, na forma de LDL.",
     items: [
       {
@@ -377,7 +377,7 @@ const discursivas: DiscursiveQuestion[] = [
     ...disc,
     id: "aes1-lis-d02",
     topic: "Lisossomo e proteassomo",
-    difficulty: 2,
+    difficulty: 3,
     stem: "A célula tem dois grandes sistemas de degradação: o lisossomo e a via ubiquitina-proteassomo.",
     items: [
       {

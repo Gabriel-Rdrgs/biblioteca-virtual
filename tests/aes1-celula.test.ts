@@ -10,6 +10,7 @@ import { citoesqueleto } from "@/lib/data/topicos/aulas/citoesqueleto";
 import { nucleo } from "@/lib/data/topicos/aulas/nucleo";
 import { membranaPlasmatica } from "@/lib/data/topicos/aulas/membrana-plasmatica";
 import { transporteHomeostase } from "@/lib/data/topicos/aulas/transporte-homeostase";
+import { isDifficultyLevel } from "@/lib/domain/difficulty";
 import { COVERAGE_TARGET, lessonCoverage } from "@/lib/domain/lesson-coverage";
 import type { Lesson } from "@/lib/domain/topic-types";
 import { BOOK_SHORT } from "@/lib/domain/provenance";
@@ -18,7 +19,7 @@ import { getTopic } from "@/lib/repository/topics";
 
 /**
  * As aulas de Citologia de AES 1 já escritas: cada uma com imagens, as
- * questões no formato pedido (com a distribuição de dificuldade combinada) e
+ * questões no formato pedido (cada uma com nível da escala de 5) e
  * o baralho que o tópico acha pelo eixo.
  */
 
@@ -26,8 +27,8 @@ interface Caso {
   readonly nome: string;
   readonly lesson: Lesson;
   readonly deck: string;
-  /** Objetivas por dificuldade 1, 2 e 3. */
-  readonly dificuldade: readonly [number, number, number];
+  /** Número de objetivas da aula (o nível de cada uma segue docs/DIFICULDADE.md). */
+  readonly objetivas: number;
   readonly discursivas: number;
   readonly cartoes: number;
 }
@@ -37,7 +38,7 @@ const CASOS: readonly Caso[] = [
     nome: "A célula: visão geral",
     lesson: celulaOrganelasMembrana,
     deck: "aes1-celula-organelas-membrana",
-    dificuldade: [2, 5, 2],
+    objetivas: 9,
     discursivas: 2,
     cartoes: 20,
   },
@@ -45,7 +46,7 @@ const CASOS: readonly Caso[] = [
     nome: "Membrana plasmática",
     lesson: membranaPlasmatica,
     deck: "aes1-membrana-plasmatica",
-    dificuldade: [5, 8, 7],
+    objetivas: 20,
     discursivas: 4,
     cartoes: 26,
   },
@@ -53,7 +54,7 @@ const CASOS: readonly Caso[] = [
     nome: "Transporte e homeostase",
     lesson: transporteHomeostase,
     deck: "aes1-homeostase-transporte",
-    dificuldade: [5, 7, 5],
+    objetivas: 17,
     discursivas: 3,
     cartoes: 25,
   },
@@ -61,7 +62,7 @@ const CASOS: readonly Caso[] = [
     nome: "Retículo, Golgi e via secretora",
     lesson: endomembranas,
     deck: "aes1-endomembranas",
-    dificuldade: [5, 7, 5],
+    objetivas: 17,
     discursivas: 3,
     cartoes: 25,
   },
@@ -69,7 +70,7 @@ const CASOS: readonly Caso[] = [
     nome: "Lisossomos, peroxissomos e autofagia",
     lesson: lisossomosPeroxissomos,
     deck: "aes1-lisossomos-peroxissomos",
-    dificuldade: [5, 7, 5],
+    objetivas: 17,
     discursivas: 3,
     cartoes: 25,
   },
@@ -77,7 +78,7 @@ const CASOS: readonly Caso[] = [
     nome: "Mitocôndria",
     lesson: mitocondria,
     deck: "aes1-mitocondria",
-    dificuldade: [5, 7, 5],
+    objetivas: 17,
     discursivas: 3,
     cartoes: 25,
   },
@@ -85,7 +86,7 @@ const CASOS: readonly Caso[] = [
     nome: "Citoesqueleto",
     lesson: citoesqueleto,
     deck: "aes1-citoesqueleto",
-    dificuldade: [5, 7, 5],
+    objetivas: 17,
     discursivas: 3,
     cartoes: 25,
   },
@@ -93,7 +94,7 @@ const CASOS: readonly Caso[] = [
     nome: "Núcleo",
     lesson: nucleo,
     deck: "aes1-nucleo",
-    dificuldade: [5, 7, 5],
+    objetivas: 17,
     discursivas: 3,
     cartoes: 25,
   },
@@ -125,7 +126,7 @@ for (const caso of CASOS) {
       for (const q of qs) {
         expect(q.reviewStatus, q.id).toBe("pendente");
         expect(q.areaId, q.id).toBe("celula-bioquimica");
-        expect(q.difficulty, q.id).toBeDefined();
+        expect(isDifficultyLevel(q.difficulty), q.id).toBe(true);
         expect(q.provenance?.length, q.id).toBeGreaterThan(0);
         for (const p of q.provenance ?? [])
           expect(provenanceSchema.safeParse(p).success, q.id).toBe(true);
@@ -133,11 +134,9 @@ for (const caso of CASOS) {
       }
     });
 
-    it("objetivas na distribuição combinada, quatro opções distintas e gabarito variado", () => {
+    it("objetivas no número combinado, quatro opções distintas e gabarito variado", () => {
       const objs = qs.filter((q) => q.kind === "objetiva");
-      expect([1, 2, 3].map((d) => objs.filter((q) => q.difficulty === d).length)).toEqual([
-        ...caso.dificuldade,
-      ]);
+      expect(objs.length).toBe(caso.objetivas);
       for (const q of objs) {
         if (q.kind !== "objetiva") continue;
         expect(new Set(Object.values(q.options)).size, q.id).toBe(4);

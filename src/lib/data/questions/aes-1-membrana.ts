@@ -30,7 +30,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-mem-o01",
     topic: "Bicamada e efeito hidrofóbico",
-    difficulty: 1,
+    difficulty: 2,
     stem: "Num laboratório de biologia celular, fosfolipídeos purificados são agitados em água. Sem nenhuma enzima ou fonte de energia, formam-se vesículas fechadas com água dentro e fora.",
     command: "O que explica a formação espontânea dessas vesículas?",
     options: {
@@ -48,7 +48,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-mem-o02",
     topic: "Lipídeos da membrana",
-    difficulty: 1,
+    difficulty: 2,
     stem: "Ao estudar a composição da membrana plasmática, o grupo compara as cabeças polares dos quatro fosfolipídeos mais abundantes nas células de mamíferos.",
     command: "Qual deles tem carga total negativa em pH fisiológico?",
     options: {
@@ -84,7 +84,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-mem-o04",
     topic: "Glicocálice e reconhecimento",
-    difficulty: 1,
+    difficulty: 2,
     stem: "Um paciente do tipo sanguíneo B precisa de transfusão. A residente revisa o que define os grupos ABO na hemácia.",
     command: "O que diferencia a hemácia do tipo A da do tipo B?",
     options: {
@@ -120,7 +120,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-mem-o06",
     topic: "Fluidez",
-    difficulty: 2,
+    difficulty: 3,
     stem: "Bactérias cultivadas a 37 °C são transferidas para 15 °C. Horas depois, a análise mostra que a composição de ácidos graxos das membranas mudou.",
     command: "Que mudança é esperada para manter a membrana fluida no frio?",
     options: {
@@ -138,7 +138,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-mem-o07",
     topic: "Assimetria",
-    difficulty: 2,
+    difficulty: 3,
     stem: "Hemácias intactas são tratadas com uma fosfolipase que não atravessa a membrana. Ela libera muita colina e quase nenhuma serina.",
     command: "O que esse resultado indica?",
     options: {
@@ -156,7 +156,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-mem-o08",
     topic: "Assimetria",
-    difficulty: 2,
+    difficulty: 4,
     stem: "Numa célula que inicia a apoptose, o cálcio do citosol sobe e, em pouco tempo, a fosfatidilserina aparece no folheto externo.",
     command: "Que par de eventos explica essa mudança?",
     options: {
@@ -174,7 +174,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-mem-o09",
     topic: "Proteínas de membrana",
-    difficulty: 2,
+    difficulty: 3,
     stem: "O gráfico de hidropatia de uma proteína de membrana recém-sequenciada mostra sete picos, cada um com cerca de 20 aminoácidos muito hidrofóbicos.",
     command: "Qual a interpretação mais provável?",
     options: {
@@ -246,7 +246,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-mem-o13",
     topic: "Proteínas de membrana",
-    difficulty: 3,
+    difficulty: 4,
     stem: "Uma proteína de sinalização é sintetizada no citosol e só depois se prende à face interna da membrana plasmática. Quando o sinal cessa, ela volta ao citosol, porque o grupo lipídico que a segurava foi removido.",
     command: "Qual âncora lipídica tem esse comportamento reversível?",
     options: {
@@ -264,7 +264,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-mem-o14",
     topic: "Fluidez",
-    difficulty: 3,
+    difficulty: 4,
     stem: 'Na tutoria, um aluno afirma: "O colesterol sempre deixa a membrana menos fluida." O tutor pede ao grupo que corrija a frase com base nos livros de aprofundamento.',
     command: "Qual correção é a mais completa?",
     options: {
@@ -282,7 +282,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-mem-o15",
     topic: "Hemácia",
-    difficulty: 3,
+    difficulty: 2,
     stem: "Uma criança com anemia tem, no esfregaço de sangue, hemácias esféricas em vez de bicôncavas, que se rompem com facilidade. A investigação aponta um defeito genético numa proteína da membrana.",
     command: "Qual proteína e qual mecanismo são os mais prováveis?",
     options: {
@@ -339,7 +339,7 @@ const discursivas: DiscursiveQuestion[] = [
     ...disc,
     id: "aes1-mem-d01",
     topic: "Assimetria e sinalização",
-    difficulty: 2,
+    difficulty: 3,
     stem: "Na tutoria, o caso é de um paciente em investigação de distúrbio de coagulação. O tutor aproveita para discutir por que a membrana plasmática não é igual dos dois lados.",
     items: [
       {
@@ -372,7 +372,7 @@ const discursivas: DiscursiveQuestion[] = [
     ...disc,
     id: "aes1-mem-d02",
     topic: "Hemácia",
-    difficulty: 3,
+    difficulty: 4,
     stem: "A hemácia foi o modelo que revelou a estrutura da membrana. Explique por quê, usando o que se sabe sobre ela.",
     items: [
       {
@@ -407,7 +407,7 @@ const discursivas: DiscursiveQuestion[] = [
     ...disc,
     id: "aes1-mem-d03",
     topic: "Proteínas de membrana",
-    difficulty: 3,
+    difficulty: 4,
     stem: "No laboratório, o grupo recebe uma proteína de membrana desconhecida e precisa descobrir como ela se prende à bicamada.",
     items: [
       {

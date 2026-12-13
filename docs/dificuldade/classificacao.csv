@@ -1,0 +1,594 @@
+id,area,eixo,tipo,A,B,C,D,E,soma,nivel,nota
+anat-d1,anatomia,referenciais,discursiva,1,1,1,2,0,5,3,posição anatômica e planos aplicados ao laudo; 4 ideias no item b
+anat-d2,anatomia,osteologia-geral,discursiva,1,1,1,2,0,5,3,classificação dos ossos e lâmina epifisial; explicar consequência da lesão
+anat-d3,anatomia,osteologia-geral,discursiva,1,2,1,2,1,7,4,ciclo de remodelação e efeito do estrogênio em cadeia; fronteira com fisiologia
+anat-d4,anatomia,cranio,discursiva,2,2,1,2,0,7,4,figura + ptério + artéria meníngea média e intervalo lúcido (cadeia causal)
+anat-d5,anatomia,cranio,discursiva,1,1,1,2,1,6,4,neuro x viscerocrânio e fontículos com épocas de fechamento
+anat-d6,anatomia,contracao,discursiva,2,2,1,2,0,7,4,junção neuromuscular aplicada à miastenia e ao anticolinesterásico
+anat-d7,anatomia,contracao,discursiva,2,2,1,2,0,7,4,acoplamento excitação-contração (5 ideias) e rigor mortis pelo ATP
+anat-d8,anatomia,miologia,discursiva,2,2,1,2,0,7,4,relacionar achados da paralisia facial aos músculos; mastigação por V3
+anat-d9,anatomia,miologia,discursiva,2,1,1,2,0,6,4,"figura do ECM, fixações, inervação e postura do torcicolo pela ação unilateral"
+anat-d10,anatomia,coluna,discursiva,1,1,1,1,0,4,3,curvaturas e definições ligadas a cada pessoa do caso
+anat-d11,anatomia,coluna,discursiva,2,2,1,2,0,7,4,camadas da punção lombar em ordem e por que abaixo de L II
+anat-d12,anatomia,dorso,discursiva,1,1,1,2,0,5,3,extrínsecos x próprios do dorso e colunas do eretor
+anat-d13,anatomia,parede-abdominal,discursiva,1,2,1,2,1,7,4,bainha do reto acima e abaixo da linha arqueada; camadas da parede
+anat-d14,anatomia,parede-abdominal,discursiva,2,2,1,2,0,7,4,canal inguinal completo e classificar a hérnia pelos vasos epigástricos
+anat-d15,anatomia,assoalho-pelvico,discursiva,2,2,1,2,1,8,5,"diafragma da pelve, inervação e mecanismo dos sintomas pós-parto"
+anat-o16,anatomia,referenciais,objetiva,0,0,0,0,0,0,1,plano transverso; o enunciado já dá a definição
+anat-o17,anatomia,referenciais,objetiva,1,1,0,2,0,4,3,termos de relação em afirmações I-IV
+anat-o18,anatomia,referenciais,objetiva,1,1,0,1,0,3,2,plano e eixo da abdução
+anat-o19,anatomia,referenciais,objetiva,0,0,0,0,0,0,1,contralateral; opções trazem a definição
+anat-o20,anatomia,osteologia-geral,objetiva,0,0,0,0,0,0,1,patela sesamoide; o enunciado diz que fica no tendão
+anat-o21,anatomia,osteologia-geral,objetiva,0,1,0,1,1,3,2,medula vermelha no osso esponjoso de ossos planos
+anat-o22,anatomia,osteologia-geral,objetiva,0,1,0,2,0,3,2,funções do osso em afirmações I-IV
+anat-o23,anatomia,osteologia-geral,objetiva,0,0,0,0,0,0,1,osteoclasto; opções descrevem cada célula
+anat-o24,anatomia,osteologia-geral,objetiva,2,1,1,1,0,5,3,deduzir da acondroplasia endocondral x intramembranosa
+anat-o25,anatomia,cranio,objetiva,0,1,0,1,0,2,2,identificar três ossos na figura
+anat-o26,anatomia,cranio,objetiva,0,1,0,1,1,3,2,"forame oval na figura, vizinho de redondo e espinhoso"
+anat-o27,anatomia,cranio,objetiva,0,0,0,1,1,2,2,conteúdo do forame jugular
+anat-o28,anatomia,cranio,objetiva,0,1,0,1,1,3,2,trajeto do alveolar inferior até o forame mentual
+anat-o29,anatomia,cranio,objetiva,0,0,0,0,0,0,1,sutura sagital; o enunciado dá o trajeto bregma-lambda
+anat-o30,anatomia,cranio,objetiva,1,1,1,0,0,3,2,rinorreia e anosmia levam à lâmina cribriforme
+anat-o31,anatomia,contracao,objetiva,1,1,0,1,0,3,2,bandas do sarcômero na contração
+anat-o32,anatomia,contracao,objetiva,0,1,0,1,0,2,2,Ca2+ na troponina C; distrator do músculo liso
+anat-o33,anatomia,contracao,objetiva,1,0,0,2,1,4,3,toxina botulínica x curare x anticolinesterásico
+anat-o34,anatomia,contracao,objetiva,0,0,0,0,0,0,1,unidade motora; a alternativa certa se explica
+anat-o35,anatomia,contracao,objetiva,1,0,0,0,0,1,1,contração excêntrica; o enunciado descreve o alongamento
+anat-o36,anatomia,miologia,objetiva,0,1,0,1,0,2,2,"temporal na figura, com ação e inervação"
+anat-o37,anatomia,miologia,objetiva,1,1,1,0,0,3,2,bucinador pelo acúmulo de alimento
+anat-o38,anatomia,miologia,objetiva,0,1,0,2,0,3,2,"orbicular do olho + nervo facial, combinações próximas"
+anat-o39,anatomia,miologia,objetiva,0,0,0,1,0,1,1,pterigóideo lateral; o enunciado dá a ação
+anat-o40,anatomia,miologia,objetiva,0,0,0,1,1,2,2,platisma e ramo cervical do VII
+anat-o41,anatomia,miologia,objetiva,1,1,1,0,0,3,2,acessório e trapézio pela lesão no trígono lateral
+anat-o42,anatomia,miologia,objetiva,0,0,0,1,0,1,1,infra-hióideos; o enunciado lista os músculos
+anat-o43,anatomia,coluna,objetiva,0,1,0,1,0,2,2,curvaturas secundárias na figura
+anat-o44,anatomia,coluna,objetiva,1,1,0,2,1,5,3,"atlas e áxis em afirmações I-IV (forame transversário, sem disco)"
+anat-o45,anatomia,coluna,objetiva,0,1,0,2,1,4,3,fóveas costais na figura; opções b e c invertidas
+anat-o46,anatomia,coluna,objetiva,1,1,0,1,1,4,3,direção posterolateral da hérnia de disco
+anat-o47,anatomia,coluna,objetiva,0,0,0,1,0,1,1,C VII vértebra proeminente
+anat-o48,anatomia,coluna,objetiva,1,1,1,0,1,4,3,espondilólise na ginasta
+anat-o49,anatomia,dorso,objetiva,0,1,1,1,0,3,2,romboides na figura; o enunciado dá o nervo
+anat-o50,anatomia,dorso,objetiva,1,1,1,0,0,3,2,latíssimo do dorso pela ação perdida
+anat-o51,anatomia,dorso,objetiva,0,1,0,2,0,3,2,músculos próprios do dorso em afirmações I-IV
+anat-o52,anatomia,dorso,objetiva,1,1,0,0,1,3,2,multífido pela descrição
+anat-o53,anatomia,parede-abdominal,objetiva,0,0,0,1,0,1,1,ordem dos músculos planos
+anat-o54,anatomia,parede-abdominal,objetiva,0,1,1,1,0,3,2,anel inguinal superficial na figura
+anat-o55,anatomia,parede-abdominal,objetiva,0,0,0,0,1,1,1,dermátomo T10; a opção diz nível do umbigo
+anat-o56,anatomia,parede-abdominal,objetiva,0,0,0,1,1,2,2,ligamento inguinal = margem do oblíquo externo
+anat-o57,anatomia,parede-abdominal,objetiva,0,1,0,1,2,4,3,origem do cremaster e ramo genital do genitofemoral
+anat-o58,anatomia,assoalho-pelvico,objetiva,0,0,0,0,0,0,1,levantador do ânus na figura; a opção certa se explica
+anat-o59,anatomia,assoalho-pelvico,objetiva,0,0,0,1,1,2,2,puborretal; o enunciado descreve a alça
+anat-o60,anatomia,assoalho-pelvico,objetiva,0,0,0,1,1,2,2,corpo do períneo descrito no enunciado
+anat-n2-d1,anatomia,artrologia-geral,discursiva,1,1,0,1,1,4,3,componentes da sinovial e origem da dor articular
+anat-n2-d2,anatomia,esqueleto-ms,discursiva,1,1,1,1,1,5,3,Colles pelo caso e escafoide com necrose avascular
+anat-n2-d3,anatomia,articulacoes-ms,discursiva,1,1,0,1,0,3,2,"instabilidade do ombro, nervo axilar e manguito"
+anat-n2-d4,anatomia,miologia-ms,discursiva,0,1,0,1,1,3,2,compartimentos do braço e antebraço e a exceção do braquiorradial
+anat-n2-d5,anatomia,plexo-braquial-nervos-ms,discursiva,1,2,1,1,1,6,4,"Erb pelo quadro: raízes, mecanismo, músculos; comparar com Klumpke"
+anat-n2-d6,anatomia,esqueleto-mi,discursiva,1,1,0,1,1,4,3,tíbia na fratura exposta e transmissão de peso ao tálus
+anat-n2-d7,anatomia,articulacoes-mi,discursiva,1,1,1,1,1,5,3,tríade infeliz e gaveta anterior
+anat-n2-d8,anatomia,miologia-mi,discursiva,1,1,1,1,1,5,3,"Trendelenburg: músculos, nervo, marcha e outra causa"
+anat-n2-d9,anatomia,nervos-mi-plexo-lombossacral,discursiva,1,1,1,1,1,5,3,fibular comum no colo da fíbula e pé em gota
+anat-n2-d10,anatomia,pratica-articular,discursiva,1,1,0,2,0,4,3,plano e eixo de três movimentos; definições de lesões
+anat-n2-o1,anatomia,artrologia-geral,objetiva,0,1,0,2,0,3,2,lâmina epifisial como sincondrose x sínfise
+anat-n2-o2,anatomia,artrologia-geral,objetiva,1,0,0,2,1,4,3,metacarpofalângica elipsóidea x selar
+anat-n2-o3,anatomia,artrologia-geral,objetiva,0,1,0,2,1,4,3,afirmações sobre articulações; dor na cápsula fibrosa
+anat-n2-o4,anatomia,esqueleto-ms,objetiva,1,1,1,1,1,5,3,ECM eleva o fragmento medial da clavícula
+anat-n2-o5,anatomia,esqueleto-ms,objetiva,0,0,0,0,0,0,1,radial; o enunciado cita o sulco do nervo radial
+anat-n2-o6,anatomia,esqueleto-ms,objetiva,1,1,1,1,1,5,3,tabaqueira anatômica: escafoide e necrose avascular
+anat-n2-o7,anatomia,articulacoes-ms,objetiva,1,1,1,1,1,5,3,cotovelo da babá pelo mecanismo
+anat-n2-o8,anatomia,articulacoes-ms,objetiva,0,0,0,1,0,1,1,nervo axilar; o enunciado dá a relação com a cápsula
+anat-n2-o9,anatomia,articulacoes-ms,objetiva,0,1,0,1,0,2,2,correspondência articulação-tipo
+anat-n2-o10,anatomia,miologia-ms,objetiva,0,0,0,0,0,0,1,musculocutâneo do compartimento anterior
+anat-n2-o11,anatomia,miologia-ms,objetiva,0,0,0,1,1,2,2,braquiorradial descrito no enunciado
+anat-n2-o12,anatomia,miologia-ms,objetiva,0,0,0,2,1,3,2,interósseos dorsais x palmares
+anat-n2-o13,anatomia,plexo-braquial-nervos-ms,objetiva,1,1,1,1,0,4,3,Erb-Duchenne pelas raízes C5-C6
+anat-n2-o14,anatomia,plexo-braquial-nervos-ms,objetiva,1,0,1,0,0,2,2,queda do punho = radial
+anat-n2-o15,anatomia,plexo-braquial-nervos-ms,objetiva,1,1,0,2,2,6,4,túnel do carpo em afirmações; palma central poupada
+anat-n2-o16,anatomia,esqueleto-mi,objetiva,0,0,0,1,0,1,1,tálus descrito no enunciado
+anat-n2-o17,anatomia,esqueleto-mi,objetiva,0,0,0,0,0,0,1,fíbula não sustenta peso
+anat-n2-o18,anatomia,esqueleto-mi,objetiva,0,0,0,0,2,2,2,ângulo de inclinação do fêmur (número)
+anat-n2-o19,anatomia,articulacoes-mi,objetiva,1,0,1,0,1,3,2,entorse em inversão: talofibular anterior
+anat-n2-o20,anatomia,articulacoes-mi,objetiva,0,0,0,1,0,1,1,"gaveta anterior = LCA, dita no enunciado"
+anat-n2-o21,anatomia,articulacoes-mi,objetiva,1,1,0,2,1,5,3,colo do fêmur: rotação lateral e artérias retinaculares
+anat-n2-o22,anatomia,miologia-mi,objetiva,1,1,1,2,0,5,3,Trendelenburg: o lado fraco é o apoiado
+anat-n2-o23,anatomia,miologia-mi,objetiva,0,1,0,0,0,1,1,quadríceps: ação e nervo
+anat-n2-o24,anatomia,miologia-mi,objetiva,0,1,0,1,0,2,2,fibulares: eversão e fibular superficial
+anat-n2-o25,anatomia,nervos-mi-plexo-lombossacral,objetiva,0,0,0,1,0,1,1,injeção glútea no quadrante superolateral
+anat-n2-o26,anatomia,nervos-mi-plexo-lombossacral,objetiva,1,0,1,0,0,2,2,pé em gota = fibular comum
+anat-n2-o27,anatomia,nervos-mi-plexo-lombossacral,objetiva,0,1,0,2,1,4,3,nervo isquiático em afirmações I-IV
+anat-n2-o28,anatomia,pratica-articular,objetiva,1,1,0,1,0,3,2,plano e eixo da flexão do cotovelo
+anat-n2-o29,anatomia,pratica-articular,objetiva,1,1,0,1,0,3,2,plano e eixo da supinação
+anat-n2-o30,anatomia,pratica-articular,objetiva,0,0,0,1,0,1,1,entorse moderada; o enunciado dá a definição
+anat-irr-o1,anatomia,irrigacao-ms,objetiva,0,1,0,1,1,3,2,ramos da 2ª parte da axilar
+anat-irr-o2,anatomia,irrigacao-ms,objetiva,0,0,0,1,1,2,2,fim da axilar no redondo maior
+anat-irr-o3,anatomia,irrigacao-ms,objetiva,2,2,1,1,2,8,5,circulação colateral da escápula com fluxo invertido na subescapular
+anat-irr-o4,anatomia,irrigacao-ms,objetiva,0,1,0,1,1,3,2,colo cirúrgico: axilar e circunflexa posterior
+anat-irr-o5,anatomia,irrigacao-ms,objetiva,0,0,0,1,0,1,1,braquial profunda no sulco do radial
+anat-irr-o6,anatomia,irrigacao-ms,objetiva,0,0,0,2,2,4,3,artéria sobre e nervo sob o ligamento transverso
+anat-irr-o7,anatomia,irrigacao-ms,objetiva,1,1,0,1,1,4,3,onde comprimir a braquial e por quê
+anat-ref-d1,anatomia,referenciais,discursiva,1,1,1,1,1,5,3,pronação e supinação com rádio e ulna; pronação do pé
+anat-ref-d2,anatomia,referenciais,discursiva,2,2,1,2,1,8,5,convenções de imagem para corrigir o lado do nódulo
+anat-ref-d3,anatomia,referenciais,discursiva,1,1,1,2,0,5,3,movimentos do pescoço com plano e eixo; hiperextensão
+anat-ref-o1,anatomia,referenciais,objetiva,0,0,0,1,0,1,1,definição da posição anatômica
+anat-ref-o2,anatomia,referenciais,objetiva,1,1,0,1,0,3,2,bilateral x unilateral x ipsilateral
+anat-ref-o3,anatomia,referenciais,objetiva,0,0,0,0,0,0,1,oposição do polegar
+anat-ref-o4,anatomia,referenciais,objetiva,1,1,0,1,1,4,3,"flexão do joelho com plano, eixo e a exceção do joelho"
+anat-ref-o6,anatomia,referenciais,objetiva,0,0,0,1,2,3,2,pronação do pé (exceção ao termo do antebraço)
+anat-ref-o7,anatomia,referenciais,objetiva,0,0,0,0,0,0,1,dorso do pé
+anat-ref-o8,anatomia,referenciais,objetiva,0,0,0,1,2,3,2,referência do 3º dedo na abdução (exceção)
+anat-ref-o9,anatomia,referenciais,objetiva,0,0,0,1,0,1,1,supinação; o enunciado diz palma para cima
+anat-ref-o5,anatomia,referenciais,objetiva,1,1,0,1,1,4,3,convenção de leitura da TC axial
+anat-ref-o10,anatomia,referenciais,objetiva,1,1,0,2,2,6,4,planos do polegar girado (exceção)
+anat-ref-o11,anatomia,referenciais,objetiva,2,1,0,2,2,7,4,corte transverso do pé fica no plano frontal
+anat-ref-o12,anatomia,referenciais,objetiva,1,0,0,1,1,3,2,variação anatômica e padrão mais comum
+histo-nervo-01,histologia,nervo-periferico,objetiva,0,0,0,2,0,2,2,perineuro pela descrição; trio epi/peri/endo
+histo-nervo-02,histologia,nervo-periferico,objetiva,0,0,0,2,0,2,2,epineuro pela descrição
+histo-nervo-03,histologia,nervo-periferico,objetiva,0,0,0,1,0,1,1,célula de Schwann x oligodendrócito
+histo-nervo-04,histologia,nervo-periferico,objetiva,0,1,0,2,1,4,3,conteúdo do endoneuro em afirmações
+histo-nervo-05,histologia,nervo-periferico,objetiva,1,1,0,1,1,4,3,função de barreira do perineuro pela estrutura
+histo-nervo-06,histologia,nervo-periferico,objetiva,1,1,1,1,0,4,3,reconhecer nervo em corte pela descrição a 4x e 40x
+histo-nervo-07,histologia,nervo-periferico,objetiva,0,0,0,2,2,4,3,nódulo de Ranvier; distratores da lâmina basal e do tamanho do internódulo
+histo-nervo-08,histologia,nervo-periferico,objetiva,1,1,0,1,0,3,2,condução saltatória
+histo-nervo-09,histologia,nervo-periferico,objetiva,0,0,0,1,2,3,2,velocidades de condução (números)
+histo-nervo-10,histologia,nervo-periferico,objetiva,1,1,0,1,1,4,3,mielina e gordura pálidas pela extração de lipídio
+histo-esq-01,histologia,musculo-esqueletico,objetiva,0,0,0,2,0,2,2,perimísio
+histo-esq-02,histologia,musculo-esqueletico,objetiva,0,0,0,1,0,1,1,núcleos periféricos do esquelético
+histo-esq-03,histologia,musculo-esqueletico,objetiva,0,0,0,1,1,2,2,composição do endomísio
+histo-esq-04,histologia,musculo-esqueletico,objetiva,0,0,0,0,0,0,1,células satélites
+histo-esq-05,histologia,musculo-esqueletico,objetiva,1,0,0,0,0,1,1,continuidade dos envoltórios com o tendão
+histo-card-01,histologia,musculo-cardiaco,objetiva,0,0,0,1,0,1,1,discos intercalares
+histo-card-02,histologia,musculo-cardiaco,objetiva,0,1,0,1,1,3,2,junções das partes transversal e lateral do disco
+histo-card-03,histologia,musculo-cardiaco,objetiva,0,0,0,0,0,0,1,núcleo central do cardiomiócito
+histo-card-04,histologia,musculo-cardiaco,objetiva,1,1,1,1,0,4,3,cicatriz pós-infarto: o cardíaco não se regenera
+histo-liso-01,histologia,musculo-liso,objetiva,0,0,0,1,0,1,1,músculo liso pela descrição
+histo-liso-02,histologia,musculo-liso,objetiva,0,1,0,0,0,1,1,onde não há músculo liso
+histo-liso-03,histologia,musculo-liso,objetiva,0,0,0,2,1,3,2,multiunitário x unitário (ordem trocada nas opções)
+histo-liso-04,histologia,musculo-liso,objetiva,1,1,0,2,0,4,3,regeneração comparada dos três músculos
+histo-esofago-01,histologia,esofago,objetiva,0,0,0,2,0,2,2,estratificado pavimentoso não queratinizado
+histo-esofago-02,histologia,esofago,objetiva,0,0,0,1,0,1,1,só a camada basal toca a lâmina basal
+histo-esofago-03,histologia,esofago,objetiva,0,0,0,1,1,2,2,células de Langerhans no esôfago
+histo-esofago-04,histologia,esofago,objetiva,0,0,0,0,1,1,1,outros locais do mesmo epitélio
+histo-pele-01,histologia,pele,objetiva,0,0,0,0,0,0,1,camada córnea
+histo-pele-02,histologia,pele,objetiva,0,0,0,1,0,1,1,derme reticular: denso não modelado
+histo-pele-03,histologia,pele,objetiva,0,0,0,1,0,1,1,camada espinhosa
+histo-pele-04,histologia,pele,objetiva,0,1,0,1,0,2,2,camadas da epiderme em afirmações
+histo-bexiga-01,histologia,bexiga,objetiva,0,0,0,0,0,0,1,epitélio de transição pela descrição
+histo-bexiga-02,histologia,bexiga,objetiva,0,0,0,1,0,1,1,urotélio só no trato urinário
+histo-bexiga-03,histologia,bexiga,objetiva,0,0,0,0,1,1,1,"origem do nome ""de transição"""
+histo-aorta-01,histologia,aorta,objetiva,0,0,0,0,0,0,1,membranas elásticas fenestradas
+histo-aorta-02,histologia,aorta,objetiva,0,0,0,1,0,1,1,vasa vasorum
+histo-aorta-03,histologia,aorta,objetiva,0,0,0,0,1,1,1,exemplos de artérias elásticas
+histo-aorta-04,histologia,aorta,objetiva,0,0,0,2,0,2,2,limitante elástica interna
+histo-tecido-adiposo-01,histologia,tecido-adiposo,objetiva,0,0,0,1,0,1,1,adiposo unilocular x multilocular
+histo-tecido-adiposo-02,histologia,tecido-adiposo,objetiva,1,0,0,0,0,1,1,por que o adipócito aparece vazio
+histo-tecido-adiposo-03,histologia,tecido-adiposo,objetiva,1,1,0,0,0,2,2,adiposo x pulmão na lâmina
+histo-pulmao-01,histologia,pulmao,objetiva,0,0,0,1,0,1,1,pneumócito tipo I
+histo-pulmao-02,histologia,pulmao,objetiva,0,0,0,0,0,0,1,corpos lamelares e surfactante
+histo-pulmao-03,histologia,pulmao,objetiva,0,1,0,1,1,3,2,pneumócitos em afirmações (95%)
+histo-pulmao-04,histologia,pulmao,objetiva,0,0,1,0,0,1,1,macrófagos alveolares do fumante
+histo-cerebelo-01,histologia,cerebelo,objetiva,0,0,0,1,0,1,1,camada molecular
+histo-cerebelo-02,histologia,cerebelo,objetiva,0,0,0,0,0,0,1,células de Purkinje (a opção certa se explica)
+histo-cerebelo-03,histologia,cerebelo,objetiva,0,0,0,0,1,1,1,glomérulos cerebelares
+histo-cortex-cerebral-01,histologia,cortex-cerebral,objetiva,0,0,0,0,1,1,1,seis camadas (número)
+histo-cortex-cerebral-02,histologia,cortex-cerebral,objetiva,1,0,0,1,0,2,2,camada profunda junto à substância branca
+histo-cortex-cerebral-03,histologia,cortex-cerebral,objetiva,1,0,1,1,0,3,2,reconhecer cerebelo pela faixa granulosa
+histo-arteria-muscular-01,histologia,arteria-muscular,objetiva,0,0,0,2,0,2,2,média de músculo liso x de membranas elásticas
+histo-arteria-muscular-02,histologia,arteria-muscular,objetiva,0,0,0,2,0,2,2,limitante elástica interna
+histo-arteria-muscular-03,histologia,arteria-muscular,objetiva,1,1,0,1,0,3,2,comparar aorta e artéria muscular
+histo-glandula-salivar-01,histologia,glandula-salivar,objetiva,0,0,0,0,0,0,1,células serosas e mucosas
+histo-glandula-salivar-02,histologia,glandula-salivar,objetiva,0,0,0,0,1,1,1,células mioepiteliais
+histo-glandula-salivar-03,histologia,glandula-salivar,objetiva,0,0,0,1,1,2,2,núcleo da célula serosa
+histo-tireoide-01,histologia,tireoide,objetiva,0,0,0,0,0,0,1,coloide
+histo-tireoide-02,histologia,tireoide,objetiva,0,0,0,1,0,1,1,armazenamento extracelular no coloide
+histo-tireoide-03,histologia,tireoide,objetiva,0,0,0,1,0,1,1,tireoglobulina
+histo-colon-01,histologia,colon,objetiva,0,1,0,1,0,2,2,cólon pela ausência de vilosidades
+histo-colon-02,histologia,colon,objetiva,0,0,0,1,2,3,2,criptas do cólon sem Paneth (exceção)
+histo-colon-03,histologia,colon,objetiva,0,0,0,1,1,2,2,plexo mioentérico x submucoso
+histo-esfregaco-sangue-01,histologia,esfregaco-sangue,objetiva,0,0,0,0,0,0,1,hemácias
+histo-esfregaco-sangue-02,histologia,esfregaco-sangue,objetiva,0,0,0,1,0,1,1,neutrófilo
+histo-esfregaco-sangue-03,histologia,esfregaco-sangue,objetiva,0,0,0,2,0,2,2,eosinófilo x basófilo
+histo-esfregaco-sangue-04,histologia,esfregaco-sangue,objetiva,0,1,0,0,0,1,1,monócito vira macrófago
+histo-esfregaco-sangue-05,histologia,esfregaco-sangue,objetiva,0,0,0,2,1,3,2,granulômero x hialômero
+histo-esfregaco-sangue-06,histologia,esfregaco-sangue,objetiva,0,0,0,1,0,1,1,linfócito pequeno
+histo-cartilagem-01,histologia,cartilagem,objetiva,0,0,0,1,0,1,1,lacunas x lacunas de Howship
+histo-cartilagem-02,histologia,cartilagem,objetiva,0,0,0,0,0,0,1,grupo isógeno
+histo-cartilagem-03,histologia,cartilagem,objetiva,0,0,0,1,0,1,1,pericôndrio
+histo-cartilagem-04,histologia,cartilagem,objetiva,0,1,0,1,1,3,2,fibrocartilagem pelas características
+histo-pulmao-05,histologia,pulmao,objetiva,0,1,0,0,1,2,2,bronquíolo sem cartilagem nem glândulas
+histo-cerebelo-04,histologia,cerebelo,objetiva,0,0,0,1,2,3,2,impregnação pela prata cora neurofilamentos (técnica)
+histo-medula-espinal-01,histologia,medula-espinal,objetiva,0,0,0,0,0,0,1,substância cinzenta em H
+histo-medula-espinal-02,histologia,medula-espinal,objetiva,0,0,0,1,0,1,1,neurônios motores do corno ventral
+histo-medula-espinal-03,histologia,medula-espinal,objetiva,0,0,0,1,0,1,1,epêndima do canal central
+histo-medula-espinal-04,histologia,medula-espinal,objetiva,1,1,0,2,1,5,3,gânglio da raiz dorsal x gânglio autônomo
+paras-d1,parasitologia,introducao,discursiva,1,1,1,2,0,5,3,"conceitos de hospedeiro, vetor, monoxeno e heteroxeno aplicados a três parasitos"
+paras-d2,parasitologia,giardia-amebiase,discursiva,2,2,1,2,0,7,4,Giardia pela figura; esteatorreia sem sangue pelo mecanismo; exames seriados
+paras-d3,parasitologia,giardia-amebiase,discursiva,2,2,1,2,1,8,5,"estágios de E. histolytica, via porta ao fígado, lesão da mucosa e E. dispar"
+paras-d4,parasitologia,malaria-chagas,discursiva,2,2,2,2,0,8,5,"ciclo do P. vivax na figura, febre terçã e recaída por abandono da primaquina"
+paras-d5,parasitologia,malaria-chagas,discursiva,2,1,1,2,1,7,4,"triatomíneo, sinal de Romaña, transmissão pelas fezes; diagnóstico por fase"
+paras-d6,parasitologia,leishmania-toxo,discursiva,2,1,1,2,1,7,4,"leishmaniose tegumentar: vetor, ciclo, diagnóstico e forma mucosa tardia"
+paras-d7,parasitologia,leishmania-toxo,discursiva,2,2,1,2,1,8,5,"ciclo do Toxoplasma, vias de infecção e interpretação da sorologia na gestante"
+paras-d8,parasitologia,tricomoniase,discursiva,1,1,1,2,1,6,4,"Trichomonas: morfologia, transmissão, pH vaginal e tratamento do parceiro"
+paras-d9,parasitologia,tenia,discursiva,2,2,1,2,1,8,5,escólex e proglotes das tênias; teníase x cisticercose na mesma família
+paras-d10,parasitologia,esquistossomose,discursiva,2,2,1,2,0,7,4,ciclo do S. mansoni e hipertensão portal pré-sinusoidal com função preservada
+paras-d11,parasitologia,larva-migrans,discursiva,2,1,1,2,0,6,4,"larva migrans cutânea: ciclo no cão, hospedeiro acidental, exame de fezes inútil"
+paras-d12,parasitologia,ascaris-enterobius,discursiva,2,2,1,2,0,7,4,"ciclo do Ascaris, síndrome de Loeffler, oclusão e ovos não embrionados"
+paras-d13,parasitologia,ascaris-enterobius,discursiva,2,1,1,2,0,6,4,"Enterobius pela fita adesiva, autoinfecção e tratamento dos conviventes"
+paras-d14,parasitologia,ancilostoma-strongyloides,discursiva,2,2,1,2,1,8,5,"ciclo dos ancilostomídeos, cápsula bucal e mecanismo da anemia ferropriva"
+paras-d15,parasitologia,ancilostoma-strongyloides,discursiva,2,2,2,2,1,9,5,"autoinfecção do Strongyloides, hiperinfecção com sepse, Baermann e prevenção"
+paras-o16,parasitologia,introducao,objetiva,1,1,1,1,0,4,3,cão como reservatório de zoonose
+paras-o17,parasitologia,introducao,objetiva,0,1,0,2,0,3,2,vetor e tipos de ciclo em afirmações I-IV
+paras-o18,parasitologia,introducao,objetiva,1,0,1,0,0,2,2,comensalismo; o enunciado diz que não há dano
+paras-o19,parasitologia,giardia-amebiase,objetiva,0,1,1,1,0,3,2,cisto de Giardia na figura (fezes formadas)
+paras-o20,parasitologia,giardia-amebiase,objetiva,1,1,1,1,0,4,3,intolerância à lactose após giardíase
+paras-o21,parasitologia,giardia-amebiase,objetiva,1,0,0,0,1,2,2,três amostras seriadas
+paras-o22,parasitologia,giardia-amebiase,objetiva,1,1,1,0,0,3,2,trofozoíto hematófago sugere E. histolytica
+paras-o23,parasitologia,giardia-amebiase,objetiva,1,1,1,1,0,4,3,úlcera em botão de camisa pelo mecanismo
+paras-o24,parasitologia,giardia-amebiase,objetiva,1,1,1,1,1,5,3,abscesso amebiano: via porta e amebicida tecidual + luminal
+paras-o25,parasitologia,malaria-chagas,objetiva,2,1,1,1,1,6,4,sequestro de hemácias no P. falciparum explica a ausência de formas maduras
+paras-o26,parasitologia,malaria-chagas,objetiva,0,0,0,1,0,1,1,gota espessa
+paras-o27,parasitologia,malaria-chagas,objetiva,1,1,1,1,0,4,3,gametócitos em crescente de P. falciparum na figura
+paras-o28,parasitologia,malaria-chagas,objetiva,0,0,0,0,0,0,1,alvo dos mosquiteiros: Anopheles
+paras-o29,parasitologia,malaria-chagas,objetiva,1,1,1,1,1,5,3,"Chagas aguda por via oral (açaí), tripomastigota na figura"
+paras-o30,parasitologia,malaria-chagas,objetiva,1,0,1,0,0,2,2,megaesôfago e megacólon por destruição dos plexos
+paras-o31,parasitologia,malaria-chagas,objetiva,1,1,1,1,0,4,3,sorologia por dois métodos na fase crônica
+paras-o32,parasitologia,leishmania-toxo,objetiva,1,1,1,0,1,4,3,"leishmaniose visceral: agente, vetor e reservatório"
+paras-o33,parasitologia,leishmania-toxo,objetiva,0,0,0,1,0,1,1,amastigota descrita no enunciado
+paras-o34,parasitologia,leishmania-toxo,objetiva,1,1,1,0,1,4,3,leishmaniose mucosa anos após a úlcera
+paras-o35,parasitologia,leishmania-toxo,objetiva,1,1,1,1,0,4,3,neurotoxoplasmose por reativação na AIDS
+paras-o36,parasitologia,leishmania-toxo,objetiva,1,1,0,2,1,5,3,prevenção da toxoplasmose na gestante em afirmações
+paras-o37,parasitologia,leishmania-toxo,objetiva,1,1,1,1,0,4,3,toxoplasmose congênita na infecção primária
+paras-o38,parasitologia,tricomoniase,objetiva,0,0,0,0,0,0,1,Trichomonas sem cisto
+paras-o39,parasitologia,tricomoniase,objetiva,0,0,0,0,0,0,1,tratar o parceiro; a alternativa certa se explica
+paras-o40,parasitologia,tricomoniase,objetiva,0,0,0,1,1,2,2,hidrogenossomo descrito no enunciado
+paras-o41,parasitologia,tenia,objetiva,0,1,0,2,0,3,2,escólex com ganchos na figura; combinações espécie x hospedeiro
+paras-o42,parasitologia,tenia,objetiva,1,1,1,2,1,6,4,T. saginata pelas ramificações e pela carne; ovos não dão cisticerco
+paras-o43,parasitologia,tenia,objetiva,2,1,1,1,0,5,3,cisticercose em vegetariana pela ingestão de ovos de um portador
+paras-o44,parasitologia,tenia,objetiva,1,0,0,0,1,2,2,ovos de Taenia indistinguíveis
+paras-o45,parasitologia,esquistossomose,objetiva,0,1,1,0,0,2,2,ovo de S. mansoni na figura e hábitat do adulto
+paras-o46,parasitologia,esquistossomose,objetiva,1,1,1,2,0,5,3,Biomphalaria e cercária (miracídio como distrator)
+paras-o47,parasitologia,esquistossomose,objetiva,1,1,1,1,1,5,3,febre de Katayama em quem não vive em área endêmica
+paras-o48,parasitologia,esquistossomose,objetiva,0,0,1,1,1,3,2,Kato-Katz pela descrição
+paras-o49,parasitologia,esquistossomose,objetiva,0,1,0,2,0,3,2,esquistossomose em afirmações I-IV
+paras-o50,parasitologia,larva-migrans,objetiva,1,0,1,1,1,4,3,larva migrans cutânea x Toxocara
+paras-o51,parasitologia,larva-migrans,objetiva,1,1,0,1,0,3,2,por que o exame de fezes é negativo na larva migrans
+paras-o52,parasitologia,ascaris-enterobius,objetiva,0,1,0,1,0,2,2,ovo mamilonado de Ascaris
+paras-o53,parasitologia,ascaris-enterobius,objetiva,1,1,1,1,0,4,3,migração errática de Ascaris para o colédoco
+paras-o54,parasitologia,ascaris-enterobius,objetiva,1,1,1,0,1,4,3,vulvovaginite por Enterobius
+paras-o55,parasitologia,ascaris-enterobius,objetiva,1,1,1,0,0,3,2,reinfecção na enterobíase e tratamento da família
+paras-o56,parasitologia,ancilostoma-strongyloides,objetiva,0,0,0,2,1,3,2,cápsula bucal: Ancylostoma x Necator (ordem trocada)
+paras-o57,parasitologia,ancilostoma-strongyloides,objetiva,1,0,1,1,0,3,2,anemia ferropriva por espoliação
+paras-o58,parasitologia,ancilostoma-strongyloides,objetiva,0,0,1,1,1,3,2,Baermann pela descrição do aparelho
+paras-o59,parasitologia,ancilostoma-strongyloides,objetiva,1,1,0,1,1,4,3,por que Strongyloides sai como larva
+paras-o60,parasitologia,ancilostoma-strongyloides,objetiva,1,2,0,2,1,6,4,ancilostomídeos x Strongyloides em afirmações I-IV
+ic-d1,iniciacao-cientifica,ciencia-conhecimento,discursiva,2,1,1,2,0,6,4,tipos de conhecimento aplicados às três fontes do caso; falibilidade da ciência
+ic-d2,iniciacao-cientifica,ciencia-conhecimento,discursiva,2,2,1,2,0,7,4,etapas do método na figura ligadas a Semmelweis; indutivo x hipotético-dedutivo
+ic-d3,iniciacao-cientifica,mbe,discursiva,2,2,1,2,0,7,4,"componentes da MBE no caso, pergunta PICO e as cinco etapas"
+ic-d4,iniciacao-cientifica,tipos-pesquisa,discursiva,1,1,1,2,1,6,4,níveis da pirâmide e por que não aplicá-la mecanicamente (argumentar)
+ic-d5,iniciacao-cientifica,tipos-pesquisa,discursiva,2,1,1,1,0,5,3,coorte x caso-controle nos estudos de Doll e Hill
+ic-d6,iniciacao-cientifica,tipos-pesquisa,discursiva,2,2,1,2,1,8,5,"etapas do ensaio, randomização, sigilo, cegamento e intenção de tratar"
+ic-d7,iniciacao-cientifica,busca-ia,discursiva,2,2,1,2,0,7,4,"descritores x palavras livres, estratégia booleana e bases de dados"
+ic-d8,iniciacao-cientifica,busca-ia,discursiva,1,1,1,2,0,5,3,"referências inventadas pela IA, verificação e autoria"
+ic-d9,iniciacao-cientifica,vieses,discursiva,2,1,1,2,0,6,4,viés x erro aleatório; classificar três estudos; controlar confusão
+ic-d10,iniciacao-cientifica,vieses,discursiva,2,2,1,2,1,8,5,"ler o gráfico de floresta, responder ao colega; PRISMA e AMSTAR 2"
+ic-d11,iniciacao-cientifica,etica-humanos,discursiva,2,1,1,2,1,7,4,"Tuskegee pelos princípios de Belmont; Nuremberg, Helsinque e Res. 466"
+ic-d12,iniciacao-cientifica,etica-humanos,discursiva,2,1,1,2,1,7,4,trâmite CEP/CONEP e área temática especial
+ic-d13,iniciacao-cientifica,etica-humanos,discursiva,2,1,1,2,0,6,4,"TCLE, TALE e cuidados com adolescentes"
+ic-d14,iniciacao-cientifica,animais,discursiva,2,1,1,2,1,7,4,"3Rs no caso, Lei Arouca, CONCEA e CEUA"
+ic-d15,iniciacao-cientifica,integridade,discursiva,2,1,1,2,1,7,4,"Lattes, ORCID, Plataforma Brasil; autoria honorária e fantasma; FFP"
+ic-o16,iniciacao-cientifica,ciencia-conhecimento,objetiva,1,0,0,0,0,1,1,conhecimento popular; o enunciado dá a pista da tradição
+ic-o17,iniciacao-cientifica,ciencia-conhecimento,objetiva,0,1,0,2,0,3,2,características do conhecimento científico em afirmações
+ic-o18,iniciacao-cientifica,ciencia-conhecimento,objetiva,1,0,1,1,0,3,2,pesquisa básica x aplicada
+ic-o19,iniciacao-cientifica,ciencia-conhecimento,objetiva,1,1,1,1,0,4,3,falseabilidade (Popper)
+ic-o20,iniciacao-cientifica,mbe,objetiva,1,0,1,1,0,3,2,componente dos valores do paciente na figura da MBE
+ic-o21,iniciacao-cientifica,mbe,objetiva,0,0,0,1,0,1,1,o desfecho no PICO
+ic-o22,iniciacao-cientifica,mbe,objetiva,0,0,0,1,0,1,1,ordem das etapas da MBE
+ic-o23,iniciacao-cientifica,mbe,objetiva,1,1,1,0,1,4,3,estudo CAST: desfecho substituto
+ic-o24,iniciacao-cientifica,tipos-pesquisa,objetiva,1,1,1,1,0,4,3,estudo transversal e sequência temporal
+ic-o25,iniciacao-cientifica,tipos-pesquisa,objetiva,1,0,1,1,0,3,2,pesquisa descritiva quanto aos objetivos
+ic-o26,iniciacao-cientifica,tipos-pesquisa,objetiva,1,0,1,0,0,2,2,pesquisa qualitativa
+ic-o27,iniciacao-cientifica,tipos-pesquisa,objetiva,1,0,1,1,0,3,2,pesquisa bibliográfica x documental
+ic-o28,iniciacao-cientifica,tipos-pesquisa,objetiva,1,1,1,0,0,3,2,"série de casos (aids, 1981)"
+ic-o29,iniciacao-cientifica,tipos-pesquisa,objetiva,2,1,1,1,0,5,3,calcular o risco relativo a partir da figura
+ic-o30,iniciacao-cientifica,tipos-pesquisa,objetiva,1,1,1,0,1,4,3,razão de chances no caso-controle
+ic-o31,iniciacao-cientifica,tipos-pesquisa,objetiva,1,1,1,0,1,4,3,estudo ecológico e falácia ecológica
+ic-o32,iniciacao-cientifica,busca-ia,objetiva,1,1,0,2,0,4,3,operadores booleanos no diagrama (permutações)
+ic-o33,iniciacao-cientifica,busca-ia,objetiva,1,0,0,0,0,1,1,vantagem dos descritores; a alternativa certa se explica
+ic-o34,iniciacao-cientifica,busca-ia,objetiva,0,0,0,1,1,2,2,LILACS; o enunciado cita BIREME e BVS
+ic-o35,iniciacao-cientifica,busca-ia,objetiva,1,1,0,2,1,5,3,"sintaxe de busca (truncamento, aspas, parênteses)"
+ic-o36,iniciacao-cientifica,busca-ia,objetiva,1,0,1,0,0,2,2,descartar referência inexistente gerada por IA
+ic-o37,iniciacao-cientifica,busca-ia,objetiva,1,0,1,0,0,2,2,IA não pode ser autora
+ic-o38,iniciacao-cientifica,vieses,objetiva,1,1,1,0,2,5,3,efeito do trabalhador sadio (viés de seleção)
+ic-o39,iniciacao-cientifica,vieses,objetiva,1,1,1,1,1,5,3,gráfico de funil assimétrico: viés de publicação
+ic-o40,iniciacao-cientifica,vieses,objetiva,1,1,1,1,0,4,3,viés de aferição e cegamento dos avaliadores
+ic-o41,iniciacao-cientifica,vieses,objetiva,1,1,0,2,0,4,3,confusão em afirmações I-IV
+ic-o42,iniciacao-cientifica,vieses,objetiva,0,0,1,1,1,3,2,STROBE para coorte
+ic-o43,iniciacao-cientifica,vieses,objetiva,1,1,1,1,2,6,4,regra do julgamento global da RoB 2
+ic-o44,iniciacao-cientifica,etica-humanos,objetiva,0,1,0,2,1,4,3,linha do tempo da ética em pesquisa (ordem)
+ic-o45,iniciacao-cientifica,etica-humanos,objetiva,1,0,0,0,1,2,2,revisão bibliográfica não passa pelo CEP
+ic-o46,iniciacao-cientifica,etica-humanos,objetiva,1,0,1,1,0,3,2,princípio da justiça
+ic-o47,iniciacao-cientifica,etica-humanos,objetiva,1,1,1,1,1,5,3,ressarcimento x indenização
+ic-o48,iniciacao-cientifica,etica-humanos,objetiva,1,0,1,0,1,3,2,placebo quando há tratamento eficaz
+ic-o49,iniciacao-cientifica,etica-humanos,objetiva,0,0,0,0,0,0,1,retirada do consentimento
+ic-o50,iniciacao-cientifica,etica-humanos,objetiva,0,1,0,2,0,3,2,composição e papel do CEP em afirmações
+ic-o51,iniciacao-cientifica,animais,objetiva,0,0,1,1,0,2,2,substituição nos 3Rs
+ic-o52,iniciacao-cientifica,animais,objetiva,0,0,0,2,0,2,2,CEUA e CEP (ordem trocada nas opções)
+ic-o53,iniciacao-cientifica,animais,objetiva,0,0,0,0,0,0,1,refinamento; a alternativa certa se explica
+ic-o54,iniciacao-cientifica,integridade,objetiva,1,1,1,2,0,5,3,falsificação x fabricação
+ic-o55,iniciacao-cientifica,integridade,objetiva,1,1,1,1,1,5,3,autoplágio e plágio de ideia
+ic-o56,iniciacao-cientifica,integridade,objetiva,1,0,1,0,0,2,2,retratação do artigo da vacina
+ic-o57,iniciacao-cientifica,integridade,objetiva,0,0,0,1,0,1,1,ORCID descrito no enunciado
+ic-o58,iniciacao-cientifica,integridade,objetiva,0,0,0,1,0,1,1,Plataforma Brasil
+ic-o59,iniciacao-cientifica,integridade,objetiva,0,1,1,2,0,4,3,"Lattes, Plataforma Brasil e ORCID (permutações)"
+ic-o60,iniciacao-cientifica,integridade,objetiva,0,0,0,0,0,0,1,DOI; a alternativa certa se explica
+aes1-cel-d01,celula-bioquimica,celula-organelas-membrana,discursiva,2,2,1,2,0,7,4,caminho da hidrolase e falha da marca M6P (cadeia)
+aes1-cel-d02,celula-bioquimica,celula-organelas-membrana,discursiva,2,1,1,2,1,7,4,duas doenças peroxissomais e heteroplasmia
+aes1-cel-d03,celula-bioquimica,membrana-plasmatica,discursiva,1,1,0,2,0,4,3,mosaico fluido e permeabilidade por solubilidade
+aes1-mem-d01,celula-bioquimica,membrana-plasmatica,discursiva,1,1,0,2,1,5,3,"assimetria lipídica, flipases e scramblase"
+aes1-mem-d02,celula-bioquimica,membrana-plasmatica,discursiva,2,1,0,2,1,6,4,hemácia em três soluções e citoesqueleto de espectrina
+aes1-mem-d03,celula-bioquimica,membrana-plasmatica,discursiva,2,1,1,2,1,7,4,desenhar a classificação de proteína de membrana por experimentos
+aes1-tra-d01,celula-bioquimica,homeostase-transporte,discursiva,1,1,0,2,0,4,3,classificar quatro transportes; primário x secundário
+aes1-tra-d02,celula-bioquimica,homeostase-transporte,discursiva,1,1,1,2,0,5,3,absorção de glicose no enterócito e junções oclusivas
+aes1-tra-d03,celula-bioquimica,homeostase-transporte,discursiva,1,2,1,2,1,7,4,potencial de ação até o músculo; curare e tetrodotoxina
+aes1-end-d01,celula-bioquimica,endomembranas,discursiva,1,2,0,2,1,6,4,insulina do ribossomo à secreção regulada
+aes1-end-d02,celula-bioquimica,endomembranas,discursiva,2,2,1,2,1,8,5,ciclo da calnexina e retenção do CFTR
+aes1-end-d03,celula-bioquimica,endomembranas,discursiva,2,1,1,2,2,8,5,doença de inclusão celular: pH e hepatócitos poupados
+aes1-lis-d01,celula-bioquimica,lisossomos-peroxissomos,discursiva,1,2,0,2,0,5,3,endocitose da LDL e hipercolesterolemia familiar
+aes1-lis-d02,celula-bioquimica,lisossomos-peroxissomos,discursiva,1,1,0,2,1,5,3,lisossomo x proteassomo; ubiquitinação
+aes1-lis-d03,celula-bioquimica,lisossomos-peroxissomos,discursiva,1,1,0,2,1,5,3,reações do peroxissomo e Zellweger
+aes1-mit-d01,celula-bioquimica,mitocondria,discursiva,1,1,0,2,0,4,3,cadeia respiratória e ATP-sintase
+aes1-mit-d02,celula-bioquimica,mitocondria,discursiva,2,2,1,2,0,7,4,cianeto x dinitrofenol: O2 e calor
+aes1-mit-d03,celula-bioquimica,mitocondria,discursiva,1,1,0,2,1,5,3,DNA mitocondrial e endossimbiose
+aes1-cit-d01,celula-bioquimica,citoesqueleto,discursiva,1,1,0,2,0,4,3,instabilidade dinâmica; colchicina e taxol
+aes1-cit-d02,celula-bioquimica,citoesqueleto,discursiva,1,1,0,2,0,4,3,sarcômero e ciclo da contração
+aes1-cit-d03,celula-bioquimica,citoesqueleto,discursiva,2,1,0,2,0,5,3,axonema/Kartagener e filamentos intermediários
+aes1-nuc-d01,celula-bioquimica,nucleo,discursiva,1,1,0,2,1,5,3,poro nuclear e Ran
+aes1-nuc-d02,celula-bioquimica,nucleo,discursiva,1,0,0,2,0,3,2,níveis de compactação; eu x heterocromatina
+aes1-nuc-d03,celula-bioquimica,nucleo,discursiva,1,1,0,2,2,6,4,nucléolo e cariótipo (números e bandas)
+aes1-cel-o01,celula-bioquimica,celula-organelas-membrana,objetiva,0,0,0,1,0,1,1,
+aes1-cel-o02,celula-bioquimica,celula-organelas-membrana,objetiva,0,0,0,1,0,1,1,
+aes1-cel-o03,celula-bioquimica,membrana-plasmatica,objetiva,0,0,0,0,0,0,1,
+aes1-cel-o04,celula-bioquimica,celula-organelas-membrana,objetiva,1,0,1,1,0,3,2,
+aes1-cel-o05,celula-bioquimica,celula-organelas-membrana,objetiva,0,0,0,1,0,1,1,
+aes1-cel-o06,celula-bioquimica,celula-organelas-membrana,objetiva,1,1,1,1,0,4,3,
+aes1-cel-o07,celula-bioquimica,celula-organelas-membrana,objetiva,1,0,1,2,0,4,3,M6P como distrator
+aes1-cel-o08,celula-bioquimica,celula-organelas-membrana,objetiva,1,1,1,1,0,4,3,
+aes1-cel-o09,celula-bioquimica,membrana-plasmatica,objetiva,1,0,0,1,0,2,2,
+aes1-cel-o10,celula-bioquimica,membrana-plasmatica,objetiva,2,1,1,1,0,5,3,interpretar experimento
+aes1-cel-o11,celula-bioquimica,celula-organelas-membrana,objetiva,2,1,1,1,1,6,4,deduzir alvo mitocondrial do cloranfenicol
+aes1-cel-o12,celula-bioquimica,celula-organelas-membrana,objetiva,1,1,1,1,0,4,3,
+aes1-mem-o01,celula-bioquimica,membrana-plasmatica,objetiva,1,0,0,1,0,2,2,
+aes1-mem-o02,celula-bioquimica,membrana-plasmatica,objetiva,0,0,0,1,1,2,2,
+aes1-mem-o03,celula-bioquimica,membrana-plasmatica,objetiva,0,0,0,1,0,1,1,
+aes1-mem-o04,celula-bioquimica,membrana-plasmatica,objetiva,0,0,0,1,1,2,2,
+aes1-mem-o05,celula-bioquimica,membrana-plasmatica,objetiva,1,0,1,1,0,3,2,
+aes1-mem-o06,celula-bioquimica,membrana-plasmatica,objetiva,1,1,1,1,0,4,3,
+aes1-mem-o07,celula-bioquimica,membrana-plasmatica,objetiva,2,1,1,1,0,5,3,interpretar experimento com fosfolipase
+aes1-mem-o08,celula-bioquimica,membrana-plasmatica,objetiva,1,1,1,2,1,6,4,flipase x scramblase
+aes1-mem-o09,celula-bioquimica,membrana-plasmatica,objetiva,1,1,1,1,1,5,3,
+aes1-mem-o10,celula-bioquimica,membrana-plasmatica,objetiva,0,0,0,2,1,3,2,
+aes1-mem-o11,celula-bioquimica,membrana-plasmatica,objetiva,1,0,0,1,0,2,2,
+aes1-mem-o12,celula-bioquimica,membrana-plasmatica,objetiva,1,0,1,0,0,2,2,
+aes1-mem-o13,celula-bioquimica,membrana-plasmatica,objetiva,1,1,1,2,2,7,4,palmitoil x miristoil
+aes1-mem-o14,celula-bioquimica,membrana-plasmatica,objetiva,1,1,0,2,2,6,4,colesterol: divergência entre livros
+aes1-mem-o15,celula-bioquimica,membrana-plasmatica,objetiva,1,0,1,1,0,3,2,
+aes1-mem-o16,celula-bioquimica,membrana-plasmatica,objetiva,1,1,1,1,1,5,3,
+aes1-mem-o17,celula-bioquimica,membrana-plasmatica,objetiva,1,1,1,1,0,4,3,
+aes1-tra-o01,celula-bioquimica,homeostase-transporte,objetiva,0,0,0,1,0,1,1,
+aes1-tra-o02,celula-bioquimica,homeostase-transporte,objetiva,1,0,0,1,0,2,2,
+aes1-tra-o03,celula-bioquimica,homeostase-transporte,objetiva,1,0,1,1,0,3,2,
+aes1-tra-o04,celula-bioquimica,homeostase-transporte,objetiva,0,0,0,1,1,2,2,
+aes1-tra-o05,celula-bioquimica,homeostase-transporte,objetiva,0,0,0,0,0,0,1,
+aes1-tra-o06,celula-bioquimica,homeostase-transporte,objetiva,2,1,1,1,0,5,3,interpretar curva de saturação
+aes1-tra-o07,celula-bioquimica,homeostase-transporte,objetiva,1,1,0,1,1,4,3,
+aes1-tra-o08,celula-bioquimica,homeostase-transporte,objetiva,2,1,1,1,0,5,3,ouabaína e transporte secundário
+aes1-tra-o09,celula-bioquimica,homeostase-transporte,objetiva,0,0,0,1,0,1,1,
+aes1-tra-o10,celula-bioquimica,homeostase-transporte,objetiva,1,1,1,1,0,4,3,
+aes1-tra-o11,celula-bioquimica,homeostase-transporte,objetiva,1,0,0,1,0,2,2,
+aes1-tra-o12,celula-bioquimica,homeostase-transporte,objetiva,2,2,1,1,1,7,4,cálculo de Nernst
+aes1-tra-o13,celula-bioquimica,homeostase-transporte,objetiva,1,1,0,1,2,5,3,
+aes1-tra-o14,celula-bioquimica,homeostase-transporte,objetiva,1,0,1,1,0,3,2,
+aes1-tra-o15,celula-bioquimica,homeostase-transporte,objetiva,1,1,1,1,0,4,3,
+aes1-tra-o16,celula-bioquimica,homeostase-transporte,objetiva,1,0,1,0,1,3,2,
+aes1-tra-o17,celula-bioquimica,homeostase-transporte,objetiva,1,0,0,1,0,2,2,
+aes1-end-o01,celula-bioquimica,endomembranas,objetiva,1,0,0,1,0,2,2,
+aes1-end-o02,celula-bioquimica,endomembranas,objetiva,1,0,0,1,0,2,2,
+aes1-end-o03,celula-bioquimica,endomembranas,objetiva,0,0,0,1,0,1,1,
+aes1-end-o04,celula-bioquimica,endomembranas,objetiva,1,0,0,1,0,2,2,
+aes1-end-o05,celula-bioquimica,endomembranas,objetiva,0,0,0,2,1,3,2,
+aes1-end-o06,celula-bioquimica,endomembranas,objetiva,2,1,1,1,1,6,4,interpretar experimento histórico
+aes1-end-o07,celula-bioquimica,endomembranas,objetiva,1,1,1,1,0,4,3,
+aes1-end-o08,celula-bioquimica,endomembranas,objetiva,2,2,0,2,1,7,4,topologia da proteína do RE à membrana
+aes1-end-o09,celula-bioquimica,endomembranas,objetiva,0,0,0,1,2,3,2,
+aes1-end-o10,celula-bioquimica,endomembranas,objetiva,1,1,1,1,1,5,3,
+aes1-end-o11,celula-bioquimica,endomembranas,objetiva,0,0,0,1,2,3,2,
+aes1-end-o12,celula-bioquimica,endomembranas,objetiva,1,0,1,1,0,3,2,
+aes1-end-o13,celula-bioquimica,endomembranas,objetiva,1,1,1,1,0,4,3,
+aes1-end-o14,celula-bioquimica,endomembranas,objetiva,1,2,0,1,2,6,4,sequência do ciclo da calnexina
+aes1-end-o15,celula-bioquimica,endomembranas,objetiva,2,1,2,1,1,7,4,caso com pista implícita (hepatócitos)
+aes1-end-o16,celula-bioquimica,endomembranas,objetiva,2,1,1,1,2,7,4,Endo H
+aes1-end-o17,celula-bioquimica,endomembranas,objetiva,1,1,1,1,1,5,3,
+aes1-lis-o01,celula-bioquimica,lisossomos-peroxissomos,objetiva,0,0,0,1,1,2,2,
+aes1-lis-o02,celula-bioquimica,lisossomos-peroxissomos,objetiva,0,0,1,1,0,2,2,
+aes1-lis-o03,celula-bioquimica,lisossomos-peroxissomos,objetiva,0,0,1,0,0,1,1,
+aes1-lis-o04,celula-bioquimica,lisossomos-peroxissomos,objetiva,0,0,0,1,0,1,1,
+aes1-lis-o05,celula-bioquimica,lisossomos-peroxissomos,objetiva,0,0,1,1,0,2,2,
+aes1-lis-o06,celula-bioquimica,lisossomos-peroxissomos,objetiva,1,1,1,1,0,4,3,
+aes1-lis-o07,celula-bioquimica,lisossomos-peroxissomos,objetiva,1,1,0,2,2,6,4,lisossomo x endossomo tardio
+aes1-lis-o08,celula-bioquimica,lisossomos-peroxissomos,objetiva,1,0,0,1,1,3,2,
+aes1-lis-o09,celula-bioquimica,lisossomos-peroxissomos,objetiva,1,1,1,1,1,5,3,
+aes1-lis-o10,celula-bioquimica,lisossomos-peroxissomos,objetiva,1,0,1,1,0,3,2,
+aes1-lis-o11,celula-bioquimica,lisossomos-peroxissomos,objetiva,0,0,0,1,1,2,2,
+aes1-lis-o12,celula-bioquimica,lisossomos-peroxissomos,objetiva,0,0,0,1,1,2,2,
+aes1-lis-o13,celula-bioquimica,lisossomos-peroxissomos,objetiva,2,1,1,1,1,6,4,receptor fora das fossas
+aes1-lis-o14,celula-bioquimica,lisossomos-peroxissomos,objetiva,1,0,1,1,0,3,2,
+aes1-lis-o15,celula-bioquimica,lisossomos-peroxissomos,objetiva,1,0,1,0,2,4,3,
+aes1-lis-o16,celula-bioquimica,lisossomos-peroxissomos,objetiva,1,1,0,1,1,4,3,
+aes1-lis-o17,celula-bioquimica,lisossomos-peroxissomos,objetiva,1,1,0,1,1,4,3,
+aes1-mit-o01,celula-bioquimica,mitocondria,objetiva,0,0,0,1,0,1,1,
+aes1-mit-o02,celula-bioquimica,mitocondria,objetiva,0,0,0,0,0,0,1,
+aes1-mit-o03,celula-bioquimica,mitocondria,objetiva,0,0,0,0,0,0,1,
+aes1-mit-o04,celula-bioquimica,mitocondria,objetiva,0,0,0,0,0,0,1,
+aes1-mit-o05,celula-bioquimica,mitocondria,objetiva,0,0,0,1,0,1,1,
+aes1-mit-o06,celula-bioquimica,mitocondria,objetiva,1,1,0,1,0,3,2,
+aes1-mit-o07,celula-bioquimica,mitocondria,objetiva,0,1,0,1,0,2,2,
+aes1-mit-o08,celula-bioquimica,mitocondria,objetiva,1,1,0,2,0,4,3,
+aes1-mit-o09,celula-bioquimica,mitocondria,objetiva,1,0,0,1,0,2,2,
+aes1-mit-o10,celula-bioquimica,mitocondria,objetiva,1,1,0,1,2,5,3,rendimento de ATP entre livros
+aes1-mit-o11,celula-bioquimica,mitocondria,objetiva,1,1,0,1,1,4,3,
+aes1-mit-o12,celula-bioquimica,mitocondria,objetiva,0,0,0,1,2,3,2,
+aes1-mit-o13,celula-bioquimica,mitocondria,objetiva,1,1,1,1,0,4,3,
+aes1-mit-o14,celula-bioquimica,mitocondria,objetiva,1,1,1,1,0,4,3,
+aes1-mit-o15,celula-bioquimica,mitocondria,objetiva,1,1,1,1,0,4,3,
+aes1-mit-o16,celula-bioquimica,mitocondria,objetiva,1,0,1,1,0,3,2,
+aes1-mit-o17,celula-bioquimica,mitocondria,objetiva,1,0,1,1,0,3,2,
+aes1-cit-o01,celula-bioquimica,citoesqueleto,objetiva,0,0,0,0,0,0,1,
+aes1-cit-o02,celula-bioquimica,citoesqueleto,objetiva,0,0,0,1,0,1,1,
+aes1-cit-o03,celula-bioquimica,citoesqueleto,objetiva,0,0,0,2,1,3,2,
+aes1-cit-o04,celula-bioquimica,citoesqueleto,objetiva,0,0,0,1,0,1,1,
+aes1-cit-o05,celula-bioquimica,citoesqueleto,objetiva,0,0,0,1,0,1,1,
+aes1-cit-o06,celula-bioquimica,citoesqueleto,objetiva,1,0,0,1,2,4,3,
+aes1-cit-o07,celula-bioquimica,citoesqueleto,objetiva,1,1,0,1,0,3,2,
+aes1-cit-o08,celula-bioquimica,citoesqueleto,objetiva,1,1,0,1,0,3,2,
+aes1-cit-o09,celula-bioquimica,citoesqueleto,objetiva,0,0,0,1,1,2,2,
+aes1-cit-o10,celula-bioquimica,citoesqueleto,objetiva,1,1,1,2,0,5,3,polaridade: cinesina x dineína
+aes1-cit-o11,celula-bioquimica,citoesqueleto,objetiva,1,0,0,1,0,2,2,
+aes1-cit-o12,celula-bioquimica,citoesqueleto,objetiva,0,0,0,1,1,2,2,
+aes1-cit-o13,celula-bioquimica,citoesqueleto,objetiva,2,1,1,1,0,5,3,Kartagener a partir do quadro
+aes1-cit-o14,celula-bioquimica,citoesqueleto,objetiva,1,0,1,1,0,3,2,
+aes1-cit-o15,celula-bioquimica,citoesqueleto,objetiva,2,1,0,1,1,5,3,prever efeito em liso x esquelético
+aes1-cit-o16,celula-bioquimica,citoesqueleto,objetiva,1,1,1,1,0,4,3,
+aes1-cit-o17,celula-bioquimica,citoesqueleto,objetiva,2,1,1,1,0,5,3,imuno-histoquímica de filamentos
+aes1-nuc-o01,celula-bioquimica,nucleo,objetiva,0,0,0,2,0,2,2,
+aes1-nuc-o02,celula-bioquimica,nucleo,objetiva,0,0,0,1,0,1,1,
+aes1-nuc-o03,celula-bioquimica,nucleo,objetiva,0,0,0,1,0,1,1,
+aes1-nuc-o04,celula-bioquimica,nucleo,objetiva,1,0,0,1,0,2,2,
+aes1-nuc-o05,celula-bioquimica,nucleo,objetiva,1,0,0,1,0,2,2,
+aes1-nuc-o06,celula-bioquimica,nucleo,objetiva,1,0,0,2,1,4,3,
+aes1-nuc-o07,celula-bioquimica,nucleo,objetiva,1,0,0,1,0,2,2,
+aes1-nuc-o08,celula-bioquimica,nucleo,objetiva,1,1,0,1,0,3,2,
+aes1-nuc-o09,celula-bioquimica,nucleo,objetiva,0,0,0,2,0,2,2,
+aes1-nuc-o10,celula-bioquimica,nucleo,objetiva,1,0,1,1,0,3,2,
+aes1-nuc-o11,celula-bioquimica,nucleo,objetiva,0,0,0,1,2,3,2,
+aes1-nuc-o12,celula-bioquimica,nucleo,objetiva,0,0,0,1,2,3,2,
+aes1-nuc-o13,celula-bioquimica,nucleo,objetiva,1,0,1,1,2,5,3,
+aes1-nuc-o14,celula-bioquimica,nucleo,objetiva,1,2,0,1,2,6,4,sequência da biogênese do ribossomo
+aes1-nuc-o15,celula-bioquimica,nucleo,objetiva,2,1,1,1,1,6,4,efeito de posição
+aes1-nuc-o16,celula-bioquimica,nucleo,objetiva,2,1,0,1,1,5,3,prever efeito da RanGTP no citoplasma
+aes1-nuc-o17,celula-bioquimica,nucleo,objetiva,0,1,0,1,1,3,2,
+aes-d1,biologia-celular,genoma,discursiva,2,1,1,2,0,6,4,"mutação pontual da anemia falciforme: códon, aminoácido e efeito na proteína"
+aes-d2,biologia-celular,replicacao,discursiva,1,2,1,2,0,6,4,replicação semiconservativa e etapas a partir do experimento de marcação
+aes-d3,biologia-celular,transcricao-traducao,discursiva,2,1,1,1,0,5,3,três fármacos ligados às etapas do fluxo da informação genética
+aes-d4,biologia-celular,regulacao-epigenetica,discursiva,2,2,1,1,0,6,4,talassemia: do defeito na expressão do gene ao quadro hematológico
+aes-d5,biologia-celular,regulacao-epigenetica,discursiva,1,1,1,1,0,4,3,splicing alternativo de CALCA em dois tecidos
+aes-d6,biologia-celular,regulacao-epigenetica,discursiva,2,2,1,2,1,8,5,silenciamento de reparo de pareamento no câncer de cólon (cadeia causal)
+aes-d7,biologia-celular,regulacao-epigenetica,discursiva,2,1,1,2,1,7,4,interpretar metilação em sangue no TEA: associação x causalidade
+aes-d8,biologia-celular,celulas-tronco,discursiva,2,1,1,2,0,6,4,transplante de células-tronco hematopoiéticas: potência e reconstituição
+aes-d9,biologia-celular,celulas-tronco,discursiva,2,2,1,2,0,7,4,terapia celular no infarto: argumentar limites da evidência
+aes-d10,biologia-celular,celulas-tronco,discursiva,1,1,1,2,0,5,3,classificar quatro adaptações celulares
+aes-d11,biologia-celular,ciclo-neoplasia,discursiva,2,2,1,2,1,8,5,TP53 em Li-Fraumeni: pontos de checagem e acúmulo de mutações
+aes-d12,biologia-celular,ciclo-neoplasia,discursiva,2,1,1,1,0,5,3,laudo de carcinoma invasivo: o que conclui e o que não conclui
+aes-d13,biologia-celular,senescencia-apoptose,discursiva,2,2,1,2,1,8,5,"senescência replicativa, telômeros e telomerase em cultura"
+aes-d14,biologia-celular,senescencia-apoptose,discursiva,2,2,1,1,1,7,4,"LLC por menos apoptose (BCL-2), não por mais proliferação"
+aes-d15,biologia-celular,senescencia-apoptose,discursiva,2,2,1,1,0,6,4,apoptose x necrose na biópsia hepática
+aes-o16,biologia-celular,genoma,objetiva,1,0,1,0,0,2,2,
+aes-o17,biologia-celular,genoma,objetiva,1,1,0,2,0,4,3,
+aes-o18,biologia-celular,replicacao,objetiva,1,0,1,1,0,3,2,
+aes-o19,biologia-celular,replicacao,objetiva,0,0,0,1,0,1,1,
+aes-o20,biologia-celular,replicacao,objetiva,1,1,0,2,0,4,3,
+aes-o21,biologia-celular,replicacao,objetiva,1,1,1,1,0,4,3,
+aes-o22,biologia-celular,transcricao-traducao,objetiva,1,1,1,1,0,4,3,
+aes-o23,biologia-celular,transcricao-traducao,objetiva,1,1,1,0,0,3,2,
+aes-o24,biologia-celular,transcricao-traducao,objetiva,0,0,1,1,0,2,2,
+aes-o25,biologia-celular,regulacao-epigenetica,objetiva,1,1,1,1,1,5,3,
+aes-o26,biologia-celular,transcricao-traducao,objetiva,0,1,0,2,0,3,2,
+aes-o27,biologia-celular,transcricao-traducao,objetiva,0,0,1,1,0,2,2,
+aes-o28,biologia-celular,transcricao-traducao,objetiva,1,1,1,1,0,4,3,
+aes-o29,biologia-celular,regulacao-epigenetica,objetiva,1,0,1,0,0,2,2,
+aes-o30,biologia-celular,regulacao-epigenetica,objetiva,1,1,1,2,1,6,4,
+aes-o31,biologia-celular,regulacao-epigenetica,objetiva,1,1,1,0,1,4,3,enhancer distante e alças de cromatina
+aes-o32,biologia-celular,regulacao-epigenetica,objetiva,1,1,1,1,0,4,3,
+aes-o33,biologia-celular,regulacao-epigenetica,objetiva,1,1,1,1,0,4,3,
+aes-o34,biologia-celular,regulacao-epigenetica,objetiva,2,1,1,1,0,5,3,associação x causalidade
+aes-o35,biologia-celular,regulacao-epigenetica,objetiva,1,0,0,2,1,4,3,leitora x escritora da metilação
+aes-o36,biologia-celular,celulas-tronco,objetiva,1,1,1,1,0,4,3,
+aes-o37,biologia-celular,celulas-tronco,objetiva,1,0,0,1,0,2,2,
+aes-o38,biologia-celular,celulas-tronco,objetiva,0,0,0,1,1,2,2,
+aes-o39,biologia-celular,celulas-tronco,objetiva,2,1,1,1,0,5,3,deduzir mecanismo parácrino pela ausência das células
+aes-o40,biologia-celular,celulas-tronco,objetiva,1,1,0,1,0,3,2,
+aes-o41,biologia-celular,celulas-tronco,objetiva,1,0,1,1,0,3,2,
+aes-o42,biologia-celular,celulas-tronco,objetiva,1,0,0,1,0,2,2,
+aes-o43,biologia-celular,ciclo-neoplasia,objetiva,0,0,0,1,0,1,1,
+aes-o44,biologia-celular,ciclo-neoplasia,objetiva,1,2,0,2,0,5,3,combinação I a IV na cadeia p53-p21
+aes-o45,biologia-celular,ciclo-neoplasia,objetiva,1,1,0,1,0,3,2,
+aes-o46,biologia-celular,ciclo-neoplasia,objetiva,1,0,0,1,0,2,2,
+aes-o47,biologia-celular,ciclo-neoplasia,objetiva,1,1,1,1,0,4,3,pergunta negativa sobre o laudo
+aes-o48,biologia-celular,senescencia-apoptose,objetiva,1,0,1,1,1,4,3,
+aes-o49,biologia-celular,senescencia-apoptose,objetiva,2,2,1,1,1,7,4,"telômero curto, p53 e esgotamento da medula"
+aes-o50,biologia-celular,senescencia-apoptose,objetiva,1,1,0,2,0,4,3,
+aes-o51,biologia-celular,senescencia-apoptose,objetiva,1,1,0,2,1,5,3,apoptossomo x DISC
+aes-o52,biologia-celular,senescencia-apoptose,objetiva,0,0,0,1,0,1,1,
+aes-o53,biologia-celular,senescencia-apoptose,objetiva,1,2,0,2,1,6,4,"sequência da via extrínseca, distratores misturam vias"
+aes-o54,biologia-celular,senescencia-apoptose,objetiva,1,1,0,1,0,3,2,
+aes-o55,biologia-celular,senescencia-apoptose,objetiva,1,0,1,1,0,3,2,
+aes-o56,biologia-celular,senescencia-apoptose,objetiva,2,1,1,1,0,5,3,aplicar BCL-2 ao linfoma
+aes-o57,biologia-celular,senescencia-apoptose,objetiva,1,1,0,1,2,5,3,TNFR1 com desfechos opostos
+aes-o58,biologia-celular,senescencia-apoptose,objetiva,1,1,1,2,2,7,4,BID como ponte entre as vias
+aes-o59,biologia-celular,regulacao-epigenetica,objetiva,1,1,1,1,0,4,3,
+aes-o60,biologia-celular,celulas-tronco,objetiva,1,0,0,1,0,2,2,
+st1,pratica-anatomia,umero,estacao,0,0,1,1,0,2,2,identificar no úmero e dizer a articulação
+st2,pratica-anatomia,biceps,estacao,0,0,1,2,0,3,2,"cabeça, colo e tuberosidade vizinhos"
+st3,pratica-anatomia,cotovelo,estacao,0,0,1,1,0,2,2,
+st4,pratica-anatomia,radial,estacao,2,1,1,1,0,5,3,caso: por que o radial lesa na fratura e o quadro
+st5,pratica-anatomia,radial,estacao,0,0,1,1,1,3,2,origem no fascículo e raízes
+st6,pratica-anatomia,femur,estacao,0,0,1,1,0,2,2,
+st7,pratica-anatomia,joelho,estacao,0,0,1,2,0,3,2,menisco medial x lateral
+st8,pratica-anatomia,joelho,estacao,0,0,1,2,0,3,2,vasto medial x lateral; femoral x obturatório (mesmas raízes)
+st9,pratica-embriologia,extra,estacao,1,0,1,1,1,4,3,ler a ultrassonografia e compor o córion
+st10,pratica-embriologia,ovario,estacao,0,0,1,1,1,3,2,classificação do folículo pelo roteiro
+st11,pratica-embriologia,luteo,estacao,1,1,1,1,0,4,3,camada e hormônio com efeito
+st12,pratica-embriologia,neuro,estacao,0,1,1,0,0,2,2,
+st13,pratica-embriologia,ovario,estacao,1,0,1,2,0,4,3,secundário x terciário pelo roteiro; envoltórios do ovócito
+st14,pratica-histologia,compacto,estacao,0,0,1,2,0,3,2,Volkmann x Havers
+st15,pratica-histologia,compacto,estacao,0,0,1,1,0,2,2,
+st16,pratica-histologia,denso,estacao,0,0,1,1,0,2,2,
+st17,pratica-histologia,nervo,estacao,0,0,1,2,0,3,2,tríade epi/peri/endoneuro
+st18,pratica-histologia,nervo,estacao,0,0,1,1,0,2,2,
+st19,pratica-embriologia,extra,estacao,0,0,1,1,0,2,2,
+st20,pratica-anatomia,umero,estacao,1,0,1,1,0,3,2,
+st21,pratica-anatomia,cotovelo,estacao,1,1,1,1,0,4,3,"estrutura, articulação e movimento"
+st22,pratica-anatomia,biceps,estacao,2,1,1,1,0,5,3,caso: ruptura do tendão distal do bíceps
+st23,pratica-anatomia,biceps,estacao,0,0,1,1,1,3,2,
+st24,pratica-anatomia,biceps,estacao,2,1,1,1,0,5,3,integrar: por que a flexão fica reduzida e não abolida
+st25,pratica-anatomia,cotovelo,estacao,2,1,1,1,0,5,3,caso: mão caída e nervo
+st26,pratica-anatomia,radial,estacao,1,0,1,1,0,3,2,
+st27,pratica-anatomia,joelho,estacao,1,0,1,1,1,4,3,tecido do menisco (fronteira anatomia e histologia)
+st28,pratica-anatomia,joelho,estacao,1,1,1,1,0,4,3,caminho da força até a tíbia
+st29,pratica-anatomia,joelho,estacao,0,0,1,1,0,2,2,
+st30,pratica-embriologia,gastr,estacao,0,0,1,1,1,3,2,
+st31,pratica-embriologia,gastr,estacao,0,0,1,1,0,2,2,
+st32,pratica-embriologia,neuro,estacao,0,0,1,1,0,2,2,
+st33,pratica-embriologia,neuro,estacao,0,0,1,1,0,2,2,
+st34,pratica-embriologia,extra,estacao,1,0,1,2,0,4,3,pergunta negativa sobre a vesícula umbilical
+st35,pratica-embriologia,extra,estacao,0,0,1,1,0,2,2,
+st36,pratica-embriologia,ovario,estacao,0,0,1,1,0,2,2,
+st37,pratica-embriologia,luteo,estacao,1,1,1,1,0,4,3,células do corpo lúteo e manutenção pelo hCG
+st38,pratica-histologia,esponjoso,estacao,1,0,1,1,0,3,2,
+st39,pratica-histologia,denso,estacao,1,0,1,1,0,3,2,
+st40,pratica-histologia,nervo,estacao,0,0,1,2,0,3,2,ordem dos envoltórios
+st41,pratica-histologia,compacto,estacao,0,0,1,1,0,2,2,
+occ-moore_80,pratica-embriologia,luteo,estacao,0,0,1,1,0,2,2,
+occ-moore_88,pratica-embriologia,gastr,estacao,0,0,1,1,0,2,2,
+occ-moore_395,pratica-embriologia,neuro,estacao,0,0,1,1,0,2,2,
+occ-moore_441,pratica-embriologia,neuro,estacao,0,0,1,2,0,3,2,"placa, sulco, prega e crista neural vizinhos"
+occ-moore_81,pratica-embriologia,extra,estacao,0,0,1,1,1,3,2,
+occ-g_nervo_diagrama,pratica-histologia,nervo,estacao,0,0,1,2,0,3,2,tríade de envoltórios
+occ-g_ovario_diagrama,pratica-embriologia,ovario,estacao,0,0,1,2,0,3,2,granulosa-luteínica x teca-luteínica
+occ-g_osso_diagrama,pratica-histologia,compacto,estacao,0,0,1,1,0,2,2,
+seta-g_osso_compacto,pratica-histologia,compacto,estacao,0,0,1,2,0,3,2,Volkmann x Havers
+seta-g_osso_desgastado,pratica-histologia,compacto,estacao,0,0,1,2,0,3,2,
+seta-g_tendao_long,pratica-histologia,denso,estacao,0,0,1,1,0,2,2,
+seta-g_nervo_long,pratica-histologia,nervo,estacao,0,0,1,1,0,2,2,
+seta-g_nervo_trans,pratica-histologia,nervo,estacao,0,0,1,2,0,3,2,perineuro x epineuro
+seta-g_foliculo_antral,pratica-embriologia,ovario,estacao,0,0,1,1,0,2,2,
+seta-g_ovario_primordiais,pratica-embriologia,ovario,estacao,0,0,1,2,0,3,2,folículo x ovócito do folículo
+seta-moore_145,pratica-embriologia,extra,estacao,0,0,1,1,0,2,2,

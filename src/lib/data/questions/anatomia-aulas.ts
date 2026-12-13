@@ -22,6 +22,7 @@ export const anatomiaAulasObjetivas: BankQuestion[] = [
   {
     ...irrigacao,
     id: "anat-irr-o1",
+    difficulty: 2,
     stem: "Na dissecção da axila, o professor rebate o músculo peitoral menor e pede os ramos da parte da artéria axilar que fica posterior a ele.",
     command: "Essa parte da artéria axilar dá origem às artérias:",
     options: {
@@ -38,6 +39,7 @@ export const anatomiaAulasObjetivas: BankQuestion[] = [
   {
     ...irrigacao,
     id: "anat-irr-o2",
+    difficulty: 2,
     stem: "Ao descrever uma angiografia do membro superior, o residente precisa dizer em que ponto a artéria axilar passa a se chamar artéria braquial.",
     command: "A artéria axilar termina:",
     options: {
@@ -57,6 +59,7 @@ export const anatomiaAulasObjetivas: BankQuestion[] = [
   {
     ...irrigacao,
     id: "anat-irr-o3",
+    difficulty: 5,
     stem: "Um paciente com ferimento na axila precisa ter a artéria axilar ligada entre a costela I e a origem da artéria subescapular.",
     command: "O braço continua irrigado porque:",
     options: {
@@ -75,6 +78,7 @@ export const anatomiaAulasObjetivas: BankQuestion[] = [
   {
     ...irrigacao,
     id: "anat-irr-o4",
+    difficulty: 2,
     stem: "Um jogador de futebol cai sobre o ombro e sofre fratura do colo cirúrgico do úmero.",
     command:
       "O nervo em contato com essa região do osso e a artéria que o acompanha pelo espaço quadrangular são, respectivamente:",
@@ -95,6 +99,7 @@ export const anatomiaAulasObjetivas: BankQuestion[] = [
   {
     ...irrigacao,
     id: "anat-irr-o5",
+    difficulty: 1,
     stem: "Na dissecção da região braquial posterior, a cabeça lateral do tríceps braquial é rebatida para expor o sulco do nervo radial.",
     command: "No sulco, o nervo radial é acompanhado pela artéria:",
     options: {
@@ -111,6 +116,7 @@ export const anatomiaAulasObjetivas: BankQuestion[] = [
   {
     ...irrigacao,
     id: "anat-irr-o6",
+    difficulty: 3,
     stem: "Artéria e nervo supraescapulares chegam juntos à margem superior da escápula, onde o ligamento transverso superior fecha a incisura da escápula.",
     command: "Em relação a esse ligamento:",
     options: {
@@ -130,6 +136,7 @@ export const anatomiaAulasObjetivas: BankQuestion[] = [
   {
     ...irrigacao,
     id: "anat-irr-o7",
+    difficulty: 3,
     stem: "Um ferimento no antebraço sangra muito, e é preciso comprimir a artéria braquial até a chegada ao centro cirúrgico.",
     command: "O melhor local para comprimir a artéria braquial é:",
     options: {

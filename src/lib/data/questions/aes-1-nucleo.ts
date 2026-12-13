@@ -27,12 +27,12 @@ const disc = {
 } as const;
 
 const objetivas: ObjectiveQuestion[] = [
-  // ------------------------------------------------ dificuldade 1
+  // ------------------------------------------------ bloco 1 da escala antiga de dificuldade (1 a 3)
   {
     ...obj,
     id: "aes1-nuc-o01",
     topic: "Envoltório nuclear",
-    difficulty: 1,
+    difficulty: 2,
     stem: "O envoltório nuclear é formado por duas membranas separadas pelo espaço perinuclear.",
     command: "Qual afirmação sobre essas membranas está correta?",
     options: {
@@ -86,7 +86,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-nuc-o04",
     topic: "Cromatina e cromossomo",
-    difficulty: 1,
+    difficulty: 2,
     stem: "Um aluno escreveu que a cromatina some na mitose e é substituída pelos cromossomos.",
     command: "Qual é a relação correta entre cromatina e cromossomo?",
     options: {
@@ -104,7 +104,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-nuc-o05",
     topic: "Cariótipo",
-    difficulty: 1,
+    difficulty: 2,
     stem: "Para montar o cariótipo, o laboratório trata as células com colchicina antes de corar os cromossomos.",
     command: "Por que se usa a colchicina?",
     options: {
@@ -119,12 +119,12 @@ const objetivas: ObjectiveQuestion[] = [
     provenance: [S.jcTelomeros, S.jcCariotipo],
   },
 
-  // ------------------------------------------------ dificuldade 2
+  // ------------------------------------------------ bloco 2 da escala antiga de dificuldade (1 a 3)
   {
     ...obj,
     id: "aes1-nuc-o06",
     topic: "Transporte nuclear e Ran",
-    difficulty: 2,
+    difficulty: 3,
     stem: "As importinas levam proteínas do citoplasma ao núcleo e voltam vazias para buscar outra carga.",
     command: "O que faz a importina soltar a carga dentro do núcleo?",
     options: {
@@ -247,7 +247,7 @@ const objetivas: ObjectiveQuestion[] = [
     provenance: [S.jcNucleolo],
   },
 
-  // ------------------------------------------------ dificuldade 3
+  // ------------------------------------------------ bloco 3 da escala antiga de dificuldade (1 a 3)
   {
     ...obj,
     id: "aes1-nuc-o13",
@@ -270,7 +270,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-nuc-o14",
     topic: "Ribossomos: caminho pelo núcleo",
-    difficulty: 3,
+    difficulty: 4,
     stem: "Uma célula produz ribossomos em ritmo intenso.",
     command: "Qual sequência descreve corretamente a produção das subunidades?",
     options: {
@@ -288,7 +288,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-nuc-o15",
     topic: "Efeito de posição",
-    difficulty: 3,
+    difficulty: 4,
     stem: "Por uma quebra e religação de um cromossomo, um gene ativo foi parar ao lado de um bloco de heterocromatina. A sequência do gene não mudou, mas ele deixou de ser expresso em parte das células.",
     command: "Como se explica esse silenciamento?",
     options: {
@@ -324,7 +324,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-nuc-o17",
     topic: "Classificação dos cromossomos",
-    difficulty: 3,
+    difficulty: 2,
     stem: "No cariótipo humano, os cromossomos 13, 14, 15, 21 e 22 têm o centrômero perto de uma das pontas e, no braço curto, uma constrição secundária.",
     command: "Como se classificam e o que há nessas constrições secundárias?",
     options: {
@@ -345,7 +345,7 @@ const discursivas: DiscursiveQuestion[] = [
     ...disc,
     id: "aes1-nuc-d01",
     topic: "Poro nuclear e transporte",
-    difficulty: 2,
+    difficulty: 3,
     stem: "O núcleo troca moléculas com o citoplasma o tempo todo, e só pelos poros.",
     items: [
       {
@@ -415,7 +415,7 @@ const discursivas: DiscursiveQuestion[] = [
     ...disc,
     id: "aes1-nuc-d03",
     topic: "Nucléolo e cromossomo na clínica",
-    difficulty: 3,
+    difficulty: 4,
     stem: "O nucléolo e os cromossomos aparecem em exames de rotina, do esfregaço ao cariótipo.",
     items: [
       {

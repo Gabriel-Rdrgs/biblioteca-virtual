@@ -25,12 +25,12 @@ const disc = {
 } as const;
 
 const objetivas: ObjectiveQuestion[] = [
-  // ------------------------------------------------ dificuldade 1
+  // ------------------------------------------------ bloco 1 da escala antiga de dificuldade (1 a 3)
   {
     ...obj,
     id: "aes1-end-o01",
     topic: "Ribossomos livres e presos ao RE",
-    difficulty: 1,
+    difficulty: 2,
     stem: "Num estudo dirigido, o grupo lista quatro proteínas e precisa dizer qual delas é feita em ribossomos presos ao retículo endoplasmático rugoso.",
     command: "Qual é?",
     options: {
@@ -48,7 +48,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-end-o02",
     topic: "Morfologia do retículo",
-    difficulty: 1,
+    difficulty: 2,
     stem: "Na lâmina de pâncreas exócrino corada por HE, a base das células acinosas aparece intensamente roxa.",
     command: "O que explica essa basofilia?",
     options: {
@@ -84,7 +84,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-end-o04",
     topic: "Funções do retículo liso",
-    difficulty: 1,
+    difficulty: 2,
     stem: "Uma célula intersticial do testículo, que produz testosterona, é examinada ao microscópio eletrônico.",
     command: "Que organela deve estar muito desenvolvida nela?",
     options: {
@@ -102,7 +102,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-end-o05",
     topic: "Vesículas revestidas",
-    difficulty: 1,
+    difficulty: 2,
     stem: "Um estudante monta uma tabela com o caminho de cada tipo de vesícula revestida.",
     command: "Qual associação está correta?",
     options: {
@@ -117,12 +117,12 @@ const objetivas: ObjectiveQuestion[] = [
     provenance: [S.albCapas, S.albCopii, S.albKdel],
   },
 
-  // ------------------------------------------------ dificuldade 2
+  // ------------------------------------------------ bloco 2 da escala antiga de dificuldade (1 a 3)
   {
     ...obj,
     id: "aes1-end-o06",
     topic: "A hipótese do sinal",
-    difficulty: 2,
+    difficulty: 4,
     stem: "Nos anos 1970, o mRNA de uma proteína de secreção foi traduzido em tubo de ensaio, com e sem microssomos (vesículas de RE rugoso).",
     command: "Qual resultado levou à ideia da sequência sinal?",
     options: {
@@ -140,7 +140,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-end-o07",
     topic: "PRS e translócon",
-    difficulty: 2,
+    difficulty: 3,
     stem: "Num experimento, as células perdem a partícula de reconhecimento de sinal (PRS).",
     command: "O que se espera para uma proteína de secreção?",
     options: {
@@ -158,7 +158,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-end-o08",
     topic: "Topologia das proteínas de membrana",
-    difficulty: 2,
+    difficulty: 4,
     stem: "Uma proteína tem sinal N-terminal cortável e, mais adiante, uma única sequência de parada da transferência.",
     command: "Como ela fica na membrana do RE e, depois, na membrana plasmática?",
     options: {
@@ -194,7 +194,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-end-o10",
     topic: "Recuperação para o RE",
-    difficulty: 2,
+    difficulty: 3,
     stem: "Um laboratório remove, por engenharia genética, os quatro últimos aminoácidos (KDEL) da chaperona BiP.",
     command: "O que acontece com a BiP modificada?",
     options: {
@@ -245,7 +245,7 @@ const objetivas: ObjectiveQuestion[] = [
     provenance: [S.albConstitutiva, S.albSinalCa, S.jcSecrecao],
   },
 
-  // ------------------------------------------------ dificuldade 3
+  // ------------------------------------------------ bloco 3 da escala antiga de dificuldade (1 a 3)
   {
     ...obj,
     id: "aes1-end-o13",
@@ -268,7 +268,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-end-o14",
     topic: "Ciclo da calnexina",
-    difficulty: 3,
+    difficulty: 4,
     stem: "No ciclo da calnexina, uma glicoproteína recém-chegada ao RE é seguida passo a passo.",
     command: "Qual sequência descreve o que acontece com uma proteína que demora a dobrar?",
     options: {
@@ -286,7 +286,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-end-o15",
     topic: "Manose-6-fosfato",
-    difficulty: 3,
+    difficulty: 4,
     stem: "Uma criança tem atraso do desenvolvimento e alterações do esqueleto. As hidrolases lisossômicas estão muito altas no plasma, e as células em cultura mostram grandes inclusões; os hepatócitos têm lisossomos normais.",
     command: "Qual é o defeito mais provável?",
     options: {
@@ -304,7 +304,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-end-o16",
     topic: "Endo H e o trânsito pelo Golgi",
-    difficulty: 3,
+    difficulty: 4,
     stem: "Um pesquisador acompanha uma glicoproteína recém-feita: no começo, suas cadeias de açúcar são cortadas pela enzima Endo H; meia hora depois, tornam-se resistentes a ela.",
     command: "O que essa mudança indica?",
     options: {
@@ -343,7 +343,7 @@ const discursivas: DiscursiveQuestion[] = [
     ...disc,
     id: "aes1-end-d01",
     topic: "O caminho da insulina",
-    difficulty: 2,
+    difficulty: 4,
     stem: "A célula beta do pâncreas faz insulina e só a libera quando a glicose do sangue sobe.",
     items: [
       {
@@ -384,7 +384,7 @@ const discursivas: DiscursiveQuestion[] = [
     ...disc,
     id: "aes1-end-d02",
     topic: "Controle de qualidade e doença",
-    difficulty: 3,
+    difficulty: 5,
     stem: "Na fibrose cística mais comum, o canal CFTR quase não chega à membrana, embora pudesse funcionar.",
     items: [
       {
@@ -416,7 +416,7 @@ const discursivas: DiscursiveQuestion[] = [
     ...disc,
     id: "aes1-end-d03",
     topic: "Endereçamento ao lisossomo",
-    difficulty: 3,
+    difficulty: 5,
     stem: "Na doença de inclusão celular, as enzimas lisossômicas aparecem no sangue em vez de dentro dos lisossomos.",
     items: [
       {
