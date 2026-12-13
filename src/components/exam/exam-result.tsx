@@ -13,6 +13,7 @@ import type { ExamAttempt, ExamResult, LoadedExam } from "@/lib/domain/exam-type
 import { optionLetters } from "@/lib/domain/exam-types";
 import { toSourceRefs } from "@/lib/domain/provenance";
 import { cn } from "@/lib/utils";
+import { DifficultyBadge } from "./difficulty-badge";
 import { StudyLinks } from "./study-links";
 import { Button, ButtonLink, ToggleChip } from "@/components/ui/primitives";
 import { SourceList } from "@/components/ui/source-list";
@@ -229,6 +230,7 @@ export function ExamResultView({
                 <li key={question.id} className="glass rounded-panel p-4 sm:p-5">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-display text-lg font-semibold">{number}</span>
+                    <DifficultyBadge level={question.difficulty} />
                     <span className="text-ink-faint text-xs">{question.topic}</span>
                     <span
                       className={cn(

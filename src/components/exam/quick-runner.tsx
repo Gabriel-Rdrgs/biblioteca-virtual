@@ -16,6 +16,7 @@ import { recordAnswer, recordSession, updateErrorQueue } from "@/lib/study-log";
 import { cn } from "@/lib/utils";
 import { Button, ButtonLink } from "@/components/ui/primitives";
 import { SourceList } from "@/components/ui/source-list";
+import { DifficultyBadge } from "./difficulty-badge";
 
 /**
  * Modo rápido: uma objetiva por vez, corrigida na hora.
@@ -241,6 +242,7 @@ export function QuickRunner({
           <p className="text-ink-faint text-xs font-semibold tracking-[0.14em] uppercase">
             {area?.shortLabel ?? q.areaId} · {q.topic}
           </p>
+          <DifficultyBadge level={q.difficulty} />
         </div>
         <p className="mt-3 leading-relaxed text-pretty">{q.stem}</p>
         {figure ? (

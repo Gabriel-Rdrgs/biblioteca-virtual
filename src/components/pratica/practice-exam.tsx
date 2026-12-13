@@ -15,6 +15,7 @@ import {
   type PracticeQuestion,
   type PracticeStation,
 } from "@/lib/domain/practice";
+import { DifficultyBadge } from "@/components/exam/difficulty-badge";
 import { RichText } from "@/components/flashcards/rich-text";
 import {
   savePracticeRun,
@@ -421,13 +422,14 @@ export function PracticeExam({ data }: { data: ExamData }) {
       {/* Cabeçalho e relógio: presos no topo no celular. */}
       <div className="bg-canvas/90 sticky top-[4.25rem] z-20 -mx-4 space-y-2 px-4 py-2 backdrop-blur sm:mx-0 sm:px-0">
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-          <span className="flex items-center gap-2">
+          <span className="flex flex-wrap items-center gap-2">
             <span className="bg-primary-soft text-primary rounded-full px-2.5 py-0.5 text-xs font-semibold">
               {AREA_LABELS[station.area]}
             </span>
             <b>
               Estação {run.si + 1}/{run.exam.length} · Questão {run.qi + 1}/{station.questions.length}
             </b>
+            <DifficultyBadge level={station.difficulty} />
           </span>
           <span className="flex gap-1" aria-hidden="true">
             {run.exam.map((s, i) => (
