@@ -43,7 +43,7 @@ imagem, esquema ou 3D. Brief do Gabriel de 11/12/2026 (Partes A, B e C).
 
 ## Próximos passos
 
-0. **IESCG I (brief de 12/12):** T1, T2, T3 e T5 prontos para o Gabriel revisar em `/topicos?materia=iescg-1`; próximo lote: T6 (promoção e educação em saúde). Questões novas usam a escala de dificuldade de 5 níveis (rubrica A–E). A BVS (portarias) ainda recusa o container; slides das professoras usados como roteiro.
+0. **IESCG I (brief de 12/12):** T1, T2, T3, T5 e T6 prontos para o Gabriel revisar em `/topicos?materia=iescg-1`; próximo lote: T4 (visita domiciliar e ACS; abordagem familiar). Questões novas usam a escala de dificuldade de 5 níveis (rubrica A–E). A BVS (portarias) ainda recusa o container; slides das professoras usados como roteiro.
 
 1. Ajustes do Gabriel no piloto (esquemas, escolha das fotos, legendas).
 2. Demais aulas de anatomia (hoje só `irrigacao-ms`, abaixo da meta), um eixo por ciclo, com
@@ -70,10 +70,10 @@ imagem, esquema ou 3D. Brief do Gabriel de 11/12/2026 (Partes A, B e C).
 
 ## Registro de andamento
 
-| Data       | Quem   | O que foi feito                                                                                                                                                                                                                | Próximo passo                       |
-| ---------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- |
-| 12/12/2026 | Claude | Piloto IESCG I (história das políticas): aula com 5 esquemas, 10 objetivas, 2 discursivas, 25 cartões e 16 fontes abertas. Check verde (833); e2e 66 ok, 4 de simulados já falhavam.                                           | Gabriel revisa o piloto; lote T1–T2 |
-| 12/12/2026 | Claude | IESCG I lote T1–T2: aulas de Reforma Sanitária, princípios e organização (17 quadros novos), 30 objetivas, 8 discursivas, 75 cartões; piloto ampliado com os slides. Check verde (883); e2e 52 ok.                             | Gabriel revisa; lote T3 (PNAB)      |
-| 12/12/2026 | Claude | IESCG I lote T3: aulas de APS e PNAB e de ESF (9 quadros), 20 objetivas, 6 discursivas, 50 cartões; fontes: páginas da SAPS, OMS e 3 artigos (portarias seguem bloqueadas). Check verde (915); e2e 52 ok.                      | Gabriel revisa; lote T5             |
-| 13/12/2026 | Claude | Dificuldade em 5 níveis: 536 questões (menos IESCG I) e 57 estações classificadas, DIFICULDADE.md e selo no modo rápido, simulado, resultado e prova prática. Check verde (927); e2e novo 9/9 (os 4 de simulados já falhavam). | Classificar IESCG I quando liberado |
-| 13/12/2026 | Claude | IESCG I lote T5: 6 aulas (desigualdades, população negra, indígena, campo e águas, deficiência, trabalhador), 24 quadros, 60 objetivas e 12 discursivas na escala 1–5, 150 cartões. Check verde (1005); e2e 53 ok.             | Gabriel revisa; lote T6             |
+| Data       | Quem   | O que foi feito                                                                                                                                                                                                                           | Próximo passo                       |
+| ---------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| 12/12/2026 | Claude | IESCG I lote T1–T2: aulas de Reforma Sanitária, princípios e organização (17 quadros novos), 30 objetivas, 8 discursivas, 75 cartões; piloto ampliado com os slides. Check verde (883); e2e 52 ok.                                        | Gabriel revisa; lote T3 (PNAB)      |
+| 12/12/2026 | Claude | IESCG I lote T3: aulas de APS e PNAB e de ESF (9 quadros), 20 objetivas, 6 discursivas, 50 cartões; fontes: páginas da SAPS, OMS e 3 artigos (portarias seguem bloqueadas). Check verde (915); e2e 52 ok.                                 | Gabriel revisa; lote T5             |
+| 13/12/2026 | Claude | Dificuldade em 5 níveis: 536 questões (menos IESCG I) e 57 estações classificadas, DIFICULDADE.md e selo no modo rápido, simulado, resultado e prova prática. Check verde (927); e2e novo 9/9 (os 4 de simulados já falhavam).            | Classificar IESCG I quando liberado |
+| 13/12/2026 | Claude | IESCG I lote T5: 6 aulas (desigualdades, população negra, indígena, campo e águas, deficiência, trabalhador), 24 quadros, 60 objetivas e 12 discursivas na escala 1–5, 150 cartões. Check verde (1005); e2e 53 ok.                        | Gabriel revisa; lote T6             |
+| 13/12/2026 | Claude | IESCG I lote T6: aulas de promoção da saúde (Ottawa, prevenção × promoção, PNPS) e de educação em saúde (PNEPS, continuada, PNEP-SUS), 11 quadros, 20 objetivas e 4 discursivas na escala 1–5, 50 cartões. Check verde (1050); e2e 52 ok. | Gabriel revisa; lote T4 (ACS)       |
