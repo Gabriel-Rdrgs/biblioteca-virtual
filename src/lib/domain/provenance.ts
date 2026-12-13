@@ -110,6 +110,11 @@ export const BOOK_SHORT: Readonly<Record<string, string>> = {
   "ms-pneps-2009": "Ministério da Saúde, PNEPS (2009)",
   "ms-pnep-sus-2013": "Ministério da Saúde, PNEP-SUS (2013)",
   "ms-pagina-pneps": "Ministério da Saúde, página da PNEPS",
+  "lei-11350-2006": "Lei nº 11.350/2006 (ACS e ACE)",
+  "ms-caderno-atencao-domiciliar-v1-2012":
+    "Ministério da Saúde, Caderno de Atenção Domiciliar v. 1, 2012",
+  "ms-pagina-melhor-em-casa": "Ministério da Saúde, página “Melhor em Casa”",
+  "pereira-2009-genograma-ecomapa": "Pereira et al., Rev Bras Enferm, 2009",
 };
 
 /** "Moore, 9ª ed., cap. 3 — Plexo braquial · Quadro 3.8 · PDF p. 291". */
