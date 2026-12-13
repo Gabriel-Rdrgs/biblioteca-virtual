@@ -21,6 +21,7 @@
     "baixar:commons": "node tools/baixar-commons.mjs",
     "render:referenciais": "node tools/render-referenciais.mjs",
     "render:atlas": "node tools/render-atlas.mjs",
+    "dificuldade:aplicar": "node tools/aplicar-dificuldade.mjs",
     "audit:nervos": "vite-node --config vitest.config.ts scripts/anatomia/auditar-nervos.ts"
   },
   "dependencies": {
