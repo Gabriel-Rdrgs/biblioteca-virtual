@@ -65,3 +65,15 @@ figura, com 8 a 10 ideias esperadas.
 Resultado: 1 de 8 (12,5%) diverge em 1 nível e nenhuma em 2 ou mais; os arquivos ficam. (Os ids
 sorteados repetem as posições da parasitologia porque os arquivos têm o mesmo tamanho e a semente é
 fixa.) Nenhum eixo passa de 60% num nível.
+
+## AES 2 (60 questões; amostra de 8)
+
+| Arquivo           | Amostra                     | Divergências de 1 nível | De 2 ou mais |
+| ----------------- | --------------------------- | ----------------------- | ------------ |
+| aes-2-objetivas   | aes-o34, o38, o49, o46, o53 | aes-o34 (3→4)           | 0            |
+| aes-2-discursivas | aes-d13, d8, d10            | nenhuma                 | 0            |
+
+Resultado: 1 de 8 (12,5%) diverge em 1 nível e nenhuma em 2 ou mais; os arquivos ficam.
+
+Eixo com mais de 60% num nível, relido e confirmado: `regulacao-epigenetica` (8 de 13 em Média:
+mecanismos como metilação, acetilação e splicing aplicados a um caso clínico com dados claros).

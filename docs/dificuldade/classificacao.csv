@@ -320,3 +320,63 @@ ic-o57,iniciacao-cientifica,integridade,objetiva,0,0,0,1,0,1,1,ORCID descrito no
 ic-o58,iniciacao-cientifica,integridade,objetiva,0,0,0,1,0,1,1,Plataforma Brasil
 ic-o59,iniciacao-cientifica,integridade,objetiva,0,1,1,2,0,4,3,"Lattes, Plataforma Brasil e ORCID (permutações)"
 ic-o60,iniciacao-cientifica,integridade,objetiva,0,0,0,0,0,0,1,DOI; a alternativa certa se explica
+aes-d1,biologia-celular,genoma,discursiva,2,1,1,2,0,6,4,"mutação pontual da anemia falciforme: códon, aminoácido e efeito na proteína"
+aes-d2,biologia-celular,replicacao,discursiva,1,2,1,2,0,6,4,replicação semiconservativa e etapas a partir do experimento de marcação
+aes-d3,biologia-celular,transcricao-traducao,discursiva,2,1,1,1,0,5,3,três fármacos ligados às etapas do fluxo da informação genética
+aes-d4,biologia-celular,regulacao-epigenetica,discursiva,2,2,1,1,0,6,4,talassemia: do defeito na expressão do gene ao quadro hematológico
+aes-d5,biologia-celular,regulacao-epigenetica,discursiva,1,1,1,1,0,4,3,splicing alternativo de CALCA em dois tecidos
+aes-d6,biologia-celular,regulacao-epigenetica,discursiva,2,2,1,2,1,8,5,silenciamento de reparo de pareamento no câncer de cólon (cadeia causal)
+aes-d7,biologia-celular,regulacao-epigenetica,discursiva,2,1,1,2,1,7,4,interpretar metilação em sangue no TEA: associação x causalidade
+aes-d8,biologia-celular,celulas-tronco,discursiva,2,1,1,2,0,6,4,transplante de células-tronco hematopoiéticas: potência e reconstituição
+aes-d9,biologia-celular,celulas-tronco,discursiva,2,2,1,2,0,7,4,terapia celular no infarto: argumentar limites da evidência
+aes-d10,biologia-celular,celulas-tronco,discursiva,1,1,1,2,0,5,3,classificar quatro adaptações celulares
+aes-d11,biologia-celular,ciclo-neoplasia,discursiva,2,2,1,2,1,8,5,TP53 em Li-Fraumeni: pontos de checagem e acúmulo de mutações
+aes-d12,biologia-celular,ciclo-neoplasia,discursiva,2,1,1,1,0,5,3,laudo de carcinoma invasivo: o que conclui e o que não conclui
+aes-d13,biologia-celular,senescencia-apoptose,discursiva,2,2,1,2,1,8,5,"senescência replicativa, telômeros e telomerase em cultura"
+aes-d14,biologia-celular,senescencia-apoptose,discursiva,2,2,1,1,1,7,4,"LLC por menos apoptose (BCL-2), não por mais proliferação"
+aes-d15,biologia-celular,senescencia-apoptose,discursiva,2,2,1,1,0,6,4,apoptose x necrose na biópsia hepática
+aes-o16,biologia-celular,genoma,objetiva,1,0,1,0,0,2,2,
+aes-o17,biologia-celular,genoma,objetiva,1,1,0,2,0,4,3,
+aes-o18,biologia-celular,replicacao,objetiva,1,0,1,1,0,3,2,
+aes-o19,biologia-celular,replicacao,objetiva,0,0,0,1,0,1,1,
+aes-o20,biologia-celular,replicacao,objetiva,1,1,0,2,0,4,3,
+aes-o21,biologia-celular,replicacao,objetiva,1,1,1,1,0,4,3,
+aes-o22,biologia-celular,transcricao-traducao,objetiva,1,1,1,1,0,4,3,
+aes-o23,biologia-celular,transcricao-traducao,objetiva,1,1,1,0,0,3,2,
+aes-o24,biologia-celular,transcricao-traducao,objetiva,0,0,1,1,0,2,2,
+aes-o25,biologia-celular,regulacao-epigenetica,objetiva,1,1,1,1,1,5,3,
+aes-o26,biologia-celular,transcricao-traducao,objetiva,0,1,0,2,0,3,2,
+aes-o27,biologia-celular,transcricao-traducao,objetiva,0,0,1,1,0,2,2,
+aes-o28,biologia-celular,transcricao-traducao,objetiva,1,1,1,1,0,4,3,
+aes-o29,biologia-celular,regulacao-epigenetica,objetiva,1,0,1,0,0,2,2,
+aes-o30,biologia-celular,regulacao-epigenetica,objetiva,1,1,1,2,1,6,4,
+aes-o31,biologia-celular,regulacao-epigenetica,objetiva,1,1,1,0,1,4,3,enhancer distante e alças de cromatina
+aes-o32,biologia-celular,regulacao-epigenetica,objetiva,1,1,1,1,0,4,3,
+aes-o33,biologia-celular,regulacao-epigenetica,objetiva,1,1,1,1,0,4,3,
+aes-o34,biologia-celular,regulacao-epigenetica,objetiva,2,1,1,1,0,5,3,associação x causalidade
+aes-o35,biologia-celular,regulacao-epigenetica,objetiva,1,0,0,2,1,4,3,leitora x escritora da metilação
+aes-o36,biologia-celular,celulas-tronco,objetiva,1,1,1,1,0,4,3,
+aes-o37,biologia-celular,celulas-tronco,objetiva,1,0,0,1,0,2,2,
+aes-o38,biologia-celular,celulas-tronco,objetiva,0,0,0,1,1,2,2,
+aes-o39,biologia-celular,celulas-tronco,objetiva,2,1,1,1,0,5,3,deduzir mecanismo parácrino pela ausência das células
+aes-o40,biologia-celular,celulas-tronco,objetiva,1,1,0,1,0,3,2,
+aes-o41,biologia-celular,celulas-tronco,objetiva,1,0,1,1,0,3,2,
+aes-o42,biologia-celular,celulas-tronco,objetiva,1,0,0,1,0,2,2,
+aes-o43,biologia-celular,ciclo-neoplasia,objetiva,0,0,0,1,0,1,1,
+aes-o44,biologia-celular,ciclo-neoplasia,objetiva,1,2,0,2,0,5,3,combinação I a IV na cadeia p53-p21
+aes-o45,biologia-celular,ciclo-neoplasia,objetiva,1,1,0,1,0,3,2,
+aes-o46,biologia-celular,ciclo-neoplasia,objetiva,1,0,0,1,0,2,2,
+aes-o47,biologia-celular,ciclo-neoplasia,objetiva,1,1,1,1,0,4,3,pergunta negativa sobre o laudo
+aes-o48,biologia-celular,senescencia-apoptose,objetiva,1,0,1,1,1,4,3,
+aes-o49,biologia-celular,senescencia-apoptose,objetiva,2,2,1,1,1,7,4,"telômero curto, p53 e esgotamento da medula"
+aes-o50,biologia-celular,senescencia-apoptose,objetiva,1,1,0,2,0,4,3,
+aes-o51,biologia-celular,senescencia-apoptose,objetiva,1,1,0,2,1,5,3,apoptossomo x DISC
+aes-o52,biologia-celular,senescencia-apoptose,objetiva,0,0,0,1,0,1,1,
+aes-o53,biologia-celular,senescencia-apoptose,objetiva,1,2,0,2,1,6,4,"sequência da via extrínseca, distratores misturam vias"
+aes-o54,biologia-celular,senescencia-apoptose,objetiva,1,1,0,1,0,3,2,
+aes-o55,biologia-celular,senescencia-apoptose,objetiva,1,0,1,1,0,3,2,
+aes-o56,biologia-celular,senescencia-apoptose,objetiva,2,1,1,1,0,5,3,aplicar BCL-2 ao linfoma
+aes-o57,biologia-celular,senescencia-apoptose,objetiva,1,1,0,1,2,5,3,TNFR1 com desfechos opostos
+aes-o58,biologia-celular,senescencia-apoptose,objetiva,1,1,1,2,2,7,4,BID como ponte entre as vias
+aes-o59,biologia-celular,regulacao-epigenetica,objetiva,1,1,1,1,0,4,3,
+aes-o60,biologia-celular,celulas-tronco,objetiva,1,0,0,1,0,2,2,
