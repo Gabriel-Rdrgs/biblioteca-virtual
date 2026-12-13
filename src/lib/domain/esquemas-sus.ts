@@ -970,6 +970,656 @@ export const SUS_FIGURES = {
     ],
     notes: ["efeitos financeiros desde a parcela de maio de 2024"],
   },
+
+  // ------------------------------- Desigualdades e determinantes (T5)
+  "dss-dahlgren": {
+    type: "grade",
+    title: "Esquema do modelo de determinantes sociais de Dahlgren e Whitehead",
+    heading: "o modelo de Dahlgren e Whitehead, de fora para dentro",
+    cols: 1,
+    rows: 5,
+    rowH: 66,
+    boxes: [
+      box("macro", 0, 0, "sus", "Macrodeterminantes", [
+        "condições econômicas, culturais e ambientais da sociedade",
+      ]),
+      box("vida", 0, 1, "gold", "Condições de vida e de trabalho", [
+        "disponibilidade de alimentos e acesso a ambientes e serviços essenciais",
+      ]),
+      box("redes", 0, 2, "sage", "Redes sociais e comunitárias", [
+        "apoio da família, dos vizinhos e da comunidade",
+      ]),
+      box("estilo", 0, 3, "primary", "Estilo de vida", [
+        "comportamentos individuais, como fumo, dieta e atividade física",
+      ]),
+      box("ind", 0, 4, "primary", "Indivíduo", ["idade, sexo e fatores genéticos"]),
+    ],
+    notes: ["as camadas de fora condicionam as de dentro (Buss e Pellegrini Filho, 2007)"],
+  },
+  "dss-desigualdade-iniquidade": {
+    type: "grade",
+    title: "Esquema da diferença entre desigualdade e iniquidade em saúde",
+    heading: "toda iniquidade é desigualdade; nem toda desigualdade é iniquidade",
+    cols: 2,
+    rows: 2,
+    rowH: 104,
+    boxes: [
+      box("des", 0, 0, "primary", "Desigualdade em saúde", [
+        "diferença observável entre grupos",
+        "no acesso, no cuidado ou no resultado",
+        "de saúde",
+      ]),
+      box("ini", 1, 0, "danger", "Iniquidade em saúde", [
+        "desigualdade sistemática e relevante",
+        "que é também evitável, injusta",
+        "e desnecessária",
+      ]),
+      box("ex1", 0, 1, "sage", "Exemplo", [
+        "idosos têm mais doenças crônicas",
+        "que jovens: diferença ligada",
+        "à idade",
+      ]),
+      box("ex2", 1, 1, "gold", "Exemplo", [
+        "mais mortes por causas evitáveis",
+        "onde há pobreza e racismo:",
+        "injusta e corrigível",
+      ]),
+    ],
+    notes: ["definição de iniquidade: Whitehead, citada por Buss e Pellegrini Filho (2007)"],
+  },
+  "dss-politicas-equidade": {
+    type: "grade",
+    title: "Esquema das políticas de promoção da equidade no SUS",
+    heading: "equidade na prática: políticas para populações específicas",
+    cols: 3,
+    rows: 2,
+    rowH: 96,
+    boxes: [
+      box("neg", 0, 0, "primary", "População negra", [
+        "PNSIPN (Portaria 992/2009)",
+        "e Estatuto da Igualdade",
+        "Racial (Lei 12.288/2010)",
+      ]),
+      box("ind", 1, 0, "primary", "Povos indígenas", [
+        "Subsistema de Atenção",
+        "à Saúde Indígena",
+        "(Lei 9.836/1999)",
+      ]),
+      box("cfa", 2, 0, "primary", "Campo, floresta e águas", [
+        "PNSIPCFA",
+        "(Portarias 2.866/2011",
+        "e 2.311/2014)",
+      ]),
+      box("pcd", 0, 1, "sage", "Pessoa com deficiência", [
+        "LBI (Lei 13.146/2015)",
+        "e PNAISPD",
+        "(Portaria 1.526/2023)",
+      ]),
+      box("rua", 1, 1, "sage", "Situação de rua", [
+        "Política Nacional",
+        "(Decreto 7.053/2009)",
+        "e consultório na rua",
+      ]),
+      box("trab", 2, 1, "sage", "Trabalhadores", ["Lei 8.080, art. 6º, § 3º,", "Renastt e Cerest"]),
+    ],
+  },
+  "dss-situacao-rua": {
+    type: "grade",
+    title: "Esquema da definição de população em situação de rua",
+    heading: "quem é a população em situação de rua (Decreto 7.053/2009)",
+    cols: 3,
+    rows: 2,
+    rowH: 84,
+    boxes: [
+      box("pob", 0, 0, "danger", "Pobreza extrema", [
+        "em comum a todo o grupo,",
+        "que é heterogêneo",
+      ]),
+      box("vin", 1, 0, "danger", "Vínculos familiares", ["interrompidos", "ou fragilizados"]),
+      box("mor", 2, 0, "danger", "Sem moradia regular", [
+        "usa ruas e áreas",
+        "degradadas para viver",
+      ]),
+      box(
+        "res",
+        0,
+        1,
+        "sus",
+        "Resposta do SUS",
+        ["acesso amplo e simplificado aos serviços (art. 7º) e equipes de consultório na rua"],
+        3,
+      ),
+    ],
+    notes: ["de forma temporária ou permanente; pode usar unidades de acolhimento"],
+  },
+
+  // ---------------------------------------- População negra (T5)
+  "pn-linha-tempo": {
+    type: "linha",
+    title: "Esquema da linha do tempo da saúde da população negra no SUS",
+    heading: "saúde da população negra: marcos de 2004 a 2017",
+    marcos: [
+      { ano: "2004", texto: ["Comitê Técnico", "no Ministério"], tone: "sage" },
+      { ano: "2005", texto: ["política de doença", "falciforme"], tone: "sage" },
+      { ano: "2009", texto: ["PNSIPN", "(Portaria 992)"], tone: "sus" },
+      { ano: "2010", texto: ["Estatuto da", "Igualdade Racial"], tone: "gold" },
+      { ano: "2017", texto: ["raça e cor obrigatórias;", "III Plano Operativo"], tone: "sus" },
+    ],
+    legend: [
+      { tone: "sage", label: "antecedentes" },
+      { tone: "sus", label: "normas da PNSIPN" },
+      { tone: "gold", label: "lei" },
+    ],
+  },
+  "pn-marca-objetivo": {
+    type: "grade",
+    title: "Esquema da marca, do objetivo e das diretrizes da PNSIPN",
+    heading: "a PNSIPN (Portaria 992/2009)",
+    cols: 2,
+    rows: 3,
+    rowH: 92,
+    rowHeights: [92, 96, 92],
+    boxes: [
+      box(
+        "marca",
+        0,
+        0,
+        "sus",
+        "Marca",
+        [
+          "reconhecer o racismo, as desigualdades étnico-raciais e o racismo institucional",
+          "como determinantes sociais das condições de saúde, para promover equidade",
+        ],
+        2,
+      ),
+      box("obj", 0, 1, "primary", "Objetivo geral", [
+        "saúde integral da população negra,",
+        "reduzindo desigualdades e combatendo",
+        "o racismo nos serviços do SUS",
+      ]),
+      box("dir", 1, 1, "primary", "Algumas diretrizes", [
+        "racismo na formação dos profissionais",
+        "movimento negro no controle social",
+        "saberes de matriz africana",
+      ]),
+      box("info", 0, 2, "gold", "Informação", [
+        "dados desagregados por raça e cor",
+        "em todos os sistemas do SUS",
+      ]),
+      box("terr", 1, 2, "gold", "Acesso", ["periferias urbanas, campo,", "floresta e quilombolas"]),
+    ],
+  },
+  "pn-quesito-raca-cor": {
+    type: "grade",
+    title: "Esquema do quesito raça e cor no SUS",
+    heading: "o quesito raça/cor (Portaria 344/2017)",
+    cols: 5,
+    rows: 3,
+    rowH: 70,
+    boxes: [
+      box("b", 0, 0, "primary", "branca"),
+      box("p", 1, 0, "primary", "preta"),
+      box("a", 2, 0, "primary", "amarela"),
+      box("pa", 3, 0, "primary", "parda"),
+      box("i", 4, 0, "primary", "indígena"),
+      box(
+        "auto",
+        0,
+        1,
+        "sus",
+        "Regra: a própria pessoa declara (autodeclaração), nas categorias do IBGE",
+        [],
+        5,
+      ),
+      box(
+        "exc",
+        0,
+        2,
+        "gold",
+        "Recém-nascido, óbito ou quem não pode declarar: a família ou o responsável",
+        ["sem responsável: o profissional que atende preenche"],
+        5,
+      ),
+    ],
+  },
+  "pn-condicoes": {
+    type: "grade",
+    title: "Esquema de condições de saúde mais frequentes na população negra",
+    heading: "condições que a PNSIPN destaca (dados da publicação de 2017)",
+    cols: 2,
+    rows: 2,
+    rowH: 100,
+    boxes: [
+      box("af", 0, 0, "danger", "Anemia falciforme", [
+        "gene em 6% a 10% da população negra,",
+        "contra 2% a 6% na população geral",
+      ]),
+      box("dm", 1, 0, "gold", "Diabetes tipo 2", [
+        "mais frequente em homens negros (9% a mais)",
+        "e mulheres negras (cerca de 50% a mais)",
+      ]),
+      box("has", 0, 1, "gold", "Hipertensão arterial", [
+        "tende a ser mais complicada",
+        "em pessoas negras",
+      ]),
+      box("g6pd", 1, 1, "sage", "Deficiência de G6PD", [
+        "ligada ao cromossomo X;",
+        "causa anemia hemolítica",
+      ]),
+    ],
+    notes: ["genética e desigualdade social se somam: o racismo também é determinante"],
+  },
+
+  // ------------------------------------------ Saúde indígena (T5)
+  "ind-sasisus": {
+    type: "grade",
+    title: "Esquema do Subsistema de Atenção à Saúde Indígena na Lei 8.080",
+    heading: "o SasiSUS na Lei 8.080 (arts. 19-A a 19-H, pela Lei 9.836/1999)",
+    cols: 3,
+    rows: 2,
+    rowH: 96,
+    boxes: [
+      box("comp", 0, 0, "sus", "Parte do SUS", ["subsistema integrado", "ao SUS (art. 19-B)"]),
+      box("fin", 1, 0, "primary", "Quem financia", [
+        "a União, com recursos",
+        "próprios; estados e municípios",
+        "complementam (19-C e 19-E)",
+      ]),
+      box("org", 2, 0, "primary", "Como se organiza", [
+        "descentralizado, hierarquizado",
+        "e regionalizado, com base",
+        "nos DSEI (19-G)",
+      ]),
+      box("ret", 0, 1, "sage", "SUS como retaguarda", [
+        "referência em todos os níveis,",
+        "sem discriminação (19-G)",
+      ]),
+      box("dif", 1, 1, "sage", "Abordagem diferenciada", [
+        "cultura, saneamento, nutrição,",
+        "habitação, terras (19-F)",
+      ]),
+      box("par", 2, 1, "sage", "Participação", [
+        "nos conselhos de saúde",
+        "de todas as esferas (19-H)",
+      ]),
+    ],
+  },
+  "ind-rede": {
+    type: "grade",
+    title: "Esquema de como se organiza o cuidado à saúde indígena",
+    heading: "do território à rede do SUS",
+    cols: 3,
+    rows: 3,
+    rowH: 84,
+    boxes: [
+      box("emsi", 0, 0, "primary", "EMSI", ["equipe multidisciplinar", "de saúde indígena"]),
+      box("ais", 1, 0, "primary", "AIS e Aisan", ["agentes indígenas de", "saúde e de saneamento"]),
+      box("trad", 2, 0, "sage", "Saberes tradicionais", [
+        "diálogo intercultural",
+        "com as práticas do povo",
+      ]),
+      box(
+        "dsei",
+        0,
+        1,
+        "sus",
+        "34 DSEI: distritos traçados por território, população e cultura, não por estados",
+        [],
+        3,
+      ),
+      box("ref", 0, 2, "gold", "Rede do SUS", ["consultas, exames", "e tratamentos"], 2),
+      box("casai", 2, 2, "gold", "Casai", ["acolhe fora", "da aldeia"]),
+    ],
+    notes: ["controle social: Conselhos Distritais de Saúde Indígena (Condisi)"],
+  },
+  "ind-linha-tempo": {
+    type: "linha",
+    title: "Esquema da linha do tempo da saúde indígena no SUS",
+    heading: "saúde indígena no SUS: 1999 a 2026",
+    marcos: [
+      { ano: "1999", texto: ["Lei 9.836 cria", "o subsistema"], tone: "sus" },
+      { ano: "2010", texto: ["criada a Sesai;", "sai a Funasa"], tone: "sage" },
+      { ano: "2020", texto: ["Lei 14.021: raça/cor", "e emergência"], tone: "gold" },
+      { ano: "2026", texto: ["34 DSEI; mais de", "830 mil aldeados"], tone: "transicao" },
+    ],
+    legend: [
+      { tone: "sus", label: "lei" },
+      { tone: "sage", label: "gestão" },
+      { tone: "gold", label: "alteração" },
+      { tone: "transicao", label: "hoje" },
+    ],
+  },
+  "ind-desafios": {
+    type: "grade",
+    title: "Esquema dos desafios da atenção à saúde indígena",
+    heading: "o que torna o cuidado diferente",
+    cols: 2,
+    rows: 2,
+    rowH: 92,
+    boxes: [
+      box("geo", 0, 0, "gold", "Distância e logística", [
+        "rios, estradas e transporte aéreo;",
+        "clima interfere no atendimento",
+      ]),
+      box("cul", 1, 0, "gold", "Língua e cultura", [
+        "agentes indígenas fazem a ponte",
+        "entre equipe e comunidade",
+      ]),
+      box("san", 0, 1, "sage", "Água e saneamento", ["água segura previne", "doenças diarreicas"]),
+      box("reg", 1, 1, "sage", "Registro e informação", [
+        "declarar raça ou cor identifica",
+        "o indígena em toda a rede",
+      ]),
+    ],
+  },
+
+  // ---------------------------- Campo, floresta e águas (T5)
+  "cfa-quem-sao": {
+    type: "grade",
+    title: "Esquema de quem são as populações do campo, da floresta e das águas",
+    heading: "populações do campo, da floresta e das águas",
+    cols: 3,
+    rows: 2,
+    rowH: 92,
+    boxes: [
+      box("campo", 0, 0, "gold", "Campo", ["agricultores familiares,", "assentados, camponeses"]),
+      box("flor", 1, 0, "sage", "Floresta", ["extrativistas, povos", "e comunidades tradicionais"]),
+      box("agua", 2, 0, "primary", "Águas", ["ribeirinhos, pescadores", "artesanais"]),
+      box(
+        "terr",
+        0,
+        1,
+        "sus",
+        "O que os une: modo de vida ligado à natureza e territorialidade (pertença e identidade)",
+        ["também trabalham como assalariados, no comércio, no transporte e em serviços"],
+        3,
+      ),
+    ],
+  },
+  "cfa-linha-tempo": {
+    type: "linha",
+    title: "Esquema da linha do tempo das políticas para povos do campo e tradicionais",
+    heading: "campo, floresta, águas e povos tradicionais: 2007 a 2023",
+    marcos: [
+      { ano: "2007", texto: ["política dos povos", "tradicionais"], tone: "sage" },
+      { ano: "2011", texto: ["PNSIPCFA", "(campo e floresta)"], tone: "sus" },
+      { ano: "2014", texto: ["entram", "as “águas”"], tone: "sus" },
+      { ano: "2016", texto: ["lista de povos", "tradicionais"], tone: "gold" },
+      { ano: "2023", texto: ["lista", "atualizada"], tone: "gold" },
+    ],
+    legend: [
+      { tone: "sage", label: "povos tradicionais" },
+      { tone: "sus", label: "política de saúde" },
+      { tone: "gold", label: "reconhecimento" },
+    ],
+  },
+  "cfa-barreiras": {
+    type: "grade",
+    title: "Esquema das barreiras de acesso no campo, na floresta e nas águas",
+    heading: "por que o acesso é mais difícil",
+    cols: 2,
+    rows: 2,
+    rowH: 92,
+    boxes: [
+      box("dist", 0, 0, "danger", "Distância", [
+        "serviço longe; transporte por",
+        "barco ou estrada precária",
+      ]),
+      box("saz", 1, 0, "danger", "Sazonalidade", [
+        "cheias e secas mudam",
+        "o acesso ao longo do ano",
+      ]),
+      box("trab", 0, 1, "gold", "Riscos do trabalho", [
+        "agrotóxicos e acidentes",
+        "do trabalho rural",
+      ]),
+      box("san", 1, 1, "gold", "Saneamento", ["menos água tratada", "e esgoto"]),
+    ],
+    notes: ["respostas: eSFR, unidades fluviais, odontologia móvel e vigilância de agrotóxicos"],
+  },
+  "cfa-respostas": {
+    type: "grade",
+    title: "Esquema das respostas do SUS para populações do campo, da floresta e das águas",
+    heading: "o que o SUS oferece a essas populações",
+    cols: 4,
+    rows: 2,
+    rowH: 84,
+    boxes: [
+      box("esfr", 0, 0, "sus", "eSFR", ["Saúde da Família", "ribeirinha e fluvial"]),
+      box("uom", 1, 0, "primary", "Odontologia móvel", [
+        "rurais, quilombolas,",
+        "assentados, isolados",
+      ]),
+      box("vspea", 2, 0, "primary", "VSPEA", ["vigilância de quem", "se expõe a agrotóxicos"]),
+      box("cer", 3, 0, "primary", "Cerest", ["saúde do trabalhador", "rural e urbano"]),
+      box(
+        "pol",
+        0,
+        1,
+        "gold",
+        "PNSIPCFA: proposta de cuidado integral a esse conjunto de populações",
+        [],
+        4,
+      ),
+    ],
+  },
+
+  // --------------------------------- Pessoa com deficiência (T5)
+  "pcd-modelo": {
+    type: "grade",
+    title: "Esquema do conceito de deficiência na Lei Brasileira de Inclusão",
+    heading: "deficiência = impedimento em interação com barreiras (LBI, art. 2º)",
+    cols: 3,
+    rows: 2,
+    rowH: 92,
+    boxes: [
+      box("imp", 0, 0, "primary", "Impedimento", [
+        "de longo prazo: físico, mental,",
+        "intelectual ou sensorial",
+      ]),
+      box("bar", 1, 0, "danger", "Barreiras", [
+        "no ambiente, na comunicação,",
+        "nas atitudes, na tecnologia",
+      ]),
+      box("res", 2, 0, "gold", "Resultado", ["participação plena", "pode ser obstruída"]),
+      box(
+        "aval",
+        0,
+        1,
+        "sus",
+        "Avaliação biopsicossocial",
+        [
+          "equipe multiprofissional: corpo, fatores socioambientais e pessoais, atividades e participação",
+        ],
+        3,
+      ),
+    ],
+    arrows: [
+      ["imp", "bar"],
+      ["bar", "res"],
+    ],
+  },
+  "pcd-barreiras": {
+    type: "grade",
+    title: "Esquema dos seis tipos de barreira da Lei Brasileira de Inclusão",
+    heading: "os seis tipos de barreira (LBI, art. 3º, IV)",
+    cols: 3,
+    rows: 2,
+    rowH: 84,
+    boxes: [
+      box("urb", 0, 0, "gold", "Urbanísticas", ["vias e espaços abertos", "ao público"]),
+      box("arq", 1, 0, "gold", "Arquitetônicas", ["dentro dos edifícios", "públicos e privados"]),
+      box("tra", 2, 0, "gold", "Nos transportes", ["sistemas e meios", "de transporte"]),
+      box("com", 0, 1, "danger", "Comunicação e informação", [
+        "impedem expressar ou",
+        "receber mensagens",
+      ]),
+      box("ati", 1, 1, "danger", "Atitudinais", ["atitudes que impedem", "a participação"]),
+      box("tec", 2, 1, "danger", "Tecnológicas", ["impedem o acesso", "às tecnologias"]),
+    ],
+  },
+  "pcd-rede": {
+    type: "grade",
+    title: "Esquema do cuidado à pessoa com deficiência na rede",
+    heading: "onde a pessoa com deficiência é cuidada",
+    cols: 3,
+    rows: 2,
+    rowH: 96,
+    boxes: [
+      box("aps", 0, 0, "sus", "Atenção primária", [
+        "vacina, consultas, saúde bucal:",
+        "o mesmo direito de todos",
+      ]),
+      box("cer", 1, 0, "primary", "CER II, III ou IV", [
+        "diagnóstico, reabilitação",
+        "e tecnologia assistiva",
+      ]),
+      box("ofi", 2, 0, "primary", "Oficina ortopédica", [
+        "órteses, próteses e",
+        "meios de locomoção",
+      ]),
+      box(
+        "pts",
+        0,
+        1,
+        "gold",
+        "Projeto terapêutico singular",
+        ["equipe interdisciplinar com cuidadores e família, conforme a necessidade de cada um"],
+        3,
+      ),
+    ],
+    arrows: [
+      ["aps", "cer"],
+      ["cer", "ofi"],
+    ],
+  },
+  "pcd-pnaispd": {
+    type: "grade",
+    title:
+      "Esquema dos eixos da Política Nacional de Atenção Integral à Saúde da Pessoa com Deficiência",
+    heading: "PNAISPD (Portaria 1.526/2023): oito eixos",
+    cols: 2,
+    rows: 4,
+    rowH: 52,
+    boxes: [
+      box("e1", 0, 0, "primary", "promoção e prevenção"),
+      box("e2", 1, 0, "primary", "redes de atenção à saúde"),
+      box("e3", 0, 1, "primary", "formação biopsicossocial"),
+      box("e4", 1, 1, "primary", "articulação intersetorial"),
+      box("e5", 0, 2, "sage", "pesquisa e conhecimento"),
+      box("e6", 1, 2, "sage", "informação e comunicação"),
+      box("e7", 0, 3, "sage", "dados e sistemas"),
+      box("e8", 1, 3, "sage", "participação e controle social"),
+    ],
+  },
+
+  // ---------------------------------- Saúde do trabalhador (T5)
+  "trab-lei": {
+    type: "grade",
+    title: "Esquema da saúde do trabalhador na Lei 8.080",
+    heading: "saúde do trabalhador na Lei 8.080 (art. 6º, § 3º)",
+    cols: 2,
+    rows: 3,
+    rowH: 84,
+    boxes: [
+      box(
+        "def",
+        0,
+        0,
+        "sus",
+        "Vigilância epidemiológica e sanitária para promover, proteger e reabilitar",
+        ["a saúde de quem está exposto a riscos e agravos do trabalho"],
+        2,
+      ),
+      box("ass", 0, 1, "primary", "Assistência", [
+        "vítima de acidente ou",
+        "doença do trabalho (I)",
+      ]),
+      box("ris", 1, 1, "primary", "Riscos e normas", [
+        "estudos, fiscalização de máquinas",
+        "e substâncias (II, III, VI)",
+      ]),
+      box("inf", 0, 2, "gold", "Informação", ["ao trabalhador, ao sindicato", "e às empresas (V)"]),
+      box("int", 1, 2, "danger", "Interdição", [
+        "sindicato pode pedir a interdição",
+        "diante de risco iminente (VIII)",
+      ]),
+    ],
+  },
+  "trab-renastt": {
+    type: "grade",
+    title: "Esquema da Renastt e dos Cerest",
+    heading: "a Renastt e seus Cerest",
+    cols: 3,
+    rows: 2,
+    rowH: 92,
+    boxes: [
+      box("aps", 0, 0, "primary", "Atenção primária", [
+        "identifica e encaminha",
+        "o adoecimento do trabalho",
+      ]),
+      box("cer", 1, 0, "sus", "Cerest", ["assistência especializada", "e vigilância"]),
+      box("vig", 2, 0, "primary", "Vigilâncias", ["investiga o ambiente", "de trabalho"]),
+      box(
+        "num",
+        0,
+        1,
+        "gold",
+        "215 Cerest: 26 estaduais, 1 distrital, 185 regionais ou municipais",
+        [
+          "cobrem 3.981 municípios e 70,7% das regiões de saúde (página do Ministério, consulta em 12/12/2026)",
+        ],
+        3,
+      ),
+    ],
+    arrows: [
+      ["aps", "cer"],
+      ["cer", "vig"],
+    ],
+  },
+  "trab-cerest": {
+    type: "grade",
+    title: "Esquema do que o Cerest faz e não faz",
+    heading: "Cerest: o que faz e o que não faz",
+    cols: 2,
+    rows: 1,
+    rowH: 150,
+    boxes: [
+      box("faz", 0, 0, "sage", "Faz", [
+        "assistência especializada a doença",
+        "ou agravo do trabalho",
+        "promoção, proteção e recuperação",
+        "investiga o ambiente com a",
+        "vigilância sanitária",
+      ]),
+      box("nao", 1, 0, "danger", "Não faz", [
+        "atendimento de emergência",
+        "exames admissionais",
+        "e demissionais",
+        "exames periódicos",
+        "exame de mudança de função",
+      ]),
+    ],
+  },
+  "trab-quem": {
+    type: "grade",
+    title: "Esquema de quem a saúde do trabalhador do SUS protege",
+    heading: "todo trabalhador, qualquer que seja o vínculo",
+    cols: 4,
+    rows: 2,
+    rowH: 70,
+    boxes: [
+      box("f", 0, 0, "primary", "formal", ["público ou privado"]),
+      box("i", 1, 0, "primary", "informal", ["sem carteira"]),
+      box("a", 2, 0, "primary", "autônomo", ["e avulso"]),
+      box("r", 3, 0, "primary", "rural", ["e urbano"]),
+      box("d", 0, 1, "sage", "doméstico", ["e temporário"]),
+      box("ap", 1, 1, "sage", "aprendiz", ["e estagiário"]),
+      box("de", 2, 1, "sage", "desempregado", ["com doença do trabalho"]),
+      box("apo", 3, 1, "sage", "aposentado", ["também conta"]),
+    ],
+    notes: ["diferente da Previdência e do Trabalho, que cuidam sobretudo dos formais"],
+  },
 } as const satisfies Record<string, SusFigure>;
 
 export type SusFigureKind = keyof typeof SUS_FIGURES;
