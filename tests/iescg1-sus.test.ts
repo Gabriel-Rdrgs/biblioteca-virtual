@@ -17,6 +17,8 @@ import { susApsPessoaComDeficiencia } from "@/lib/data/topicos/aulas/sus-aps-pes
 import { susApsSaudeTrabalhador } from "@/lib/data/topicos/aulas/sus-aps-saude-trabalhador";
 import { susApsPromocaoDaSaude } from "@/lib/data/topicos/aulas/sus-aps-promocao-da-saude";
 import { susApsEducacaoEmSaude } from "@/lib/data/topicos/aulas/sus-aps-educacao-em-saude";
+import { susApsVisitaDomiciliarAcs } from "@/lib/data/topicos/aulas/sus-aps-visita-domiciliar-acs";
+import { susApsAbordagemFamiliarComunitaria } from "@/lib/data/topicos/aulas/sus-aps-abordagem-familiar-comunitaria";
 import { lessonCoverage } from "@/lib/domain/lesson-coverage";
 import { BOOK_SHORT } from "@/lib/domain/provenance";
 import { provenanceSchema } from "@/lib/domain/provenance-schema";
@@ -135,6 +137,21 @@ const CASOS: readonly Caso[] = [
     nome: "Educação em saúde",
     lesson: susApsEducacaoEmSaude,
     deck: "iescg-educacao-em-saude",
+    discursivas: 2,
+    escala: "1-5",
+  },
+  {
+    nome: "Visita domiciliar e ACS",
+    lesson: susApsVisitaDomiciliarAcs,
+    deck: "iescg-visita-domiciliar-acs",
+    discursivas: 3,
+    escala: "1-5",
+    central: true,
+  },
+  {
+    nome: "Abordagem familiar e comunitária",
+    lesson: susApsAbordagemFamiliarComunitaria,
+    deck: "iescg-abordagem-familiar-comunitaria",
     discursivas: 2,
     escala: "1-5",
   },

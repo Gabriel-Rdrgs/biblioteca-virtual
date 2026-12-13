@@ -5762,5 +5762,385 @@
    }
   ],
   "images": []
+ },
+ {
+  "id": "oficial:iescg-visita-domiciliar-acs",
+  "slug": "iescg-visita-domiciliar-acs",
+  "origin": "oficial",
+  "title": "Visita domiciliar e o trabalho do ACS",
+  "description": "Lei 11.350 (atribuições e requisitos do ACS), ACS e ACE, ciclo da visita, atenção domiciliar AD1, parâmetros das PNAB e o ACS na Constituição.",
+  "disciplineId": "iescg-1",
+  "areaId": "sus-aps",
+  "collection": "SUS e atenção primária",
+  "color": "#4a7a54",
+  "sourceNote": "Escrito a partir da aula do eixo: Lei 11.350 e CF (Planalto), Caderno de Atenção Domiciliar v. 1 e páginas do Melhor em Casa (gov.br), artigos sobre o ACS e a PNAB, lidos em 13/12/2026. Pendente de revisão da turma.",
+  "cards": [
+   {
+    "id": "iescg-acs-01",
+    "kind": "texto",
+    "front": "Lei que rege o ACS e o ACE",
+    "back": "**Lei 11.350**, de 5 de outubro de **2006**.",
+    "axisId": "visita-domiciliar-acs"
+   },
+   {
+    "id": "iescg-acs-02",
+    "kind": "texto",
+    "front": "Ano do PACS",
+    "back": "**1991**, antes do PSF (1994).",
+    "axisId": "visita-domiciliar-acs"
+   },
+   {
+    "id": "iescg-acs-03",
+    "kind": "texto",
+    "front": "Lei de 2002 que criou a profissão de ACS",
+    "back": "**Lei 10.507**, revogada pela Lei 11.350.",
+    "axisId": "visita-domiciliar-acs"
+   },
+   {
+    "id": "iescg-acs-04",
+    "kind": "texto",
+    "front": "Lei que detalhou as atribuições do ACS em 2018",
+    "back": "**Lei 13.595**, que alterou a Lei 11.350.",
+    "axisId": "visita-domiciliar-acs"
+   },
+   {
+    "id": "iescg-acs-05",
+    "kind": "texto",
+    "front": "ACS e ACE são profissionais de saúde?",
+    "back": "Sim, pela **Lei 14.536**, de 2023 (art. 2º-A da Lei 11.350).",
+    "axisId": "visita-domiciliar-acs"
+   },
+   {
+    "id": "iescg-acs-06",
+    "kind": "texto",
+    "front": "Atribuição geral do ACS (art. 3º)",
+    "back": "**Prevenção e promoção** da saúde, a partir da **educação popular**, sob supervisão do gestor.",
+    "axisId": "visita-domiciliar-acs"
+   },
+   {
+    "id": "iescg-acs-07",
+    "kind": "texto",
+    "front": "Atividade precípua do ACS",
+    "back": "Visita domiciliar **rotineira, casa a casa**, para achar sinais e sintomas e **encaminhar** à unidade.",
+    "axisId": "visita-domiciliar-acs"
+   },
+   {
+    "id": "iescg-acs-08",
+    "kind": "texto",
+    "front": "Requisito de moradia do ACS",
+    "back": "**Residir na área** em que atua, desde a publicação do edital.",
+    "axisId": "visita-domiciliar-acs"
+   },
+   {
+    "id": "iescg-acs-09",
+    "kind": "texto",
+    "front": "Carga mínima do curso de formação inicial do ACS",
+    "back": "**Quarenta horas**.",
+    "axisId": "visita-domiciliar-acs"
+   },
+   {
+    "id": "iescg-acs-10",
+    "kind": "texto",
+    "front": "Escolaridade exigida do ACS",
+    "back": "**Ensino médio**; se faltar candidato, fundamental com prazo de três anos para concluir.",
+    "axisId": "visita-domiciliar-acs"
+   },
+   {
+    "id": "iescg-acs-11",
+    "kind": "texto",
+    "front": "O ACS pode atuar fora da sua área?",
+    "back": "**Não** (art. 6º, § 2º); a área muda se houver ameaça a ele ou à família.",
+    "axisId": "visita-domiciliar-acs"
+   },
+   {
+    "id": "iescg-acs-12",
+    "kind": "texto",
+    "front": "ACS mede pressão na visita?",
+    "back": "Só com **curso técnico**, em **caráter excepcional**, assistido e encaminhando à unidade.",
+    "axisId": "visita-domiciliar-acs"
+   },
+   {
+    "id": "iescg-acs-13",
+    "kind": "texto",
+    "front": "Visita à criança, pela Lei 11.350",
+    "back": "Verificar o **estado vacinal** e a evolução do **peso e da altura**.",
+    "axisId": "visita-domiciliar-acs"
+   },
+   {
+    "id": "iescg-acs-14",
+    "kind": "texto",
+    "front": "Visita à lactante",
+    "back": "Acompanhar nos **seis meses** seguintes ao parto.",
+    "axisId": "visita-domiciliar-acs"
+   },
+   {
+    "id": "iescg-acs-15",
+    "kind": "texto",
+    "front": "Para que servem os dados das visitas?",
+    "back": "**Exclusivamente** para controle e planejamento das ações de saúde.",
+    "axisId": "visita-domiciliar-acs"
+   },
+   {
+    "id": "iescg-acs-16",
+    "kind": "texto",
+    "front": "Com quem o ACS acompanha condicionalidades de programas sociais?",
+    "back": "Com o **Cras**.",
+    "axisId": "visita-domiciliar-acs"
+   },
+   {
+    "id": "iescg-acs-17",
+    "kind": "texto",
+    "front": "ACS e ACE na dengue",
+    "back": "Atuam **de forma integrada**: manejo ambiental, controle de vetores e planejamento da vigilância.",
+    "axisId": "visita-domiciliar-acs"
+   },
+   {
+    "id": "iescg-acs-18",
+    "kind": "texto",
+    "front": "Ciclo da visita na equipe",
+    "back": "Planejar, **visitar**, **registrar** e levar o caso à equipe para replanejar.",
+    "axisId": "visita-domiciliar-acs"
+   },
+   {
+    "id": "iescg-acs-19",
+    "kind": "texto",
+    "front": "Cadastramento é atenção domiciliar?",
+    "back": "Não: é **ação no domicílio**, como busca ativa, vigilância e educação em saúde.",
+    "axisId": "visita-domiciliar-acs"
+   },
+   {
+    "id": "iescg-acs-20",
+    "kind": "texto",
+    "front": "Atenção domiciliar AD1",
+    "back": "Cuidado regular a quem **não vai à UBS**, com problema controlado, feito pela **atenção básica**.",
+    "axisId": "visita-domiciliar-acs"
+   },
+   {
+    "id": "iescg-acs-21",
+    "kind": "texto",
+    "front": "AD2 e AD3",
+    "back": "Modalidades mais complexas, com o **Serviço de Atenção Domiciliar** (Melhor em Casa).",
+    "axisId": "visita-domiciliar-acs"
+   },
+   {
+    "id": "iescg-acs-22",
+    "kind": "texto",
+    "front": "Parâmetro de ACS nas PNAB 2006 e 2011",
+    "back": "Até **750 pessoas por ACS** e até **12 ACS** por equipe, cobrindo 100%.",
+    "axisId": "visita-domiciliar-acs"
+   },
+   {
+    "id": "iescg-acs-23",
+    "kind": "texto",
+    "front": "Cobertura de 100% por ACS na PNAB 2017",
+    "back": "Mantida só em **áreas de risco e vulnerabilidade**.",
+    "axisId": "visita-domiciliar-acs"
+   },
+   {
+    "id": "iescg-acs-24",
+    "kind": "texto",
+    "front": "Como a CF manda admitir ACS?",
+    "back": "Por **processo seletivo público** (art. 198, § 4º).",
+    "axisId": "visita-domiciliar-acs"
+   },
+   {
+    "id": "iescg-acs-25",
+    "kind": "texto",
+    "front": "Contratação temporária de ACS, pela EC 140/2026",
+    "back": "**Vedada**, salvo emergência em saúde pública (art. 198, § 4º-A).",
+    "axisId": "visita-domiciliar-acs"
+   }
+  ],
+  "images": []
+ },
+ {
+  "id": "oficial:iescg-abordagem-familiar-comunitaria",
+  "slug": "iescg-abordagem-familiar-comunitaria",
+  "origin": "oficial",
+  "title": "Abordagem familiar e comunitária",
+  "description": "Abordagem integral à família, genograma e ecomapa (definições, símbolos e usos), cuidador e pactuação na atenção domiciliar e ações comunitárias da equipe e do ACS.",
+  "disciplineId": "iescg-1",
+  "areaId": "sus-aps",
+  "collection": "SUS e atenção primária",
+  "color": "#4a7a54",
+  "sourceNote": "Escrito a partir da aula do eixo: Caderno de Atenção Domiciliar v. 1 (gov.br), artigo de Pereira e colaboradores (Rev Bras Enferm, 2009) e Lei 11.350 (Planalto), lidos em 13/12/2026. Pendente de revisão da turma.",
+  "cards": [
+   {
+    "id": "iescg-fam-01",
+    "kind": "texto",
+    "front": "Por que olhar a família?",
+    "back": "Conflitos, interações e apoios familiares **interferem diretamente na saúde** de cada membro.",
+    "axisId": "abordagem-familiar-comunitaria"
+   },
+   {
+    "id": "iescg-fam-02",
+    "kind": "texto",
+    "front": "Genograma",
+    "back": "Representação gráfica da família com símbolos padronizados, em **pelo menos três gerações**.",
+    "axisId": "abordagem-familiar-comunitaria"
+   },
+   {
+    "id": "iescg-fam-03",
+    "kind": "texto",
+    "front": "Ecomapa",
+    "back": "Diagrama das **relações entre a família e a comunidade**, para avaliar redes e apoios sociais.",
+    "axisId": "abordagem-familiar-comunitaria"
+   },
+   {
+    "id": "iescg-fam-04",
+    "kind": "texto",
+    "front": "Genograma: símbolo do homem",
+    "back": "**Quadrado**.",
+    "axisId": "abordagem-familiar-comunitaria"
+   },
+   {
+    "id": "iescg-fam-05",
+    "kind": "texto",
+    "front": "Genograma: símbolo da mulher",
+    "back": "**Círculo**.",
+    "axisId": "abordagem-familiar-comunitaria"
+   },
+   {
+    "id": "iescg-fam-06",
+    "kind": "texto",
+    "front": "Genograma: como se marca o falecido?",
+    "back": "Com um **X** no símbolo, anotando idade e causa da morte.",
+    "axisId": "abordagem-familiar-comunitaria"
+   },
+   {
+    "id": "iescg-fam-07",
+    "kind": "texto",
+    "front": "Genograma: casamento e filhos",
+    "back": "Linha **contínua** liga o casal; os filhos descem dessa linha.",
+    "axisId": "abordagem-familiar-comunitaria"
+   },
+   {
+    "id": "iescg-fam-08",
+    "kind": "texto",
+    "front": "Genograma: união sem casamento",
+    "back": "Linha **pontilhada** entre o casal.",
+    "axisId": "abordagem-familiar-comunitaria"
+   },
+   {
+    "id": "iescg-fam-09",
+    "kind": "texto",
+    "front": "Genograma: quem mora junto",
+    "back": "Uma **linha em volta** dos membros do mesmo domicílio.",
+    "axisId": "abordagem-familiar-comunitaria"
+   },
+   {
+    "id": "iescg-fam-10",
+    "kind": "texto",
+    "front": "Genograma: o que se anota de cada pessoa?",
+    "back": "Nome, idade, ocupação e **doenças atuais**.",
+    "axisId": "abordagem-familiar-comunitaria"
+   },
+   {
+    "id": "iescg-fam-11",
+    "kind": "texto",
+    "front": "Ecomapa: onde fica a família?",
+    "back": "No **centro**; a comunidade e os serviços em círculos externos.",
+    "axisId": "abordagem-familiar-comunitaria"
+   },
+   {
+    "id": "iescg-fam-12",
+    "kind": "texto",
+    "front": "Ecomapa: linha contínua",
+    "back": "Ligação **forte**.",
+    "axisId": "abordagem-familiar-comunitaria"
+   },
+   {
+    "id": "iescg-fam-13",
+    "kind": "texto",
+    "front": "Ecomapa: linha pontilhada",
+    "back": "Ligação **frágil**.",
+    "axisId": "abordagem-familiar-comunitaria"
+   },
+   {
+    "id": "iescg-fam-14",
+    "kind": "texto",
+    "front": "Ecomapa: linha tortuosa",
+    "back": "**Estresse** e conflito.",
+    "axisId": "abordagem-familiar-comunitaria"
+   },
+   {
+    "id": "iescg-fam-15",
+    "kind": "texto",
+    "front": "Ecomapa: seta",
+    "back": "Fluxo de **energia e recursos**.",
+    "axisId": "abordagem-familiar-comunitaria"
+   },
+   {
+    "id": "iescg-fam-16",
+    "kind": "texto",
+    "front": "Ecomapa é permanente?",
+    "back": "Não: é **retrato de um momento** da família e precisa ser atualizado.",
+    "axisId": "abordagem-familiar-comunitaria"
+   },
+   {
+    "id": "iescg-fam-17",
+    "kind": "texto",
+    "front": "Família com poucas linhas no ecomapa",
+    "back": "Pede **mais investimento** da equipe para criar vínculos.",
+    "axisId": "abordagem-familiar-comunitaria"
+   },
+   {
+    "id": "iescg-fam-18",
+    "kind": "texto",
+    "front": "Genograma e ecomapa na prática das equipes",
+    "back": "Ainda **pouco aplicados**, porque exigem tempo para construir e atualizar.",
+    "axisId": "abordagem-familiar-comunitaria"
+   },
+   {
+    "id": "iescg-fam-19",
+    "kind": "texto",
+    "front": "Primeira condição da atenção domiciliar",
+    "back": "**Consentimento** da família e existência de um **cuidador**.",
+    "axisId": "abordagem-familiar-comunitaria"
+   },
+   {
+    "id": "iescg-fam-20",
+    "kind": "texto",
+    "front": "A atenção domiciliar pode ser imposta?",
+    "back": "**Não**; recomenda-se termo de consentimento assinado.",
+    "axisId": "abordagem-familiar-comunitaria"
+   },
+   {
+    "id": "iescg-fam-21",
+    "kind": "texto",
+    "front": "Quem pode ser cuidador?",
+    "back": "Familiar **ou não**, sem formação técnica, orientado pela equipe.",
+    "axisId": "abordagem-familiar-comunitaria"
+   },
+   {
+    "id": "iescg-fam-22",
+    "kind": "texto",
+    "front": "Papel do cuidador entre usuário e equipe",
+    "back": "Servir de **elo** entre usuário, família e equipe de saúde.",
+    "axisId": "abordagem-familiar-comunitaria"
+   },
+   {
+    "id": "iescg-fam-23",
+    "kind": "texto",
+    "front": "Como apoiar o cuidador sobrecarregado?",
+    "back": "Ouvir, atender suas demandas, pensar substituição e formar **grupos de cuidadores**.",
+    "axisId": "abordagem-familiar-comunitaria"
+   },
+   {
+    "id": "iescg-fam-24",
+    "kind": "texto",
+    "front": "Redes de solidariedade, no caderno",
+    "back": "Parcerias com **igrejas, associações, clubes e ONGs** para potencializar o cuidado.",
+    "axisId": "abordagem-familiar-comunitaria"
+   },
+   {
+    "id": "iescg-fam-25",
+    "kind": "texto",
+    "front": "Ações comunitárias do ACS com a equipe",
+    "back": "Mapear o território, **mobilizar**, devolver dados à comunidade e planejar sobre os determinantes.",
+    "axisId": "abordagem-familiar-comunitaria"
+   }
+  ],
+  "images": []
  }
 ]
