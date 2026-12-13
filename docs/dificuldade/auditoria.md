@@ -23,3 +23,20 @@ notas da primeira passada ficam.
 Eixos com mais de 60% num nível só, relidos e confirmados: `cranio` (5 de 8 em Fácil: identificação
 de ossos e forames), `coluna` (5 de 8 em Média), `dorso` (4 de 5 em Fácil), `artrologia-geral`,
 `esqueleto-ms` e `miologia-ms` (eixos de 4 questões).
+
+## Histologia (79 objetivas; amostra de 8)
+
+| Arquivo              | Amostra                                                                                                 | Divergências de 1 nível | De 2 ou mais |
+| -------------------- | ------------------------------------------------------------------------------------------------------- | ----------------------- | ------------ |
+| histologia-objetivas | aorta-03, cerebelo-01, medula-espinal-04, esfregaco-sangue-05, colon-01, tireoide-03, card-01, nervo-03 | tireoide-03 (1→2)       | 0            |
+
+Resultado: 1 de 8 (12,5%) diverge em 1 nível e nenhuma em 2 ou mais; o arquivo fica.
+
+A histologia concentra-se em Muito fácil (43 de 79, 54%) e todos os eixos passam de 60% num nível
+(são eixos de 3 a 6 questões). Relida a rubrica e confirmado: quase todas são de reconhecer uma
+estrutura ou um fato a partir de uma descrição curta, sem caso nem integração. Na releitura, as
+questões cujos distratores são a tríade de nomes vizinhos (epineuro/perineuro/endoneuro,
+epimísio/perimísio/endomísio, limitante elástica interna/externa, epitélio queratinizado/não
+queratinizado) passaram de D1 para D2, porque essa troca é a confusão típica. Observação para o
+Gabriel: faltam questões de histologia de nível 4 e 5 (caso, comparação entre lâminas, integração
+com fisiologia).

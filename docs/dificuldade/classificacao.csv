@@ -121,3 +121,82 @@ anat-ref-o5,anatomia,referenciais,objetiva,1,1,0,1,1,4,3,convenção de leitura 
 anat-ref-o10,anatomia,referenciais,objetiva,1,1,0,2,2,6,4,planos do polegar girado (exceção)
 anat-ref-o11,anatomia,referenciais,objetiva,2,1,0,2,2,7,4,corte transverso do pé fica no plano frontal
 anat-ref-o12,anatomia,referenciais,objetiva,1,0,0,1,1,3,2,variação anatômica e padrão mais comum
+histo-nervo-01,histologia,nervo-periferico,objetiva,0,0,0,2,0,2,2,perineuro pela descrição; trio epi/peri/endo
+histo-nervo-02,histologia,nervo-periferico,objetiva,0,0,0,2,0,2,2,epineuro pela descrição
+histo-nervo-03,histologia,nervo-periferico,objetiva,0,0,0,1,0,1,1,célula de Schwann x oligodendrócito
+histo-nervo-04,histologia,nervo-periferico,objetiva,0,1,0,2,1,4,3,conteúdo do endoneuro em afirmações
+histo-nervo-05,histologia,nervo-periferico,objetiva,1,1,0,1,1,4,3,função de barreira do perineuro pela estrutura
+histo-nervo-06,histologia,nervo-periferico,objetiva,1,1,1,1,0,4,3,reconhecer nervo em corte pela descrição a 4x e 40x
+histo-nervo-07,histologia,nervo-periferico,objetiva,0,0,0,2,2,4,3,nódulo de Ranvier; distratores da lâmina basal e do tamanho do internódulo
+histo-nervo-08,histologia,nervo-periferico,objetiva,1,1,0,1,0,3,2,condução saltatória
+histo-nervo-09,histologia,nervo-periferico,objetiva,0,0,0,1,2,3,2,velocidades de condução (números)
+histo-nervo-10,histologia,nervo-periferico,objetiva,1,1,0,1,1,4,3,mielina e gordura pálidas pela extração de lipídio
+histo-esq-01,histologia,musculo-esqueletico,objetiva,0,0,0,2,0,2,2,perimísio
+histo-esq-02,histologia,musculo-esqueletico,objetiva,0,0,0,1,0,1,1,núcleos periféricos do esquelético
+histo-esq-03,histologia,musculo-esqueletico,objetiva,0,0,0,1,1,2,2,composição do endomísio
+histo-esq-04,histologia,musculo-esqueletico,objetiva,0,0,0,0,0,0,1,células satélites
+histo-esq-05,histologia,musculo-esqueletico,objetiva,1,0,0,0,0,1,1,continuidade dos envoltórios com o tendão
+histo-card-01,histologia,musculo-cardiaco,objetiva,0,0,0,1,0,1,1,discos intercalares
+histo-card-02,histologia,musculo-cardiaco,objetiva,0,1,0,1,1,3,2,junções das partes transversal e lateral do disco
+histo-card-03,histologia,musculo-cardiaco,objetiva,0,0,0,0,0,0,1,núcleo central do cardiomiócito
+histo-card-04,histologia,musculo-cardiaco,objetiva,1,1,1,1,0,4,3,cicatriz pós-infarto: o cardíaco não se regenera
+histo-liso-01,histologia,musculo-liso,objetiva,0,0,0,1,0,1,1,músculo liso pela descrição
+histo-liso-02,histologia,musculo-liso,objetiva,0,1,0,0,0,1,1,onde não há músculo liso
+histo-liso-03,histologia,musculo-liso,objetiva,0,0,0,2,1,3,2,multiunitário x unitário (ordem trocada nas opções)
+histo-liso-04,histologia,musculo-liso,objetiva,1,1,0,2,0,4,3,regeneração comparada dos três músculos
+histo-esofago-01,histologia,esofago,objetiva,0,0,0,2,0,2,2,estratificado pavimentoso não queratinizado
+histo-esofago-02,histologia,esofago,objetiva,0,0,0,1,0,1,1,só a camada basal toca a lâmina basal
+histo-esofago-03,histologia,esofago,objetiva,0,0,0,1,1,2,2,células de Langerhans no esôfago
+histo-esofago-04,histologia,esofago,objetiva,0,0,0,0,1,1,1,outros locais do mesmo epitélio
+histo-pele-01,histologia,pele,objetiva,0,0,0,0,0,0,1,camada córnea
+histo-pele-02,histologia,pele,objetiva,0,0,0,1,0,1,1,derme reticular: denso não modelado
+histo-pele-03,histologia,pele,objetiva,0,0,0,1,0,1,1,camada espinhosa
+histo-pele-04,histologia,pele,objetiva,0,1,0,1,0,2,2,camadas da epiderme em afirmações
+histo-bexiga-01,histologia,bexiga,objetiva,0,0,0,0,0,0,1,epitélio de transição pela descrição
+histo-bexiga-02,histologia,bexiga,objetiva,0,0,0,1,0,1,1,urotélio só no trato urinário
+histo-bexiga-03,histologia,bexiga,objetiva,0,0,0,0,1,1,1,"origem do nome ""de transição"""
+histo-aorta-01,histologia,aorta,objetiva,0,0,0,0,0,0,1,membranas elásticas fenestradas
+histo-aorta-02,histologia,aorta,objetiva,0,0,0,1,0,1,1,vasa vasorum
+histo-aorta-03,histologia,aorta,objetiva,0,0,0,0,1,1,1,exemplos de artérias elásticas
+histo-aorta-04,histologia,aorta,objetiva,0,0,0,2,0,2,2,limitante elástica interna
+histo-tecido-adiposo-01,histologia,tecido-adiposo,objetiva,0,0,0,1,0,1,1,adiposo unilocular x multilocular
+histo-tecido-adiposo-02,histologia,tecido-adiposo,objetiva,1,0,0,0,0,1,1,por que o adipócito aparece vazio
+histo-tecido-adiposo-03,histologia,tecido-adiposo,objetiva,1,1,0,0,0,2,2,adiposo x pulmão na lâmina
+histo-pulmao-01,histologia,pulmao,objetiva,0,0,0,1,0,1,1,pneumócito tipo I
+histo-pulmao-02,histologia,pulmao,objetiva,0,0,0,0,0,0,1,corpos lamelares e surfactante
+histo-pulmao-03,histologia,pulmao,objetiva,0,1,0,1,1,3,2,pneumócitos em afirmações (95%)
+histo-pulmao-04,histologia,pulmao,objetiva,0,0,1,0,0,1,1,macrófagos alveolares do fumante
+histo-cerebelo-01,histologia,cerebelo,objetiva,0,0,0,1,0,1,1,camada molecular
+histo-cerebelo-02,histologia,cerebelo,objetiva,0,0,0,0,0,0,1,células de Purkinje (a opção certa se explica)
+histo-cerebelo-03,histologia,cerebelo,objetiva,0,0,0,0,1,1,1,glomérulos cerebelares
+histo-cortex-cerebral-01,histologia,cortex-cerebral,objetiva,0,0,0,0,1,1,1,seis camadas (número)
+histo-cortex-cerebral-02,histologia,cortex-cerebral,objetiva,1,0,0,1,0,2,2,camada profunda junto à substância branca
+histo-cortex-cerebral-03,histologia,cortex-cerebral,objetiva,1,0,1,1,0,3,2,reconhecer cerebelo pela faixa granulosa
+histo-arteria-muscular-01,histologia,arteria-muscular,objetiva,0,0,0,2,0,2,2,média de músculo liso x de membranas elásticas
+histo-arteria-muscular-02,histologia,arteria-muscular,objetiva,0,0,0,2,0,2,2,limitante elástica interna
+histo-arteria-muscular-03,histologia,arteria-muscular,objetiva,1,1,0,1,0,3,2,comparar aorta e artéria muscular
+histo-glandula-salivar-01,histologia,glandula-salivar,objetiva,0,0,0,0,0,0,1,células serosas e mucosas
+histo-glandula-salivar-02,histologia,glandula-salivar,objetiva,0,0,0,0,1,1,1,células mioepiteliais
+histo-glandula-salivar-03,histologia,glandula-salivar,objetiva,0,0,0,1,1,2,2,núcleo da célula serosa
+histo-tireoide-01,histologia,tireoide,objetiva,0,0,0,0,0,0,1,coloide
+histo-tireoide-02,histologia,tireoide,objetiva,0,0,0,1,0,1,1,armazenamento extracelular no coloide
+histo-tireoide-03,histologia,tireoide,objetiva,0,0,0,1,0,1,1,tireoglobulina
+histo-colon-01,histologia,colon,objetiva,0,1,0,1,0,2,2,cólon pela ausência de vilosidades
+histo-colon-02,histologia,colon,objetiva,0,0,0,1,2,3,2,criptas do cólon sem Paneth (exceção)
+histo-colon-03,histologia,colon,objetiva,0,0,0,1,1,2,2,plexo mioentérico x submucoso
+histo-esfregaco-sangue-01,histologia,esfregaco-sangue,objetiva,0,0,0,0,0,0,1,hemácias
+histo-esfregaco-sangue-02,histologia,esfregaco-sangue,objetiva,0,0,0,1,0,1,1,neutrófilo
+histo-esfregaco-sangue-03,histologia,esfregaco-sangue,objetiva,0,0,0,2,0,2,2,eosinófilo x basófilo
+histo-esfregaco-sangue-04,histologia,esfregaco-sangue,objetiva,0,1,0,0,0,1,1,monócito vira macrófago
+histo-esfregaco-sangue-05,histologia,esfregaco-sangue,objetiva,0,0,0,2,1,3,2,granulômero x hialômero
+histo-esfregaco-sangue-06,histologia,esfregaco-sangue,objetiva,0,0,0,1,0,1,1,linfócito pequeno
+histo-cartilagem-01,histologia,cartilagem,objetiva,0,0,0,1,0,1,1,lacunas x lacunas de Howship
+histo-cartilagem-02,histologia,cartilagem,objetiva,0,0,0,0,0,0,1,grupo isógeno
+histo-cartilagem-03,histologia,cartilagem,objetiva,0,0,0,1,0,1,1,pericôndrio
+histo-cartilagem-04,histologia,cartilagem,objetiva,0,1,0,1,1,3,2,fibrocartilagem pelas características
+histo-pulmao-05,histologia,pulmao,objetiva,0,1,0,0,1,2,2,bronquíolo sem cartilagem nem glândulas
+histo-cerebelo-04,histologia,cerebelo,objetiva,0,0,0,1,2,3,2,impregnação pela prata cora neurofilamentos (técnica)
+histo-medula-espinal-01,histologia,medula-espinal,objetiva,0,0,0,0,0,0,1,substância cinzenta em H
+histo-medula-espinal-02,histologia,medula-espinal,objetiva,0,0,0,1,0,1,1,neurônios motores do corno ventral
+histo-medula-espinal-03,histologia,medula-espinal,objetiva,0,0,0,1,0,1,1,epêndima do canal central
+histo-medula-espinal-04,histologia,medula-espinal,objetiva,1,1,0,2,1,5,3,gânglio da raiz dorsal x gânglio autônomo
