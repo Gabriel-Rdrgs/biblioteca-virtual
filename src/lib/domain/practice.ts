@@ -1,3 +1,5 @@
+import { type DifficultyLevel } from "./difficulty";
+
 /**
  * A prova prática de MAC I (N2): estações com uma figura — peça do Netter,
  * esquema do Moore, lâmina do Gartner ou o modelo do laboratório — e duas
@@ -70,6 +72,11 @@ export interface PracticeStation {
   /** Na foto do modelo: quais pontos numerar, na ordem. */
   readonly points?: readonly string[];
   readonly questions: readonly PracticeQuestion[];
+  /**
+   * Dificuldade editorial da estação inteira (1 a 5, docs/DIFICULDADE.md),
+   * pesando a pergunta mais exigente: as perguntas não têm id próprio.
+   */
+  readonly difficulty?: DifficultyLevel;
 }
 
 export interface PracticeTopic {
