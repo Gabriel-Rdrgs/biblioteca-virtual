@@ -535,3 +535,60 @@ aes-o57,biologia-celular,senescencia-apoptose,objetiva,1,1,0,1,2,5,3,TNFR1 com d
 aes-o58,biologia-celular,senescencia-apoptose,objetiva,1,1,1,2,2,7,4,BID como ponte entre as vias
 aes-o59,biologia-celular,regulacao-epigenetica,objetiva,1,1,1,1,0,4,3,
 aes-o60,biologia-celular,celulas-tronco,objetiva,1,0,0,1,0,2,2,
+st1,pratica-anatomia,umero,estacao,0,0,1,1,0,2,2,identificar no úmero e dizer a articulação
+st2,pratica-anatomia,biceps,estacao,0,0,1,2,0,3,2,"cabeça, colo e tuberosidade vizinhos"
+st3,pratica-anatomia,cotovelo,estacao,0,0,1,1,0,2,2,
+st4,pratica-anatomia,radial,estacao,2,1,1,1,0,5,3,caso: por que o radial lesa na fratura e o quadro
+st5,pratica-anatomia,radial,estacao,0,0,1,1,1,3,2,origem no fascículo e raízes
+st6,pratica-anatomia,femur,estacao,0,0,1,1,0,2,2,
+st7,pratica-anatomia,joelho,estacao,0,0,1,2,0,3,2,menisco medial x lateral
+st8,pratica-anatomia,joelho,estacao,0,0,1,2,0,3,2,vasto medial x lateral; femoral x obturatório (mesmas raízes)
+st9,pratica-embriologia,extra,estacao,1,0,1,1,1,4,3,ler a ultrassonografia e compor o córion
+st10,pratica-embriologia,ovario,estacao,0,0,1,1,1,3,2,classificação do folículo pelo roteiro
+st11,pratica-embriologia,luteo,estacao,1,1,1,1,0,4,3,camada e hormônio com efeito
+st12,pratica-embriologia,neuro,estacao,0,1,1,0,0,2,2,
+st13,pratica-embriologia,ovario,estacao,1,0,1,2,0,4,3,secundário x terciário pelo roteiro; envoltórios do ovócito
+st14,pratica-histologia,compacto,estacao,0,0,1,2,0,3,2,Volkmann x Havers
+st15,pratica-histologia,compacto,estacao,0,0,1,1,0,2,2,
+st16,pratica-histologia,denso,estacao,0,0,1,1,0,2,2,
+st17,pratica-histologia,nervo,estacao,0,0,1,2,0,3,2,tríade epi/peri/endoneuro
+st18,pratica-histologia,nervo,estacao,0,0,1,1,0,2,2,
+st19,pratica-embriologia,extra,estacao,0,0,1,1,0,2,2,
+st20,pratica-anatomia,umero,estacao,1,0,1,1,0,3,2,
+st21,pratica-anatomia,cotovelo,estacao,1,1,1,1,0,4,3,"estrutura, articulação e movimento"
+st22,pratica-anatomia,biceps,estacao,2,1,1,1,0,5,3,caso: ruptura do tendão distal do bíceps
+st23,pratica-anatomia,biceps,estacao,0,0,1,1,1,3,2,
+st24,pratica-anatomia,biceps,estacao,2,1,1,1,0,5,3,integrar: por que a flexão fica reduzida e não abolida
+st25,pratica-anatomia,cotovelo,estacao,2,1,1,1,0,5,3,caso: mão caída e nervo
+st26,pratica-anatomia,radial,estacao,1,0,1,1,0,3,2,
+st27,pratica-anatomia,joelho,estacao,1,0,1,1,1,4,3,tecido do menisco (fronteira anatomia e histologia)
+st28,pratica-anatomia,joelho,estacao,1,1,1,1,0,4,3,caminho da força até a tíbia
+st29,pratica-anatomia,joelho,estacao,0,0,1,1,0,2,2,
+st30,pratica-embriologia,gastr,estacao,0,0,1,1,1,3,2,
+st31,pratica-embriologia,gastr,estacao,0,0,1,1,0,2,2,
+st32,pratica-embriologia,neuro,estacao,0,0,1,1,0,2,2,
+st33,pratica-embriologia,neuro,estacao,0,0,1,1,0,2,2,
+st34,pratica-embriologia,extra,estacao,1,0,1,2,0,4,3,pergunta negativa sobre a vesícula umbilical
+st35,pratica-embriologia,extra,estacao,0,0,1,1,0,2,2,
+st36,pratica-embriologia,ovario,estacao,0,0,1,1,0,2,2,
+st37,pratica-embriologia,luteo,estacao,1,1,1,1,0,4,3,células do corpo lúteo e manutenção pelo hCG
+st38,pratica-histologia,esponjoso,estacao,1,0,1,1,0,3,2,
+st39,pratica-histologia,denso,estacao,1,0,1,1,0,3,2,
+st40,pratica-histologia,nervo,estacao,0,0,1,2,0,3,2,ordem dos envoltórios
+st41,pratica-histologia,compacto,estacao,0,0,1,1,0,2,2,
+occ-moore_80,pratica-embriologia,luteo,estacao,0,0,1,1,0,2,2,
+occ-moore_88,pratica-embriologia,gastr,estacao,0,0,1,1,0,2,2,
+occ-moore_395,pratica-embriologia,neuro,estacao,0,0,1,1,0,2,2,
+occ-moore_441,pratica-embriologia,neuro,estacao,0,0,1,2,0,3,2,"placa, sulco, prega e crista neural vizinhos"
+occ-moore_81,pratica-embriologia,extra,estacao,0,0,1,1,1,3,2,
+occ-g_nervo_diagrama,pratica-histologia,nervo,estacao,0,0,1,2,0,3,2,tríade de envoltórios
+occ-g_ovario_diagrama,pratica-embriologia,ovario,estacao,0,0,1,2,0,3,2,granulosa-luteínica x teca-luteínica
+occ-g_osso_diagrama,pratica-histologia,compacto,estacao,0,0,1,1,0,2,2,
+seta-g_osso_compacto,pratica-histologia,compacto,estacao,0,0,1,2,0,3,2,Volkmann x Havers
+seta-g_osso_desgastado,pratica-histologia,compacto,estacao,0,0,1,2,0,3,2,
+seta-g_tendao_long,pratica-histologia,denso,estacao,0,0,1,1,0,2,2,
+seta-g_nervo_long,pratica-histologia,nervo,estacao,0,0,1,1,0,2,2,
+seta-g_nervo_trans,pratica-histologia,nervo,estacao,0,0,1,2,0,3,2,perineuro x epineuro
+seta-g_foliculo_antral,pratica-embriologia,ovario,estacao,0,0,1,1,0,2,2,
+seta-g_ovario_primordiais,pratica-embriologia,ovario,estacao,0,0,1,2,0,3,2,folículo x ovócito do folículo
+seta-moore_145,pratica-embriologia,extra,estacao,0,0,1,1,0,2,2,

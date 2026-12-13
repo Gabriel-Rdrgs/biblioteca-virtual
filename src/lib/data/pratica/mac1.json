@@ -1699,6 +1699,7 @@
  "stations": [
   {
    "id": "st1",
+   "difficulty": 2,
    "area": "anatomia",
    "topic": "umero",
    "figure": "n400",
@@ -1734,6 +1735,7 @@
   },
   {
    "id": "st2",
+   "difficulty": 2,
    "area": "anatomia",
    "topic": "biceps",
    "figure": "n408",
@@ -1769,6 +1771,7 @@
   },
   {
    "id": "st3",
+   "difficulty": 2,
    "area": "anatomia",
    "topic": "cotovelo",
    "figure": "n412",
@@ -1804,6 +1807,7 @@
   },
   {
    "id": "st4",
+   "difficulty": 3,
    "area": "anatomia",
    "topic": "radial",
    "figure": "n450",
@@ -1831,6 +1835,7 @@
   },
   {
    "id": "st5",
+   "difficulty": 2,
    "area": "anatomia",
    "topic": "radial",
    "figure": "n514",
@@ -1866,6 +1871,7 @@
   },
   {
    "id": "st6",
+   "difficulty": 2,
    "area": "anatomia",
    "topic": "femur",
    "figure": "n542",
@@ -1901,6 +1907,7 @@
   },
   {
    "id": "st7",
+   "difficulty": 2,
    "area": "anatomia",
    "topic": "joelho",
    "figure": "n548",
@@ -1936,6 +1943,7 @@
   },
   {
    "id": "st8",
+   "difficulty": 2,
    "area": "anatomia",
    "topic": "joelho",
    "figure": "n574",
@@ -1971,6 +1979,7 @@
   },
   {
    "id": "st9",
+   "difficulty": 3,
    "area": "embriologia",
    "topic": "extra",
    "figure": "moore_145",
@@ -1998,6 +2007,7 @@
   },
   {
    "id": "st10",
+   "difficulty": 2,
    "area": "embriologia",
    "topic": "ovario",
    "figure": "moore_51",
@@ -2033,6 +2043,7 @@
   },
   {
    "id": "st11",
+   "difficulty": 3,
    "area": "embriologia",
    "topic": "luteo",
    "figure": "moore_80",
@@ -2068,6 +2079,7 @@
   },
   {
    "id": "st12",
+   "difficulty": 2,
    "area": "embriologia",
    "topic": "neuro",
    "figure": "moore_441",
@@ -2103,6 +2115,7 @@
   },
   {
    "id": "st13",
+   "difficulty": 3,
    "area": "embriologia",
    "topic": "ovario",
    "figure": "g_foliculo_antral",
@@ -2130,6 +2143,7 @@
   },
   {
    "id": "st14",
+   "difficulty": 2,
    "area": "histologia",
    "topic": "compacto",
    "figure": "g_osso_compacto",
@@ -2165,6 +2179,7 @@
   },
   {
    "id": "st15",
+   "difficulty": 2,
    "area": "histologia",
    "topic": "compacto",
    "figure": "g_osso_desgastado",
@@ -2200,6 +2215,7 @@
   },
   {
    "id": "st16",
+   "difficulty": 2,
    "area": "histologia",
    "topic": "denso",
    "figure": "g_tendao_long",
@@ -2235,6 +2251,7 @@
   },
   {
    "id": "st17",
+   "difficulty": 2,
    "area": "histologia",
    "topic": "nervo",
    "figure": "g_nervo_trans",
@@ -2270,6 +2287,7 @@
   },
   {
    "id": "st18",
+   "difficulty": 2,
    "area": "histologia",
    "topic": "nervo",
    "figure": "g_nervo_long",
@@ -2305,6 +2323,7 @@
   },
   {
    "id": "st19",
+   "difficulty": 2,
    "area": "embriologia",
    "topic": "extra",
    "figure": "modelo",
@@ -2336,6 +2355,7 @@
   },
   {
    "id": "st20",
+   "difficulty": 2,
    "area": "anatomia",
    "topic": "umero",
    "figure": "n402",
@@ -2371,6 +2391,7 @@
   },
   {
    "id": "st21",
+   "difficulty": 3,
    "area": "anatomia",
    "topic": "cotovelo",
    "figure": "n410",
@@ -2406,6 +2427,7 @@
   },
   {
    "id": "st22",
+   "difficulty": 3,
    "area": "anatomia",
    "topic": "biceps",
    "figure": "n414",
@@ -2433,6 +2455,7 @@
   },
   {
    "id": "st23",
+   "difficulty": 2,
    "area": "anatomia",
    "topic": "biceps",
    "figure": "n442",
@@ -2468,6 +2491,7 @@
   },
   {
    "id": "st24",
+   "difficulty": 3,
    "area": "anatomia",
    "topic": "biceps",
    "figure": "n446",
@@ -2495,6 +2519,7 @@
   },
   {
    "id": "st25",
+   "difficulty": 3,
    "area": "anatomia",
    "topic": "cotovelo",
    "figure": "n470",
@@ -2530,6 +2555,7 @@
   },
   {
    "id": "st26",
+   "difficulty": 2,
    "area": "anatomia",
    "topic": "radial",
    "figure": "n516",
@@ -2565,6 +2591,7 @@
   },
   {
    "id": "st27",
+   "difficulty": 3,
    "area": "anatomia",
    "topic": "joelho",
    "figure": "n546",
@@ -2600,6 +2627,7 @@
   },
   {
    "id": "st28",
+   "difficulty": 3,
    "area": "anatomia",
    "topic": "joelho",
    "figure": "n568",
@@ -2627,6 +2655,7 @@
   },
   {
    "id": "st29",
+   "difficulty": 2,
    "area": "anatomia",
    "topic": "joelho",
    "figure": "n570",
@@ -2662,6 +2691,7 @@
   },
   {
    "id": "st30",
+   "difficulty": 2,
    "area": "embriologia",
    "topic": "gastr",
    "figure": "moore_88",
@@ -2697,6 +2727,7 @@
   },
   {
    "id": "st31",
+   "difficulty": 2,
    "area": "embriologia",
    "topic": "gastr",
    "figure": "moore_89",
@@ -2724,6 +2755,7 @@
   },
   {
    "id": "st32",
+   "difficulty": 2,
    "area": "embriologia",
    "topic": "neuro",
    "figure": "moore_91",
@@ -2759,6 +2791,7 @@
   },
   {
    "id": "st33",
+   "difficulty": 2,
    "area": "embriologia",
    "topic": "neuro",
    "figure": "moore_395",
@@ -2794,6 +2827,7 @@
   },
   {
    "id": "st34",
+   "difficulty": 3,
    "area": "embriologia",
    "topic": "extra",
    "figure": "moore_81",
@@ -2829,6 +2863,7 @@
   },
   {
    "id": "st35",
+   "difficulty": 2,
    "area": "embriologia",
    "topic": "extra",
    "figure": "moore_83",
@@ -2864,6 +2899,7 @@
   },
   {
    "id": "st36",
+   "difficulty": 2,
    "area": "embriologia",
    "topic": "ovario",
    "figure": "g_ovario_primordiais",
@@ -2899,6 +2935,7 @@
   },
   {
    "id": "st37",
+   "difficulty": 3,
    "area": "embriologia",
    "topic": "luteo",
    "figure": "g_ovario_diagrama",
@@ -2926,6 +2963,7 @@
   },
   {
    "id": "st38",
+   "difficulty": 2,
    "area": "histologia",
    "topic": "esponjoso",
    "figure": "g_osso_diagrama",
@@ -2961,6 +2999,7 @@
   },
   {
    "id": "st39",
+   "difficulty": 2,
    "area": "histologia",
    "topic": "denso",
    "figure": "g_tendao_trans",
@@ -2996,6 +3035,7 @@
   },
   {
    "id": "st40",
+   "difficulty": 2,
    "area": "histologia",
    "topic": "nervo",
    "figure": "g_nervo_diagrama",
@@ -3031,6 +3071,7 @@
   },
   {
    "id": "st41",
+   "difficulty": 2,
    "area": "histologia",
    "topic": "compacto",
    "figure": "g_osso_diagrama",
@@ -3066,6 +3107,7 @@
   },
   {
    "id": "occ-moore_80",
+   "difficulty": 2,
    "area": "embriologia",
    "topic": "luteo",
    "figure": "moore_80",
@@ -3113,6 +3155,7 @@
   },
   {
    "id": "occ-moore_88",
+   "difficulty": 2,
    "area": "embriologia",
    "topic": "gastr",
    "figure": "moore_88",
@@ -3160,6 +3203,7 @@
   },
   {
    "id": "occ-moore_395",
+   "difficulty": 2,
    "area": "embriologia",
    "topic": "neuro",
    "figure": "moore_395",
@@ -3207,6 +3251,7 @@
   },
   {
    "id": "occ-moore_441",
+   "difficulty": 2,
    "area": "embriologia",
    "topic": "neuro",
    "figure": "moore_441",
@@ -3254,6 +3299,7 @@
   },
   {
    "id": "occ-moore_81",
+   "difficulty": 2,
    "area": "embriologia",
    "topic": "extra",
    "figure": "moore_81",
@@ -3301,6 +3347,7 @@
   },
   {
    "id": "occ-g_nervo_diagrama",
+   "difficulty": 2,
    "area": "histologia",
    "topic": "nervo",
    "figure": "g_nervo_diagrama",
@@ -3348,6 +3395,7 @@
   },
   {
    "id": "occ-g_ovario_diagrama",
+   "difficulty": 2,
    "area": "embriologia",
    "topic": "ovario",
    "figure": "g_ovario_diagrama",
@@ -3395,6 +3443,7 @@
   },
   {
    "id": "occ-g_osso_diagrama",
+   "difficulty": 2,
    "area": "histologia",
    "topic": "compacto",
    "figure": "g_osso_diagrama",
@@ -3442,6 +3491,7 @@
   },
   {
    "id": "seta-g_osso_compacto",
+   "difficulty": 2,
    "area": "histologia",
    "topic": "compacto",
    "figure": "g_osso_compacto",
@@ -3479,6 +3529,7 @@
   },
   {
    "id": "seta-g_osso_desgastado",
+   "difficulty": 2,
    "area": "histologia",
    "topic": "compacto",
    "figure": "g_osso_desgastado",
@@ -3516,6 +3567,7 @@
   },
   {
    "id": "seta-g_tendao_long",
+   "difficulty": 2,
    "area": "histologia",
    "topic": "denso",
    "figure": "g_tendao_long",
@@ -3553,6 +3605,7 @@
   },
   {
    "id": "seta-g_nervo_long",
+   "difficulty": 2,
    "area": "histologia",
    "topic": "nervo",
    "figure": "g_nervo_long",
@@ -3590,6 +3643,7 @@
   },
   {
    "id": "seta-g_nervo_trans",
+   "difficulty": 2,
    "area": "histologia",
    "topic": "nervo",
    "figure": "g_nervo_trans",
@@ -3627,6 +3681,7 @@
   },
   {
    "id": "seta-g_foliculo_antral",
+   "difficulty": 2,
    "area": "embriologia",
    "topic": "ovario",
    "figure": "g_foliculo_antral",
@@ -3664,6 +3719,7 @@
   },
   {
    "id": "seta-g_ovario_primordiais",
+   "difficulty": 2,
    "area": "embriologia",
    "topic": "ovario",
    "figure": "g_ovario_primordiais",
@@ -3701,6 +3757,7 @@
   },
   {
    "id": "seta-moore_145",
+   "difficulty": 2,
    "area": "embriologia",
    "topic": "extra",
    "figure": "moore_145",

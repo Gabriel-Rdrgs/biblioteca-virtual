@@ -41,3 +41,13 @@ Nenhum achado de qualidade nas 60 questões.
 Nenhum achado de qualidade nas 155 questões. Três delas (aes1-mem-o14, aes1-mit-o10,
 aes1-lis-o07) dependem de qual livro se adota (colesterol, rendimento de ATP, critério do
 endossomo tardio); a explicação já diz isso, então não é erro.
+
+## Estações da prova prática
+
+- `seta-g_osso_desgastado`, primeira pergunta: as opções "Canal de Havers" (gabarito) e "Canal de
+  Havers (centro do ósteon)" dizem a mesma coisa, então há duas respostas certas. Parece efeito da
+  montagem automática dos distratores das estações de seta.
+- `seta-moore_145`, pergunta aberta: chama de "lâmina" uma imagem de ultrassonografia, e o modelo de
+  resposta fala em "saco coriônico de 3 semanas" enquanto a estação st9, com a mesma figura, diz
+  "≈5 semanas de IG" (3 semanas de desenvolvimento correspondem a cerca de 5 de idade gestacional;
+  vale deixar a mesma referência nas duas).

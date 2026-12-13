@@ -97,3 +97,23 @@ Nenhum eixo passa de 60% num nível. As objetivas de AES 1 concentram-se em Fác
 131): muitas são perguntas diretas de estrutura e função; as de caso clínico ou experimento ficam
 em Média e Difícil. As discursivas são em geral descritivas (dois itens, 3 a 5 ideias cada) e ficam
 entre Média e Difícil; só as que pedem cadeia causal ou experimento chegam a Muito difícil.
+
+## Estações da prova prática (57 estações de `mac1.json`; amostra de 6)
+
+Cada estação tem um nível só, pesando a pergunta mais exigente (as perguntas não têm id próprio).
+Convenção: ler o número ou a seta numa figura conta como contexto C1 (o dado está na imagem, não no
+enunciado). As figuras do Netter e dos livros não foram abertas: a classificação usa o texto da
+estação e as opções.
+
+| Arquivo   | Amostra                                      | Divergências de 1 nível | De 2 ou mais |
+| --------- | -------------------------------------------- | ----------------------- | ------------ |
+| mac1.json | st19, st23, seta-moore_145, st34, st31, st38 | nenhuma                 | 0            |
+
+Resultado: nenhuma divergência na amostra.
+
+Distribuição: 45 Fácil e 12 Média; nenhuma Muito fácil, Difícil ou Muito difícil. Os eixos passam
+quase todos de 60% em Fácil; relidos e confirmados: a estação típica pede identificar uma estrutura
+numerada e dizer um fato dela (inervação, articulação, origem), com distratores plausíveis. Só as
+estações com caso clínico (st4, st22, st24, st25), com tríade de nomes vizinhos ou com pergunta
+negativa chegam a Média. A pressão de tempo da prova (1:30 de leitura e 1:30 de resposta) não entra
+na rubrica. Observação para o Gabriel: não há estação de nível 4 ou 5.
