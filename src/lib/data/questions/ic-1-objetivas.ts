@@ -10,6 +10,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o16",
+    difficulty: 1,
     areaId: "iniciacao-cientifica",
     axisId: "ciencia-conhecimento",
     topic: "Conhecimento científico",
@@ -29,6 +30,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o17",
+    difficulty: 2,
     areaId: "iniciacao-cientifica",
     axisId: "ciencia-conhecimento",
     topic: "Conhecimento científico",
@@ -49,6 +51,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o18",
+    difficulty: 2,
     areaId: "iniciacao-cientifica",
     axisId: "ciencia-conhecimento",
     topic: "Classificação da pesquisa",
@@ -68,6 +71,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o19",
+    difficulty: 3,
     areaId: "iniciacao-cientifica",
     axisId: "ciencia-conhecimento",
     topic: "Método científico",
@@ -87,6 +91,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o20",
+    difficulty: 2,
     areaId: "iniciacao-cientifica",
     axisId: "mbe",
     topic: "Medicina baseada em evidências",
@@ -107,6 +112,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o21",
+    difficulty: 1,
     areaId: "iniciacao-cientifica",
     axisId: "mbe",
     topic: "Pergunta PICO",
@@ -126,6 +132,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o22",
+    difficulty: 1,
     areaId: "iniciacao-cientifica",
     axisId: "mbe",
     topic: "Etapas da MBE",
@@ -145,6 +152,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o23",
+    difficulty: 3,
     areaId: "iniciacao-cientifica",
     axisId: "mbe",
     topic: "Conhecimento e evidência",
@@ -164,6 +172,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o24",
+    difficulty: 3,
     areaId: "iniciacao-cientifica",
     axisId: "tipos-pesquisa",
     topic: "Tipos de estudo",
@@ -183,6 +192,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o25",
+    difficulty: 2,
     areaId: "iniciacao-cientifica",
     axisId: "tipos-pesquisa",
     topic: "Classificação da pesquisa",
@@ -202,6 +212,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o26",
+    difficulty: 2,
     areaId: "iniciacao-cientifica",
     axisId: "tipos-pesquisa",
     topic: "Abordagem da pesquisa",
@@ -221,6 +232,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o27",
+    difficulty: 2,
     areaId: "iniciacao-cientifica",
     axisId: "tipos-pesquisa",
     topic: "Classificação da pesquisa",
@@ -240,6 +252,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o28",
+    difficulty: 2,
     areaId: "iniciacao-cientifica",
     axisId: "tipos-pesquisa",
     topic: "Tipos de estudo",
@@ -259,6 +272,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o29",
+    difficulty: 3,
     areaId: "iniciacao-cientifica",
     axisId: "tipos-pesquisa",
     topic: "Medidas de associação",
@@ -279,6 +293,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o30",
+    difficulty: 3,
     areaId: "iniciacao-cientifica",
     axisId: "tipos-pesquisa",
     topic: "Medidas de associação",
@@ -298,6 +313,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o31",
+    difficulty: 3,
     areaId: "iniciacao-cientifica",
     axisId: "tipos-pesquisa",
     topic: "Tipos de estudo",
@@ -317,6 +333,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o32",
+    difficulty: 3,
     areaId: "iniciacao-cientifica",
     axisId: "busca-ia",
     topic: "Operadores booleanos",
@@ -337,6 +354,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o33",
+    difficulty: 1,
     areaId: "iniciacao-cientifica",
     axisId: "busca-ia",
     topic: "Descritores",
@@ -356,6 +374,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o34",
+    difficulty: 2,
     areaId: "iniciacao-cientifica",
     axisId: "busca-ia",
     topic: "Bases de dados",
@@ -376,6 +395,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o35",
+    difficulty: 3,
     areaId: "iniciacao-cientifica",
     axisId: "busca-ia",
     topic: "Estratégia de busca",
@@ -395,6 +415,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o36",
+    difficulty: 2,
     areaId: "iniciacao-cientifica",
     axisId: "busca-ia",
     topic: "Inteligência artificial",
@@ -414,6 +435,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o37",
+    difficulty: 2,
     areaId: "iniciacao-cientifica",
     axisId: "busca-ia",
     topic: "Inteligência artificial",
@@ -433,6 +455,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o38",
+    difficulty: 3,
     areaId: "iniciacao-cientifica",
     axisId: "vieses",
     topic: "Vieses",
@@ -452,6 +475,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o39",
+    difficulty: 3,
     areaId: "iniciacao-cientifica",
     axisId: "vieses",
     topic: "Vieses",
@@ -472,6 +496,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o40",
+    difficulty: 3,
     areaId: "iniciacao-cientifica",
     axisId: "vieses",
     topic: "Vieses",
@@ -491,6 +516,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o41",
+    difficulty: 3,
     areaId: "iniciacao-cientifica",
     axisId: "vieses",
     topic: "Confusão",
@@ -511,6 +537,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o42",
+    difficulty: 2,
     areaId: "iniciacao-cientifica",
     axisId: "vieses",
     topic: "Avaliação crítica",
@@ -530,6 +557,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o43",
+    difficulty: 4,
     areaId: "iniciacao-cientifica",
     axisId: "vieses",
     topic: "Avaliação crítica",
@@ -550,6 +578,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o44",
+    difficulty: 3,
     areaId: "iniciacao-cientifica",
     axisId: "etica-humanos",
     topic: "História da ética em pesquisa",
@@ -570,6 +599,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o45",
+    difficulty: 2,
     areaId: "iniciacao-cientifica",
     axisId: "etica-humanos",
     topic: "Sistema CEP/CONEP",
@@ -589,6 +619,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o46",
+    difficulty: 2,
     areaId: "iniciacao-cientifica",
     axisId: "etica-humanos",
     topic: "Princípios éticos",
@@ -608,6 +639,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o47",
+    difficulty: 3,
     areaId: "iniciacao-cientifica",
     axisId: "etica-humanos",
     topic: "Direitos do participante",
@@ -628,6 +660,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o48",
+    difficulty: 2,
     areaId: "iniciacao-cientifica",
     axisId: "etica-humanos",
     topic: "Uso de placebo",
@@ -647,6 +680,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o49",
+    difficulty: 1,
     areaId: "iniciacao-cientifica",
     axisId: "etica-humanos",
     topic: "Consentimento",
@@ -666,6 +700,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o50",
+    difficulty: 2,
     areaId: "iniciacao-cientifica",
     axisId: "etica-humanos",
     topic: "Sistema CEP/CONEP",
@@ -686,6 +721,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o51",
+    difficulty: 2,
     areaId: "iniciacao-cientifica",
     axisId: "animais",
     topic: "Pesquisa com animais",
@@ -705,6 +741,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o52",
+    difficulty: 2,
     areaId: "iniciacao-cientifica",
     axisId: "animais",
     topic: "Pesquisa com animais",
@@ -724,6 +761,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o53",
+    difficulty: 1,
     areaId: "iniciacao-cientifica",
     axisId: "animais",
     topic: "Pesquisa com animais",
@@ -743,6 +781,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o54",
+    difficulty: 3,
     areaId: "iniciacao-cientifica",
     axisId: "integridade",
     topic: "Integridade científica",
@@ -762,6 +801,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o55",
+    difficulty: 3,
     areaId: "iniciacao-cientifica",
     axisId: "integridade",
     topic: "Integridade científica",
@@ -781,6 +821,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o56",
+    difficulty: 2,
     areaId: "iniciacao-cientifica",
     axisId: "integridade",
     topic: "Divulgação científica",
@@ -800,6 +841,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o57",
+    difficulty: 1,
     areaId: "iniciacao-cientifica",
     axisId: "integridade",
     topic: "Plataformas científicas",
@@ -820,6 +862,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o58",
+    difficulty: 1,
     areaId: "iniciacao-cientifica",
     axisId: "integridade",
     topic: "Plataformas científicas",
@@ -839,6 +882,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o59",
+    difficulty: 3,
     areaId: "iniciacao-cientifica",
     axisId: "integridade",
     topic: "Plataformas científicas",
@@ -858,6 +902,7 @@ export const icObjetivas: BankQuestion[] = [
   {
     kind: "objetiva",
     id: "ic-o60",
+    difficulty: 1,
     areaId: "iniciacao-cientifica",
     axisId: "integridade",
     topic: "Plataformas científicas",

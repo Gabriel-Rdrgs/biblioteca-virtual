@@ -54,3 +54,14 @@ Eixo com mais de 60% num nível, relido e confirmado: `leishmania-toxo` (5 de 8 
 clínicos com reconhecimento de padrão e sorologia). As discursivas do caderno de parasitologia ficam
 entre Difícil e Muito difícil: cada uma pede ciclo, mecanismo e conduta a partir de um caso com
 figura, com 8 a 10 ideias esperadas.
+
+## IC I (60 questões; amostra de 8)
+
+| Arquivo          | Amostra                    | Divergências de 1 nível | De 2 ou mais |
+| ---------------- | -------------------------- | ----------------------- | ------------ |
+| ic-1-objetivas   | ic-o34, o38, o49, o46, o53 | ic-o38 (3→4)            | 0            |
+| ic-1-discursivas | ic-d13, d8, d10            | nenhuma                 | 0            |
+
+Resultado: 1 de 8 (12,5%) diverge em 1 nível e nenhuma em 2 ou mais; os arquivos ficam. (Os ids
+sorteados repetem as posições da parasitologia porque os arquivos têm o mesmo tamanho e a semente é
+fixa.) Nenhum eixo passa de 60% num nível.

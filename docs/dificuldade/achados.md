@@ -25,3 +25,9 @@ termina em dois-pontos e o comando repete a pergunta):
 
 Nenhum achado: gabaritos e explicações coerentes com o enunciado. Itens que dependem das figuras
 (f1 a f22) não puderam ser conferidos sem a imagem.
+
+## IC I (60 questões)
+
+Nenhum achado: gabaritos, explicações e marcos legais citados (Res. CNS 466/2012 e 510/2016, Lei
+11.794/2008, Lei 14.874/2024) coerentes entre enunciado e explicação. A `ic-o29` depende dos números
+da Figura 8 (30 e 10 infartos em 1.000), que a explicação repete.

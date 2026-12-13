@@ -10,6 +10,7 @@ export const icDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "ic-d1",
+    difficulty: 4,
     areaId: "iniciacao-cientifica",
     axisId: "ciencia-conhecimento",
     topic: "Conhecimento científico",
@@ -46,6 +47,7 @@ export const icDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "ic-d2",
+    difficulty: 4,
     areaId: "iniciacao-cientifica",
     axisId: "ciencia-conhecimento",
     topic: "Método científico",
@@ -84,6 +86,7 @@ export const icDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "ic-d3",
+    difficulty: 4,
     areaId: "iniciacao-cientifica",
     axisId: "mbe",
     topic: "Medicina baseada em evidências",
@@ -122,6 +125,7 @@ export const icDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "ic-d4",
+    difficulty: 4,
     areaId: "iniciacao-cientifica",
     axisId: "tipos-pesquisa",
     topic: "Pirâmide de evidências",
@@ -156,6 +160,7 @@ export const icDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "ic-d5",
+    difficulty: 3,
     areaId: "iniciacao-cientifica",
     axisId: "tipos-pesquisa",
     topic: "Estudos observacionais",
@@ -188,6 +193,7 @@ export const icDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "ic-d6",
+    difficulty: 5,
     areaId: "iniciacao-cientifica",
     axisId: "tipos-pesquisa",
     topic: "Ensaio clínico randomizado",
@@ -223,6 +229,7 @@ export const icDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "ic-d7",
+    difficulty: 4,
     areaId: "iniciacao-cientifica",
     axisId: "busca-ia",
     topic: "Busca em bases de dados",
@@ -259,6 +266,7 @@ export const icDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "ic-d8",
+    difficulty: 3,
     areaId: "iniciacao-cientifica",
     axisId: "busca-ia",
     topic: "Inteligência artificial",
@@ -294,6 +302,7 @@ export const icDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "ic-d9",
+    difficulty: 4,
     areaId: "iniciacao-cientifica",
     axisId: "vieses",
     topic: "Vieses",
@@ -329,6 +338,7 @@ export const icDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "ic-d10",
+    difficulty: 5,
     areaId: "iniciacao-cientifica",
     axisId: "vieses",
     topic: "Revisão sistemática e metanálise",
@@ -364,6 +374,7 @@ export const icDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "ic-d11",
+    difficulty: 4,
     areaId: "iniciacao-cientifica",
     axisId: "etica-humanos",
     topic: "História da ética em pesquisa",
@@ -398,6 +409,7 @@ export const icDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "ic-d12",
+    difficulty: 4,
     areaId: "iniciacao-cientifica",
     axisId: "etica-humanos",
     topic: "Sistema CEP/CONEP",
@@ -433,6 +445,7 @@ export const icDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "ic-d13",
+    difficulty: 4,
     areaId: "iniciacao-cientifica",
     axisId: "etica-humanos",
     topic: "Consentimento",
@@ -466,6 +479,7 @@ export const icDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "ic-d14",
+    difficulty: 4,
     areaId: "iniciacao-cientifica",
     axisId: "animais",
     topic: "Pesquisa com animais",
@@ -500,6 +514,7 @@ export const icDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "ic-d15",
+    difficulty: 4,
     areaId: "iniciacao-cientifica",
     axisId: "integridade",
     topic: "Integridade e plataformas",

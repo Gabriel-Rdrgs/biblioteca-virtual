@@ -260,3 +260,63 @@ paras-o57,parasitologia,ancilostoma-strongyloides,objetiva,1,0,1,1,0,3,2,anemia 
 paras-o58,parasitologia,ancilostoma-strongyloides,objetiva,0,0,1,1,1,3,2,Baermann pela descrição do aparelho
 paras-o59,parasitologia,ancilostoma-strongyloides,objetiva,1,1,0,1,1,4,3,por que Strongyloides sai como larva
 paras-o60,parasitologia,ancilostoma-strongyloides,objetiva,1,2,0,2,1,6,4,ancilostomídeos x Strongyloides em afirmações I-IV
+ic-d1,iniciacao-cientifica,ciencia-conhecimento,discursiva,2,1,1,2,0,6,4,tipos de conhecimento aplicados às três fontes do caso; falibilidade da ciência
+ic-d2,iniciacao-cientifica,ciencia-conhecimento,discursiva,2,2,1,2,0,7,4,etapas do método na figura ligadas a Semmelweis; indutivo x hipotético-dedutivo
+ic-d3,iniciacao-cientifica,mbe,discursiva,2,2,1,2,0,7,4,"componentes da MBE no caso, pergunta PICO e as cinco etapas"
+ic-d4,iniciacao-cientifica,tipos-pesquisa,discursiva,1,1,1,2,1,6,4,níveis da pirâmide e por que não aplicá-la mecanicamente (argumentar)
+ic-d5,iniciacao-cientifica,tipos-pesquisa,discursiva,2,1,1,1,0,5,3,coorte x caso-controle nos estudos de Doll e Hill
+ic-d6,iniciacao-cientifica,tipos-pesquisa,discursiva,2,2,1,2,1,8,5,"etapas do ensaio, randomização, sigilo, cegamento e intenção de tratar"
+ic-d7,iniciacao-cientifica,busca-ia,discursiva,2,2,1,2,0,7,4,"descritores x palavras livres, estratégia booleana e bases de dados"
+ic-d8,iniciacao-cientifica,busca-ia,discursiva,1,1,1,2,0,5,3,"referências inventadas pela IA, verificação e autoria"
+ic-d9,iniciacao-cientifica,vieses,discursiva,2,1,1,2,0,6,4,viés x erro aleatório; classificar três estudos; controlar confusão
+ic-d10,iniciacao-cientifica,vieses,discursiva,2,2,1,2,1,8,5,"ler o gráfico de floresta, responder ao colega; PRISMA e AMSTAR 2"
+ic-d11,iniciacao-cientifica,etica-humanos,discursiva,2,1,1,2,1,7,4,"Tuskegee pelos princípios de Belmont; Nuremberg, Helsinque e Res. 466"
+ic-d12,iniciacao-cientifica,etica-humanos,discursiva,2,1,1,2,1,7,4,trâmite CEP/CONEP e área temática especial
+ic-d13,iniciacao-cientifica,etica-humanos,discursiva,2,1,1,2,0,6,4,"TCLE, TALE e cuidados com adolescentes"
+ic-d14,iniciacao-cientifica,animais,discursiva,2,1,1,2,1,7,4,"3Rs no caso, Lei Arouca, CONCEA e CEUA"
+ic-d15,iniciacao-cientifica,integridade,discursiva,2,1,1,2,1,7,4,"Lattes, ORCID, Plataforma Brasil; autoria honorária e fantasma; FFP"
+ic-o16,iniciacao-cientifica,ciencia-conhecimento,objetiva,1,0,0,0,0,1,1,conhecimento popular; o enunciado dá a pista da tradição
+ic-o17,iniciacao-cientifica,ciencia-conhecimento,objetiva,0,1,0,2,0,3,2,características do conhecimento científico em afirmações
+ic-o18,iniciacao-cientifica,ciencia-conhecimento,objetiva,1,0,1,1,0,3,2,pesquisa básica x aplicada
+ic-o19,iniciacao-cientifica,ciencia-conhecimento,objetiva,1,1,1,1,0,4,3,falseabilidade (Popper)
+ic-o20,iniciacao-cientifica,mbe,objetiva,1,0,1,1,0,3,2,componente dos valores do paciente na figura da MBE
+ic-o21,iniciacao-cientifica,mbe,objetiva,0,0,0,1,0,1,1,o desfecho no PICO
+ic-o22,iniciacao-cientifica,mbe,objetiva,0,0,0,1,0,1,1,ordem das etapas da MBE
+ic-o23,iniciacao-cientifica,mbe,objetiva,1,1,1,0,1,4,3,estudo CAST: desfecho substituto
+ic-o24,iniciacao-cientifica,tipos-pesquisa,objetiva,1,1,1,1,0,4,3,estudo transversal e sequência temporal
+ic-o25,iniciacao-cientifica,tipos-pesquisa,objetiva,1,0,1,1,0,3,2,pesquisa descritiva quanto aos objetivos
+ic-o26,iniciacao-cientifica,tipos-pesquisa,objetiva,1,0,1,0,0,2,2,pesquisa qualitativa
+ic-o27,iniciacao-cientifica,tipos-pesquisa,objetiva,1,0,1,1,0,3,2,pesquisa bibliográfica x documental
+ic-o28,iniciacao-cientifica,tipos-pesquisa,objetiva,1,1,1,0,0,3,2,"série de casos (aids, 1981)"
+ic-o29,iniciacao-cientifica,tipos-pesquisa,objetiva,2,1,1,1,0,5,3,calcular o risco relativo a partir da figura
+ic-o30,iniciacao-cientifica,tipos-pesquisa,objetiva,1,1,1,0,1,4,3,razão de chances no caso-controle
+ic-o31,iniciacao-cientifica,tipos-pesquisa,objetiva,1,1,1,0,1,4,3,estudo ecológico e falácia ecológica
+ic-o32,iniciacao-cientifica,busca-ia,objetiva,1,1,0,2,0,4,3,operadores booleanos no diagrama (permutações)
+ic-o33,iniciacao-cientifica,busca-ia,objetiva,1,0,0,0,0,1,1,vantagem dos descritores; a alternativa certa se explica
+ic-o34,iniciacao-cientifica,busca-ia,objetiva,0,0,0,1,1,2,2,LILACS; o enunciado cita BIREME e BVS
+ic-o35,iniciacao-cientifica,busca-ia,objetiva,1,1,0,2,1,5,3,"sintaxe de busca (truncamento, aspas, parênteses)"
+ic-o36,iniciacao-cientifica,busca-ia,objetiva,1,0,1,0,0,2,2,descartar referência inexistente gerada por IA
+ic-o37,iniciacao-cientifica,busca-ia,objetiva,1,0,1,0,0,2,2,IA não pode ser autora
+ic-o38,iniciacao-cientifica,vieses,objetiva,1,1,1,0,2,5,3,efeito do trabalhador sadio (viés de seleção)
+ic-o39,iniciacao-cientifica,vieses,objetiva,1,1,1,1,1,5,3,gráfico de funil assimétrico: viés de publicação
+ic-o40,iniciacao-cientifica,vieses,objetiva,1,1,1,1,0,4,3,viés de aferição e cegamento dos avaliadores
+ic-o41,iniciacao-cientifica,vieses,objetiva,1,1,0,2,0,4,3,confusão em afirmações I-IV
+ic-o42,iniciacao-cientifica,vieses,objetiva,0,0,1,1,1,3,2,STROBE para coorte
+ic-o43,iniciacao-cientifica,vieses,objetiva,1,1,1,1,2,6,4,regra do julgamento global da RoB 2
+ic-o44,iniciacao-cientifica,etica-humanos,objetiva,0,1,0,2,1,4,3,linha do tempo da ética em pesquisa (ordem)
+ic-o45,iniciacao-cientifica,etica-humanos,objetiva,1,0,0,0,1,2,2,revisão bibliográfica não passa pelo CEP
+ic-o46,iniciacao-cientifica,etica-humanos,objetiva,1,0,1,1,0,3,2,princípio da justiça
+ic-o47,iniciacao-cientifica,etica-humanos,objetiva,1,1,1,1,1,5,3,ressarcimento x indenização
+ic-o48,iniciacao-cientifica,etica-humanos,objetiva,1,0,1,0,1,3,2,placebo quando há tratamento eficaz
+ic-o49,iniciacao-cientifica,etica-humanos,objetiva,0,0,0,0,0,0,1,retirada do consentimento
+ic-o50,iniciacao-cientifica,etica-humanos,objetiva,0,1,0,2,0,3,2,composição e papel do CEP em afirmações
+ic-o51,iniciacao-cientifica,animais,objetiva,0,0,1,1,0,2,2,substituição nos 3Rs
+ic-o52,iniciacao-cientifica,animais,objetiva,0,0,0,2,0,2,2,CEUA e CEP (ordem trocada nas opções)
+ic-o53,iniciacao-cientifica,animais,objetiva,0,0,0,0,0,0,1,refinamento; a alternativa certa se explica
+ic-o54,iniciacao-cientifica,integridade,objetiva,1,1,1,2,0,5,3,falsificação x fabricação
+ic-o55,iniciacao-cientifica,integridade,objetiva,1,1,1,1,1,5,3,autoplágio e plágio de ideia
+ic-o56,iniciacao-cientifica,integridade,objetiva,1,0,1,0,0,2,2,retratação do artigo da vacina
+ic-o57,iniciacao-cientifica,integridade,objetiva,0,0,0,1,0,1,1,ORCID descrito no enunciado
+ic-o58,iniciacao-cientifica,integridade,objetiva,0,0,0,1,0,1,1,Plataforma Brasil
+ic-o59,iniciacao-cientifica,integridade,objetiva,0,1,1,2,0,4,3,"Lattes, Plataforma Brasil e ORCID (permutações)"
+ic-o60,iniciacao-cientifica,integridade,objetiva,0,0,0,0,0,0,1,DOI; a alternativa certa se explica
