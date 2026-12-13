@@ -490,6 +490,72 @@ export const bookDisciplines: readonly BookDisciplineLink[] = [
     bibliographyType: "acervo_da_turma",
     priority: 3,
   },
+  {
+    bookId: "lei-9836-1999",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "lei-12288-2010-estatuto-igualdade-racial",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "lei-13146-2015-lbi",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "decreto-7053-2009-populacao-rua",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "ms-pnsipn-2017",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "ms-pagina-equidade",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "ms-pagina-povos-tradicionais",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "ms-noticia-sesai-16-anos",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "ms-pagina-saude-trabalhador",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "ms-pagina-pessoa-deficiencia",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "buss-2007-determinantes-sociais",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
   // ----------------------------------------------------------------- HM I
   {
     bookId: "codigo-de-etica-medica-2019",

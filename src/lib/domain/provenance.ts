@@ -93,6 +93,17 @@ export const BOOK_SHORT: Readonly<Record<string, string>> = {
   "melo-2018-mudancas-pnab": "Melo et al., Saúde Debate, 2018",
   "morosini-2018-pnab-2017": "Morosini et al., Saúde Debate, 2018",
   "filgueiras-2011-acs": "Filgueiras e Silva, Physis, 2011",
+  "lei-9836-1999": "Lei nº 9.836/1999",
+  "lei-12288-2010-estatuto-igualdade-racial": "Lei nº 12.288/2010 (Estatuto da Igualdade Racial)",
+  "lei-13146-2015-lbi": "Lei nº 13.146/2015 (LBI)",
+  "decreto-7053-2009-populacao-rua": "Decreto nº 7.053/2009",
+  "ms-pnsipn-2017": "Ministério da Saúde, PNSIPN, 3ª ed., 2017",
+  "ms-pagina-equidade": "Ministério da Saúde, páginas de equidade",
+  "ms-pagina-povos-tradicionais": "Ministério da Saúde, página “Povos e Comunidades Tradicionais”",
+  "ms-noticia-sesai-16-anos": "Ministério da Saúde, notícia “Sesai 16 anos” (2026)",
+  "ms-pagina-saude-trabalhador": "Ministério da Saúde, páginas de saúde do trabalhador",
+  "ms-pagina-pessoa-deficiencia": "Ministério da Saúde, página “Saúde da Pessoa com Deficiência”",
+  "buss-2007-determinantes-sociais": "Buss e Pellegrini Filho, Physis, 2007",
 };
 
 /** "Moore, 9ª ed., cap. 3 — Plexo braquial · Quadro 3.8 · PDF p. 291". */
