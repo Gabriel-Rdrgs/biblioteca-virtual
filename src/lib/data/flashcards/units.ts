@@ -186,6 +186,10 @@ export const deckUnits: Readonly<Record<string, readonly DeckUnit[]>> = {
         "iescg-saude-trabalhador",
       ],
     },
+    {
+      title: "Promoção e educação em saúde",
+      slugs: ["iescg-promocao-da-saude", "iescg-educacao-em-saude"],
+    },
   ],
   "aes-1": [
     {

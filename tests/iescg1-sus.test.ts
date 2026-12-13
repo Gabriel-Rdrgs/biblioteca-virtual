@@ -15,6 +15,8 @@ import { susApsSaudeIndigena } from "@/lib/data/topicos/aulas/sus-aps-saude-indi
 import { susApsPopulacoesCampoFlorestaAguas } from "@/lib/data/topicos/aulas/sus-aps-populacoes-campo-floresta-aguas";
 import { susApsPessoaComDeficiencia } from "@/lib/data/topicos/aulas/sus-aps-pessoa-com-deficiencia";
 import { susApsSaudeTrabalhador } from "@/lib/data/topicos/aulas/sus-aps-saude-trabalhador";
+import { susApsPromocaoDaSaude } from "@/lib/data/topicos/aulas/sus-aps-promocao-da-saude";
+import { susApsEducacaoEmSaude } from "@/lib/data/topicos/aulas/sus-aps-educacao-em-saude";
 import { lessonCoverage } from "@/lib/domain/lesson-coverage";
 import { BOOK_SHORT } from "@/lib/domain/provenance";
 import { provenanceSchema } from "@/lib/domain/provenance-schema";
@@ -122,6 +124,20 @@ const CASOS: readonly Caso[] = [
     discursivas: 2,
     escala: "1-5",
   },
+  {
+    nome: "Promoção da saúde",
+    lesson: susApsPromocaoDaSaude,
+    deck: "iescg-promocao-da-saude",
+    discursivas: 2,
+    escala: "1-5",
+  },
+  {
+    nome: "Educação em saúde",
+    lesson: susApsEducacaoEmSaude,
+    deck: "iescg-educacao-em-saude",
+    discursivas: 2,
+    escala: "1-5",
+  },
 ];
 
 const byId = new Map(books.map((b) => [b.id, b]));
@@ -150,7 +166,7 @@ for (const caso of CASOS) {
         const book = byId.get(p.book);
         expect(book?.accessType, key).toBe("public");
         expect(book?.externalUrl, key).toMatch(/^https:\/\//);
-        expect(book?.provenance.reviewNote, key).toMatch(/12\/12\/2026|lido/);
+        expect(book?.provenance.reviewNote, key).toMatch(/\d{2}\/\d{2}\/20\d{2}|lid[oa]/);
         expect(BOOK_SHORT[p.book], key).toBeTruthy();
         expect(p.locator, key).toBeTruthy();
         expect(p.page, key).toBeUndefined();

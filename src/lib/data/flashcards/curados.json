@@ -5382,5 +5382,385 @@
    }
   ],
   "images": []
+ },
+ {
+  "id": "oficial:iescg-promocao-da-saude",
+  "slug": "iescg-promocao-da-saude",
+  "origin": "oficial",
+  "title": "Promoção da saúde",
+  "description": "Carta de Ottawa, condições para a saúde, prevenção × promoção, estratégias e campos de ação, PNPS (2006 e 2014), princípios, eixos operacionais e temas.",
+  "disciplineId": "iescg-1",
+  "areaId": "sus-aps",
+  "collection": "SUS e atenção primária",
+  "color": "#4a7a54",
+  "sourceNote": "Escrito a partir da aula do eixo: caderno “Promoção da Saúde: aproximações ao tema” (Ministério da Saúde, 2021), página da OMS sobre a Carta de Ottawa, CF e Lei 8.080 (Planalto), lidos em 13/12/2026. Pendente de revisão da turma.",
+  "cards": [
+   {
+    "id": "iescg-ps-01",
+    "kind": "texto",
+    "front": "Carta de Ottawa: quando e onde?",
+    "back": "**1ª Conferência Internacional sobre Promoção da Saúde**, Ottawa, **21 de novembro de 1986**.",
+    "axisId": "promocao-da-saude"
+   },
+   {
+    "id": "iescg-ps-02",
+    "kind": "texto",
+    "front": "Promoção da saúde segundo Ottawa",
+    "back": "Processo de **capacitar as pessoas** para aumentar o controle sobre a própria saúde e melhorá-la.",
+    "axisId": "promocao-da-saude"
+   },
+   {
+    "id": "iescg-ps-03",
+    "kind": "texto",
+    "front": "Para Ottawa, a saúde é...",
+    "back": "Um **recurso para a vida** cotidiana, não o objetivo de viver.",
+    "axisId": "promocao-da-saude"
+   },
+   {
+    "id": "iescg-ps-04",
+    "kind": "texto",
+    "front": "A promoção da saúde é tarefa só do setor saúde?",
+    "back": "Não. Ottawa diz que **não é responsabilidade exclusiva** do setor saúde.",
+    "axisId": "promocao-da-saude"
+   },
+   {
+    "id": "iescg-ps-05",
+    "kind": "texto",
+    "front": "Condições fundamentais para a saúde (Ottawa)",
+    "back": "Paz, habitação, educação, alimentação, renda, ecossistema estável, recursos sustentáveis, **justiça social** e **equidade**.",
+    "axisId": "promocao-da-saude"
+   },
+   {
+    "id": "iescg-ps-06",
+    "kind": "texto",
+    "front": "As três estratégias de Ottawa",
+    "back": "**Advogar**, **capacitar** e **mediar**.",
+    "axisId": "promocao-da-saude"
+   },
+   {
+    "id": "iescg-ps-07",
+    "kind": "texto",
+    "front": "Advogar, na Carta de Ottawa",
+    "back": "Defender a saúde para tornar favoráveis as condições políticas, econômicas e sociais.",
+    "axisId": "promocao-da-saude"
+   },
+   {
+    "id": "iescg-ps-08",
+    "kind": "texto",
+    "front": "Mediar, na Carta de Ottawa",
+    "back": "Articular governos, setores, sociedade e mídia, porque o setor saúde sozinho não garante as condições.",
+    "axisId": "promocao-da-saude"
+   },
+   {
+    "id": "iescg-ps-09",
+    "kind": "texto",
+    "front": "Os cinco campos de ação de Ottawa",
+    "back": "Políticas públicas saudáveis, ambientes favoráveis, ação comunitária, **habilidades pessoais** e **reorientação dos serviços**.",
+    "axisId": "promocao-da-saude"
+   },
+   {
+    "id": "iescg-ps-10",
+    "kind": "texto",
+    "front": "Lei municipal que reduz a velocidade nas vias: campo de Ottawa?",
+    "back": "**Políticas públicas saudáveis**.",
+    "axisId": "promocao-da-saude"
+   },
+   {
+    "id": "iescg-ps-11",
+    "kind": "texto",
+    "front": "Marco conceitual da prevenção de doenças",
+    "back": "A **história natural das doenças**.",
+    "axisId": "promocao-da-saude"
+   },
+   {
+    "id": "iescg-ps-12",
+    "kind": "texto",
+    "front": "Marco conceitual da promoção da saúde",
+    "back": "Os **determinantes sociais da saúde**.",
+    "axisId": "promocao-da-saude"
+   },
+   {
+    "id": "iescg-ps-13",
+    "kind": "texto",
+    "front": "Lugar do sujeito na prevenção e na promoção",
+    "back": "Na prevenção, **receptivo**; na promoção, **participativo e corresponsável**.",
+    "axisId": "promocao-da-saude"
+   },
+   {
+    "id": "iescg-ps-14",
+    "kind": "texto",
+    "front": "“Evite!”, “Mexa-se!”, “Prevenir é o melhor remédio”",
+    "back": "Expressões típicas da **prevenção** de doenças, segundo o caderno do Ministério.",
+    "axisId": "promocao-da-saude"
+   },
+   {
+    "id": "iescg-ps-15",
+    "kind": "texto",
+    "front": "Prevenção e promoção competem entre si?",
+    "back": "Não. São intenções diferentes, **as duas são necessárias** e podem conviver na mesma ação.",
+    "axisId": "promocao-da-saude"
+   },
+   {
+    "id": "iescg-ps-16",
+    "kind": "texto",
+    "front": "Quando foi lançada a PNPS?",
+    "back": "Em **2006**, pelo Ministério da Saúde.",
+    "axisId": "promocao-da-saude"
+   },
+   {
+    "id": "iescg-ps-17",
+    "kind": "texto",
+    "front": "Revisão da PNPS",
+    "back": "Em **2014**, pela **Portaria 2.446** do Ministério da Saúde, de 11 de novembro.",
+    "axisId": "promocao-da-saude"
+   },
+   {
+    "id": "iescg-ps-18",
+    "kind": "texto",
+    "front": "Objetivo geral da PNPS",
+    "back": "Promover **equidade** e melhorar condições e modos de viver, reduzindo vulnerabilidades e riscos vindos dos determinantes.",
+    "axisId": "promocao-da-saude"
+   },
+   {
+    "id": "iescg-ps-19",
+    "kind": "texto",
+    "front": "Os sete princípios da promoção da saúde (Ministério)",
+    "back": "Equidade, intersetorialidade, empoderamento, participação social, sustentabilidade, autonomia e integralidade.",
+    "axisId": "promocao-da-saude"
+   },
+   {
+    "id": "iescg-ps-20",
+    "kind": "texto",
+    "front": "Quantos eixos operacionais tem a PNPS revisada?",
+    "back": "**Nove**, começando pela **territorialização**.",
+    "axisId": "promocao-da-saude"
+   },
+   {
+    "id": "iescg-ps-21",
+    "kind": "texto",
+    "front": "Territorialização na PNPS: princípio ou eixo?",
+    "back": "**Eixo operacional**, não princípio.",
+    "axisId": "promocao-da-saude"
+   },
+   {
+    "id": "iescg-ps-22",
+    "kind": "texto",
+    "front": "Quantos temas prioritários tem a PNPS?",
+    "back": "**Oito**, e estados e municípios podem acrescentar outros.",
+    "axisId": "promocao-da-saude"
+   },
+   {
+    "id": "iescg-ps-23",
+    "kind": "texto",
+    "front": "Cite quatro temas prioritários da PNPS",
+    "back": "Alimentação adequada e saudável, práticas corporais, mobilidade segura, cultura de paz e direitos humanos.",
+    "axisId": "promocao-da-saude"
+   },
+   {
+    "id": "iescg-ps-24",
+    "kind": "texto",
+    "front": "Intersetorialidade é somar ações?",
+    "back": "Não: é **construir junto**, com objetivos comuns e relação **horizontal** entre os setores.",
+    "axisId": "promocao-da-saude"
+   },
+   {
+    "id": "iescg-ps-25",
+    "kind": "texto",
+    "front": "Asis",
+    "back": "**Análise de situação de saúde**: usa dados oficiais para mostrar o perfil de saúde do território e orientar o serviço.",
+    "axisId": "promocao-da-saude"
+   }
+  ],
+  "images": []
+ },
+ {
+  "id": "oficial:iescg-educacao-em-saude",
+  "slug": "iescg-educacao-em-saude",
+  "origin": "oficial",
+  "title": "Educação em saúde: permanente, continuada e popular",
+  "description": "CF art. 200, III, Lei 8.080 art. 14, SGTES, PNEPS (2004 e 2007), CIES, educação continuada × permanente e PNEP-SUS (2013) com princípios e eixos.",
+  "disciplineId": "iescg-1",
+  "areaId": "sus-aps",
+  "collection": "SUS e atenção primária",
+  "color": "#4a7a54",
+  "sourceNote": "Escrito a partir da aula do eixo: publicação da PNEPS (Ministério da Saúde, 2009), página da SGTES, texto da PNEP-SUS (2013), caderno de promoção da saúde (2021), CF e Lei 8.080 (Planalto), lidos em 13/12/2026. Pendente de revisão da turma.",
+  "cards": [
+   {
+    "id": "iescg-edu-01",
+    "kind": "texto",
+    "front": "CF, art. 200, III",
+    "back": "Compete ao SUS **ordenar a formação** de recursos humanos na área de saúde.",
+    "axisId": "educacao-em-saude"
+   },
+   {
+    "id": "iescg-edu-02",
+    "kind": "texto",
+    "front": "Lei 8.080, art. 14",
+    "back": "Manda criar **comissões permanentes de integração** entre serviços de saúde e instituições de ensino.",
+    "axisId": "educacao-em-saude"
+   },
+   {
+    "id": "iescg-edu-03",
+    "kind": "texto",
+    "front": "Que expressão o art. 14 da Lei 8.080 usa?",
+    "back": "Formação e **educação continuada** (a palavra “permanente” vem depois, com a PNEPS).",
+    "axisId": "educacao-em-saude"
+   },
+   {
+    "id": "iescg-edu-04",
+    "kind": "texto",
+    "front": "SGTES",
+    "back": "**Secretaria de Gestão do Trabalho e da Educação na Saúde**, criada pelo Ministério em **2003**.",
+    "axisId": "educacao-em-saude"
+   },
+   {
+    "id": "iescg-edu-05",
+    "kind": "texto",
+    "front": "PNEPS: o que significa?",
+    "back": "**Política Nacional de Educação Permanente em Saúde**.",
+    "axisId": "educacao-em-saude"
+   },
+   {
+    "id": "iescg-edu-06",
+    "kind": "texto",
+    "front": "Portaria que instituiu a PNEPS",
+    "back": "**Portaria 198** do Ministério da Saúde, de 13 de fevereiro de **2004**.",
+    "axisId": "educacao-em-saude"
+   },
+   {
+    "id": "iescg-edu-07",
+    "kind": "texto",
+    "front": "Portaria GM/MS 1.996, de 2007",
+    "back": "Definiu **novas diretrizes** para a PNEPS, adequando-a ao Pacto pela Saúde.",
+    "axisId": "educacao-em-saude"
+   },
+   {
+    "id": "iescg-edu-08",
+    "kind": "texto",
+    "front": "Educação permanente em uma frase",
+    "back": "**Aprendizagem no trabalho**: aprender e ensinar entram no cotidiano do serviço.",
+    "axisId": "educacao-em-saude"
+   },
+   {
+    "id": "iescg-edu-09",
+    "kind": "texto",
+    "front": "Ponto de partida da educação permanente",
+    "back": "Os **problemas reais** do trabalho, problematizando o processo de trabalho.",
+    "axisId": "educacao-em-saude"
+   },
+   {
+    "id": "iescg-edu-10",
+    "kind": "texto",
+    "front": "Objetivo da educação permanente",
+    "back": "**Transformar as práticas** profissionais e a própria organização do trabalho.",
+    "axisId": "educacao-em-saude"
+   },
+   {
+    "id": "iescg-edu-11",
+    "kind": "texto",
+    "front": "Educação continuada: modelo",
+    "back": "Continuação do **modelo escolar**, centrada na atualização de conhecimentos.",
+    "axisId": "educacao-em-saude"
+   },
+   {
+    "id": "iescg-edu-12",
+    "kind": "texto",
+    "front": "Educação continuada: no tempo",
+    "back": "Cursos **periódicos e descontínuos**, sem sequência constante.",
+    "axisId": "educacao-em-saude"
+   },
+   {
+    "id": "iescg-edu-13",
+    "kind": "texto",
+    "front": "Educação continuada: público histórico",
+    "back": "Centrada em **cada categoria**, sobretudo médicos, sem olhar a equipe.",
+    "axisId": "educacao-em-saude"
+   },
+   {
+    "id": "iescg-edu-14",
+    "kind": "texto",
+    "front": "Na educação permanente, quem aprende?",
+    "back": "A **equipe**, como unidade, com os trabalhadores como atores reflexivos.",
+    "axisId": "educacao-em-saude"
+   },
+   {
+    "id": "iescg-edu-15",
+    "kind": "texto",
+    "front": "Compra de cursos pela oferta",
+    "back": "A PNEPS propõe **romper** com essa lógica e partir da análise dos processos de trabalho.",
+    "axisId": "educacao-em-saude"
+   },
+   {
+    "id": "iescg-edu-16",
+    "kind": "texto",
+    "front": "CIES",
+    "back": "**Comissões Permanentes de Integração Ensino-Serviço**, instâncias intersetoriais e interinstitucionais da PNEPS.",
+    "axisId": "educacao-em-saude"
+   },
+   {
+    "id": "iescg-edu-17",
+    "kind": "texto",
+    "front": "Quem compõe a CIES?",
+    "back": "Gestores, **trabalhadores do SUS**, **instituições de ensino** e **movimentos sociais** (Portaria 1.996, art. 5º).",
+    "axisId": "educacao-em-saude"
+   },
+   {
+    "id": "iescg-edu-18",
+    "kind": "texto",
+    "front": "Quem homologa o plano regional de educação permanente?",
+    "back": "A **CIB** (Comissão Intergestores Bipartite).",
+    "axisId": "educacao-em-saude"
+   },
+   {
+    "id": "iescg-edu-19",
+    "kind": "texto",
+    "front": "Quem faz o plano regional na Portaria 1.996?",
+    "back": "O **colegiado de gestão regional**, apoiado pela CIES; hoje esse colegiado é a CIR.",
+    "axisId": "educacao-em-saude"
+   },
+   {
+    "id": "iescg-edu-20",
+    "kind": "texto",
+    "front": "PNEP-SUS: o que significa?",
+    "back": "**Política Nacional de Educação Popular em Saúde**.",
+    "axisId": "educacao-em-saude"
+   },
+   {
+    "id": "iescg-edu-21",
+    "kind": "texto",
+    "front": "Portaria que instituiu a PNEP-SUS",
+    "back": "**Portaria 2.761**, de 19 de novembro de **2013**.",
+    "axisId": "educacao-em-saude"
+   },
+   {
+    "id": "iescg-edu-22",
+    "kind": "texto",
+    "front": "Os seis princípios da PNEP-SUS",
+    "back": "Diálogo, amorosidade, problematização, construção compartilhada do conhecimento, emancipação e projeto democrático e popular.",
+    "axisId": "educacao-em-saude"
+   },
+   {
+    "id": "iescg-edu-23",
+    "kind": "texto",
+    "front": "Os quatro eixos estratégicos da PNEP-SUS",
+    "back": "Participação e gestão participativa; formação, comunicação e conhecimento; cuidado em saúde; intersetorialidade e diálogos multiculturais.",
+    "axisId": "educacao-em-saude"
+   },
+   {
+    "id": "iescg-edu-24",
+    "kind": "texto",
+    "front": "Diálogo, na PNEP-SUS",
+    "back": "Relação **horizontal**: ninguém sabe tudo nem nada; não é bate-papo.",
+    "axisId": "educacao-em-saude"
+   },
+   {
+    "id": "iescg-edu-25",
+    "kind": "texto",
+    "front": "A educação popular se opõe a quê?",
+    "back": "À **prática prescritiva**, que só manda a população fazer sem escutar seus saberes.",
+    "axisId": "educacao-em-saude"
+   }
+  ],
+  "images": []
  }
 ]
