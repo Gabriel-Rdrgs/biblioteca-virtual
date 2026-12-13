@@ -77,3 +77,23 @@ Resultado: 1 de 8 (12,5%) diverge em 1 nível e nenhuma em 2 ou mais; os arquivo
 
 Eixo com mais de 60% num nível, relido e confirmado: `regulacao-epigenetica` (8 de 13 em Média:
 mecanismos como metilação, acetilação e splicing aplicados a um caso clínico com dados claros).
+
+## AES 1 (155 questões; amostra de 27)
+
+| Arquivo             | Amostra                        | Divergências de 1 nível | De 2 ou mais |
+| ------------------- | ------------------------------ | ----------------------- | ------------ |
+| aes-1-objetivas     | aes1-cel-o05, cel-o06, cel-o12 | aes1-cel-o05 (1→2)      | 0            |
+| aes-1-discursivas   | aes1-cel-d02, cel-d03, cel-d01 | nenhuma                 | 0            |
+| aes-1-membrana      | aes1-mem-o10, mem-o12, mem-d03 | nenhuma                 | 0            |
+| aes-1-transporte    | aes1-tra-o10, tra-o12, tra-d03 | nenhuma                 | 0            |
+| aes-1-endomembranas | aes1-end-o10, end-o12, end-d03 | aes1-end-d03 (5→4)      | 0            |
+| aes-1-lisossomos    | aes1-lis-o10, lis-o12, lis-d03 | nenhuma                 | 0            |
+| aes-1-mitocondria   | aes1-mit-o10, mit-o12, mit-d03 | nenhuma                 | 0            |
+| aes-1-citoesqueleto | aes1-cit-o10, cit-o12, cit-d03 | nenhuma                 | 0            |
+| aes-1-nucleo        | aes1-nuc-o10, nuc-o12, nuc-d03 | aes1-nuc-o10 (2→3)      | 0            |
+
+Resultado: 3 de 27 (11%) divergem em 1 nível e nenhuma em 2 ou mais; nenhum arquivo refeito.
+Nenhum eixo passa de 60% num nível. As objetivas de AES 1 concentram-se em Fácil e Média (95 de
+131): muitas são perguntas diretas de estrutura e função; as de caso clínico ou experimento ficam
+em Média e Difícil. As discursivas são em geral descritivas (dois itens, 3 a 5 ideias cada) e ficam
+entre Média e Difícil; só as que pedem cadeia causal ou experimento chegam a Muito difícil.

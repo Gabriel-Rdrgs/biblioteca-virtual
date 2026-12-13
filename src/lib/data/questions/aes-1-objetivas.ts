@@ -95,7 +95,7 @@ const celula: ObjectiveQuestion[] = [
     ...base,
     id: "aes1-cel-o05",
     topic: "Endereçamento",
-    difficulty: 2,
+    difficulty: 1,
     stem: "Em cultura de fibroblastos de um paciente, as enzimas lisossômicas são secretadas para o meio em vez de chegarem aos lisossomos. Descobre-se que elas não recebem a marca adicionada no complexo de Golgi.",
     command: "Que marca falta a essas enzimas?",
     options: {
@@ -113,7 +113,7 @@ const celula: ObjectiveQuestion[] = [
     ...base,
     id: "aes1-cel-o06",
     topic: "Retículo endoplasmático liso",
-    difficulty: 2,
+    difficulty: 3,
     stem: "Um homem usa fenobarbital, um barbitúrico, há meses para epilepsia. O neurologista nota que a mesma dose controla menos as crises e precisa aumentá-la.",
     command: "A explicação celular mais provável é:",
     options: {
@@ -131,7 +131,7 @@ const celula: ObjectiveQuestion[] = [
     ...base,
     id: "aes1-cel-o07",
     topic: "Peroxissomos",
-    difficulty: 2,
+    difficulty: 3,
     stem: "Um recém-nascido tem alterações neurológicas, hepáticas e renais. A investigação confirma síndrome de Zellweger: os peroxissomos do fígado aparecem vazios, e as enzimas peroxissomais estão no citosol.",
     command: "O defeito está:",
     options: {
@@ -149,7 +149,7 @@ const celula: ObjectiveQuestion[] = [
     ...base,
     id: "aes1-cel-o08",
     topic: "Mitocôndria",
-    difficulty: 2,
+    difficulty: 3,
     stem: "Uma mulher tem miopatia por mutação no DNA mitocondrial. O marido é saudável. Ela pergunta à geneticista qual o risco de transmissão.",
     command: "Assinale a afirmação correta.",
     options: {
@@ -169,7 +169,7 @@ const celula: ObjectiveQuestion[] = [
     axisId: "membrana-plasmatica",
     id: "aes1-cel-o09",
     topic: "Fármacos e membrana",
-    difficulty: 3,
+    difficulty: 2,
     stem: "Dois fármacos têm o mesmo tamanho molecular. O primeiro é muito lipossolúvel e sem carga; o segundo é um íon de alta polaridade. Nenhum dos dois tem transportador conhecido na membrana das células-alvo.",
     command: "Qual a previsão correta sobre a entrada nas células?",
     options: {
@@ -207,7 +207,7 @@ const celula: ObjectiveQuestion[] = [
     ...base,
     id: "aes1-cel-o11",
     topic: "Antibióticos e organelas",
-    difficulty: 3,
+    difficulty: 4,
     stem: "O cloranfenicol é um antibiótico que inibe a síntese proteica bacteriana. Em células humanas cultivadas com ele, porém, as mitocôndrias perdem cristas, enquanto o restante da célula parece preservado.",
     command: "Qual a explicação mais coerente?",
     options: {

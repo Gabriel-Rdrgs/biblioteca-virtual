@@ -26,7 +26,7 @@ const disc = {
 } as const;
 
 const objetivas: ObjectiveQuestion[] = [
-  // ------------------------------------------------ dificuldade 1
+  // ------------------------------------------------ bloco 1 da escala antiga de dificuldade (1 a 3)
   {
     ...obj,
     id: "aes1-mit-o01",
@@ -118,7 +118,7 @@ const objetivas: ObjectiveQuestion[] = [
     provenance: [S.jcEnergia, S.albQuimiosmose],
   },
 
-  // ------------------------------------------------ dificuldade 2
+  // ------------------------------------------------ bloco 2 da escala antiga de dificuldade (1 a 3)
   {
     ...obj,
     id: "aes1-mit-o06",
@@ -159,7 +159,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-mit-o08",
     topic: "Gradiente de prótons",
-    difficulty: 2,
+    difficulty: 3,
     stem: "Durante a respiração, a cadeia bombeia prótons através da membrana interna.",
     command: "Como fica a matriz em relação ao espaço intermembranas?",
     options: {
@@ -195,7 +195,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-mit-o10",
     topic: "Rendimento da glicose",
-    difficulty: 2,
+    difficulty: 3,
     stem: "Pelo Junqueira, a glicólise rende 2 ATP por glicose e a fosforilação oxidativa rende mais 36.",
     command: "Qual é o total e por que o Alberts chega a um número diferente?",
     options: {
@@ -213,7 +213,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-mit-o11",
     topic: "Importação de proteínas",
-    difficulty: 2,
+    difficulty: 3,
     stem: "Uma enzima do ciclo de Krebs é codificada no núcleo e precisa chegar à matriz.",
     command: "Como ela chega lá?",
     options: {
@@ -246,7 +246,7 @@ const objetivas: ObjectiveQuestion[] = [
     provenance: [S.jcGenoma, S.albGenomaSimples],
   },
 
-  // ------------------------------------------------ dificuldade 3
+  // ------------------------------------------------ bloco 3 da escala antiga de dificuldade (1 a 3)
   {
     ...obj,
     id: "aes1-mit-o13",
@@ -305,7 +305,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-mit-o16",
     topic: "Endossimbiose",
-    difficulty: 3,
+    difficulty: 2,
     stem: "Um antibiótico que inibe a síntese de proteínas das bactérias também reduz a síntese de algumas proteínas da mitocôndria, mas não a do citosol.",
     command: "Qual fato explica esse efeito e qual teoria ele apoia?",
     options: {
@@ -323,7 +323,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-mit-o17",
     topic: "Gordura parda",
-    difficulty: 3,
+    difficulty: 2,
     stem: "Um recém-nascido exposto ao frio mantém a temperatura. As células do seu tecido adiposo multilocular (gordura parda) são ricas em mitocôndrias.",
     command: "Que proteína mitocondrial explica a produção de calor?",
     options: {
@@ -344,7 +344,7 @@ const discursivas: DiscursiveQuestion[] = [
     ...disc,
     id: "aes1-mit-d01",
     topic: "Acoplamento quimiosmótico",
-    difficulty: 2,
+    difficulty: 3,
     stem: "A mitocôndria produz a maior parte do ATP da célula por fosforilação oxidativa.",
     items: [
       {
@@ -376,7 +376,7 @@ const discursivas: DiscursiveQuestion[] = [
     ...disc,
     id: "aes1-mit-d02",
     topic: "Cianeto e desacopladores",
-    difficulty: 3,
+    difficulty: 4,
     stem: "Dois pacientes chegam ao pronto-socorro com falta de ATP nas células: um intoxicado por cianeto, outro por dinitrofenol.",
     items: [
       {

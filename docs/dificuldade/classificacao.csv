@@ -320,6 +320,161 @@ ic-o57,iniciacao-cientifica,integridade,objetiva,0,0,0,1,0,1,1,ORCID descrito no
 ic-o58,iniciacao-cientifica,integridade,objetiva,0,0,0,1,0,1,1,Plataforma Brasil
 ic-o59,iniciacao-cientifica,integridade,objetiva,0,1,1,2,0,4,3,"Lattes, Plataforma Brasil e ORCID (permutações)"
 ic-o60,iniciacao-cientifica,integridade,objetiva,0,0,0,0,0,0,1,DOI; a alternativa certa se explica
+aes1-cel-d01,celula-bioquimica,celula-organelas-membrana,discursiva,2,2,1,2,0,7,4,caminho da hidrolase e falha da marca M6P (cadeia)
+aes1-cel-d02,celula-bioquimica,celula-organelas-membrana,discursiva,2,1,1,2,1,7,4,duas doenças peroxissomais e heteroplasmia
+aes1-cel-d03,celula-bioquimica,membrana-plasmatica,discursiva,1,1,0,2,0,4,3,mosaico fluido e permeabilidade por solubilidade
+aes1-mem-d01,celula-bioquimica,membrana-plasmatica,discursiva,1,1,0,2,1,5,3,"assimetria lipídica, flipases e scramblase"
+aes1-mem-d02,celula-bioquimica,membrana-plasmatica,discursiva,2,1,0,2,1,6,4,hemácia em três soluções e citoesqueleto de espectrina
+aes1-mem-d03,celula-bioquimica,membrana-plasmatica,discursiva,2,1,1,2,1,7,4,desenhar a classificação de proteína de membrana por experimentos
+aes1-tra-d01,celula-bioquimica,homeostase-transporte,discursiva,1,1,0,2,0,4,3,classificar quatro transportes; primário x secundário
+aes1-tra-d02,celula-bioquimica,homeostase-transporte,discursiva,1,1,1,2,0,5,3,absorção de glicose no enterócito e junções oclusivas
+aes1-tra-d03,celula-bioquimica,homeostase-transporte,discursiva,1,2,1,2,1,7,4,potencial de ação até o músculo; curare e tetrodotoxina
+aes1-end-d01,celula-bioquimica,endomembranas,discursiva,1,2,0,2,1,6,4,insulina do ribossomo à secreção regulada
+aes1-end-d02,celula-bioquimica,endomembranas,discursiva,2,2,1,2,1,8,5,ciclo da calnexina e retenção do CFTR
+aes1-end-d03,celula-bioquimica,endomembranas,discursiva,2,1,1,2,2,8,5,doença de inclusão celular: pH e hepatócitos poupados
+aes1-lis-d01,celula-bioquimica,lisossomos-peroxissomos,discursiva,1,2,0,2,0,5,3,endocitose da LDL e hipercolesterolemia familiar
+aes1-lis-d02,celula-bioquimica,lisossomos-peroxissomos,discursiva,1,1,0,2,1,5,3,lisossomo x proteassomo; ubiquitinação
+aes1-lis-d03,celula-bioquimica,lisossomos-peroxissomos,discursiva,1,1,0,2,1,5,3,reações do peroxissomo e Zellweger
+aes1-mit-d01,celula-bioquimica,mitocondria,discursiva,1,1,0,2,0,4,3,cadeia respiratória e ATP-sintase
+aes1-mit-d02,celula-bioquimica,mitocondria,discursiva,2,2,1,2,0,7,4,cianeto x dinitrofenol: O2 e calor
+aes1-mit-d03,celula-bioquimica,mitocondria,discursiva,1,1,0,2,1,5,3,DNA mitocondrial e endossimbiose
+aes1-cit-d01,celula-bioquimica,citoesqueleto,discursiva,1,1,0,2,0,4,3,instabilidade dinâmica; colchicina e taxol
+aes1-cit-d02,celula-bioquimica,citoesqueleto,discursiva,1,1,0,2,0,4,3,sarcômero e ciclo da contração
+aes1-cit-d03,celula-bioquimica,citoesqueleto,discursiva,2,1,0,2,0,5,3,axonema/Kartagener e filamentos intermediários
+aes1-nuc-d01,celula-bioquimica,nucleo,discursiva,1,1,0,2,1,5,3,poro nuclear e Ran
+aes1-nuc-d02,celula-bioquimica,nucleo,discursiva,1,0,0,2,0,3,2,níveis de compactação; eu x heterocromatina
+aes1-nuc-d03,celula-bioquimica,nucleo,discursiva,1,1,0,2,2,6,4,nucléolo e cariótipo (números e bandas)
+aes1-cel-o01,celula-bioquimica,celula-organelas-membrana,objetiva,0,0,0,1,0,1,1,
+aes1-cel-o02,celula-bioquimica,celula-organelas-membrana,objetiva,0,0,0,1,0,1,1,
+aes1-cel-o03,celula-bioquimica,membrana-plasmatica,objetiva,0,0,0,0,0,0,1,
+aes1-cel-o04,celula-bioquimica,celula-organelas-membrana,objetiva,1,0,1,1,0,3,2,
+aes1-cel-o05,celula-bioquimica,celula-organelas-membrana,objetiva,0,0,0,1,0,1,1,
+aes1-cel-o06,celula-bioquimica,celula-organelas-membrana,objetiva,1,1,1,1,0,4,3,
+aes1-cel-o07,celula-bioquimica,celula-organelas-membrana,objetiva,1,0,1,2,0,4,3,M6P como distrator
+aes1-cel-o08,celula-bioquimica,celula-organelas-membrana,objetiva,1,1,1,1,0,4,3,
+aes1-cel-o09,celula-bioquimica,membrana-plasmatica,objetiva,1,0,0,1,0,2,2,
+aes1-cel-o10,celula-bioquimica,membrana-plasmatica,objetiva,2,1,1,1,0,5,3,interpretar experimento
+aes1-cel-o11,celula-bioquimica,celula-organelas-membrana,objetiva,2,1,1,1,1,6,4,deduzir alvo mitocondrial do cloranfenicol
+aes1-cel-o12,celula-bioquimica,celula-organelas-membrana,objetiva,1,1,1,1,0,4,3,
+aes1-mem-o01,celula-bioquimica,membrana-plasmatica,objetiva,1,0,0,1,0,2,2,
+aes1-mem-o02,celula-bioquimica,membrana-plasmatica,objetiva,0,0,0,1,1,2,2,
+aes1-mem-o03,celula-bioquimica,membrana-plasmatica,objetiva,0,0,0,1,0,1,1,
+aes1-mem-o04,celula-bioquimica,membrana-plasmatica,objetiva,0,0,0,1,1,2,2,
+aes1-mem-o05,celula-bioquimica,membrana-plasmatica,objetiva,1,0,1,1,0,3,2,
+aes1-mem-o06,celula-bioquimica,membrana-plasmatica,objetiva,1,1,1,1,0,4,3,
+aes1-mem-o07,celula-bioquimica,membrana-plasmatica,objetiva,2,1,1,1,0,5,3,interpretar experimento com fosfolipase
+aes1-mem-o08,celula-bioquimica,membrana-plasmatica,objetiva,1,1,1,2,1,6,4,flipase x scramblase
+aes1-mem-o09,celula-bioquimica,membrana-plasmatica,objetiva,1,1,1,1,1,5,3,
+aes1-mem-o10,celula-bioquimica,membrana-plasmatica,objetiva,0,0,0,2,1,3,2,
+aes1-mem-o11,celula-bioquimica,membrana-plasmatica,objetiva,1,0,0,1,0,2,2,
+aes1-mem-o12,celula-bioquimica,membrana-plasmatica,objetiva,1,0,1,0,0,2,2,
+aes1-mem-o13,celula-bioquimica,membrana-plasmatica,objetiva,1,1,1,2,2,7,4,palmitoil x miristoil
+aes1-mem-o14,celula-bioquimica,membrana-plasmatica,objetiva,1,1,0,2,2,6,4,colesterol: divergência entre livros
+aes1-mem-o15,celula-bioquimica,membrana-plasmatica,objetiva,1,0,1,1,0,3,2,
+aes1-mem-o16,celula-bioquimica,membrana-plasmatica,objetiva,1,1,1,1,1,5,3,
+aes1-mem-o17,celula-bioquimica,membrana-plasmatica,objetiva,1,1,1,1,0,4,3,
+aes1-tra-o01,celula-bioquimica,homeostase-transporte,objetiva,0,0,0,1,0,1,1,
+aes1-tra-o02,celula-bioquimica,homeostase-transporte,objetiva,1,0,0,1,0,2,2,
+aes1-tra-o03,celula-bioquimica,homeostase-transporte,objetiva,1,0,1,1,0,3,2,
+aes1-tra-o04,celula-bioquimica,homeostase-transporte,objetiva,0,0,0,1,1,2,2,
+aes1-tra-o05,celula-bioquimica,homeostase-transporte,objetiva,0,0,0,0,0,0,1,
+aes1-tra-o06,celula-bioquimica,homeostase-transporte,objetiva,2,1,1,1,0,5,3,interpretar curva de saturação
+aes1-tra-o07,celula-bioquimica,homeostase-transporte,objetiva,1,1,0,1,1,4,3,
+aes1-tra-o08,celula-bioquimica,homeostase-transporte,objetiva,2,1,1,1,0,5,3,ouabaína e transporte secundário
+aes1-tra-o09,celula-bioquimica,homeostase-transporte,objetiva,0,0,0,1,0,1,1,
+aes1-tra-o10,celula-bioquimica,homeostase-transporte,objetiva,1,1,1,1,0,4,3,
+aes1-tra-o11,celula-bioquimica,homeostase-transporte,objetiva,1,0,0,1,0,2,2,
+aes1-tra-o12,celula-bioquimica,homeostase-transporte,objetiva,2,2,1,1,1,7,4,cálculo de Nernst
+aes1-tra-o13,celula-bioquimica,homeostase-transporte,objetiva,1,1,0,1,2,5,3,
+aes1-tra-o14,celula-bioquimica,homeostase-transporte,objetiva,1,0,1,1,0,3,2,
+aes1-tra-o15,celula-bioquimica,homeostase-transporte,objetiva,1,1,1,1,0,4,3,
+aes1-tra-o16,celula-bioquimica,homeostase-transporte,objetiva,1,0,1,0,1,3,2,
+aes1-tra-o17,celula-bioquimica,homeostase-transporte,objetiva,1,0,0,1,0,2,2,
+aes1-end-o01,celula-bioquimica,endomembranas,objetiva,1,0,0,1,0,2,2,
+aes1-end-o02,celula-bioquimica,endomembranas,objetiva,1,0,0,1,0,2,2,
+aes1-end-o03,celula-bioquimica,endomembranas,objetiva,0,0,0,1,0,1,1,
+aes1-end-o04,celula-bioquimica,endomembranas,objetiva,1,0,0,1,0,2,2,
+aes1-end-o05,celula-bioquimica,endomembranas,objetiva,0,0,0,2,1,3,2,
+aes1-end-o06,celula-bioquimica,endomembranas,objetiva,2,1,1,1,1,6,4,interpretar experimento histórico
+aes1-end-o07,celula-bioquimica,endomembranas,objetiva,1,1,1,1,0,4,3,
+aes1-end-o08,celula-bioquimica,endomembranas,objetiva,2,2,0,2,1,7,4,topologia da proteína do RE à membrana
+aes1-end-o09,celula-bioquimica,endomembranas,objetiva,0,0,0,1,2,3,2,
+aes1-end-o10,celula-bioquimica,endomembranas,objetiva,1,1,1,1,1,5,3,
+aes1-end-o11,celula-bioquimica,endomembranas,objetiva,0,0,0,1,2,3,2,
+aes1-end-o12,celula-bioquimica,endomembranas,objetiva,1,0,1,1,0,3,2,
+aes1-end-o13,celula-bioquimica,endomembranas,objetiva,1,1,1,1,0,4,3,
+aes1-end-o14,celula-bioquimica,endomembranas,objetiva,1,2,0,1,2,6,4,sequência do ciclo da calnexina
+aes1-end-o15,celula-bioquimica,endomembranas,objetiva,2,1,2,1,1,7,4,caso com pista implícita (hepatócitos)
+aes1-end-o16,celula-bioquimica,endomembranas,objetiva,2,1,1,1,2,7,4,Endo H
+aes1-end-o17,celula-bioquimica,endomembranas,objetiva,1,1,1,1,1,5,3,
+aes1-lis-o01,celula-bioquimica,lisossomos-peroxissomos,objetiva,0,0,0,1,1,2,2,
+aes1-lis-o02,celula-bioquimica,lisossomos-peroxissomos,objetiva,0,0,1,1,0,2,2,
+aes1-lis-o03,celula-bioquimica,lisossomos-peroxissomos,objetiva,0,0,1,0,0,1,1,
+aes1-lis-o04,celula-bioquimica,lisossomos-peroxissomos,objetiva,0,0,0,1,0,1,1,
+aes1-lis-o05,celula-bioquimica,lisossomos-peroxissomos,objetiva,0,0,1,1,0,2,2,
+aes1-lis-o06,celula-bioquimica,lisossomos-peroxissomos,objetiva,1,1,1,1,0,4,3,
+aes1-lis-o07,celula-bioquimica,lisossomos-peroxissomos,objetiva,1,1,0,2,2,6,4,lisossomo x endossomo tardio
+aes1-lis-o08,celula-bioquimica,lisossomos-peroxissomos,objetiva,1,0,0,1,1,3,2,
+aes1-lis-o09,celula-bioquimica,lisossomos-peroxissomos,objetiva,1,1,1,1,1,5,3,
+aes1-lis-o10,celula-bioquimica,lisossomos-peroxissomos,objetiva,1,0,1,1,0,3,2,
+aes1-lis-o11,celula-bioquimica,lisossomos-peroxissomos,objetiva,0,0,0,1,1,2,2,
+aes1-lis-o12,celula-bioquimica,lisossomos-peroxissomos,objetiva,0,0,0,1,1,2,2,
+aes1-lis-o13,celula-bioquimica,lisossomos-peroxissomos,objetiva,2,1,1,1,1,6,4,receptor fora das fossas
+aes1-lis-o14,celula-bioquimica,lisossomos-peroxissomos,objetiva,1,0,1,1,0,3,2,
+aes1-lis-o15,celula-bioquimica,lisossomos-peroxissomos,objetiva,1,0,1,0,2,4,3,
+aes1-lis-o16,celula-bioquimica,lisossomos-peroxissomos,objetiva,1,1,0,1,1,4,3,
+aes1-lis-o17,celula-bioquimica,lisossomos-peroxissomos,objetiva,1,1,0,1,1,4,3,
+aes1-mit-o01,celula-bioquimica,mitocondria,objetiva,0,0,0,1,0,1,1,
+aes1-mit-o02,celula-bioquimica,mitocondria,objetiva,0,0,0,0,0,0,1,
+aes1-mit-o03,celula-bioquimica,mitocondria,objetiva,0,0,0,0,0,0,1,
+aes1-mit-o04,celula-bioquimica,mitocondria,objetiva,0,0,0,0,0,0,1,
+aes1-mit-o05,celula-bioquimica,mitocondria,objetiva,0,0,0,1,0,1,1,
+aes1-mit-o06,celula-bioquimica,mitocondria,objetiva,1,1,0,1,0,3,2,
+aes1-mit-o07,celula-bioquimica,mitocondria,objetiva,0,1,0,1,0,2,2,
+aes1-mit-o08,celula-bioquimica,mitocondria,objetiva,1,1,0,2,0,4,3,
+aes1-mit-o09,celula-bioquimica,mitocondria,objetiva,1,0,0,1,0,2,2,
+aes1-mit-o10,celula-bioquimica,mitocondria,objetiva,1,1,0,1,2,5,3,rendimento de ATP entre livros
+aes1-mit-o11,celula-bioquimica,mitocondria,objetiva,1,1,0,1,1,4,3,
+aes1-mit-o12,celula-bioquimica,mitocondria,objetiva,0,0,0,1,2,3,2,
+aes1-mit-o13,celula-bioquimica,mitocondria,objetiva,1,1,1,1,0,4,3,
+aes1-mit-o14,celula-bioquimica,mitocondria,objetiva,1,1,1,1,0,4,3,
+aes1-mit-o15,celula-bioquimica,mitocondria,objetiva,1,1,1,1,0,4,3,
+aes1-mit-o16,celula-bioquimica,mitocondria,objetiva,1,0,1,1,0,3,2,
+aes1-mit-o17,celula-bioquimica,mitocondria,objetiva,1,0,1,1,0,3,2,
+aes1-cit-o01,celula-bioquimica,citoesqueleto,objetiva,0,0,0,0,0,0,1,
+aes1-cit-o02,celula-bioquimica,citoesqueleto,objetiva,0,0,0,1,0,1,1,
+aes1-cit-o03,celula-bioquimica,citoesqueleto,objetiva,0,0,0,2,1,3,2,
+aes1-cit-o04,celula-bioquimica,citoesqueleto,objetiva,0,0,0,1,0,1,1,
+aes1-cit-o05,celula-bioquimica,citoesqueleto,objetiva,0,0,0,1,0,1,1,
+aes1-cit-o06,celula-bioquimica,citoesqueleto,objetiva,1,0,0,1,2,4,3,
+aes1-cit-o07,celula-bioquimica,citoesqueleto,objetiva,1,1,0,1,0,3,2,
+aes1-cit-o08,celula-bioquimica,citoesqueleto,objetiva,1,1,0,1,0,3,2,
+aes1-cit-o09,celula-bioquimica,citoesqueleto,objetiva,0,0,0,1,1,2,2,
+aes1-cit-o10,celula-bioquimica,citoesqueleto,objetiva,1,1,1,2,0,5,3,polaridade: cinesina x dineína
+aes1-cit-o11,celula-bioquimica,citoesqueleto,objetiva,1,0,0,1,0,2,2,
+aes1-cit-o12,celula-bioquimica,citoesqueleto,objetiva,0,0,0,1,1,2,2,
+aes1-cit-o13,celula-bioquimica,citoesqueleto,objetiva,2,1,1,1,0,5,3,Kartagener a partir do quadro
+aes1-cit-o14,celula-bioquimica,citoesqueleto,objetiva,1,0,1,1,0,3,2,
+aes1-cit-o15,celula-bioquimica,citoesqueleto,objetiva,2,1,0,1,1,5,3,prever efeito em liso x esquelético
+aes1-cit-o16,celula-bioquimica,citoesqueleto,objetiva,1,1,1,1,0,4,3,
+aes1-cit-o17,celula-bioquimica,citoesqueleto,objetiva,2,1,1,1,0,5,3,imuno-histoquímica de filamentos
+aes1-nuc-o01,celula-bioquimica,nucleo,objetiva,0,0,0,2,0,2,2,
+aes1-nuc-o02,celula-bioquimica,nucleo,objetiva,0,0,0,1,0,1,1,
+aes1-nuc-o03,celula-bioquimica,nucleo,objetiva,0,0,0,1,0,1,1,
+aes1-nuc-o04,celula-bioquimica,nucleo,objetiva,1,0,0,1,0,2,2,
+aes1-nuc-o05,celula-bioquimica,nucleo,objetiva,1,0,0,1,0,2,2,
+aes1-nuc-o06,celula-bioquimica,nucleo,objetiva,1,0,0,2,1,4,3,
+aes1-nuc-o07,celula-bioquimica,nucleo,objetiva,1,0,0,1,0,2,2,
+aes1-nuc-o08,celula-bioquimica,nucleo,objetiva,1,1,0,1,0,3,2,
+aes1-nuc-o09,celula-bioquimica,nucleo,objetiva,0,0,0,2,0,2,2,
+aes1-nuc-o10,celula-bioquimica,nucleo,objetiva,1,0,1,1,0,3,2,
+aes1-nuc-o11,celula-bioquimica,nucleo,objetiva,0,0,0,1,2,3,2,
+aes1-nuc-o12,celula-bioquimica,nucleo,objetiva,0,0,0,1,2,3,2,
+aes1-nuc-o13,celula-bioquimica,nucleo,objetiva,1,0,1,1,2,5,3,
+aes1-nuc-o14,celula-bioquimica,nucleo,objetiva,1,2,0,1,2,6,4,sequência da biogênese do ribossomo
+aes1-nuc-o15,celula-bioquimica,nucleo,objetiva,2,1,1,1,1,6,4,efeito de posição
+aes1-nuc-o16,celula-bioquimica,nucleo,objetiva,2,1,0,1,1,5,3,prever efeito da RanGTP no citoplasma
+aes1-nuc-o17,celula-bioquimica,nucleo,objetiva,0,1,0,1,1,3,2,
 aes-d1,biologia-celular,genoma,discursiva,2,1,1,2,0,6,4,"mutação pontual da anemia falciforme: códon, aminoácido e efeito na proteína"
 aes-d2,biologia-celular,replicacao,discursiva,1,2,1,2,0,6,4,replicação semiconservativa e etapas a partir do experimento de marcação
 aes-d3,biologia-celular,transcricao-traducao,discursiva,2,1,1,1,0,5,3,três fármacos ligados às etapas do fluxo da informação genética

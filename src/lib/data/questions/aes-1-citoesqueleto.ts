@@ -26,7 +26,7 @@ const disc = {
 } as const;
 
 const objetivas: ObjectiveQuestion[] = [
-  // ------------------------------------------------ dificuldade 1
+  // ------------------------------------------------ bloco 1 da escala antiga de dificuldade (1 a 3)
   {
     ...obj,
     id: "aes1-cit-o01",
@@ -67,7 +67,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-cit-o03",
     topic: "Filamentos intermediários",
-    difficulty: 1,
+    difficulty: 2,
     stem: "Cada tipo de célula tem um tipo predominante de filamento intermediário.",
     command: "Qual associação está correta?",
     options: {
@@ -118,12 +118,12 @@ const objetivas: ObjectiveQuestion[] = [
     provenance: [S.jcSarcomero, S.albSarcomero],
   },
 
-  // ------------------------------------------------ dificuldade 2
+  // ------------------------------------------------ bloco 2 da escala antiga de dificuldade (1 a 3)
   {
     ...obj,
     id: "aes1-cit-o06",
     topic: "Polaridade",
-    difficulty: 2,
+    difficulty: 3,
     stem: "Microtúbulos e filamentos de actina têm extremidades + e −; os filamentos intermediários não.",
     command: "O que explica a falta de polaridade do filamento intermediário?",
     options: {
@@ -195,7 +195,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-cit-o10",
     topic: "Transporte axonal",
-    difficulty: 2,
+    difficulty: 3,
     stem: "Num neurônio motor, vesículas com neurotransmissor são feitas no corpo celular e levadas até o terminal do axônio.",
     command: "Que motor faz esse transporte e por quê?",
     options: {
@@ -246,7 +246,7 @@ const objetivas: ObjectiveQuestion[] = [
     provenance: [S.jcFaloidina, S.albInibidores],
   },
 
-  // ------------------------------------------------ dificuldade 3
+  // ------------------------------------------------ bloco 3 da escala antiga de dificuldade (1 a 3)
   {
     ...obj,
     id: "aes1-cit-o13",
@@ -269,7 +269,7 @@ const objetivas: ObjectiveQuestion[] = [
     ...obj,
     id: "aes1-cit-o14",
     topic: "Ciclo da miosina",
-    difficulty: 3,
+    difficulty: 2,
     stem: "Horas depois da morte, os músculos do corpo ficam rígidos (rigor mortis).",
     command: "Qual etapa do ciclo da miosina explica a rigidez?",
     options: {
@@ -344,7 +344,7 @@ const discursivas: DiscursiveQuestion[] = [
     ...disc,
     id: "aes1-cit-d01",
     topic: "Microtúbulos e fármacos",
-    difficulty: 2,
+    difficulty: 3,
     stem: "Os microtúbulos crescem e encolhem o tempo todo, e vários fármacos usados na clínica agem sobre isso.",
     items: [
       {

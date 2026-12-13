@@ -35,3 +35,9 @@ da Figura 8 (30 e 10 infartos em 1.000), que a explicação repete.
 ## AES 2
 
 Nenhum achado de qualidade nas 60 questões.
+
+## AES 1
+
+Nenhum achado de qualidade nas 155 questões. Três delas (aes1-mem-o14, aes1-mit-o10,
+aes1-lis-o07) dependem de qual livro se adota (colesterol, rendimento de ATP, critério do
+endossomo tardio); a explicação já diz isso, então não é erro.
