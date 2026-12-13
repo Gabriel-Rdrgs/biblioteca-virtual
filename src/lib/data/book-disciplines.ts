@@ -556,6 +556,36 @@ export const bookDisciplines: readonly BookDisciplineLink[] = [
     bibliographyType: "acervo_da_turma",
     priority: 3,
   },
+  {
+    bookId: "ms-promocao-saude-caderno-1-2021",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "oms-carta-ottawa-1986",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "ms-pneps-2009",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "ms-pnep-sus-2013",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "ms-pagina-pneps",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
   // ----------------------------------------------------------------- HM I
   {
     bookId: "codigo-de-etica-medica-2019",

@@ -46,6 +46,8 @@ import { susApsSaudeIndigena } from "./sus-aps-saude-indigena";
 import { susApsPopulacoesCampoFlorestaAguas } from "./sus-aps-populacoes-campo-floresta-aguas";
 import { susApsPessoaComDeficiencia } from "./sus-aps-pessoa-com-deficiencia";
 import { susApsSaudeTrabalhador } from "./sus-aps-saude-trabalhador";
+import { susApsPromocaoDaSaude } from "./sus-aps-promocao-da-saude";
+import { susApsEducacaoEmSaude } from "./sus-aps-educacao-em-saude";
 import { susApsHistoriaPoliticas } from "./sus-aps-historia-politicas-saude";
 import { susApsReformaSanitaria } from "./sus-aps-reforma-sanitaria";
 
@@ -95,6 +97,8 @@ export const lessons: readonly Lesson[] = [
   susApsPopulacoesCampoFlorestaAguas,
   susApsPessoaComDeficiencia,
   susApsSaudeTrabalhador,
+  susApsPromocaoDaSaude,
+  susApsEducacaoEmSaude,
 ];
 
 const BY_AXIS = new Map(lessons.map((l) => [`${l.areaId}/${l.axisId}`, l]));

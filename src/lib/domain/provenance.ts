@@ -104,6 +104,12 @@ export const BOOK_SHORT: Readonly<Record<string, string>> = {
   "ms-pagina-saude-trabalhador": "Ministério da Saúde, páginas de saúde do trabalhador",
   "ms-pagina-pessoa-deficiencia": "Ministério da Saúde, página “Saúde da Pessoa com Deficiência”",
   "buss-2007-determinantes-sociais": "Buss e Pellegrini Filho, Physis, 2007",
+  "ms-promocao-saude-caderno-1-2021":
+    "Ministério da Saúde, Promoção da Saúde: aproximações ao tema, 2021",
+  "oms-carta-ottawa-1986": "OMS, Carta de Ottawa (1986)",
+  "ms-pneps-2009": "Ministério da Saúde, PNEPS (2009)",
+  "ms-pnep-sus-2013": "Ministério da Saúde, PNEP-SUS (2013)",
+  "ms-pagina-pneps": "Ministério da Saúde, página da PNEPS",
 };
 
 /** "Moore, 9ª ed., cap. 3 — Plexo braquial · Quadro 3.8 · PDF p. 291". */
