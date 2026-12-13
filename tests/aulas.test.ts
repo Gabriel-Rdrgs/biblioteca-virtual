@@ -8,6 +8,7 @@ import {
 } from "@/lib/data/questions/anatomia-referenciais";
 import { writtenPoints } from "@/lib/data/topicos";
 import { blockTexts, lessons, lessonsMentioning } from "@/lib/data/topicos/aulas";
+import { isDifficultyLevel } from "@/lib/domain/difficulty";
 import { entityRefs, splitEntityLinks, stripEntityLinks } from "@/lib/domain/entity-text";
 import { provenanceSchema } from "@/lib/domain/provenance-schema";
 import { entityHref } from "@/lib/entity-links";
@@ -162,12 +163,12 @@ describe("a aula de referenciais anatômicos", () => {
     }
   });
 
-  it("12 objetivas (dificuldade 3/5/4) com quatro opções distintas e gabarito variado", () => {
+  it("12 objetivas, com nível da escala de 5, quatro opções distintas e gabarito variado", () => {
     expect(anatomiaReferenciaisObjetivas).toHaveLength(12);
-    const byLevel = [1, 2, 3].map(
-      (d) => anatomiaReferenciaisObjetivas.filter((q) => q.difficulty === d).length,
-    );
-    expect(byLevel).toEqual([3, 5, 4]);
+    // A distribuição sai da rubrica de docs/DIFICULDADE.md; aqui só o intervalo.
+    for (const q of anatomiaReferenciaisObjetivas) {
+      expect(isDifficultyLevel(q.difficulty), q.id).toBe(true);
+    }
     for (const q of anatomiaReferenciaisObjetivas) {
       if (q.kind !== "objetiva") throw new Error(`${q.id} não é objetiva`);
       expect(q.options[q.answer], q.id).toBeTruthy();

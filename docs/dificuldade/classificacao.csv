@@ -1,1 +1,123 @@
 id,area,eixo,tipo,A,B,C,D,E,soma,nivel,nota
+anat-d1,anatomia,referenciais,discursiva,1,1,1,2,0,5,3,posição anatômica e planos aplicados ao laudo; 4 ideias no item b
+anat-d2,anatomia,osteologia-geral,discursiva,1,1,1,2,0,5,3,classificação dos ossos e lâmina epifisial; explicar consequência da lesão
+anat-d3,anatomia,osteologia-geral,discursiva,1,2,1,2,1,7,4,ciclo de remodelação e efeito do estrogênio em cadeia; fronteira com fisiologia
+anat-d4,anatomia,cranio,discursiva,2,2,1,2,0,7,4,figura + ptério + artéria meníngea média e intervalo lúcido (cadeia causal)
+anat-d5,anatomia,cranio,discursiva,1,1,1,2,1,6,4,neuro x viscerocrânio e fontículos com épocas de fechamento
+anat-d6,anatomia,contracao,discursiva,2,2,1,2,0,7,4,junção neuromuscular aplicada à miastenia e ao anticolinesterásico
+anat-d7,anatomia,contracao,discursiva,2,2,1,2,0,7,4,acoplamento excitação-contração (5 ideias) e rigor mortis pelo ATP
+anat-d8,anatomia,miologia,discursiva,2,2,1,2,0,7,4,relacionar achados da paralisia facial aos músculos; mastigação por V3
+anat-d9,anatomia,miologia,discursiva,2,1,1,2,0,6,4,"figura do ECM, fixações, inervação e postura do torcicolo pela ação unilateral"
+anat-d10,anatomia,coluna,discursiva,1,1,1,1,0,4,3,curvaturas e definições ligadas a cada pessoa do caso
+anat-d11,anatomia,coluna,discursiva,2,2,1,2,0,7,4,camadas da punção lombar em ordem e por que abaixo de L II
+anat-d12,anatomia,dorso,discursiva,1,1,1,2,0,5,3,extrínsecos x próprios do dorso e colunas do eretor
+anat-d13,anatomia,parede-abdominal,discursiva,1,2,1,2,1,7,4,bainha do reto acima e abaixo da linha arqueada; camadas da parede
+anat-d14,anatomia,parede-abdominal,discursiva,2,2,1,2,0,7,4,canal inguinal completo e classificar a hérnia pelos vasos epigástricos
+anat-d15,anatomia,assoalho-pelvico,discursiva,2,2,1,2,1,8,5,"diafragma da pelve, inervação e mecanismo dos sintomas pós-parto"
+anat-o16,anatomia,referenciais,objetiva,0,0,0,0,0,0,1,plano transverso; o enunciado já dá a definição
+anat-o17,anatomia,referenciais,objetiva,1,1,0,2,0,4,3,termos de relação em afirmações I-IV
+anat-o18,anatomia,referenciais,objetiva,1,1,0,1,0,3,2,plano e eixo da abdução
+anat-o19,anatomia,referenciais,objetiva,0,0,0,0,0,0,1,contralateral; opções trazem a definição
+anat-o20,anatomia,osteologia-geral,objetiva,0,0,0,0,0,0,1,patela sesamoide; o enunciado diz que fica no tendão
+anat-o21,anatomia,osteologia-geral,objetiva,0,1,0,1,1,3,2,medula vermelha no osso esponjoso de ossos planos
+anat-o22,anatomia,osteologia-geral,objetiva,0,1,0,2,0,3,2,funções do osso em afirmações I-IV
+anat-o23,anatomia,osteologia-geral,objetiva,0,0,0,0,0,0,1,osteoclasto; opções descrevem cada célula
+anat-o24,anatomia,osteologia-geral,objetiva,2,1,1,1,0,5,3,deduzir da acondroplasia endocondral x intramembranosa
+anat-o25,anatomia,cranio,objetiva,0,1,0,1,0,2,2,identificar três ossos na figura
+anat-o26,anatomia,cranio,objetiva,0,1,0,1,1,3,2,"forame oval na figura, vizinho de redondo e espinhoso"
+anat-o27,anatomia,cranio,objetiva,0,0,0,1,1,2,2,conteúdo do forame jugular
+anat-o28,anatomia,cranio,objetiva,0,1,0,1,1,3,2,trajeto do alveolar inferior até o forame mentual
+anat-o29,anatomia,cranio,objetiva,0,0,0,0,0,0,1,sutura sagital; o enunciado dá o trajeto bregma-lambda
+anat-o30,anatomia,cranio,objetiva,1,1,1,0,0,3,2,rinorreia e anosmia levam à lâmina cribriforme
+anat-o31,anatomia,contracao,objetiva,1,1,0,1,0,3,2,bandas do sarcômero na contração
+anat-o32,anatomia,contracao,objetiva,0,1,0,1,0,2,2,Ca2+ na troponina C; distrator do músculo liso
+anat-o33,anatomia,contracao,objetiva,1,0,0,2,1,4,3,toxina botulínica x curare x anticolinesterásico
+anat-o34,anatomia,contracao,objetiva,0,0,0,0,0,0,1,unidade motora; a alternativa certa se explica
+anat-o35,anatomia,contracao,objetiva,1,0,0,0,0,1,1,contração excêntrica; o enunciado descreve o alongamento
+anat-o36,anatomia,miologia,objetiva,0,1,0,1,0,2,2,"temporal na figura, com ação e inervação"
+anat-o37,anatomia,miologia,objetiva,1,1,1,0,0,3,2,bucinador pelo acúmulo de alimento
+anat-o38,anatomia,miologia,objetiva,0,1,0,2,0,3,2,"orbicular do olho + nervo facial, combinações próximas"
+anat-o39,anatomia,miologia,objetiva,0,0,0,1,0,1,1,pterigóideo lateral; o enunciado dá a ação
+anat-o40,anatomia,miologia,objetiva,0,0,0,1,1,2,2,platisma e ramo cervical do VII
+anat-o41,anatomia,miologia,objetiva,1,1,1,0,0,3,2,acessório e trapézio pela lesão no trígono lateral
+anat-o42,anatomia,miologia,objetiva,0,0,0,1,0,1,1,infra-hióideos; o enunciado lista os músculos
+anat-o43,anatomia,coluna,objetiva,0,1,0,1,0,2,2,curvaturas secundárias na figura
+anat-o44,anatomia,coluna,objetiva,1,1,0,2,1,5,3,"atlas e áxis em afirmações I-IV (forame transversário, sem disco)"
+anat-o45,anatomia,coluna,objetiva,0,1,0,2,1,4,3,fóveas costais na figura; opções b e c invertidas
+anat-o46,anatomia,coluna,objetiva,1,1,0,1,1,4,3,direção posterolateral da hérnia de disco
+anat-o47,anatomia,coluna,objetiva,0,0,0,1,0,1,1,C VII vértebra proeminente
+anat-o48,anatomia,coluna,objetiva,1,1,1,0,1,4,3,espondilólise na ginasta
+anat-o49,anatomia,dorso,objetiva,0,1,1,1,0,3,2,romboides na figura; o enunciado dá o nervo
+anat-o50,anatomia,dorso,objetiva,1,1,1,0,0,3,2,latíssimo do dorso pela ação perdida
+anat-o51,anatomia,dorso,objetiva,0,1,0,2,0,3,2,músculos próprios do dorso em afirmações I-IV
+anat-o52,anatomia,dorso,objetiva,1,1,0,0,1,3,2,multífido pela descrição
+anat-o53,anatomia,parede-abdominal,objetiva,0,0,0,1,0,1,1,ordem dos músculos planos
+anat-o54,anatomia,parede-abdominal,objetiva,0,1,1,1,0,3,2,anel inguinal superficial na figura
+anat-o55,anatomia,parede-abdominal,objetiva,0,0,0,0,1,1,1,dermátomo T10; a opção diz nível do umbigo
+anat-o56,anatomia,parede-abdominal,objetiva,0,0,0,1,1,2,2,ligamento inguinal = margem do oblíquo externo
+anat-o57,anatomia,parede-abdominal,objetiva,0,1,0,1,2,4,3,origem do cremaster e ramo genital do genitofemoral
+anat-o58,anatomia,assoalho-pelvico,objetiva,0,0,0,0,0,0,1,levantador do ânus na figura; a opção certa se explica
+anat-o59,anatomia,assoalho-pelvico,objetiva,0,0,0,1,1,2,2,puborretal; o enunciado descreve a alça
+anat-o60,anatomia,assoalho-pelvico,objetiva,0,0,0,1,1,2,2,corpo do períneo descrito no enunciado
+anat-n2-d1,anatomia,artrologia-geral,discursiva,1,1,0,1,1,4,3,componentes da sinovial e origem da dor articular
+anat-n2-d2,anatomia,esqueleto-ms,discursiva,1,1,1,1,1,5,3,Colles pelo caso e escafoide com necrose avascular
+anat-n2-d3,anatomia,articulacoes-ms,discursiva,1,1,0,1,0,3,2,"instabilidade do ombro, nervo axilar e manguito"
+anat-n2-d4,anatomia,miologia-ms,discursiva,0,1,0,1,1,3,2,compartimentos do braço e antebraço e a exceção do braquiorradial
+anat-n2-d5,anatomia,plexo-braquial-nervos-ms,discursiva,1,2,1,1,1,6,4,"Erb pelo quadro: raízes, mecanismo, músculos; comparar com Klumpke"
+anat-n2-d6,anatomia,esqueleto-mi,discursiva,1,1,0,1,1,4,3,tíbia na fratura exposta e transmissão de peso ao tálus
+anat-n2-d7,anatomia,articulacoes-mi,discursiva,1,1,1,1,1,5,3,tríade infeliz e gaveta anterior
+anat-n2-d8,anatomia,miologia-mi,discursiva,1,1,1,1,1,5,3,"Trendelenburg: músculos, nervo, marcha e outra causa"
+anat-n2-d9,anatomia,nervos-mi-plexo-lombossacral,discursiva,1,1,1,1,1,5,3,fibular comum no colo da fíbula e pé em gota
+anat-n2-d10,anatomia,pratica-articular,discursiva,1,1,0,2,0,4,3,plano e eixo de três movimentos; definições de lesões
+anat-n2-o1,anatomia,artrologia-geral,objetiva,0,1,0,2,0,3,2,lâmina epifisial como sincondrose x sínfise
+anat-n2-o2,anatomia,artrologia-geral,objetiva,1,0,0,2,1,4,3,metacarpofalângica elipsóidea x selar
+anat-n2-o3,anatomia,artrologia-geral,objetiva,0,1,0,2,1,4,3,afirmações sobre articulações; dor na cápsula fibrosa
+anat-n2-o4,anatomia,esqueleto-ms,objetiva,1,1,1,1,1,5,3,ECM eleva o fragmento medial da clavícula
+anat-n2-o5,anatomia,esqueleto-ms,objetiva,0,0,0,0,0,0,1,radial; o enunciado cita o sulco do nervo radial
+anat-n2-o6,anatomia,esqueleto-ms,objetiva,1,1,1,1,1,5,3,tabaqueira anatômica: escafoide e necrose avascular
+anat-n2-o7,anatomia,articulacoes-ms,objetiva,1,1,1,1,1,5,3,cotovelo da babá pelo mecanismo
+anat-n2-o8,anatomia,articulacoes-ms,objetiva,0,0,0,1,0,1,1,nervo axilar; o enunciado dá a relação com a cápsula
+anat-n2-o9,anatomia,articulacoes-ms,objetiva,0,1,0,1,0,2,2,correspondência articulação-tipo
+anat-n2-o10,anatomia,miologia-ms,objetiva,0,0,0,0,0,0,1,musculocutâneo do compartimento anterior
+anat-n2-o11,anatomia,miologia-ms,objetiva,0,0,0,1,1,2,2,braquiorradial descrito no enunciado
+anat-n2-o12,anatomia,miologia-ms,objetiva,0,0,0,2,1,3,2,interósseos dorsais x palmares
+anat-n2-o13,anatomia,plexo-braquial-nervos-ms,objetiva,1,1,1,1,0,4,3,Erb-Duchenne pelas raízes C5-C6
+anat-n2-o14,anatomia,plexo-braquial-nervos-ms,objetiva,1,0,1,0,0,2,2,queda do punho = radial
+anat-n2-o15,anatomia,plexo-braquial-nervos-ms,objetiva,1,1,0,2,2,6,4,túnel do carpo em afirmações; palma central poupada
+anat-n2-o16,anatomia,esqueleto-mi,objetiva,0,0,0,1,0,1,1,tálus descrito no enunciado
+anat-n2-o17,anatomia,esqueleto-mi,objetiva,0,0,0,0,0,0,1,fíbula não sustenta peso
+anat-n2-o18,anatomia,esqueleto-mi,objetiva,0,0,0,0,2,2,2,ângulo de inclinação do fêmur (número)
+anat-n2-o19,anatomia,articulacoes-mi,objetiva,1,0,1,0,1,3,2,entorse em inversão: talofibular anterior
+anat-n2-o20,anatomia,articulacoes-mi,objetiva,0,0,0,1,0,1,1,"gaveta anterior = LCA, dita no enunciado"
+anat-n2-o21,anatomia,articulacoes-mi,objetiva,1,1,0,2,1,5,3,colo do fêmur: rotação lateral e artérias retinaculares
+anat-n2-o22,anatomia,miologia-mi,objetiva,1,1,1,2,0,5,3,Trendelenburg: o lado fraco é o apoiado
+anat-n2-o23,anatomia,miologia-mi,objetiva,0,1,0,0,0,1,1,quadríceps: ação e nervo
+anat-n2-o24,anatomia,miologia-mi,objetiva,0,1,0,1,0,2,2,fibulares: eversão e fibular superficial
+anat-n2-o25,anatomia,nervos-mi-plexo-lombossacral,objetiva,0,0,0,1,0,1,1,injeção glútea no quadrante superolateral
+anat-n2-o26,anatomia,nervos-mi-plexo-lombossacral,objetiva,1,0,1,0,0,2,2,pé em gota = fibular comum
+anat-n2-o27,anatomia,nervos-mi-plexo-lombossacral,objetiva,0,1,0,2,1,4,3,nervo isquiático em afirmações I-IV
+anat-n2-o28,anatomia,pratica-articular,objetiva,1,1,0,1,0,3,2,plano e eixo da flexão do cotovelo
+anat-n2-o29,anatomia,pratica-articular,objetiva,1,1,0,1,0,3,2,plano e eixo da supinação
+anat-n2-o30,anatomia,pratica-articular,objetiva,0,0,0,1,0,1,1,entorse moderada; o enunciado dá a definição
+anat-irr-o1,anatomia,irrigacao-ms,objetiva,0,1,0,1,1,3,2,ramos da 2ª parte da axilar
+anat-irr-o2,anatomia,irrigacao-ms,objetiva,0,0,0,1,1,2,2,fim da axilar no redondo maior
+anat-irr-o3,anatomia,irrigacao-ms,objetiva,2,2,1,1,2,8,5,circulação colateral da escápula com fluxo invertido na subescapular
+anat-irr-o4,anatomia,irrigacao-ms,objetiva,0,1,0,1,1,3,2,colo cirúrgico: axilar e circunflexa posterior
+anat-irr-o5,anatomia,irrigacao-ms,objetiva,0,0,0,1,0,1,1,braquial profunda no sulco do radial
+anat-irr-o6,anatomia,irrigacao-ms,objetiva,0,0,0,2,2,4,3,artéria sobre e nervo sob o ligamento transverso
+anat-irr-o7,anatomia,irrigacao-ms,objetiva,1,1,0,1,1,4,3,onde comprimir a braquial e por quê
+anat-ref-d1,anatomia,referenciais,discursiva,1,1,1,1,1,5,3,pronação e supinação com rádio e ulna; pronação do pé
+anat-ref-d2,anatomia,referenciais,discursiva,2,2,1,2,1,8,5,convenções de imagem para corrigir o lado do nódulo
+anat-ref-d3,anatomia,referenciais,discursiva,1,1,1,2,0,5,3,movimentos do pescoço com plano e eixo; hiperextensão
+anat-ref-o1,anatomia,referenciais,objetiva,0,0,0,1,0,1,1,definição da posição anatômica
+anat-ref-o2,anatomia,referenciais,objetiva,1,1,0,1,0,3,2,bilateral x unilateral x ipsilateral
+anat-ref-o3,anatomia,referenciais,objetiva,0,0,0,0,0,0,1,oposição do polegar
+anat-ref-o4,anatomia,referenciais,objetiva,1,1,0,1,1,4,3,"flexão do joelho com plano, eixo e a exceção do joelho"
+anat-ref-o6,anatomia,referenciais,objetiva,0,0,0,1,2,3,2,pronação do pé (exceção ao termo do antebraço)
+anat-ref-o7,anatomia,referenciais,objetiva,0,0,0,0,0,0,1,dorso do pé
+anat-ref-o8,anatomia,referenciais,objetiva,0,0,0,1,2,3,2,referência do 3º dedo na abdução (exceção)
+anat-ref-o9,anatomia,referenciais,objetiva,0,0,0,1,0,1,1,supinação; o enunciado diz palma para cima
+anat-ref-o5,anatomia,referenciais,objetiva,1,1,0,1,1,4,3,convenção de leitura da TC axial
+anat-ref-o10,anatomia,referenciais,objetiva,1,1,0,2,2,6,4,planos do polegar girado (exceção)
+anat-ref-o11,anatomia,referenciais,objetiva,2,1,0,2,2,7,4,corte transverso do pé fica no plano frontal
+anat-ref-o12,anatomia,referenciais,objetiva,1,0,0,1,1,3,2,variação anatômica e padrão mais comum

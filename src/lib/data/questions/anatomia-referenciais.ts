@@ -20,7 +20,7 @@ const objetiva = { ...base, kind: "objetiva" } as const;
 const discursiva = { ...base, kind: "discursiva" } as const;
 
 export const anatomiaReferenciaisObjetivas: BankQuestion[] = [
-  // ------------------------------------------------------------ dificuldade 1
+  // ------------------------------------------------------------ bloco 1 da escala antiga de dificuldade (1 a 3)
   {
     ...objetiva,
     id: "anat-ref-o1",
@@ -41,7 +41,7 @@ export const anatomiaReferenciaisObjetivas: BankQuestion[] = [
   {
     ...objetiva,
     id: "anat-ref-o2",
-    difficulty: 1,
+    difficulty: 2,
     stem: 'Uma ultrassonografia de abdome de um homem de 40 anos descreve: "rins tópicos, de dimensões normais; baço homogêneo". Na discussão, o preceptor pergunta como se classificam essas estruturas quanto à lateralidade.',
     command: "É correto afirmar que:",
     options: {
@@ -73,11 +73,11 @@ export const anatomiaReferenciaisObjetivas: BankQuestion[] = [
     provenance: [S.movimentosEspeciais],
   },
 
-  // ------------------------------------------------------------ dificuldade 2
+  // ------------------------------------------------------------ bloco 2 da escala antiga de dificuldade (1 a 3)
   {
     ...objetiva,
     id: "anat-ref-o4",
-    difficulty: 2,
+    difficulty: 3,
     stem: "Na reabilitação após cirurgia do joelho, a fisioterapeuta pede a um homem de 35 anos, de pé e apoiado no espaldar, que dobre o joelho, levando o calcanhar em direção às nádegas.",
     command: "Esse movimento é uma:",
     options: {
@@ -111,7 +111,7 @@ export const anatomiaReferenciaisObjetivas: BankQuestion[] = [
   {
     ...objetiva,
     id: "anat-ref-o7",
-    difficulty: 2,
+    difficulty: 1,
     stem: 'Um homem de 47 anos tem uma ferida no pé. A enfermeira registra: "lesão no dorso do pé direito, a 3 cm da base do hálux". O plantonista, recém-chegado, pergunta em que face do pé fica a ferida.',
     command: "A ferida está na face:",
     options: {
@@ -145,7 +145,7 @@ export const anatomiaReferenciaisObjetivas: BankQuestion[] = [
   {
     ...objetiva,
     id: "anat-ref-o9",
-    difficulty: 2,
+    difficulty: 1,
     stem: "Uma paciente de 25 anos chega ao pronto-socorro com fratura do antebraço. Para a radiografia, o técnico posiciona o membro e precisa deixar a mão com a palma voltada para cima, com o cotovelo fletido.",
     command: "Esse movimento do antebraço chama-se:",
     options: {
@@ -160,7 +160,7 @@ export const anatomiaReferenciaisObjetivas: BankQuestion[] = [
     provenance: [S.movimentosEspeciais],
   },
 
-  // ------------------------------------------------------------ dificuldade 3
+  // ------------------------------------------------------------ bloco 3 da escala antiga de dificuldade (1 a 3)
   {
     ...objetiva,
     id: "anat-ref-o5",
@@ -181,7 +181,7 @@ export const anatomiaReferenciaisObjetivas: BankQuestion[] = [
   {
     ...objetiva,
     id: "anat-ref-o10",
-    difficulty: 3,
+    difficulty: 4,
     stem: "Um cirurgião de mão avalia um marceneiro de 41 anos após corte na base do polegar. Ele pede que o paciente afaste o polegar da palma, levando-o para a frente, perpendicular à palma, e depois o dobre por sobre a palma.",
     command:
       "Considerando que o polegar é girado em relação aos outros dedos, é correto afirmar que ele:",
@@ -199,7 +199,7 @@ export const anatomiaReferenciaisObjetivas: BankQuestion[] = [
   {
     ...objetiva,
     id: "anat-ref-o11",
-    difficulty: 3,
+    difficulty: 4,
     stem: 'Na aula de anatomia seccional, o professor corta transversalmente um pé de peça cadavérica, como quem fatia o pé "de ponta a calcanhar", perpendicular ao comprimento dele. Um aluno afirma que o corte está no plano transverso do corpo.',
     command: "Sobre esse corte, é correto afirmar:",
     options: {
@@ -216,7 +216,7 @@ export const anatomiaReferenciaisObjetivas: BankQuestion[] = [
   {
     ...objetiva,
     id: "anat-ref-o12",
-    difficulty: 3,
+    difficulty: 2,
     stem: 'Durante uma colecistectomia, o cirurgião encontra a artéria cística com origem e trajeto diferentes dos do atlas. O interno se surpreende: "o livro está errado?".',
     command: "Sobre as variações anatômicas, é correto afirmar:",
     options: {
@@ -236,7 +236,7 @@ export const anatomiaReferenciaisDiscursivas: BankQuestion[] = [
   {
     ...discursiva,
     id: "anat-ref-d1",
-    difficulty: 2,
+    difficulty: 3,
     stem: "Uma mulher de 66 anos sofreu fratura do punho e faz reabilitação. Para treinar o uso do antebraço, o terapeuta pede que ela apoie a palma na mesa e depois vire a mão para segurar uma colher de sopa, sempre com o cotovelo dobrado.",
     items: [
       {
@@ -267,7 +267,7 @@ export const anatomiaReferenciaisDiscursivas: BankQuestion[] = [
   {
     ...discursiva,
     id: "anat-ref-d2",
-    difficulty: 3,
+    difficulty: 5,
     stem: 'Um homem de 52 anos faz radiografia de tórax em incidência PA e, depois, TC de tórax com cortes axiais e reconstruções coronais e sagitais. Na reunião, o interno descreve um nódulo "no pulmão direito, porque aparece à direita da imagem", e o residente o corrige.',
     items: [
       {

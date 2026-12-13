@@ -10,6 +10,7 @@ export const anatomiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "anat-d1",
+    difficulty: 3,
     areaId: "anatomia",
     axisId: "referenciais",
     topic: "Referenciais anatômicos",
@@ -44,6 +45,7 @@ export const anatomiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "anat-d2",
+    difficulty: 3,
     areaId: "anatomia",
     axisId: "osteologia-geral",
     topic: "Osteologia geral",
@@ -79,6 +81,7 @@ export const anatomiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "anat-d3",
+    difficulty: 4,
     areaId: "anatomia",
     axisId: "osteologia-geral",
     topic: "Remodelação óssea",
@@ -112,6 +115,7 @@ export const anatomiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "anat-d4",
+    difficulty: 4,
     areaId: "anatomia",
     axisId: "cranio",
     topic: "Osteologia do crânio",
@@ -147,6 +151,7 @@ export const anatomiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "anat-d5",
+    difficulty: 4,
     areaId: "anatomia",
     axisId: "cranio",
     topic: "Osteologia do crânio",
@@ -181,6 +186,7 @@ export const anatomiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "anat-d6",
+    difficulty: 4,
     areaId: "anatomia",
     axisId: "contracao",
     topic: "Contração muscular",
@@ -214,6 +220,7 @@ export const anatomiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "anat-d7",
+    difficulty: 4,
     areaId: "anatomia",
     axisId: "contracao",
     topic: "Contração muscular",
@@ -249,6 +256,7 @@ export const anatomiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "anat-d8",
+    difficulty: 4,
     areaId: "anatomia",
     axisId: "miologia",
     topic: "Miologia da face",
@@ -284,6 +292,7 @@ export const anatomiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "anat-d9",
+    difficulty: 4,
     areaId: "anatomia",
     axisId: "miologia",
     topic: "Miologia do pescoço",
@@ -319,6 +328,7 @@ export const anatomiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "anat-d10",
+    difficulty: 3,
     areaId: "anatomia",
     axisId: "coluna",
     topic: "Coluna vertebral",
@@ -352,6 +362,7 @@ export const anatomiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "anat-d11",
+    difficulty: 4,
     areaId: "anatomia",
     axisId: "coluna",
     topic: "Coluna vertebral",
@@ -387,6 +398,7 @@ export const anatomiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "anat-d12",
+    difficulty: 3,
     areaId: "anatomia",
     axisId: "dorso",
     topic: "Músculos do dorso",
@@ -422,6 +434,7 @@ export const anatomiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "anat-d13",
+    difficulty: 4,
     areaId: "anatomia",
     axisId: "parede-abdominal",
     topic: "Parede abdominal",
@@ -457,6 +470,7 @@ export const anatomiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "anat-d14",
+    difficulty: 4,
     areaId: "anatomia",
     axisId: "parede-abdominal",
     topic: "Parede abdominal",
@@ -492,6 +506,7 @@ export const anatomiaDiscursivas: BankQuestion[] = [
   {
     kind: "discursiva",
     id: "anat-d15",
+    difficulty: 5,
     areaId: "anatomia",
     axisId: "assoalho-pelvico",
     topic: "Assoalho pélvico",
