@@ -36,7 +36,7 @@ imagem, esquema ou 3D. Brief do Gabriel de 11/12/2026 (Partes A, B e C).
   Claude em 11/12); (2) revisar o piloto em `/topicos/anatomia-referenciais`; (3) revisar as aulas
   de transporte (`/topicos/celula-bioquimica-homeostase-transporte`), de endomembranas
   (`/topicos/celula-bioquimica-endomembranas`) de lisossomos
-  (`/topicos/celula-bioquimica-lisossomos-peroxissomos`) de mitocôndria (`/topicos/celula-bioquimica-mitocondria`) e de citoesqueleto (`/topicos/celula-bioquimica-citoesqueleto`) e de núcleo (`/topicos/celula-bioquimica-nucleo`); (4) a citologia terminou: já pode trocar as chaves do R2 (as fotos do núcleo já subiram).
+  (`/topicos/celula-bioquimica-lisossomos-peroxissomos`) de mitocôndria (`/topicos/celula-bioquimica-mitocondria`) e de citoesqueleto (`/topicos/celula-bioquimica-citoesqueleto`) e de núcleo (`/topicos/celula-bioquimica-nucleo`); (4) a citologia terminou: já pode trocar as chaves do R2 (as fotos do núcleo já subiram). (5) **osteologia:** rodar `npm run upload:storage flashcards` e `npm run upload:storage simulados` (renders e figuras das questões, que estão só em `storage/`) e revisar `/topicos/anatomia-osteologia-geral`, as questões `anat-oss-*` e o baralho `anatomia-osteologia`.
 - **Citologia de AES 1:** um eixo por ciclo. Feitos: visão geral, membrana, transporte,
   endomembranas, lisossomos e peroxissomos, mitocôndria, citoesqueleto e núcleo: os oito eixos estão completos. Fotos com licença livre vêm do manifesto
   `src/lib/data/figuras/commons.json`.
@@ -46,8 +46,8 @@ imagem, esquema ou 3D. Brief do Gabriel de 11/12/2026 (Partes A, B e C).
 0. **IESCG I (brief de 12/12):** T1 a T6 prontos para o Gabriel revisar em `/topicos?materia=iescg-1`; próximo lote: T7 (saúde planetária). Questões novas usam a escala de dificuldade de 5 níveis (rubrica A–E). A BVS (portarias) ainda recusa o container; slides das professoras usados como roteiro.
 
 1. Ajustes do Gabriel no piloto (esquemas, escolha das fotos, legendas).
-2. Demais aulas de anatomia (hoje só `irrigacao-ms`, abaixo da meta), um eixo por ciclo, com
-   manifesto do `render-atlas`.
+2. Demais aulas de anatomia (feitas: referenciais e osteologia; `irrigacao-ms` abaixo da meta),
+   um eixo por ciclo, com manifesto do `render-atlas`.
 3. Capas da histologia a partir dos blocos das lâminas (estão só no R2): script para o Gabriel.
 
 ## Critérios de aceite
@@ -70,10 +70,10 @@ imagem, esquema ou 3D. Brief do Gabriel de 11/12/2026 (Partes A, B e C).
 
 ## Registro de andamento
 
-| Data       | Quem   | O que foi feito                                                                                                                                                                                                                             | Próximo passo                       |
-| ---------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| 12/12/2026 | Claude | IESCG I lote T3: aulas de APS e PNAB e de ESF (9 quadros), 20 objetivas, 6 discursivas, 50 cartões; fontes: páginas da SAPS, OMS e 3 artigos (portarias seguem bloqueadas). Check verde (915); e2e 52 ok.                                   | Gabriel revisa; lote T5             |
-| 13/12/2026 | Claude | Dificuldade em 5 níveis: 536 questões (menos IESCG I) e 57 estações classificadas, DIFICULDADE.md e selo no modo rápido, simulado, resultado e prova prática. Check verde (927); e2e novo 9/9 (os 4 de simulados já falhavam).              | Classificar IESCG I quando liberado |
-| 13/12/2026 | Claude | IESCG I lote T5: 6 aulas (desigualdades, população negra, indígena, campo e águas, deficiência, trabalhador), 24 quadros, 60 objetivas e 12 discursivas na escala 1–5, 150 cartões. Check verde (1005); e2e 53 ok.                          | Gabriel revisa; lote T6             |
-| 13/12/2026 | Claude | IESCG I lote T6: aulas de promoção da saúde (Ottawa, prevenção × promoção, PNPS) e de educação em saúde (PNEPS, continuada, PNEP-SUS), 11 quadros, 20 objetivas e 4 discursivas na escala 1–5, 50 cartões. Check verde (1050); e2e 52 ok.   | Gabriel revisa; lote T4 (ACS)       |
-| 13/12/2026 | Claude | IESCG I lote T4: aulas de visita domiciliar e ACS (Lei 11.350, AD1, CF art. 198) e de abordagem familiar (genograma, ecomapa, cuidador), 10 quadros, 20 objetivas e 5 discursivas na escala 1–5, 50 cartões. Check verde (1082); e2e 52 ok. | Gabriel revisa; lote T7             |
+| Data       | Quem   | O que foi feito                                                                                                                                                                                                                              | Próximo passo                       |
+| ---------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| 13/12/2026 | Claude | Dificuldade em 5 níveis: 536 questões (menos IESCG I) e 57 estações classificadas, DIFICULDADE.md e selo no modo rápido, simulado, resultado e prova prática. Check verde (927); e2e novo 9/9 (os 4 de simulados já falhavam).               | Classificar IESCG I quando liberado |
+| 13/12/2026 | Claude | IESCG I lote T5: 6 aulas (desigualdades, população negra, indígena, campo e águas, deficiência, trabalhador), 24 quadros, 60 objetivas e 12 discursivas na escala 1–5, 150 cartões. Check verde (1005); e2e 53 ok.                           | Gabriel revisa; lote T6             |
+| 13/12/2026 | Claude | IESCG I lote T6: aulas de promoção da saúde (Ottawa, prevenção × promoção, PNPS) e de educação em saúde (PNEPS, continuada, PNEP-SUS), 11 quadros, 20 objetivas e 4 discursivas na escala 1–5, 50 cartões. Check verde (1050); e2e 52 ok.    | Gabriel revisa; lote T4 (ACS)       |
+| 13/12/2026 | Claude | IESCG I lote T4: aulas de visita domiciliar e ACS (Lei 11.350, AD1, CF art. 198) e de abordagem familiar (genograma, ecomapa, cuidador), 10 quadros, 20 objetivas e 5 discursivas na escala 1–5, 50 cartões. Check verde (1082); e2e 52 ok.  | Gabriel revisa; lote T7             |
+| 15/12/2026 | Claude | Osteologia (anatomia/osteologia-geral): aula de 10 seções com 6 esquemas e renders do atlas 3D, 36 pontos com fonte, 14 objetivas e 4 discursivas (níveis 1–5), baralho de 44 cartões; atlas ganhou `?lado=`. Check verde (1101); e2e 32 ok. | Gabriel sobe as imagens e revisa    |
