@@ -17,7 +17,9 @@ export const metadata: Metadata = {
 /**
  * Entradas: ?estrutura=femur abre já na ficha; ?sistema=ossos começa com os
  * músculos desligados; ?regiao=coxa leva a câmera até a região;
- * ?estrutura=femur&acidente=trocanter-maior já acende o ponto no osso;
+ * ?estrutura=femur&acidente=trocanter-maior já acende o ponto no osso e
+ * leva a câmera até ele; ?lado=esquerdo|direito enquadra só um lado (num osso
+ * par, a câmera chega perto de um deles);
  * ?nervo=radial acende o nervo e os músculos que ele inerva.
  *
  * Modo "Planos e movimentos": ?modo=planos, com ?plano=frontal (vários
@@ -33,6 +35,7 @@ export default async function AtlasPage({
     sistema?: string;
     regiao?: string;
     acidente?: string;
+    lado?: string;
     nervo?: string;
     modo?: string;
     plano?: string;
@@ -44,7 +47,8 @@ export default async function AtlasPage({
   }>;
 }) {
   const params = await searchParams;
-  const { estrutura, sistema, regiao, acidente, nervo } = params;
+  const { estrutura, sistema, regiao, acidente, nervo, lado } = params;
+  const side = lado === "esquerdo" ? "left" : lado === "direito" ? "right" : undefined;
   if (params.modo === "planos") return <FramesMode {...params} />;
   const system: AtlasSystem | undefined =
     sistema === "ossos" || sistema === "musculos" || sistema === "nervos" ? sistema : undefined;
@@ -72,6 +76,7 @@ export default async function AtlasPage({
         {...(system ? { initialSystem: system } : {})}
         {...(regiao ? { initialRegion: regiao } : {})}
         {...(acidente ? { initialLandmark: acidente } : {})}
+        {...(side ? { initialSide: side } : {})}
       />
       <p className="text-ink-faint mt-4 text-xs leading-relaxed">{MODEL_CREDIT}</p>
     </div>

@@ -354,6 +354,7 @@ export function AnatomyAtlas({
   initialSystem,
   initialRegion,
   initialLandmark,
+  initialSide,
 }: {
   data: AnatomyData;
   landmarks: LandmarkIndex;
@@ -364,8 +365,13 @@ export function AnatomyAtlas({
   initialId?: string;
   initialSystem?: AtlasSystem;
   initialRegion?: string;
-  /** Um acidente do osso de `initialId`, já aceso. */
+  /** Um acidente do osso de `initialId`, já aceso (e com a câmera nele). */
   initialLandmark?: string;
+  /**
+   * Enquadrar só um lado do corpo (?lado=esquerdo): num osso par, a câmera
+   * chega perto de um deles em vez de enquadrar os dois.
+   */
+  initialSide?: "left" | "right";
 }) {
   const initialStructure = initialId ? data.structures.find((s) => s.id === initialId) : undefined;
   const region0 =
@@ -399,7 +405,27 @@ export function AnatomyAtlas({
   const [hidden, setHidden] = useState<readonly string[]>([]);
   // A câmera já começa no que foi pedido: a estrutura, ou a região inteira.
   const [focusReq, setFocusReq] = useState<FocusRequest | null>(() => {
-    if (initialStructure) return { keys: keysOf([initialStructure]), padding: 2.6, nonce: 1 };
+    const mark0 =
+      initialStructure && initialLandmark
+        ? landmarks[initialStructure.id]?.find((m) => m.id === initialLandmark)
+        : undefined;
+    // Com o acidente pedido, a câmera já mira nele (como ao tocar o número).
+    if (mark0) {
+      return {
+        keys: [mark0.part],
+        point: { pos: mark0.pos, normal: mark0.normal, mirror: mark0.mirror },
+        ...(initialSide ? { side: initialSide } : {}),
+        nonce: 1,
+      };
+    }
+    if (initialStructure) {
+      return {
+        keys: keysOf([initialStructure]),
+        padding: 2.6,
+        ...(initialSide ? { side: initialSide } : {}),
+        nonce: 1,
+      };
+    }
     if (initialNerveInfo) {
       const territory = initialNerveInfo.muscles.flatMap((id) => {
         const s = data.structures.find((x) => x.id === id);
