@@ -202,9 +202,9 @@ describe("catálogo de simulados", () => {
 describe("duas áreas na mesma unidade curricular", () => {
   it("counts both banks of MAC I", () => {
     // Anatomia: as 15 + 45 do caderno da N1, os 10 + 30 da N2, as 7 da aula de
-    // irrigação e as 3 + 12 da aula de referenciais (os lotes novos trazem
-    // reviewStatus, tests/anatomia-n2 e aulas).
-    expect(countAreaQuestions("anatomia")).toEqual({ discursivas: 28, objetivas: 94 });
+    // irrigação, as 3 + 12 da aula de referenciais e as 4 + 14 da osteologia
+    // (os lotes novos trazem reviewStatus, tests/anatomia-n2 e aulas).
+    expect(countAreaQuestions("anatomia")).toEqual({ discursivas: 32, objetivas: 108 });
     // O filtro é a presença do campo, não o valor: "ok" continua fora da prova.
     const printed = bankQuestions.filter((q) => q.areaId === "anatomia" && !q.reviewStatus);
     expect(printed.filter((q) => q.kind === "discursiva")).toHaveLength(15);
@@ -218,10 +218,10 @@ describe("duas áreas na mesma unidade curricular", () => {
     // Quatro cadernos de 60, mais os 40 rascunhos da N2 de anatomia e as 7 da
     // aula de irrigação — nenhuma questão duplicada entre eles.
     // 287 da turma + as de histologia (nervo periférico e músculos) + as 15
-    // da aula de referenciais anatômicos + as 115 da Citologia de AES 1 + as
-    // de IESCG I, que crescem eixo a eixo.
+    // da aula de referenciais anatômicos + as 18 da osteologia + as 115 da
+    // Citologia de AES 1 + as de IESCG I, que crescem eixo a eixo.
     const iescg = countAreaQuestions("sus-aps");
-    const total = 536 + iescg.discursivas + iescg.objetivas;
+    const total = 554 + iescg.discursivas + iescg.objetivas;
     expect(bankQuestions).toHaveLength(total);
     expect(new Set(bankQuestions.map((q) => q.id)).size).toBe(total);
   });

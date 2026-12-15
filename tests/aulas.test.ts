@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { books } from "@/lib/data/books";
 import { bankQuestions } from "@/lib/data/questions";
+import { anatomiaArea } from "@/lib/data/questions/anatomia";
 import { anatomiaAulasObjetivas } from "@/lib/data/questions/anatomia-aulas";
+import {
+  anatomiaOsteologiaDiscursivas,
+  anatomiaOsteologiaObjetivas,
+} from "@/lib/data/questions/anatomia-osteologia";
 import {
   anatomiaReferenciaisDiscursivas,
   anatomiaReferenciaisObjetivas,
@@ -218,6 +223,64 @@ describe("a aula de referenciais anatômicos", () => {
 });
 
 describe("a aula de osteologia e remodelação óssea", () => {
+  const objetivas = anatomiaOsteologiaObjetivas;
+  const discursivas = anatomiaOsteologiaDiscursivas;
+  const all = [...objetivas, ...discursivas];
+
+  it("as questões estão pendentes de revisão, com fonte do catálogo e no eixo certo", () => {
+    for (const q of all) {
+      expect(q.reviewStatus, q.id).toBe("pendente");
+      expect(q.areaId, q.id).toBe("anatomia");
+      expect(q.axisId, q.id).toBe("osteologia-geral");
+      expect(q.provenance?.length, q.id).toBeGreaterThan(0);
+      for (const p of q.provenance ?? []) {
+        expect(provenanceSchema.safeParse(p).success, q.id).toBe(true);
+        expect(bookIds.has(p.book), q.id).toBe(true);
+      }
+      expect(bankQuestions, q.id).toContain(q);
+    }
+  });
+
+  it("14 objetivas na distribuição pedida (1·3·4·4·2), quatro opções e gabarito variado", () => {
+    expect(objetivas).toHaveLength(14);
+    const levels = [1, 2, 3, 4, 5].map((n) => objetivas.filter((q) => q.difficulty === n).length);
+    expect(levels).toEqual([1, 3, 4, 4, 2]);
+    for (const q of objetivas) {
+      if (q.kind !== "objetiva") throw new Error(`${q.id} não é objetiva`);
+      expect(new Set(Object.values(q.options)).size, q.id).toBe(4);
+      expect(q.explanation.length, q.id).toBeGreaterThan(80);
+    }
+    const letters = new Set(objetivas.map((q) => (q.kind === "objetiva" ? q.answer : "")));
+    expect([...letters].sort()).toEqual(["a", "b", "c", "d"]);
+  });
+
+  it("4 discursivas (níveis 3, 4, 4 e 5), com pontos que somam e o esperado ideia por ideia", () => {
+    expect(discursivas.map((q) => q.difficulty)).toEqual([3, 4, 4, 5]);
+    for (const q of discursivas) {
+      if (q.kind !== "discursiva") throw new Error(`${q.id} não é discursiva`);
+      expect(
+        q.items.reduce((sum, item) => sum + item.points, 0),
+        q.id,
+      ).toBe(q.points);
+      for (const item of q.items)
+        expect(item.expected.length, `${q.id}${item.label}`).toBeGreaterThan(1);
+    }
+  });
+
+  it("as duas questões com figura apontam para figuras próprias, com crédito", () => {
+    const withFigure = objetivas.filter((q) => q.figureId);
+    expect(withFigure.map((q) => q.figureId)).toEqual(["af15", "af16"]);
+    for (const q of withFigure) {
+      const figure = anatomiaArea.figures.find((f) => f.id === q.figureId);
+      expect(figure, q.id).toBeDefined();
+      expect(figure!.path, q.id).toMatch(/^anat-fig-oss-/);
+      expect(figure!.source, q.id).not.toMatch(/Netter/);
+    }
+    expect(anatomiaArea.figures.find((f) => f.id === "af15")!.source).toMatch(
+      /Z-Anatomy.*CC BY-SA 4\.0/,
+    );
+  });
+
   it("os pontos-chave entram depois da aula, como revisão rápida, todos com fonte", () => {
     const lesson = lessons.find((l) => l.axisId === "osteologia-geral")!;
     const topic = getTopic("anatomia-osteologia-geral")!;

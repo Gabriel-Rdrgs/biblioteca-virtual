@@ -3,6 +3,7 @@ import { anatomiaAulasObjetivas } from "./anatomia-aulas";
 import { anatomiaDiscursivas } from "./anatomia-discursivas";
 import { anatomiaN2Discursivas, anatomiaN2Objetivas } from "./anatomia-n2";
 import { anatomiaObjetivas } from "./anatomia-objetivas";
+import { anatomiaOsteologiaQuestoes } from "./anatomia-osteologia";
 import { anatomiaReferenciaisQuestoes } from "./anatomia-referenciais";
 
 /**
@@ -285,6 +286,27 @@ export const anatomiaArea: QuestionArea = {
       caption: "Pelve, vista superior, vísceras removidas",
       source: "Netter Flash Cards de Anatomia, card 5-2",
     },
+    // Figuras próprias da osteologia (tools/render-osteologia.mjs e
+    // tools/draw-figuras.mjs): nenhuma figura de livro.
+    {
+      id: "af15",
+      number: 15,
+      path: "anat-fig-oss-01.jpg",
+      width: 1000,
+      height: 1000,
+      caption: "Membro superior esquerdo no atlas 3D, com um osso do punho aceso",
+      source:
+        "Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0",
+    },
+    {
+      id: "af16",
+      number: 16,
+      path: "anat-fig-oss-02.svg",
+      width: 440,
+      height: 600,
+      caption: "Osso longo em crescimento, corte frontal, com estruturas numeradas",
+      source: "Esquema próprio do Atlas (Moore, cap. 1; Gartner, cap. 7)",
+    },
   ],
 };
 
@@ -298,4 +320,5 @@ export const anatomiaQuestions: readonly BankQuestion[] = [
   ...anatomiaAulasObjetivas,
   // Referenciais: escritas do Moore (cap. 1), "pendente" até a revisão do Gabriel.
   ...anatomiaReferenciaisQuestoes,
+  ...anatomiaOsteologiaQuestoes,
 ];

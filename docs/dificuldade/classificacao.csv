@@ -121,6 +121,24 @@ anat-ref-o5,anatomia,referenciais,objetiva,1,1,0,1,1,4,3,convenção de leitura 
 anat-ref-o10,anatomia,referenciais,objetiva,1,1,0,2,2,6,4,planos do polegar girado (exceção)
 anat-ref-o11,anatomia,referenciais,objetiva,2,1,0,2,2,7,4,corte transverso do pé fica no plano frontal
 anat-ref-o12,anatomia,referenciais,objetiva,1,0,0,1,1,3,2,variação anatômica e padrão mais comum
+anat-oss-d1,anatomia,osteologia-geral,discursiva,1,1,1,1,1,5,3,"infusão intraóssea: medula, camadas atravessadas, periósteo e osteomielite"
+anat-oss-d2,anatomia,osteologia-geral,discursiva,1,2,1,2,1,7,4,cinco etapas da consolidação e o que muda na criança
+anat-oss-d3,anatomia,osteologia-geral,discursiva,2,1,1,2,1,7,4,raquitismo x osteomalácia pelo mecanismo da vitamina D; contraste com osteoporose
+anat-oss-d4,anatomia,osteologia-geral,discursiva,2,2,1,2,1,8,5,crescimento endocondral e periosteal; puberdade precoce e idade óssea
+anat-oss-o1,anatomia,osteologia-geral,objetiva,0,0,0,1,0,1,1,curtos só carpo e tarso; distratores com ossos pequenos que são longos
+anat-oss-o2,anatomia,osteologia-geral,objetiva,1,1,1,0,0,3,2,ler a figura do atlas 3D e classificar o osso do carpo
+anat-oss-o3,anatomia,osteologia-geral,objetiva,1,1,1,0,0,3,2,ramos periosteais nutrem a maior parte do compacto
+anat-oss-o4,anatomia,osteologia-geral,objetiva,1,0,1,1,0,3,2,critérios da idade óssea na radiografia da mão
+anat-oss-o5,anatomia,osteologia-geral,objetiva,2,1,1,1,0,5,3,necrose avascular no colo do fêmur pela circunflexa femoral medial
+anat-oss-o6,anatomia,osteologia-geral,objetiva,1,1,1,2,0,5,3,intramembranosa x endocondral com distratores invertidos
+anat-oss-o7,anatomia,osteologia-geral,objetiva,1,1,1,1,1,5,3,"anatomia + histologia: Havers, Volkmann e canalículos"
+anat-oss-o8,anatomia,osteologia-geral,objetiva,2,1,1,1,1,6,4,calo mole: pouco oxigênio leva a cartilagem; ordem do reparo
+anat-oss-o9,anatomia,osteologia-geral,objetiva,2,1,1,1,0,5,3,lâmina epifisial x fratura na radiografia da criança
+anat-oss-o10,anatomia,osteologia-geral,objetiva,2,2,1,1,0,6,4,estrógeno e reabsorção na pós-menopausa; osteoporose x osteomalácia
+anat-oss-o11,anatomia,osteologia-geral,objetiva,2,2,2,2,1,9,5,cadeia vitamina D → PTH → osteoblasto → osteomalácia; fisiologia do cálcio
+anat-oss-o12,anatomia,osteologia-geral,objetiva,2,1,2,1,1,7,4,epífise de tração (Osgood-Schlatter) com dados implícitos de idade
+anat-oss-o13,anatomia,osteologia-geral,objetiva,2,2,1,1,1,7,4,escafoide: radiografia inicial normal e irrigação retrógrada
+anat-oss-o14,anatomia,osteologia-geral,objetiva,2,2,1,2,1,8,5,"figura numerada: lâmina, periósteo, nutrícia e medula integrados"
 histo-nervo-01,histologia,nervo-periferico,objetiva,0,0,0,2,0,2,2,perineuro pela descrição; trio epi/peri/endo
 histo-nervo-02,histologia,nervo-periferico,objetiva,0,0,0,2,0,2,2,epineuro pela descrição
 histo-nervo-03,histologia,nervo-periferico,objetiva,0,0,0,1,0,1,1,célula de Schwann x oligodendrócito

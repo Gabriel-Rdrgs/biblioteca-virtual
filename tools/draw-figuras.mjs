@@ -1,5 +1,6 @@
 /**
- * Desenha as figuras dos simulados de IC I e AES 2.
+ * Desenha as figuras dos simulados de IC I e AES 2 e as figuras próprias das
+ * questões de anatomia (osso longo numerado).
  *
  * Rode com `npm run draw:figuras`. As figuras saem em storage/simulados,
  * que não é versionado — este arquivo é que é a fonte delas.
@@ -64,6 +65,7 @@ const arrow = (x1, y1, x2, y2) =>
 const lines = (x, y, arr, o = {}) => arr.map((s, i) => txt(x, y + i * (o.lh || 12), s, o)).join("");
 
 const write = (name, svg) => {
+  fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, name), svg, "utf8");
   console.log(name, svg.length, "bytes");
 };
@@ -718,6 +720,82 @@ const write = (name, svg) => {
     { size: 8, fill: MUTED },
   );
   write("aes-fig-01.svg", doc(w, h, s));
+}
+
+// ---------------------------------------------------------------- anatomia: osso longo
+// Osso longo em crescimento, em corte frontal, só com números (a questão
+// pergunta o que cada um é): 1 cartilagem articular, 2 epífise (esponjoso),
+// 3 lâmina epifisial, 4 metáfise, 5 parede compacta da diáfise, 6 cavidade
+// medular, 7 periósteo, 8 artéria nutrícia. Desenho próprio (Moore, cap. 1,
+// PDF pp. 54–60; Gartner, cap. 7, p. 116), sem copiar figura de livro.
+{
+  const w = 440,
+    h = 600;
+  const cx = 190;
+  const BONE = "#efe6d2";
+  const COMPACT = "#d9cba9";
+  const MARROW = "#f3df9b";
+  const CART = "#cfe2e6";
+  const PLATE = "#8fb0cc";
+  const PERI = NAVY;
+  let s = "";
+  // Epífises (esponjoso) e metáfises.
+  const epi = (cy, flip) => {
+    const top = flip ? cy + 52 : cy - 52;
+    return (
+      `<ellipse cx="${cx}" cy="${cy}" rx="74" ry="56" fill="${BONE}" stroke="${COMPACT}" stroke-width="4"/>` +
+      // Cartilagem articular na face livre.
+      `<path d="M${cx - 58} ${flip ? cy + 34 : cy - 34} Q${cx} ${top + (flip ? 34 : -34)} ${cx + 58} ${flip ? cy + 34 : cy - 34}" fill="none" stroke="${CART}" stroke-width="9" stroke-linecap="round"/>`
+    );
+  };
+  const trab = (cy) => {
+    let t = "";
+    for (let i = -3; i <= 3; i++) {
+      const x = cx + i * 17;
+      t += `<path d="M${x - 8} ${cy - 30} L${x + 6} ${cy} L${x - 4} ${cy + 30}" fill="none" stroke="${COMPACT}" stroke-width="2"/>`;
+    }
+    t += `<path d="M${cx - 56} ${cy - 6} L${cx + 56} ${cy + 4}" stroke="${COMPACT}" stroke-width="2"/>`;
+    return t;
+  };
+  const meta = (y1, y2) => {
+    // Trapézio: largo junto à lâmina (y1), estreito junto à diáfise (y2).
+    const wide = 62,
+      narrow = 40;
+    return `<polygon points="${cx - wide},${y1} ${cx + wide},${y1} ${cx + narrow},${y2} ${cx - narrow},${y2}" fill="${BONE}" stroke="${COMPACT}" stroke-width="4"/>`;
+  };
+  s += meta(150, 205) + meta(450, 395);
+  s += epi(95, false) + epi(505, true);
+  s += trab(98) + trab(502);
+  // Diáfise: parede compacta e cavidade medular.
+  s += `<rect x="${cx - 40}" y="203" width="80" height="194" fill="${COMPACT}"/>`;
+  s += `<rect x="${cx - 21}" y="196" width="42" height="208" rx="14" fill="${MARROW}"/>`;
+  // Lâminas epifisiais.
+  s += `<path d="M${cx - 64} 150 Q${cx - 32} 142 ${cx} 150 T${cx + 64} 150" fill="none" stroke="${PLATE}" stroke-width="7"/>`;
+  s += `<path d="M${cx - 64} 450 Q${cx - 32} 458 ${cx} 450 T${cx + 64} 450" fill="none" stroke="${PLATE}" stroke-width="7"/>`;
+  // Periósteo: por fora da diáfise e das metáfises, nunca sobre a cartilagem.
+  for (const side of [-1, 1]) {
+    const x = (v) => cx + side * v;
+    s += `<polyline points="${x(67)},156 ${x(45)},205 ${x(45)},395 ${x(67)},444" fill="none" stroke="${PERI}" stroke-width="2"/>`;
+  }
+  // Artéria nutrícia: entra pelo forame nutrício, atravessa a parede.
+  s += `<path d="M60 268 Q${cx - 70} 280 ${cx - 46} 292 L${cx - 18} 306 L${cx} 300" fill="none" stroke="${RED}" stroke-width="3" stroke-linecap="round"/>`;
+  // Números e fios.
+  const pin = (num, bx, by, px, py) =>
+    `<line x1="${bx}" y1="${by}" x2="${px}" y2="${py}" stroke="${MUTED}" stroke-width="1"/><circle cx="${px}" cy="${py}" r="2.5" fill="${INK}"/>` +
+    badge(bx, by, String(num));
+  s += pin(1, 370, 40, cx + 30, 42);
+  s += pin(2, 370, 100, cx + 30, 104);
+  s += pin(3, 370, 150, cx + 58, 150);
+  s += pin(4, 370, 186, cx + 44, 180);
+  s += pin(5, 370, 262, cx + 31, 262);
+  s += pin(6, 370, 318, cx + 6, 318);
+  s += pin(7, 370, 372, cx + 46, 372);
+  s += pin(8, 36, 236, 112, 270);
+  s += txt(w / 2, h - 12, "Osso longo em crescimento, corte frontal (esquema)", {
+    size: 11,
+    fill: MUTED,
+  });
+  write("anat-fig-oss-02.svg", doc(w, h, s));
 }
 
 console.log("pronto");
