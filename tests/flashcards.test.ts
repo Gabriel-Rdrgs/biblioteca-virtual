@@ -116,7 +116,7 @@ describe("os baralhos oficiais", () => {
     }
     // Os próprios (que vão substituir o Netter): só imagens geradas do modelo
     // 3D, com o crédito da licença na legenda; nenhuma figura de livro.
-    expect(own.map((d) => d.slug)).toEqual(["anatomia-referenciais"]);
+    expect(own.map((d) => d.slug)).toEqual(["anatomia-referenciais", "anatomia-osteologia"]);
     for (const deck of own) {
       expect(deck.slug, deck.id).toMatch(/^anatomia-/);
       expect(deck.sourceNote, deck.id).toMatch(/Moore/);

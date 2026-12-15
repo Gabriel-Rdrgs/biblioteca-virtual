@@ -123,6 +123,8 @@ describe("Resposta digitada: pares proibidos", () => {
     expect(checkAnswer("flexão da cabeça e do pescoço", "Extensão da cabeça e do pescoço")).toBe(
       "errado",
     );
+    expect(checkAnswer("trocanter menor", "Trocanter maior")).toBe("errado");
+    expect(checkAnswer("Trocânter maior", "Trocanter menor")).toBe("errado");
   });
 
   it("o erro de letra no próprio gabarito continua quase", () => {

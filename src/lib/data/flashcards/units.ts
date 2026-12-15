@@ -43,6 +43,11 @@ export const deckUnits: Readonly<Record<string, readonly DeckUnit[]>> = {
       slugs: ["anatomia-referenciais"],
     },
     {
+      title: "Anatomia · Osteologia",
+      note: "Tipos de osso e acidentes no esqueleto 3D (Z-Anatomy), crescimento, remodelação e clínica.",
+      slugs: ["anatomia-osteologia"],
+    },
+    {
       title: "Netter · Cabeça e pescoço",
       note: "Fichas 1-1 a 1-84 do Netter Flash Cards — crânio, músculos, nervos, vasos e órgãos.",
       slugs: [

@@ -644,5 +644,697 @@
         "caption": "Rotação da cabeça para a esquerda — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
       }
     ]
+  },
+  {
+    "id": "oficial:anatomia-osteologia",
+    "slug": "anatomia-osteologia",
+    "origin": "oficial",
+    "title": "Osteologia e remodelação óssea",
+    "description": "Osteologia · tipos de osso e acidentes no esqueleto 3D, crescimento, remodelação e clínica.",
+    "disciplineId": "mac-1",
+    "areaId": "anatomia",
+    "collection": "Anatomia · Osteologia",
+    "color": "#7a5c2e",
+    "sourceNote": "Escrito a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed., cap. 1 (o sistema esquelético e a anatomia clínica dos ossos; PDF p. 53–64) e caps. 3 e 7 (escafoide, PDF p. 246 e 431; infusão intraóssea, p. 942; colo do fêmur, p. 1093–1094); Gartner, Tratado de Histologia, cap. 7 (PDF p. 111–127); Junqueira, Histologia Básica, 10ª ed., cap. 8 (p. 136–150 impressas); Lippert, Cinesiologia Clínica e Anatomia, 5ª ed., cap. 2 (p. 12–16 impressas). Imagens geradas do modelo 3D Z-Anatomy (CC BY-SA 4.0, sobre a BodyParts3D) pelo tools/render-osteologia.mjs.",
+    "cards": [
+      {
+        "id": "anat-oss-c01",
+        "kind": "foto",
+        "imageId": "anat3d-oss-tipo-umero",
+        "answer": "Osso longo (úmero)",
+        "prompt": "Pela forma, que tipo de osso está aceso?",
+        "note": "úmero, lado esquerdo",
+        "description": "Comprimento maior que a largura: **diáfise** tubular e duas **epífises**. Alavanca do membro.",
+        "howToSpot": "Um tubo comprido com as pontas alargadas — o osso do braço.",
+        "confuseWith": [
+          "Osso plano",
+          "Osso irregular"
+        ]
+      },
+      {
+        "id": "anat-oss-c02",
+        "kind": "foto",
+        "imageId": "anat3d-oss-tipo-femur",
+        "answer": "Osso longo (fêmur)",
+        "prompt": "Pela forma, que tipo de osso está aceso?",
+        "note": "fêmur, lado esquerdo",
+        "description": "Diáfise de osso compacto em volta da cavidade medular; epífises de esponjoso.",
+        "howToSpot": "O maior osso da coxa: tubo longo entre o quadril e o joelho.",
+        "confuseWith": [
+          "Osso curto",
+          "Osso sesamoide"
+        ]
+      },
+      {
+        "id": "anat-oss-c03",
+        "kind": "foto",
+        "imageId": "anat3d-oss-tipo-capitato",
+        "answer": "Osso curto (capitato)",
+        "prompt": "Pela forma, que tipo de osso está aceso?",
+        "note": "capitato, lado esquerdo",
+        "description": "Forma quase **cúbica**, com várias faces articulares. Ossos curtos são **só** os do carpo e do tarso.",
+        "howToSpot": "Um bloquinho no meio do punho, entre o antebraço e os metacarpais.",
+        "confuseWith": [
+          "Osso longo (metacarpal)",
+          "Osso sesamoide"
+        ]
+      },
+      {
+        "id": "anat-oss-c04",
+        "kind": "foto",
+        "imageId": "anat3d-oss-tipo-calcaneo",
+        "answer": "Osso curto (calcâneo)",
+        "prompt": "Pela forma, que tipo de osso está aceso?",
+        "note": "calcâneo, lado esquerdo",
+        "description": "Osso do **tarso**, portanto curto. É o **único osso curto com centro secundário** de ossificação.",
+        "howToSpot": "O bloco do calcanhar, atrás e embaixo do tornozelo.",
+        "confuseWith": [
+          "Osso irregular",
+          "Osso longo"
+        ]
+      },
+      {
+        "id": "anat-oss-c05",
+        "kind": "foto",
+        "imageId": "anat3d-oss-tipo-parietal",
+        "answer": "Osso plano (parietal)",
+        "prompt": "Pela forma, que tipo de osso está aceso?",
+        "note": "parietal, lado esquerdo",
+        "description": "Duas lâminas de osso compacto com esponjoso (**díploe**) entre elas. Protege o encéfalo.",
+        "howToSpot": "Uma placa curva no alto e do lado do crânio.",
+        "confuseWith": [
+          "Osso irregular",
+          "Osso pneumático"
+        ]
+      },
+      {
+        "id": "anat-oss-c06",
+        "kind": "foto",
+        "imageId": "anat3d-oss-tipo-esterno",
+        "answer": "Osso plano (esterno)",
+        "prompt": "Pela forma, que tipo de osso está aceso?",
+        "note": "esterno, lado esquerdo",
+        "description": "Plano, **subcutâneo** e com **medula vermelha** no adulto: é onde se faz a punção esternal.",
+        "howToSpot": "A placa vertical no meio da frente do tórax, onde chegam as costelas.",
+        "confuseWith": [
+          "Osso irregular",
+          "Osso longo"
+        ]
+      },
+      {
+        "id": "anat-oss-c07",
+        "kind": "foto",
+        "imageId": "anat3d-oss-tipo-escapula",
+        "answer": "Osso plano (escápula)",
+        "prompt": "Pela forma, que tipo de osso está aceso?",
+        "note": "escápula, lado esquerdo",
+        "description": "Larga e fina: área grande para inserção muscular.",
+        "howToSpot": "O triângulo nas costas, sobre as costelas, que forma o ombro.",
+        "confuseWith": [
+          "Osso irregular",
+          "Osso curto"
+        ]
+      },
+      {
+        "id": "anat-oss-c08",
+        "kind": "foto",
+        "imageId": "anat3d-oss-tipo-vertebras-lombares",
+        "answer": "Osso irregular (vértebras lombares)",
+        "prompt": "Pela forma, que tipo de osso está aceso?",
+        "note": "vértebras lombares, lado esquerdo",
+        "description": "Formas que não cabem em longo, curto ou plano. Não há ossos irregulares no esqueleto apendicular.",
+        "howToSpot": "Peças empilhadas na coluna, com processos para todos os lados.",
+        "confuseWith": [
+          "Osso curto",
+          "Osso plano"
+        ]
+      },
+      {
+        "id": "anat-oss-c09",
+        "kind": "foto",
+        "imageId": "anat3d-oss-tipo-maxila",
+        "answer": "Osso irregular (maxila)",
+        "prompt": "Pela forma, que tipo de osso está aceso?",
+        "note": "maxila, lado esquerdo",
+        "description": "Os ossos da face são irregulares: forma complexa, com várias funções.",
+        "howToSpot": "O osso do meio da face, que leva os dentes de cima.",
+        "confuseWith": [
+          "Osso plano",
+          "Osso curto"
+        ]
+      },
+      {
+        "id": "anat-oss-c10",
+        "kind": "foto",
+        "imageId": "anat3d-oss-tipo-patela",
+        "answer": "Osso sesamoide (patela)",
+        "prompt": "Pela forma, que tipo de osso está aceso?",
+        "note": "patela, lado esquerdo",
+        "description": "Forma-se **dentro de um tendão**, onde ele cruza a extremidade de um osso longo: protege o tendão e muda o ângulo de tração.",
+        "howToSpot": "O disco na frente do joelho.",
+        "confuseWith": [
+          "Osso curto",
+          "Osso plano"
+        ]
+      },
+      {
+        "id": "anat-oss-c11",
+        "kind": "foto",
+        "imageId": "anat3d-oss-acid-femur-cabeca",
+        "answer": "Cabeça do fêmur",
+        "prompt": "Que acidente ósseo está aceso?",
+        "note": "fêmur esquerdo",
+        "description": "**Cabeça**: extremidade articular arredondada, separada do corpo por um **colo**.",
+        "howToSpot": "A bola no topo do fêmur, encaixada no quadril.",
+        "confuseWith": [
+          "Trocanter maior",
+          "Colo do fêmur"
+        ]
+      },
+      {
+        "id": "anat-oss-c12",
+        "kind": "foto",
+        "imageId": "anat3d-oss-acid-femur-trocanter-maior",
+        "answer": "Trocanter maior",
+        "prompt": "Que acidente ósseo está aceso?",
+        "note": "fêmur esquerdo, vista lateral",
+        "description": "**Trocanter**: grande elevação romba, de inserção. É também uma **epífise de tração**.",
+        "howToSpot": "A saliência grande do lado de fora, logo abaixo do colo do fêmur.",
+        "confuseWith": [
+          "Trocanter menor",
+          "Cabeça do fêmur"
+        ]
+      },
+      {
+        "id": "anat-oss-c13",
+        "kind": "foto",
+        "imageId": "anat3d-oss-acid-femur-trocanter-menor",
+        "answer": "Trocanter menor",
+        "prompt": "Que acidente ósseo está aceso?",
+        "note": "fêmur esquerdo",
+        "description": "Trocanter menor: a elevação menor, na face medial e posterior, abaixo do colo.",
+        "howToSpot": "A saliência pequena do lado de dentro, abaixo do colo — o maior fica do lado de fora.",
+        "confuseWith": [
+          "Trocanter maior",
+          "Tuberosidade glútea"
+        ]
+      },
+      {
+        "id": "anat-oss-c14",
+        "kind": "foto",
+        "imageId": "anat3d-oss-acid-femur-epicondilo-lateral",
+        "answer": "Epicôndilo lateral do fêmur",
+        "prompt": "Que acidente ósseo está aceso?",
+        "note": "fêmur esquerdo, perto do joelho",
+        "description": "**Epicôndilo**: eminência **acima** de um côndilo, para inserções; não se articula.",
+        "howToSpot": "Do lado de fora do joelho, um pouco acima da superfície que articula.",
+        "confuseWith": [
+          "Côndilo lateral do fêmur",
+          "Epicôndilo medial do fêmur"
+        ]
+      },
+      {
+        "id": "anat-oss-c15",
+        "kind": "foto",
+        "imageId": "anat3d-oss-acid-femur-linha-aspera",
+        "answer": "Linha áspera",
+        "prompt": "Que acidente ósseo está aceso?",
+        "note": "fêmur esquerdo, vista posterior",
+        "description": "**Linha**: elevação linear de inserção, ao longo da face posterior da diáfise do fêmur.",
+        "howToSpot": "Uma crista comprida no meio da parte de trás do fêmur.",
+        "confuseWith": [
+          "Crista",
+          "Tuberosidade glútea"
+        ]
+      },
+      {
+        "id": "anat-oss-c16",
+        "kind": "foto",
+        "imageId": "anat3d-oss-acid-umero-cabeca",
+        "answer": "Cabeça do úmero",
+        "prompt": "Que acidente ósseo está aceso?",
+        "note": "úmero esquerdo",
+        "description": "A extremidade articular arredondada do úmero, que se encaixa no ombro.",
+        "howToSpot": "A bola no topo do úmero, sob o ombro.",
+        "confuseWith": [
+          "Tubérculo maior do úmero",
+          "Cabeça do fêmur"
+        ]
+      },
+      {
+        "id": "anat-oss-c17",
+        "kind": "foto",
+        "imageId": "anat3d-oss-acid-umero-tuberculo-maior",
+        "answer": "Tubérculo maior do úmero",
+        "prompt": "Que acidente ósseo está aceso?",
+        "note": "úmero esquerdo, de perto",
+        "description": "**Tubérculo**: elevação pequena, de inserção — exemplo clássico do Lippert e do Moore.",
+        "howToSpot": "A saliência lateral da extremidade proximal do úmero, ao lado da cabeça.",
+        "confuseWith": [
+          "Cabeça do úmero",
+          "Tuberosidade"
+        ]
+      },
+      {
+        "id": "anat-oss-c18",
+        "kind": "foto",
+        "imageId": "anat3d-oss-acid-umero-troclea",
+        "answer": "Tróclea do úmero",
+        "prompt": "Que acidente ósseo está aceso?",
+        "note": "úmero esquerdo, cotovelo",
+        "description": "**Tróclea**: superfície articular em forma de **roldana**.",
+        "howToSpot": "A roldana na extremidade distal do úmero, do lado medial do cotovelo.",
+        "confuseWith": [
+          "Capítulo do úmero",
+          "Epicôndilo medial do úmero"
+        ]
+      },
+      {
+        "id": "anat-oss-c19",
+        "kind": "foto",
+        "imageId": "anat3d-oss-acid-umero-epicondilo-medial",
+        "answer": "Epicôndilo medial do úmero",
+        "prompt": "Que acidente ósseo está aceso?",
+        "note": "úmero esquerdo, cotovelo",
+        "description": "Epicôndilo: eminência **acima** do côndilo, para inserções — exemplo de inserção do Lippert.",
+        "howToSpot": "A ponta saliente do lado de dentro do cotovelo.",
+        "confuseWith": [
+          "Tróclea do úmero",
+          "Epicôndilo lateral do úmero"
+        ]
+      },
+      {
+        "id": "anat-oss-c20",
+        "kind": "foto",
+        "imageId": "anat3d-oss-acid-tibia-tuberosidade",
+        "answer": "Tuberosidade da tíbia",
+        "prompt": "Que acidente ósseo está aceso?",
+        "note": "tíbia esquerda, abaixo do joelho",
+        "description": "**Tuberosidade**: elevação grande e arredondada, de inserção. É **epífise de tração** (Osgood-Schlatter no adolescente).",
+        "howToSpot": "A saliência na frente da tíbia, logo abaixo do joelho.",
+        "confuseWith": [
+          "Côndilo medial da tíbia",
+          "Patela"
+        ]
+      },
+      {
+        "id": "anat-oss-c21",
+        "kind": "foto",
+        "imageId": "anat3d-oss-acid-tibia-maleolo-medial",
+        "answer": "Maléolo medial",
+        "prompt": "Que acidente ósseo está aceso?",
+        "note": "tíbia esquerda, tornozelo",
+        "description": "**Maléolo**: processo arredondado no tornozelo.",
+        "howToSpot": "A saliência do lado de dentro do tornozelo, na ponta da tíbia.",
+        "confuseWith": [
+          "Maléolo lateral",
+          "Calcâneo"
+        ]
+      },
+      {
+        "id": "anat-oss-c22",
+        "kind": "foto",
+        "imageId": "anat3d-oss-acid-esterno-incisura-jugular",
+        "answer": "Incisura jugular",
+        "prompt": "Que acidente ósseo está aceso?",
+        "note": "esterno, de perto",
+        "description": "**Incisura**: entalhe na margem de um osso — aqui, na margem superior do esterno.",
+        "howToSpot": "O entalhe no alto do esterno, entre as clavículas.",
+        "confuseWith": [
+          "Ângulo do esterno",
+          "Processo xifoide"
+        ]
+      },
+      {
+        "id": "anat-oss-c23",
+        "kind": "texto",
+        "front": "Por que um osso **descalcificado** dobra e um osso **incinerado** se esfarela?",
+        "back": "A **rigidez** vem do mineral (hidroxiapatita); a **elasticidade**, do colágeno I.",
+        "tip": {
+          "label": "Para memorizar",
+          "text": "Tira o mineral → flexível. Tira o orgânico → quebradiço."
+        }
+      },
+      {
+        "id": "anat-oss-c24",
+        "kind": "texto",
+        "front": "Quais são os **únicos** ossos curtos?",
+        "back": "Os do **carpo** e do **tarso**.",
+        "backImageIds": [
+          "anat3d-oss-tipo-capitato"
+        ],
+        "tip": {
+          "label": "Atenção",
+          "text": "Falanges e metacarpais são pequenos, mas **longos**: têm diáfise e epífises."
+        }
+      },
+      {
+        "id": "anat-oss-c25",
+        "kind": "texto",
+        "front": "O que define um osso **sesamoide**?",
+        "back": "Forma-se **dentro de um tendão**: protege-o e muda o ângulo de tração.",
+        "backImageIds": [
+          "anat3d-oss-tipo-patela"
+        ]
+      },
+      {
+        "id": "anat-oss-c26",
+        "kind": "texto",
+        "front": "Osso **compacto** × **esponjoso**: o que muda?",
+        "back": "A arquitetura: compacto tem **ósteons**; esponjoso, **trabéculas** sem Havers. As células são as mesmas.",
+        "tip": {
+          "label": "Atenção",
+          "text": "Primário × secundário é outra coisa: osso imaturo × lamelar."
+        }
+      },
+      {
+        "id": "anat-oss-c27",
+        "kind": "texto",
+        "front": "Onde está a **medula vermelha** no adulto?",
+        "back": "No esponjoso dos ossos **planos**: ílio, vértebras, esterno, costelas.",
+        "backImageIds": [
+          "anat3d-oss-tipo-esterno"
+        ],
+        "tip": {
+          "label": "Para memorizar",
+          "text": "No recém-nascido, toda a medula é vermelha; com a idade, a dos ossos longos vira amarela."
+        }
+      },
+      {
+        "id": "anat-oss-c28",
+        "kind": "texto",
+        "front": "Que artérias nutrem a **maior parte** do osso compacto?",
+        "back": "Os ramos **periosteais**.",
+        "tip": {
+          "label": "Correlação clínica",
+          "text": "Osso descolado do periósteo fica sem sangue e morre."
+        }
+      },
+      {
+        "id": "anat-oss-c29",
+        "kind": "texto",
+        "front": "Que artéria leva quase todo o sangue à **cabeça do fêmur**?",
+        "back": "A **circunflexa femoral medial**, por ramos que sobem pelo colo.",
+        "backImageIds": [
+          "anat3d-oss-acid-femur-cabeca"
+        ],
+        "tip": {
+          "label": "Correlação clínica",
+          "text": "Na fratura intracapsular do colo, esses ramos se rompem: necrose avascular da cabeça."
+        }
+      },
+      {
+        "id": "anat-oss-c30",
+        "kind": "texto",
+        "front": "Por que o fragmento **proximal** do escafoide necrosa?",
+        "back": "A irrigação entra pela parte distal e chega à proximal de forma **retrógrada**.",
+        "tip": {
+          "label": "Correlação clínica",
+          "text": "Dor na tabaqueira com RX normal: a fratura pode aparecer só em 10 a 14 dias."
+        }
+      },
+      {
+        "id": "anat-oss-c31",
+        "kind": "texto",
+        "front": "Se o osso tem poucas terminações nervosas, por que a fratura dói tanto?",
+        "back": "O **periósteo** tem rica inervação sensitiva."
+      },
+      {
+        "id": "anat-oss-c32",
+        "kind": "texto",
+        "front": "Ossificação **intramembranosa** × **endocondral**: que ossos cada uma forma?",
+        "back": "Intramembranosa: ossos **planos do crânio**. Endocondral, sobre molde de cartilagem: a maioria dos longos e curtos.",
+        "tip": {
+          "label": "Atenção",
+          "text": "O tecido final é o mesmo; muda só o molde."
+        }
+      },
+      {
+        "id": "anat-oss-c33",
+        "kind": "texto",
+        "front": "Zonas da lâmina epifisial, da epífise para a diáfise?",
+        "back": "Reserva → proliferação → hipertrofia → calcificação → ossificação.",
+        "tip": {
+          "label": "Para memorizar",
+          "text": "Repousa, multiplica, incha, calcifica, vira osso."
+        }
+      },
+      {
+        "id": "anat-oss-c34",
+        "kind": "texto",
+        "front": "Como o osso longo cresce em **espessura**?",
+        "back": "Por aposição sob o **periósteo**, com reabsorção por dentro."
+      },
+      {
+        "id": "anat-oss-c35",
+        "kind": "texto",
+        "front": "Qual é o único osso curto com **centro secundário** de ossificação?",
+        "back": "O **calcâneo**.",
+        "backImageIds": [
+          "anat3d-oss-tipo-calcaneo"
+        ]
+      },
+      {
+        "id": "anat-oss-c36",
+        "kind": "texto",
+        "front": "O que a radiografia da mão mostra para estimar a **idade óssea**?",
+        "back": "Calcificação dos centros e estreitamento das lâminas epifisiais.",
+        "tip": {
+          "label": "Para memorizar",
+          "text": "As meninas fundem as epífises 1 a 2 anos antes dos meninos."
+        }
+      },
+      {
+        "id": "anat-oss-c37",
+        "kind": "texto",
+        "front": "Em que célula o **PTH** age para aumentar a reabsorção?",
+        "back": "No **osteoblasto**, que então ativa os osteoclastos.",
+        "tip": {
+          "label": "Atenção",
+          "text": "O osteoclasto não tem receptor de PTH; tem o da **calcitonina**."
+        }
+      },
+      {
+        "id": "anat-oss-c38",
+        "kind": "texto",
+        "front": "O que a **calcitonina** faz no osso?",
+        "back": "Inibe os **osteoclastos**: o cálcio do sangue cai."
+      },
+      {
+        "id": "anat-oss-c39",
+        "kind": "texto",
+        "front": "Lei de Wolff: o que **pressão** e **tração** fazem no osso?",
+        "back": "Pressão estimula a **reabsorção**; tração, a **formação**. O desuso atrofia.",
+        "tip": {
+          "label": "Correlação clínica",
+          "text": "É o princípio do aparelho ortodôntico."
+        }
+      },
+      {
+        "id": "anat-oss-c40",
+        "kind": "texto",
+        "front": "Etapas da consolidação de uma fratura?",
+        "back": "Hematoma → granulação → calo mole → calo duro → remodelação.",
+        "tip": {
+          "label": "Para memorizar",
+          "text": "Calo mole = cartilagem (pouco oxigênio); calo duro = osso primário."
+        }
+      },
+      {
+        "id": "anat-oss-c41",
+        "kind": "texto",
+        "front": "Por que a osteoporose aparece na **pós-menopausa**?",
+        "back": "Sem estrógeno, os osteoblastos perdem força e a reabsorção vence.",
+        "tip": {
+          "label": "Atenção",
+          "text": "A matriz é normal: o problema é ter **menos osso**."
+        }
+      },
+      {
+        "id": "anat-oss-c42",
+        "kind": "texto",
+        "front": "**Raquitismo** × **osteomalácia**: o que têm em comum e o que muda?",
+        "back": "Falta de vitamina D: a matriz não calcifica. Raquitismo na criança (deforma, cresce mal); osteomalácia no adulto."
+      },
+      {
+        "id": "anat-oss-c43",
+        "kind": "texto",
+        "front": "Epífise de **pressão** × de **tração**: um problema típico de cada?",
+        "back": "Pressão: Legg-Calvé-Perthes, deslizamento da epífise da cabeça do fêmur. Tração: Osgood-Schlatter.",
+        "backImageIds": [
+          "anat3d-oss-acid-tibia-tuberosidade"
+        ],
+        "tip": {
+          "label": "Atenção",
+          "text": "Só durante o crescimento: depois da fusão, não acontecem."
+        }
+      },
+      {
+        "id": "anat-oss-c44",
+        "kind": "texto",
+        "front": "Por que a agulha de infusão intraóssea deve ser trocada em até 24 horas?",
+        "back": "Pelo risco de **osteomielite**.",
+        "tip": {
+          "label": "Correlação clínica",
+          "text": "Na infusão intraóssea, a tíbia é o local preferido; o esterno também serve."
+        }
+      }
+    ],
+    "images": [
+      {
+        "id": "anat3d-oss-tipo-umero",
+        "file": "anat3d-oss-tipo-umero.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Úmero aceso no esqueleto — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-oss-tipo-femur",
+        "file": "anat3d-oss-tipo-femur.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Fêmur aceso no esqueleto — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-oss-tipo-capitato",
+        "file": "anat3d-oss-tipo-capitato.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Capitato aceso, no carpo — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-oss-tipo-calcaneo",
+        "file": "anat3d-oss-tipo-calcaneo.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Calcâneo aceso, no tarso — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-oss-tipo-parietal",
+        "file": "anat3d-oss-tipo-parietal.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Parietal aceso, na calvária — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-oss-tipo-esterno",
+        "file": "anat3d-oss-tipo-esterno.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Esterno aceso, na frente do tórax — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-oss-tipo-escapula",
+        "file": "anat3d-oss-tipo-escapula.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Escápula acesa, nas costas — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-oss-tipo-vertebras-lombares",
+        "file": "anat3d-oss-tipo-vertebras-lombares.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Vértebras lombares acesas, na coluna — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-oss-tipo-maxila",
+        "file": "anat3d-oss-tipo-maxila.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Maxila acesa, na face — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-oss-tipo-patela",
+        "file": "anat3d-oss-tipo-patela.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Patela acesa, na frente do joelho — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-oss-acid-femur-cabeca",
+        "file": "anat3d-oss-acid-femur-cabeca.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Cabeça do fêmur acesa — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-oss-acid-femur-trocanter-maior",
+        "file": "anat3d-oss-acid-femur-trocanter-maior.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Trocanter maior do fêmur aceso — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-oss-acid-femur-trocanter-menor",
+        "file": "anat3d-oss-acid-femur-trocanter-menor.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Trocanter menor do fêmur aceso — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-oss-acid-femur-epicondilo-lateral",
+        "file": "anat3d-oss-acid-femur-epicondilo-lateral.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Epicôndilo lateral do fêmur aceso — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-oss-acid-femur-linha-aspera",
+        "file": "anat3d-oss-acid-femur-linha-aspera.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Linha áspera do fêmur acesa — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-oss-acid-umero-cabeca",
+        "file": "anat3d-oss-acid-umero-cabeca.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Cabeça do úmero acesa — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-oss-acid-umero-tuberculo-maior",
+        "file": "anat3d-oss-acid-umero-tuberculo-maior.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Tubérculo maior do úmero aceso — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-oss-acid-umero-troclea",
+        "file": "anat3d-oss-acid-umero-troclea.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Tróclea do úmero acesa — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-oss-acid-umero-epicondilo-medial",
+        "file": "anat3d-oss-acid-umero-epicondilo-medial.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Epicôndilo medial do úmero aceso — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-oss-acid-tibia-tuberosidade",
+        "file": "anat3d-oss-acid-tibia-tuberosidade.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Tuberosidade da tíbia acesa — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-oss-acid-tibia-maleolo-medial",
+        "file": "anat3d-oss-acid-tibia-maleolo-medial.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Maléolo medial da tíbia aceso — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      },
+      {
+        "id": "anat3d-oss-acid-esterno-incisura-jugular",
+        "file": "anat3d-oss-acid-esterno-incisura-jugular.jpg",
+        "width": 1000,
+        "height": 1000,
+        "caption": "Incisura jugular do esterno acesa — Gerada do modelo 3D Z-Anatomy (Gauthier Kervyn e colaboradores, sobre a BodyParts3D) · CC BY-SA 4.0"
+      }
+    ]
   }
 ]

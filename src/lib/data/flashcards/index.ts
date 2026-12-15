@@ -23,9 +23,9 @@ import virus from "./virus.json";
  * e o verso do livro atrás — montadas por scripts/netter. Os baralhos
  * próprios de `anatomia.json` vão substituí-las aos poucos: escritos do
  * Moore, com imagens geradas do atlas 3D (Z-Anatomy, CC BY-SA 4.0) por
- * tools/render-referenciais.mjs — nada de figura de livro. Os antigos
- * cartões de anatomia escritos do banco viraram os pontos-chave dos tópicos
- * (data/topicos).
+ * tools/render-referenciais.mjs e tools/render-osteologia.mjs — nada de
+ * figura de livro. Os antigos cartões de anatomia escritos do banco viraram
+ * os pontos-chave dos tópicos (data/topicos).
  *
  * Os de `curados.json` substituem os cartões gerados do banco de questões
  * nas outras matérias: um conceito por cartão, por eixo, escritos a partir

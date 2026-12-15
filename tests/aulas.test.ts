@@ -298,8 +298,9 @@ describe("a aula de osteologia e remodelação óssea", () => {
     }
   });
 
-  it("o tópico abre as questões do eixo e os ossos no corpo 3D", () => {
+  it("o tópico abre o baralho próprio, as questões do eixo e os ossos no corpo 3D", () => {
     const topic = getTopic("anatomia-osteologia-geral")!;
+    expect(topic.decks[0]).toBe("oficial:anatomia-osteologia");
     expect(topic.questionAxes).toEqual([{ areaId: "anatomia", axisId: "osteologia-geral" }]);
     const lesson = lessons.find((l) => l.axisId === "osteologia-geral")!;
     const body = lesson.blocks.find((b) => b.type === "corpo3d");
