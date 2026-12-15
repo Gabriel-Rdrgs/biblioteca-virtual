@@ -18,7 +18,9 @@ import { EndomembraneDrawing, isEndomembraneKind } from "./esquemas-endomembrana
 import { LysosomeDrawing, isLysosomeKind } from "./esquemas-lisossomos";
 import { CytoskeletonDrawing, isCytoskeletonKind } from "./esquemas-citoesqueleto";
 import { NucleusDrawing, isNucleusKind } from "./esquemas-nucleo";
-import { SusDrawing, SusFigureDrawing, isSusKind } from "./esquemas-sus";
+import { DataFigureDrawing, SusDrawing, SusFigureDrawing, isSusKind } from "./esquemas-sus";
+import { BoneDrawing, isBoneDrawnKind } from "./esquemas-osso";
+import { OSSO_FIGURES, isOssoFigureKind } from "@/lib/domain/esquemas-osso";
 import { MitochondriaDrawing, isMitochondriaKind } from "./esquemas-mitocondria";
 import { TransportDrawing, isTransportKind } from "./esquemas-transporte";
 
@@ -520,6 +522,8 @@ function Drawing({ spec }: { spec: EsquemaSpec }) {
   if (isNucleusKind(spec.kind)) return <NucleusDrawing kind={spec.kind} />;
   if (isSusKind(spec.kind)) return <SusDrawing kind={spec.kind} />;
   if (isSusFigureKind(spec.kind)) return <SusFigureDrawing kind={spec.kind} />;
+  if (isBoneDrawnKind(spec.kind)) return <BoneDrawing kind={spec.kind} />;
+  if (isOssoFigureKind(spec.kind)) return <DataFigureDrawing f={OSSO_FIGURES[spec.kind]} />;
   switch (spec.kind) {
     case "posicao":
       return <Posicao />;

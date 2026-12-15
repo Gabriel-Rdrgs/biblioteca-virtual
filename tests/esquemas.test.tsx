@@ -2,7 +2,13 @@ import { describe, expect, it } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import { Esquema } from "@/components/topics/esquemas";
 import { RELATION_PAIRS, type EsquemaSpec } from "@/lib/domain/esquema";
-import { SUS_FIGURES, SUS_FIGURE_KINDS, gradeRowHeight } from "@/lib/domain/esquemas-sus";
+import {
+  SUS_FIGURES,
+  SUS_FIGURE_KINDS,
+  gradeRowHeight,
+  type SusFigure,
+} from "@/lib/domain/esquemas-sus";
+import { OSSO_FIGURES, OSSO_FIGURE_KINDS } from "@/lib/domain/esquemas-osso";
 
 const SPECS: EsquemaSpec[] = [
   { kind: "posicao" },
@@ -78,6 +84,9 @@ const SPECS: EsquemaSpec[] = [
   { kind: "sus-dois-ministerios" },
   { kind: "sus-financiamento-caixas" },
   ...SUS_FIGURE_KINDS.map((kind) => ({ kind })),
+  { kind: "osso-longo" },
+  { kind: "compacto-esponjoso" },
+  ...OSSO_FIGURE_KINDS.map((kind) => ({ kind })),
 ];
 
 describe("Esquema", () => {
@@ -113,10 +122,14 @@ describe("Esquema", () => {
   });
 });
 
-describe("quadros de IESCG I (dados)", () => {
+describe("quadros feitos de dados (IESCG I e osteologia)", () => {
+  const figures: [string, SusFigure][] = [
+    ...SUS_FIGURE_KINDS.map((k): [string, SusFigure] => [k, SUS_FIGURES[k]]),
+    ...OSSO_FIGURE_KINDS.map((k): [string, SusFigure] => [k, OSSO_FIGURES[k]]),
+  ];
+
   it("o texto de cada caixa cabe na altura e na largura da caixa", () => {
-    for (const kind of SUS_FIGURE_KINDS) {
-      const f = SUS_FIGURES[kind];
+    for (const [kind, f] of figures) {
       if (f.type !== "grade") continue;
       const cellW = 640 / f.cols;
       for (const b of f.boxes) {
@@ -138,5 +151,39 @@ describe("quadros de IESCG I (dados)", () => {
         ).toBeLessThanOrEqual(w);
       }
     }
+  });
+
+  it("toda seta liga duas caixas que existem", () => {
+    for (const [kind, f] of figures) {
+      if (f.type !== "grade") continue;
+      const ids = new Set(f.boxes.map((b) => b.id));
+      for (const [from, to] of f.arrows ?? []) {
+        expect(ids.has(from) && ids.has(to), `${kind}: ${from} → ${to}`).toBe(true);
+      }
+    }
+  });
+
+  it("os esquemas da osteologia mostram as estruturas que a aula cita", () => {
+    const { container } = render(<Esquema id="o" spec={{ kind: "osso-longo" }} caption="Osso" />);
+    const text = container.querySelector("svg")?.textContent ?? "";
+    for (const part of [
+      "lâmina epifisial",
+      "metáfise",
+      "periósteo",
+      "endósteo",
+      "artéria nutrícia",
+    ])
+      expect(text, part).toContain(part);
+    const { container: c2 } = render(
+      <Esquema id="c" spec={{ kind: "compacto-esponjoso" }} caption="Compacto" />,
+    );
+    const text2 = c2.querySelector("svg")?.textContent ?? "";
+    for (const part of [
+      "canal de Havers",
+      "canal de Volkmann",
+      "lamelas intersticiais",
+      "trabécula",
+    ])
+      expect(text2, part).toContain(part);
   });
 });

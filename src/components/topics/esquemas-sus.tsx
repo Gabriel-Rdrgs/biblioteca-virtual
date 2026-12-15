@@ -4,6 +4,7 @@ import {
   gradeRowHeight,
   gradeRows,
   type SusBox,
+  type SusFigure,
   type SusFigureKind,
   type SusGrade,
   type SusTimeline,
@@ -586,6 +587,10 @@ function Linha({ f }: { f: SusTimeline }) {
 }
 
 export function SusFigureDrawing({ kind }: { kind: SusFigureKind }) {
-  const f = SUS_FIGURES[kind];
+  return <DataFigureDrawing f={SUS_FIGURES[kind]} />;
+}
+
+/** Qualquer quadro feito de dados: os de IESCG I e os da aula de osteologia. */
+export function DataFigureDrawing({ f }: { f: SusFigure }) {
   return f.type === "linha" ? <Linha f={f} /> : <Grade f={f} />;
 }

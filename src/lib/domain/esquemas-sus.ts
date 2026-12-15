@@ -2127,7 +2127,14 @@ export const SUS_FIGURE_KINDS = Object.keys(SUS_FIGURES) as [SusFigureKind, ...S
 
 /** A descrição do quadro para quem não vê: título, cada caixa e as notas. */
 export function describeSusFigure(kind: SusFigureKind): string {
-  const f: SusFigure = SUS_FIGURES[kind];
+  return describeDataFigure(SUS_FIGURES[kind]);
+}
+
+/**
+ * A descrição de qualquer quadro feito de dados (os de IESCG I e os da aula de
+ * osteologia, em domain/esquemas-osso), a partir do próprio dado do desenho.
+ */
+export function describeDataFigure(f: SusFigure): string {
   if (f.type === "linha") {
     const marcos = f.marcos.map((m) => `${m.ano}: ${m.texto.join(" ")}`).join(". ");
     const legenda = f.legend.map((l) => l.label).join(", ");

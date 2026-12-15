@@ -2,9 +2,16 @@ import { z } from "zod";
 import {
   SUS_FIGURES,
   SUS_FIGURE_KINDS,
+  describeDataFigure,
   describeSusFigure,
   type SusFigureKind,
 } from "./esquemas-sus";
+import {
+  OSSO_FIGURES,
+  OSSO_FIGURE_KINDS,
+  isOssoFigureKind,
+  type OssoFigureKind,
+} from "./esquemas-osso";
 
 /**
  * Esquemas próprios dos resumos: desenhos em SVG gerados por código (sem
@@ -144,6 +151,13 @@ export const esquemaSpecSchema = z
     z.object({ kind: z.literal("sus-financiamento-caixas") }).strict(),
     /** Os quadros e linhas do tempo feitos de dados (domain/esquemas-sus). */
     z.object({ kind: z.enum(SUS_FIGURE_KINDS) }).strict(),
+    // Osteologia (anatomia, MAC I): dois desenhos de forma e quatro quadros de dados.
+    /** O osso longo em crescimento, em corte: partes, membranas e vasos. */
+    z.object({ kind: z.literal("osso-longo") }).strict(),
+    /** O osso compacto (ósteons) ao lado do esponjoso (trabéculas). */
+    z.object({ kind: z.literal("compacto-esponjoso") }).strict(),
+    /** Endocondral, remodelação, consolidação e cálcio (domain/esquemas-osso). */
+    z.object({ kind: z.enum(OSSO_FIGURE_KINDS) }).strict(),
   ])
   .refine((s) => s.kind !== "termos" || new Set(s.pares).size === s.pares.length, "par repetido");
 
@@ -180,6 +194,7 @@ export const AXIS_PANELS = [
  */
 export function describeEsquema(spec: EsquemaSpec): string {
   if (isSusFigureKind(spec.kind)) return describeSusFigure(spec.kind);
+  if (isOssoFigureKind(spec.kind)) return describeDataFigure(OSSO_FIGURES[spec.kind]);
   switch (spec.kind) {
     case "posicao":
       return "Corpo de pé, de frente: cabeça e olhos voltados para a frente, membros superiores ao lado do tronco com as palmas voltadas anteriormente (polegares para fora), membros inferiores próximos, pés paralelos com os dedos para a frente.";
@@ -332,6 +347,10 @@ export function describeEsquema(spec: EsquemaSpec): string {
       return "Três colunas. Em 1923, a caixa ferroviária: o empregado pagava 3% do salário, a empresa 1% da renda bruta, e somava-se um acréscimo de 1,5% nas tarifas (Decreto 4.682, art. 3º). Em 1935, institutos e caixas: o empregado pagava de 3% a 8%, o empregador o mesmo valor e a União uma parte igual (Lei 159, arts. 1º a 3º). Em 1988, o SUS: financiado pelo orçamento da seguridade social, da União, dos estados, do DF e dos municípios, além de outras fontes (CF, art. 198, § 1º). Antes, o direito acompanhava a contribuição; depois, vem da cidadania.";
     case "envoltorio-mitose":
       return "Três momentos. Na intérfase, o núcleo tem o envoltório e a lâmina inteiros. No início da mitose, a cinase dependente de ciclina fosforila as laminas e as proteínas do poro: a lâmina se desfaz e o envoltório se fragmenta, deixando os cromossomos livres no citoplasma. Na telófase, as laminas são desfosforiladas e o envoltório e a lâmina se refazem em volta de cada conjunto de cromossomos, nas duas células-filhas.";
+    case "osso-longo":
+      return "Um osso longo em crescimento, em corte longitudinal, de pé. Nas duas pontas, as epífises de osso esponjoso, cobertas pela cartilagem articular, onde não há periósteo. Entre cada epífise e a diáfise, a lâmina epifisial, de cartilagem, onde o osso cresce em comprimento; logo abaixo, a metáfise, a parte alargada da diáfise. A diáfise tem parede grossa de osso compacto em volta da cavidade medular, que é forrada pelo endósteo; o periósteo envolve o osso por fora. À esquerda, os vasos: a artéria nutrícia entra obliquamente pelo forame nutrício e se divide na cavidade medular em ramos para as duas pontas; as artérias metafisárias e epifisárias irrigam as extremidades; ramos periosteais nutrem a maior parte do osso compacto.";
+    case "compacto-esponjoso":
+      return "À esquerda, um pedaço da parede de osso compacto: por fora o periósteo, preso pelas fibras de Sharpey, e as lamelas circunferenciais externas; no meio, os ósteons, cilindros de lamelas concêntricas em volta do canal de Havers, que leva vasos e nervo; canais de Volkmann, oblíquos, ligam um canal de Havers a outro; entre os ósteons, as lamelas intersticiais; por dentro, as lamelas circunferenciais internas e o endósteo. Os osteócitos ficam em lacunas entre as lamelas, ligados por canalículos. À direita, o osso esponjoso: trabéculas ramificadas, de lamelas irregulares e sem ósteons, com osteócitos em lacunas, e entre elas os espaços com medula óssea, de onde vem a nutrição por difusão.";
     case "orientacao":
       return "À esquerda, a radiografia de frente: o lado direito do paciente aparece à esquerda de quem lê. À direita, o corte axial visto dos pés da maca, com o paciente em decúbito dorsal: de novo, a direita do paciente fica à esquerda da tela, a face anterior para cima e a posterior, junto da maca, para baixo.";
   }
@@ -415,6 +434,12 @@ export const ESQUEMA_TITLES: Record<EsquemaKind, string> = {
     string
   >),
   "sus-financiamento-caixas": "Esquema de quem financiava a assistência em 1923, 1935 e 1988",
+  "osso-longo": "Esquema de um osso longo em crescimento, em corte",
+  "compacto-esponjoso": "Esquema do osso compacto e do osso esponjoso",
+  ...(Object.fromEntries(OSSO_FIGURE_KINDS.map((k) => [k, OSSO_FIGURES[k].title])) as Record<
+    OssoFigureKind,
+    string
+  >),
 };
 
 /** O esquema é um dos quadros de dados de IESCG I (domain/esquemas-sus)? */
