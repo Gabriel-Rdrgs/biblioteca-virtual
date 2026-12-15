@@ -100,3 +100,37 @@ test("a aula de referenciais tem esquemas, renders do atlas e o corpo 3D", async
   await expect(article.getByText(/Figura 1\.2/).first()).toBeAttached();
   await expect(page.getByRole("region", { name: "Corpo 3D" })).toBeAttached();
 });
+
+test("a aula de osteologia tem esquemas, renders do atlas, fontes e revisão rápida", async ({
+  page,
+}) => {
+  await page.goto("/topicos/anatomia-osteologia-geral");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Osteologia e remodelação óssea",
+  );
+  await expect(page.getByRole("heading", { name: "3. O osso longo por dentro" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "10. Armadilhas de prova" })).toBeVisible();
+  const article = page.locator("article");
+  for (const name of [
+    "Esquema de um osso longo em crescimento",
+    "Esquema do osso compacto e do osso esponjoso",
+  ]) {
+    await expect(article.getByRole("img", { name: new RegExp(`^${name}`) })).toBeAttached();
+  }
+  const fotos = article.locator('img[src*="/api/flashcards/figuras/anat3d-oss-"]');
+  expect(await fotos.count()).toBeGreaterThanOrEqual(8);
+  // Fontes de quatro livros, com a página.
+  await expect(
+    page.locator('a[href="/livros/moore-anatomia-clinica/ler?pagina=1093"]').first(),
+  ).toBeAttached();
+  await expect(page.getByText(/Gartner/).first()).toBeAttached();
+  // O atalho do acidente abre o atlas com o osso de um lado só.
+  await expect(
+    page
+      .locator(
+        'a[href="/anatomia/atlas?estrutura=femur&acidente=trocanter-maior&sistema=ossos&lado=esquerdo"]',
+      )
+      .first(),
+  ).toBeAttached();
+  await expect(page.getByRole("heading", { name: "Revisão rápida" })).toBeVisible();
+});

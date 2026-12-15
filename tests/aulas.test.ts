@@ -216,3 +216,44 @@ describe("a aula de referenciais anatômicos", () => {
     );
   });
 });
+
+describe("a aula de osteologia e remodelação óssea", () => {
+  it("os pontos-chave entram depois da aula, como revisão rápida, todos com fonte", () => {
+    const lesson = lessons.find((l) => l.axisId === "osteologia-geral")!;
+    const topic = getTopic("anatomia-osteologia-geral")!;
+    const after = topic.summary.slice(lesson.blocks.length);
+    expect(after[0]).toEqual({ type: "secao", title: "Revisão rápida" });
+    const written = writtenPoints.find((w) => w.axisId === "osteologia-geral")!;
+    expect(written.reviewStatus).toBe("pendente");
+    expect(written.points.length).toBeGreaterThanOrEqual(30);
+    for (const point of written.points) {
+      expect(point.provenance?.length, point.q).toBeGreaterThan(0);
+      for (const p of point.provenance ?? []) {
+        expect(provenanceSchema.safeParse(p).success, point.q).toBe(true);
+        expect(bookIds.has(p.book), point.q).toBe(true);
+      }
+    }
+  });
+
+  it("o tópico abre as questões do eixo e os ossos no corpo 3D", () => {
+    const topic = getTopic("anatomia-osteologia-geral")!;
+    expect(topic.questionAxes).toEqual([{ areaId: "anatomia", axisId: "osteologia-geral" }]);
+    const lesson = lessons.find((l) => l.axisId === "osteologia-geral")!;
+    const body = lesson.blocks.find((b) => b.type === "corpo3d");
+    expect(body?.type === "corpo3d" ? body.structures.length : 0).toBeGreaterThanOrEqual(8);
+  });
+
+  it("a ligação de atlas acende o acidente no 3D e some quando o acidente não existe", () => {
+    expect(
+      resolveLink({ kind: "ferramenta", tool: "atlas", ref: "femur/trocanter-maior" }),
+    ).toEqual({
+      kind: "ferramenta",
+      title: "No atlas 3D",
+      hint: "Trocânter maior: fêmur, no esqueleto 3D",
+      href: "/anatomia/atlas?estrutura=femur&acidente=trocanter-maior&sistema=ossos&lado=esquerdo",
+    });
+    expect(
+      resolveLink({ kind: "ferramenta", tool: "atlas", ref: "femur/acidente-inexistente" })?.href,
+    ).toBeNull();
+  });
+});

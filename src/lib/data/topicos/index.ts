@@ -42,6 +42,10 @@ const ANATOMY_AXES: Record<
   { region?: string; decks?: readonly string[]; netter: readonly string[] }
 > = {
   referenciais: { decks: ["anatomia-referenciais"], netter: [] },
+  "osteologia-geral": {
+    decks: ["anatomia-osteologia"],
+    netter: ["netter-membro-superior-ossos", "netter-membro-inferior-ossos"],
+  },
   cranio: { region: "cabeca-pescoco", netter: ["netter-cabeca-pescoco-cranio"] },
   miologia: {
     region: "cabeca-pescoco",
@@ -159,7 +163,19 @@ const ANATOMY_3D: Record<string, readonly string[]> = {
     "obliquo-interno-do-abdome",
     "transverso-do-abdome",
   ],
-  "osteologia-geral": ["femur", "umero"],
+  // Um osso de cada forma (longo, curto, plano, irregular, sesamoide).
+  "osteologia-geral": [
+    "umero",
+    "femur",
+    "capitato",
+    "calcaneo",
+    "parietal",
+    "esterno",
+    "escapula",
+    "vertebras-lombares",
+    "maxila",
+    "patela",
+  ],
   "artrologia-geral": ["escapula", "umero", "osso-do-quadril", "femur"],
   "esqueleto-ms": ["clavicula", "escapula", "umero", "radio", "ulna", "escafoide", "capitato", "hamato"],
   "articulacoes-ms": [

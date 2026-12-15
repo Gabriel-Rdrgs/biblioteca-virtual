@@ -27,6 +27,7 @@ import {
   histologiaTecidoAdiposo,
 } from "./histologia-tecidos";
 import { anatomiaReferenciais } from "./anatomia-referenciais";
+import { anatomiaOsteologiaGeral } from "./anatomia-osteologia-geral";
 import { celulaOrganelasMembrana } from "./celula-organelas-membrana";
 import { membranaPlasmatica } from "./membrana-plasmatica";
 import { transporteHomeostase } from "./transporte-homeostase";
@@ -59,6 +60,7 @@ import { susApsReformaSanitaria } from "./sus-aps-reforma-sanitaria";
  */
 export const lessons: readonly Lesson[] = [
   anatomiaReferenciais,
+  anatomiaOsteologiaGeral,
   irrigacaoMs,
   histologiaNervoPeriferico,
   histologiaMusculoEsqueletico,

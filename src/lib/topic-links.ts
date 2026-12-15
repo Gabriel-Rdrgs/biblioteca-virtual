@@ -1,5 +1,5 @@
 import { seedDecks } from "@/lib/data/flashcards";
-import { getRegion } from "@/lib/data/anatomia";
+import { anatomyLandmarks, getRegion, getStructure } from "@/lib/data/anatomia";
 import { getNerve } from "@/lib/data/anatomia/nervos";
 import { histologySlides } from "@/lib/data/histologia";
 import { practiceData } from "@/lib/data/pratica";
@@ -58,7 +58,35 @@ function slideFor(ref: string): string | null {
   return histologySlides.some((s) => s.slug === slug) ? slug : null;
 }
 
+/** "femur/trocanter-maior" → o osso e o acidente, se os dois existem no atlas. */
+function atlasMark(ref: string) {
+  const [boneId = "", markId] = ref.split("/");
+  const bone = getStructure(boneId);
+  if (!bone) return null;
+  const mark = markId ? anatomyLandmarks[boneId]?.find((m) => m.id === markId) : undefined;
+  if (markId && !mark) return null;
+  return { bone, mark };
+}
+
 export const TOOLS: Record<string, Tool> = {
+  // Um osso (e um acidente dele) aceso no atlas 3D: ref = "femur" ou "femur/trocanter-maior".
+  atlas: {
+    title: "No atlas 3D",
+    hint: "O osso aceso no esqueleto",
+    href: (ref) => {
+      const hit = atlasMark(ref);
+      if (!hit) return null;
+      const mark = hit.mark ? `&acidente=${hit.mark.id}` : "";
+      return `/anatomia/atlas?estrutura=${hit.bone.id}${mark}&sistema=ossos&lado=esquerdo`;
+    },
+    refHint: (ref) => {
+      const hit = atlasMark(ref);
+      if (!hit) return null;
+      return hit.mark
+        ? `${hit.mark.name}: ${hit.bone.namePt.toLowerCase()}, no esqueleto 3D`
+        : `${hit.bone.namePt}, no esqueleto 3D`;
+    },
+  },
   histologia: {
     title: "Microscópio virtual",
     hint: "Lâmina inteira, com zoom e o que procurar",

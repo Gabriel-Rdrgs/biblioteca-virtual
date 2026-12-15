@@ -533,39 +533,878 @@
   "areaId": "anatomia",
   "axisId": "osteologia-geral",
   "title": "Osteologia e remodelação óssea",
-  "source": "Escrito pela turma a partir do banco de questões de anatomia (Moore, Anatomia Orientada para a Clínica).",
+  "source": "Pontos-chave escritos a partir de Moore, Anatomia Orientada para a Clínica, 9ª ed., caps. 1, 3 e 7; Gartner, Tratado de Histologia, cap. 7; Junqueira, Histologia Básica, 10ª ed., cap. 8; e Lippert, Cinesiologia Clínica e Anatomia, 5ª ed., cap. 2; cada ponto traz a página.",
+  "reviewStatus": "pendente",
   "points": [
    {
-    "q": "O que é um osso **sesamoide**? Qual o maior?",
-    "a": "Osso que se forma **dentro de um tendão**; protege o tendão e melhora a alavanca. O maior é a **patela**."
+    "q": "Quais são as **funções** do esqueleto?",
+    "a": "Sustentação e forma, **proteção** de órgãos, **alavanca** para os músculos, **reserva de cálcio e fosfato** e formação do sangue na **medula vermelha**.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Sistema esquelético — cartilagem e ossos",
+      "page": 54
+     },
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "2 — Sistema esquelético",
+      "section": "Funções, composição e estrutura do osso",
+      "page": 19,
+      "printedPage": "12"
+     },
+     {
+      "book": "histologia-basica-junqueira",
+      "chapter": "8 — Tecido ósseo",
+      "section": "Funções e componentes do tecido ósseo",
+      "page": 180,
+      "printedPage": "136"
+     }
+    ]
    },
    {
-    "q": "Onde persiste a **medula óssea vermelha** no adulto?",
-    "a": "No **osso esponjoso** de ossos **planos e irregulares** (ílio, esterno, vértebras) e nas epífises proximais do fêmur e do úmero.",
+    "q": "Quantos ossos tem o adulto, e como se dividem?",
+    "a": "**206**: cerca de **80 axiais** (cabeça, pescoço e tronco) e **126 apendiculares** (membros e cíngulos).",
+    "provenance": [
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "2 — Sistema esquelético",
+      "section": "Funções, composição e estrutura do osso",
+      "page": 19,
+      "printedPage": "12"
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Sistema esquelético — esqueleto axial e apendicular",
+      "page": 53,
+      "locator": "Figura 1.11"
+     }
+    ]
+   },
+   {
+    "q": "O que dá **rigidez** e o que dá **elasticidade** ao osso?",
+    "a": "Rigidez: o **mineral** (hidroxiapatita), que também deixa o osso radiopaco. Elasticidade: a parte **orgânica**, quase toda **colágeno I**.",
+    "tip": {
+     "label": "Para memorizar",
+     "text": "Descalcificado → flexível; incinerado → quebradiço."
+    },
+    "provenance": [
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "2 — Sistema esquelético",
+      "section": "Funções, composição e estrutura do osso",
+      "page": 19,
+      "printedPage": "12"
+     },
+     {
+      "book": "histologia-basica-junqueira",
+      "chapter": "8 — Tecido ósseo",
+      "section": "Periósteo e endósteo; tipos de tecido ósseo",
+      "page": 184,
+      "printedPage": "140"
+     },
+     {
+      "book": "histologia-basica-junqueira",
+      "chapter": "8 — Tecido ósseo",
+      "section": "Osteoclastos; matriz óssea",
+      "page": 182,
+      "printedPage": "138"
+     }
+    ]
+   },
+   {
+    "q": "Quais são os únicos ossos **curtos**?",
+    "a": "Os do **carpo** e do **tarso**.",
     "tip": {
      "label": "Atenção",
-     "text": "A cavidade medular dos ossos longos do adulto tem medula **amarela**."
-    }
+     "text": "Falanges e metacarpais são pequenos, mas longos: a classificação é pela forma."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Classificação dos ossos",
+      "page": 55
+     },
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "2 — Sistema esquelético",
+      "section": "Tipos de ossos",
+      "page": 21,
+      "printedPage": "14",
+      "locator": "Figura 2.6"
+     }
+    ]
    },
    {
-    "q": "**Osteoclasto**, **osteoblasto** e **osteócito**: o que cada um faz?",
-    "a": "**Osteoclasto** reabsorve (multinucleado, ácido e enzimas). **Osteoblasto** forma matriz. **Osteócito** mantém a matriz e percebe a carga."
+    "q": "Dê exemplos de ossos **planos** e **irregulares**.",
+    "a": "Planos: parietal, frontal, esterno, costelas, escápula, ílio. Irregulares: vértebras, sacro, esfenoide, etmoide, ossos da face.",
+    "tip": {
+     "label": "Atenção",
+     "text": "Não há longos nem curtos no esqueleto axial, nem irregulares no apendicular."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Classificação dos ossos",
+      "page": 55
+     },
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "2 — Sistema esquelético",
+      "section": "Tipos de ossos",
+      "page": 21,
+      "printedPage": "14",
+      "locator": "Figura 2.6"
+     },
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "2 — Sistema esquelético",
+      "section": "Tipos de ossos; acidentes ósseos",
+      "page": 22,
+      "printedPage": "15",
+      "locator": "Tabelas 2.2 e 2.3"
+     }
+    ]
    },
    {
-    "q": "Como o **PTH** aumenta a reabsorção óssea?",
-    "a": "**Indiretamente**: age nos **osteoblastos**, que estimulam os osteoclastos."
+    "q": "O que é um osso **sesamoide** e para que serve?",
+    "a": "Osso formado **dentro de um tendão** onde ele cruza a extremidade de um osso longo (a **patela**): protege o tendão do desgaste e muda o ângulo de tração.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Classificação dos ossos",
+      "page": 55
+     },
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "2 — Sistema esquelético",
+      "section": "Tipos de ossos",
+      "page": 21,
+      "printedPage": "14",
+      "locator": "Figura 2.6"
+     }
+    ]
    },
    {
-    "q": "O osso para de ser remodelado no adulto?",
-    "a": "**Não.** É remodelado a vida toda e responde à carga: o **desuso reduz a massa óssea**."
+    "q": "Nomeie as partes de um **osso longo** em crescimento.",
+    "a": "**Epífises**, **lâminas epifisiais**, **metáfises** e **diáfise** (compacto em volta da cavidade medular), com **periósteo** por fora e **endósteo** por dentro.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Ossos — osso compacto e esponjoso",
+      "page": 54,
+      "locator": "Figura 1.12"
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Desenvolvimento dos ossos",
+      "page": 59,
+      "locator": "Figura 1.14"
+     },
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "2 — Sistema esquelético",
+      "section": "Funções, composição e estrutura do osso",
+      "page": 19,
+      "printedPage": "12"
+     },
+     {
+      "book": "gartner-tratado-de-histologia",
+      "chapter": "7 — Cartilagem e osso",
+      "section": "Estrutura macroscópica; medula; diáfise e epífises",
+      "page": 116,
+      "printedPage": "115",
+      "locator": "Fig. 7.10"
+     }
+    ]
    },
    {
-    "q": "**Endocondral** × **intramembranosa**: o que cada uma forma?",
-    "a": "**Endocondral** (sobre molde de cartilagem): **crescimento em comprimento** dos ossos longos, na lâmina epifisial. **Intramembranosa**: ossos planos da **calvária**."
+    "q": "Onde o osso compacto da diáfise é mais espesso, e por quê?",
+    "a": "No **meio da diáfise**, onde o osso mais tende a se curvar sob carga.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Ossos — osso compacto e esponjoso",
+      "page": 55
+     }
+    ]
    },
    {
-    "q": "Partes de um **osso longo**.",
-    "a": "**Diáfise** (corpo), **metáfises**, **epífises** (extremidades) e **lâmina epifisial** (de crescimento); cavidade medular revestida por endósteo; periósteo por fora."
+    "q": "**Compacto** × **esponjoso**: qual a diferença?",
+    "a": "Arquitetura: o compacto tem **ósteons** (Havers e Volkmann); o esponjoso, **trabéculas** orientadas pelas forças, **sem** sistemas de Havers, nutridas pela medula. Células e matriz são as mesmas.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Ossos — osso compacto e esponjoso",
+      "page": 54,
+      "locator": "Figura 1.12"
+     },
+     {
+      "book": "gartner-tratado-de-histologia",
+      "chapter": "7 — Cartilagem e osso",
+      "section": "Estrutura macroscópica; medula; diáfise e epífises",
+      "page": 116,
+      "printedPage": "115",
+      "locator": "Fig. 7.10"
+     },
+     {
+      "book": "histologia-basica-junqueira",
+      "chapter": "8 — Tecido ósseo",
+      "section": "Periósteo e endósteo; tipos de tecido ósseo",
+      "page": 184,
+      "printedPage": "140"
+     },
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "2 — Sistema esquelético",
+      "section": "Funções, composição e estrutura do osso",
+      "page": 19,
+      "printedPage": "12"
+     }
+    ]
+   },
+   {
+    "q": "Osso **primário** × **secundário**?",
+    "a": "Primário: **imaturo**, com fibras colágenas desordenadas (o primeiro a se formar e o do calo da fratura). Secundário: **lamelar**, o do adulto.",
+    "provenance": [
+     {
+      "book": "histologia-basica-junqueira",
+      "chapter": "8 — Tecido ósseo",
+      "section": "Tecido ósseo primário e secundário; medula",
+      "page": 185,
+      "printedPage": "141"
+     },
+     {
+      "book": "gartner-tratado-de-histologia",
+      "chapter": "7 — Cartilagem e osso",
+      "section": "Periósteo e endósteo; osso primário e secundário",
+      "page": 117,
+      "printedPage": "116"
+     },
+     {
+      "book": "histologia-basica-junqueira",
+      "chapter": "8 — Tecido ósseo",
+      "section": "Crescimento, remodelação e reparação das fraturas",
+      "page": 192,
+      "printedPage": "148"
+     }
+    ]
+   },
+   {
+    "q": "O que é o **periósteo** e o que ele faz?",
+    "a": "Membrana de tecido conjuntivo por fora do osso: leva vasos e **nervos sensitivos**, tem camada interna **osteogênica** (crescimento em espessura e reparo) e fixa tendões pelas **fibras de Sharpey**.",
+    "tip": {
+     "label": "Atenção",
+     "text": "Não cobre a cartilagem articular."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Sistema esquelético — cartilagem e ossos",
+      "page": 54
+     },
+     {
+      "book": "histologia-basica-junqueira",
+      "chapter": "8 — Tecido ósseo",
+      "section": "Periósteo e endósteo; tipos de tecido ósseo",
+      "page": 184,
+      "printedPage": "140"
+     },
+     {
+      "book": "gartner-tratado-de-histologia",
+      "chapter": "7 — Cartilagem e osso",
+      "section": "Periósteo e endósteo; osso primário e secundário",
+      "page": 117,
+      "printedPage": "116"
+     },
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "2 — Sistema esquelético",
+      "section": "Funções, composição e estrutura do osso",
+      "page": 19,
+      "printedPage": "12"
+     }
+    ]
+   },
+   {
+    "q": "Onde há **medula vermelha** e onde há **amarela**?",
+    "a": "Vermelha (hematopoética): toda a medula do recém-nascido; no adulto, sobretudo o esponjoso dos ossos planos (ílio, vértebras, esterno, costelas). Amarela (gordura): cavidade dos ossos longos, com a idade.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Ossos — osso compacto e esponjoso",
+      "page": 54,
+      "locator": "Figura 1.12"
+     },
+     {
+      "book": "histologia-basica-junqueira",
+      "chapter": "8 — Tecido ósseo",
+      "section": "Tecido ósseo primário e secundário; medula",
+      "page": 185,
+      "printedPage": "141"
+     },
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "2 — Sistema esquelético",
+      "section": "Funções, composição e estrutura do osso",
+      "page": 19,
+      "printedPage": "12"
+     }
+    ]
+   },
+   {
+    "q": "Por que o **esterno** é usado para punção de medula?",
+    "a": "É **subcutâneo** e mantém **medula vermelha** no adulto; a agulha atravessa a cortical fina até o esponjoso.",
+    "tip": {
+     "label": "Correlação clínica",
+     "text": "No choque sem veia, a infusão intraóssea usa a tíbia (preferida) ou o esterno."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Anatomia clínica — punção do esterno; idade óssea",
+      "page": 63
+     }
+    ]
+   },
+   {
+    "q": "Por que os ossos têm **acidentes** (saliências e depressões)?",
+    "a": "Marcam onde **tendões, ligamentos e fáscias** se fixam, onde **artérias entram**, por onde passam tendões e vasos e onde o osso se articula.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Acidentes e formações ósseas",
+      "page": 56,
+      "locator": "Figura 1.13"
+     },
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "2 — Sistema esquelético",
+      "section": "Tipos de ossos; acidentes ósseos",
+      "page": 22,
+      "printedPage": "15",
+      "locator": "Tabelas 2.2 e 2.3"
+     }
+    ]
+   },
+   {
+    "q": "**Côndilo** × **epicôndilo**?",
+    "a": "Côndilo: área articular arredondada. Epicôndilo: eminência **acima** do côndilo, para inserções — não se articula.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Acidentes e formações ósseas",
+      "page": 58
+     },
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "2 — Sistema esquelético",
+      "section": "Tipos de ossos; acidentes ósseos",
+      "page": 22,
+      "printedPage": "15",
+      "locator": "Tabelas 2.2 e 2.3"
+     }
+    ]
+   },
+   {
+    "q": "**Tubérculo**, **tuberosidade** e **trocanter**: o que os diferencia?",
+    "a": "Os três são elevações de inserção: o tubérculo é pequeno (tubérculo maior do úmero), a tuberosidade é grande e arredondada (tuberosidade da tíbia), o trocanter é grande e rombo (trocanter maior do fêmur).",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Acidentes e formações ósseas",
+      "page": 58
+     },
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "2 — Sistema esquelético",
+      "section": "Tipos de ossos; acidentes ósseos",
+      "page": 22,
+      "printedPage": "15",
+      "locator": "Tabelas 2.2 e 2.3"
+     }
+    ]
+   },
+   {
+    "q": "Que artérias nutrem o osso longo?",
+    "a": "**Nutrícia** (pelo forame nutrício: medula, esponjoso e parte profunda do compacto), **periosteais** (a maior parte do compacto) e **metafisárias e epifisárias** (das artérias da articulação).",
+    "tip": {
+     "label": "Correlação clínica",
+     "text": "Osso descolado do periósteo morre."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Desenvolvimento dos ossos; vascularização dos ossos",
+      "page": 60
+     }
+    ]
+   },
+   {
+    "q": "Por que a fratura dói tanto?",
+    "a": "Porque o **periósteo** tem rica inervação sensitiva; o osso em si tem poucas terminações.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Vascularização e inervação dos ossos",
+      "page": 61,
+      "locator": "Figura 1.15"
+     }
+    ]
+   },
+   {
+    "q": "Por que a fratura intracapsular do **colo do fêmur** pode necrosar a cabeça?",
+    "a": "Rompe os ramos da **artéria circunflexa femoral medial** que levam quase todo o sangue à cabeça e ao colo; a artéria do ligamento da cabeça costuma ser insuficiente.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Anatomia clínica — fraturas do colo do fêmur",
+      "page": 1093
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Anatomia clínica — deslocamento das epífises; necrose avascular",
+      "page": 64,
+      "locator": "Figura B1.5"
+     }
+    ]
+   },
+   {
+    "q": "Por que a fratura do **escafoide** é traiçoeira?",
+    "a": "A radiografia inicial pode ser normal (a linha aparece em 10 a 14 dias), e o fragmento **proximal**, irrigado de forma **retrógrada**, pode necrosar.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Anatomia clínica — fratura do escafoide",
+      "page": 246
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "3",
+      "section": "Anatomia clínica — fratura do escafoide e irrigação",
+      "page": 431
+     }
+    ]
+   },
+   {
+    "q": "Ossificação **intramembranosa** × **endocondral**?",
+    "a": "Intramembranosa: osso direto no mesênquima, nos ossos **planos do crânio**. Endocondral: um **molde de cartilagem** é substituído, na maioria dos ossos longos e curtos.",
+    "tip": {
+     "label": "Atenção",
+     "text": "O tecido ósseo final é o mesmo nos dois."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Desenvolvimento dos ossos",
+      "page": 58
+     },
+     {
+      "book": "gartner-tratado-de-histologia",
+      "chapter": "7 — Cartilagem e osso",
+      "section": "Histogênese — ossificação intramembranosa",
+      "page": 118,
+      "printedPage": "117"
+     },
+     {
+      "book": "gartner-tratado-de-histologia",
+      "chapter": "7 — Cartilagem e osso",
+      "section": "Ossificação endocondral",
+      "page": 120,
+      "printedPage": "119",
+      "locator": "Quadro 7.3"
+     }
+    ]
+   },
+   {
+    "q": "Onde ficam os **centros primário** e **secundários** de um osso longo?",
+    "a": "Primário na **diáfise**; secundários nas **epífises**, quase todos depois do nascimento. Entre eles, a lâmina epifisial.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Desenvolvimento dos ossos",
+      "page": 59,
+      "locator": "Figura 1.14"
+     },
+     {
+      "book": "gartner-tratado-de-histologia",
+      "chapter": "7 — Cartilagem e osso",
+      "section": "Ossificação endocondral",
+      "page": 120,
+      "printedPage": "119",
+      "locator": "Quadro 7.3"
+     }
+    ]
+   },
+   {
+    "q": "Quais são as **zonas** da lâmina epifisial?",
+    "a": "Da epífise para a diáfise: **reserva**, **proliferação**, **hipertrofia**, **calcificação** e **ossificação**.",
+    "provenance": [
+     {
+      "book": "gartner-tratado-de-histologia",
+      "chapter": "7 — Cartilagem e osso",
+      "section": "Placa epifisária — zonas",
+      "page": 122,
+      "printedPage": "121"
+     }
+    ]
+   },
+   {
+    "q": "Como o osso longo cresce em **comprimento** e em **espessura**?",
+    "a": "Comprimento: na **lâmina epifisial**. Espessura: por **aposição sob o periósteo**, com reabsorção por dentro que alarga a cavidade medular.",
+    "provenance": [
+     {
+      "book": "histologia-basica-junqueira",
+      "chapter": "8 — Tecido ósseo",
+      "section": "Crescimento, remodelação e reparação das fraturas",
+      "page": 192,
+      "printedPage": "148"
+     },
+     {
+      "book": "gartner-tratado-de-histologia",
+      "chapter": "7 — Cartilagem e osso",
+      "section": "Placa epifisária — zonas",
+      "page": 122,
+      "printedPage": "121"
+     }
+    ]
+   },
+   {
+    "q": "Quando a lâmina epifisial some, e o que fica no lugar?",
+    "a": "Entre a puberdade e a maturidade ela se ossifica (**sinostose**); na radiografia fica a **linha epifisial**.",
+    "tip": {
+     "label": "Para memorizar",
+     "text": "O calcâneo é o único osso curto com centro secundário."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Desenvolvimento dos ossos; vascularização dos ossos",
+      "page": 60
+     },
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "2 — Sistema esquelético",
+      "section": "Funções, composição e estrutura do osso",
+      "page": 19,
+      "printedPage": "12"
+     }
+    ]
+   },
+   {
+    "q": "Como se estima a **idade óssea**?",
+    "a": "Pela radiografia da **mão**: grau de calcificação dos centros e estreitamento e desaparecimento das lâminas epifisiais.",
+    "tip": {
+     "label": "Para memorizar",
+     "text": "As meninas fundem as epífises 1 a 2 anos antes."
+    },
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Anatomia clínica — punção do esterno; idade óssea",
+      "page": 63
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Anatomia clínica — deslocamento das epífises; necrose avascular",
+      "page": 64,
+      "locator": "Figura B1.5"
+     }
+    ]
+   },
+   {
+    "q": "Epífise de **pressão** × de **tração**?",
+    "a": "Pressão: nas extremidades articulares, onde o osso cresce; pode deslizar (Legg-Calvé-Perthes). Tração: onde tendões puxam (trocanteres, tuberosidade da tíbia); inflama com uso excessivo (Osgood-Schlatter).",
+    "provenance": [
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "2 — Sistema esquelético",
+      "section": "Estrutura do osso; epífises de pressão e de tração",
+      "page": 20,
+      "printedPage": "13",
+      "locator": "Figura 2.5"
+     },
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "2 — Sistema esquelético",
+      "section": "Patologias esqueléticas comuns",
+      "page": 23,
+      "printedPage": "16"
+     }
+    ]
+   },
+   {
+    "q": "**Osteoblasto**, **osteócito** e **osteoclasto**: o que cada um faz?",
+    "a": "Osteoblasto **forma** a matriz (osteoide). Osteócito, preso na matriz, a **mantém** e percebe a carga pelos canalículos. Osteoclasto, gigante e multinucleado, **reabsorve** com ácido e enzimas.",
+    "provenance": [
+     {
+      "book": "gartner-tratado-de-histologia",
+      "chapter": "7 — Cartilagem e osso",
+      "section": "Células osteoprogenitoras e osteoblastos",
+      "page": 112,
+      "printedPage": "111"
+     },
+     {
+      "book": "gartner-tratado-de-histologia",
+      "chapter": "7 — Cartilagem e osso",
+      "section": "Osteoblastos e osteócitos; o PTH e o OPGL",
+      "page": 113,
+      "printedPage": "112"
+     },
+     {
+      "book": "gartner-tratado-de-histologia",
+      "chapter": "7 — Cartilagem e osso",
+      "section": "Osteoclastos",
+      "page": 114,
+      "printedPage": "113"
+     },
+     {
+      "book": "histologia-basica-junqueira",
+      "chapter": "8 — Tecido ósseo",
+      "section": "Células — osteócitos e osteoblastos",
+      "page": 181,
+      "printedPage": "137"
+     },
+     {
+      "book": "histologia-basica-junqueira",
+      "chapter": "8 — Tecido ósseo",
+      "section": "Osteoclastos; matriz óssea",
+      "page": 182,
+      "printedPage": "138"
+     }
+    ]
+   },
+   {
+    "q": "De onde vem o **osteoclasto**?",
+    "a": "Da **fusão** de precursores da medula óssea (linhagem granulócito-macrófago) — não do osteoblasto.",
+    "provenance": [
+     {
+      "book": "gartner-tratado-de-histologia",
+      "chapter": "7 — Cartilagem e osso",
+      "section": "Osteoclastos",
+      "page": 114,
+      "printedPage": "113"
+     },
+     {
+      "book": "histologia-basica-junqueira",
+      "chapter": "8 — Tecido ósseo",
+      "section": "Osteoclastos; matriz óssea",
+      "page": 182,
+      "printedPage": "138"
+     }
+    ]
+   },
+   {
+    "q": "Como o **PTH** aumenta a reabsorção?",
+    "a": "Age nos **osteoblastos**, que liberam sinais (OPGL e um fator estimulante) que ativam os osteoclastos; o cálcio do sangue **sobe**.",
+    "tip": {
+     "label": "Atenção",
+     "text": "Quem age direto no osteoclasto é a calcitonina, para inibi-lo."
+    },
+    "provenance": [
+     {
+      "book": "gartner-tratado-de-histologia",
+      "chapter": "7 — Cartilagem e osso",
+      "section": "Osteoblastos e osteócitos; o PTH e o OPGL",
+      "page": 113,
+      "printedPage": "112"
+     },
+     {
+      "book": "gartner-tratado-de-histologia",
+      "chapter": "7 — Cartilagem e osso",
+      "section": "Reparo ósseo; histofisiologia — cálcio e hormônios",
+      "page": 125,
+      "printedPage": "124"
+     },
+     {
+      "book": "histologia-basica-junqueira",
+      "chapter": "8 — Tecido ósseo",
+      "section": "Papel metabólico; deficiências nutricionais; osteoporose",
+      "page": 193,
+      "printedPage": "149"
+     }
+    ]
+   },
+   {
+    "q": "O que é a **lei de Wolff**?",
+    "a": "O osso se adapta à carga: **pressão** estimula a reabsorção, **tração** a formação; com mais peso, espessa; no **desuso**, atrofia.",
+    "tip": {
+     "label": "Correlação clínica",
+     "text": "É o princípio do aparelho ortodôntico."
+    },
+    "provenance": [
+     {
+      "book": "gartner-tratado-de-histologia",
+      "chapter": "7 — Cartilagem e osso",
+      "section": "Osso — funções; pressão e tração",
+      "page": 111,
+      "printedPage": "110"
+     },
+     {
+      "book": "histologia-basica-junqueira",
+      "chapter": "8 — Tecido ósseo",
+      "section": "Crescimento, remodelação e reparação das fraturas",
+      "page": 192,
+      "printedPage": "148"
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Anatomia clínica — alterações ósseas e fraturas",
+      "page": 62,
+      "locator": "Figura B1.3"
+     }
+    ]
+   },
+   {
+    "q": "Quais são as etapas da **consolidação** de uma fratura?",
+    "a": "**Hematoma** → **tecido de granulação** → **calo mole** (cartilagem) → **calo duro** (osso primário) → **remodelação** em osso lamelar, sem cicatriz.",
+    "tip": {
+     "label": "Correlação clínica",
+     "text": "Na criança, consolida mais rápido; e fratura de epífise pode atrasar o crescimento."
+    },
+    "provenance": [
+     {
+      "book": "gartner-tratado-de-histologia",
+      "chapter": "7 — Cartilagem e osso",
+      "section": "Reparo ósseo",
+      "page": 124,
+      "printedPage": "123"
+     },
+     {
+      "book": "gartner-tratado-de-histologia",
+      "chapter": "7 — Cartilagem e osso",
+      "section": "Reparo ósseo; histofisiologia — cálcio e hormônios",
+      "page": 125,
+      "printedPage": "124"
+     },
+     {
+      "book": "histologia-basica-junqueira",
+      "chapter": "8 — Tecido ósseo",
+      "section": "Crescimento, remodelação e reparação das fraturas",
+      "page": 192,
+      "printedPage": "148"
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Anatomia clínica — alterações ósseas e fraturas",
+      "page": 62,
+      "locator": "Figura B1.3"
+     }
+    ]
+   },
+   {
+    "q": "**Osteoporose** × **osteomalácia**?",
+    "a": "Osteoporose: matriz normal, **menos osso** (reabsorção > formação; pós-menopausa, idosos, imobilizados). Osteomalácia: falta de **vitamina D**, a matriz **não mineraliza** (no adulto; na criança, raquitismo).",
+    "provenance": [
+     {
+      "book": "histologia-basica-junqueira",
+      "chapter": "8 — Tecido ósseo",
+      "section": "Papel metabólico; deficiências nutricionais; osteoporose",
+      "page": 193,
+      "printedPage": "149"
+     },
+     {
+      "book": "gartner-tratado-de-histologia",
+      "chapter": "7 — Cartilagem e osso",
+      "section": "Hormônios; osteoporose; efeitos nutricionais",
+      "page": 126,
+      "printedPage": "125",
+      "locator": "Quadro 7.4"
+     },
+     {
+      "book": "gartner-tratado-de-histologia",
+      "chapter": "7 — Cartilagem e osso",
+      "section": "Osteomalácia e escorbuto",
+      "page": 127,
+      "printedPage": "126"
+     }
+    ]
+   },
+   {
+    "q": "Por que a osteoporose é comum na **pós-menopausa**?",
+    "a": "O **estrógeno** ativa os osteoblastos; sem ele, a atividade dos osteoclastos supera a formação.",
+    "provenance": [
+     {
+      "book": "gartner-tratado-de-histologia",
+      "chapter": "7 — Cartilagem e osso",
+      "section": "Hormônios; osteoporose; efeitos nutricionais",
+      "page": 126,
+      "printedPage": "125",
+      "locator": "Quadro 7.4"
+     },
+     {
+      "book": "histologia-basica-junqueira",
+      "chapter": "8 — Tecido ósseo",
+      "section": "Papel metabólico; deficiências nutricionais; osteoporose",
+      "page": 193,
+      "printedPage": "149"
+     }
+    ]
+   },
+   {
+    "q": "O que é a fratura em **galho verde**?",
+    "a": "Fratura **incompleta**, causada pela curvatura do osso da criança em crescimento.",
+    "provenance": [
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "1",
+      "section": "Anatomia clínica — alterações ósseas e fraturas",
+      "page": 62,
+      "locator": "Figura B1.3"
+     },
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "2 — Sistema esquelético",
+      "section": "Patologias esqueléticas comuns",
+      "page": 23,
+      "printedPage": "16"
+     }
+    ]
+   },
+   {
+    "q": "O que é **osteomielite**, e quando o risco aumenta?",
+    "a": "Infecção do osso, quase sempre bacteriana; o risco é maior na **fratura exposta** e na agulha de infusão intraóssea deixada mais de 24 horas.",
+    "provenance": [
+     {
+      "book": "cinesiologia-clinica-e-anatomia",
+      "chapter": "2 — Sistema esquelético",
+      "section": "Patologias esqueléticas comuns",
+      "page": 23,
+      "printedPage": "16"
+     },
+     {
+      "book": "moore-anatomia-clinica",
+      "chapter": "7",
+      "section": "Anatomia clínica — infusão intraóssea na tíbia",
+      "page": 942
+     }
+    ]
    }
   ]
  },
