@@ -610,6 +610,42 @@ export const bookDisciplines: readonly BookDisciplineLink[] = [
     bibliographyType: "acervo_da_turma",
     priority: 3,
   },
+  {
+    bookId: "ms-pagina-saude-ambiental",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "oms-clima-saude-2023",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "oms-uma-so-saude-2026",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "veiga-2020-saude-sustentabilidade",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "moraes-filho-2024-enfermagem-saude-planetaria",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
+  {
+    bookId: "dias-2009-saude-ambiental-aps",
+    disciplineId: "iescg-1",
+    bibliographyType: "acervo_da_turma",
+    priority: 3,
+  },
   // ----------------------------------------------------------------- HM I
   {
     bookId: "codigo-de-etica-medica-2019",

@@ -115,6 +115,13 @@ export const BOOK_SHORT: Readonly<Record<string, string>> = {
     "Ministério da Saúde, Caderno de Atenção Domiciliar v. 1, 2012",
   "ms-pagina-melhor-em-casa": "Ministério da Saúde, página “Melhor em Casa”",
   "pereira-2009-genograma-ecomapa": "Pereira et al., Rev Bras Enferm, 2009",
+  "ms-pagina-saude-ambiental": "Ministério da Saúde, páginas de saúde ambiental",
+  "oms-clima-saude-2023": "OMS, Climate change and health (2023)",
+  "oms-uma-so-saude-2026": "OMS, One Health (2026)",
+  "veiga-2020-saude-sustentabilidade": "Veiga, Estudos Avançados, 2020",
+  "moraes-filho-2024-enfermagem-saude-planetaria":
+    "Moraes Filho e Tavares, Texto Contexto Enferm, 2024",
+  "dias-2009-saude-ambiental-aps": "Dias et al., Ciênc Saúde Coletiva, 2009",
 };
 
 /** "Moore, 9ª ed., cap. 3 — Plexo braquial · Quadro 3.8 · PDF p. 291". */

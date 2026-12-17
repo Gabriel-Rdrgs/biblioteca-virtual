@@ -51,6 +51,7 @@ import { susApsPromocaoDaSaude } from "./sus-aps-promocao-da-saude";
 import { susApsEducacaoEmSaude } from "./sus-aps-educacao-em-saude";
 import { susApsVisitaDomiciliarAcs } from "./sus-aps-visita-domiciliar-acs";
 import { susApsAbordagemFamiliarComunitaria } from "./sus-aps-abordagem-familiar-comunitaria";
+import { susApsSaudePlanetaria } from "./sus-aps-saude-planetaria";
 import { susApsHistoriaPoliticas } from "./sus-aps-historia-politicas-saude";
 import { susApsReformaSanitaria } from "./sus-aps-reforma-sanitaria";
 
@@ -105,6 +106,7 @@ export const lessons: readonly Lesson[] = [
   susApsEducacaoEmSaude,
   susApsVisitaDomiciliarAcs,
   susApsAbordagemFamiliarComunitaria,
+  susApsSaudePlanetaria,
 ];
 
 const BY_AXIS = new Map(lessons.map((l) => [`${l.areaId}/${l.axisId}`, l]));
