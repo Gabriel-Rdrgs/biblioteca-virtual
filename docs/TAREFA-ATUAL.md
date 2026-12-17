@@ -43,7 +43,7 @@ imagem, esquema ou 3D. Brief do Gabriel de 11/12/2026 (Partes A, B e C).
 
 ## Próximos passos
 
-0. **IESCG I (brief de 12/12):** T1 a T6 prontos para o Gabriel revisar em `/topicos?materia=iescg-1`; próximo lote: T7 (saúde planetária). Questões novas usam a escala de dificuldade de 5 níveis (rubrica A–E). A BVS (portarias) ainda recusa o container; slides das professoras usados como roteiro.
+0. **IESCG I (brief de 12/12):** T1 a T7 prontos para o Gabriel revisar em `/topicos?materia=iescg-1`; falta o eixo das PIC (`apoio-pic-portfolio`) e o módulo 8. Questões novas usam a escala de dificuldade de 5 níveis (rubrica A–E). A BVS (portarias) ainda recusa o container; slides das professoras usados como roteiro.
 
 1. Ajustes do Gabriel no piloto (esquemas, escolha das fotos, legendas).
 2. Demais aulas de anatomia (feitas: referenciais e osteologia; `irrigacao-ms` abaixo da meta),
@@ -70,10 +70,10 @@ imagem, esquema ou 3D. Brief do Gabriel de 11/12/2026 (Partes A, B e C).
 
 ## Registro de andamento
 
-| Data       | Quem   | O que foi feito                                                                                                                                                                                                                              | Próximo passo                       |
-| ---------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| 13/12/2026 | Claude | Dificuldade em 5 níveis: 536 questões (menos IESCG I) e 57 estações classificadas, DIFICULDADE.md e selo no modo rápido, simulado, resultado e prova prática. Check verde (927); e2e novo 9/9 (os 4 de simulados já falhavam).               | Classificar IESCG I quando liberado |
-| 13/12/2026 | Claude | IESCG I lote T5: 6 aulas (desigualdades, população negra, indígena, campo e águas, deficiência, trabalhador), 24 quadros, 60 objetivas e 12 discursivas na escala 1–5, 150 cartões. Check verde (1005); e2e 53 ok.                           | Gabriel revisa; lote T6             |
-| 13/12/2026 | Claude | IESCG I lote T6: aulas de promoção da saúde (Ottawa, prevenção × promoção, PNPS) e de educação em saúde (PNEPS, continuada, PNEP-SUS), 11 quadros, 20 objetivas e 4 discursivas na escala 1–5, 50 cartões. Check verde (1050); e2e 52 ok.    | Gabriel revisa; lote T4 (ACS)       |
-| 13/12/2026 | Claude | IESCG I lote T4: aulas de visita domiciliar e ACS (Lei 11.350, AD1, CF art. 198) e de abordagem familiar (genograma, ecomapa, cuidador), 10 quadros, 20 objetivas e 5 discursivas na escala 1–5, 50 cartões. Check verde (1082); e2e 52 ok.  | Gabriel revisa; lote T7             |
-| 15/12/2026 | Claude | Osteologia (anatomia/osteologia-geral): aula de 10 seções com 6 esquemas e renders do atlas 3D, 36 pontos com fonte, 14 objetivas e 4 discursivas (níveis 1–5), baralho de 44 cartões; atlas ganhou `?lado=`. Check verde (1101); e2e 32 ok. | Gabriel sobe as imagens e revisa    |
+| Data       | Quem   | O que foi feito                                                                                                                                                                                                                              | Próximo passo                    |
+| ---------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| 13/12/2026 | Claude | IESCG I lote T5: 6 aulas (desigualdades, população negra, indígena, campo e águas, deficiência, trabalhador), 24 quadros, 60 objetivas e 12 discursivas na escala 1–5, 150 cartões. Check verde (1005); e2e 53 ok.                           | Gabriel revisa; lote T6          |
+| 13/12/2026 | Claude | IESCG I lote T6: aulas de promoção da saúde (Ottawa, prevenção × promoção, PNPS) e de educação em saúde (PNEPS, continuada, PNEP-SUS), 11 quadros, 20 objetivas e 4 discursivas na escala 1–5, 50 cartões. Check verde (1050); e2e 52 ok.    | Gabriel revisa; lote T4 (ACS)    |
+| 13/12/2026 | Claude | IESCG I lote T4: aulas de visita domiciliar e ACS (Lei 11.350, AD1, CF art. 198) e de abordagem familiar (genograma, ecomapa, cuidador), 10 quadros, 20 objetivas e 5 discursivas na escala 1–5, 50 cartões. Check verde (1082); e2e 52 ok.  | Gabriel revisa; lote T7          |
+| 17/12/2026 | Claude | IESCG I lote T7: aula de saúde planetária (conceitos, CF e Lei 8.080, clima pela OMS, vigilância ambiental, AdaptaSUS, do ambiente à UBS), 6 quadros, 10 objetivas e 2 discursivas na escala 1–5, 25 cartões. Check verde (1118); e2e ok.    | Gabriel revisa; eixo das PIC     |
+| 15/12/2026 | Claude | Osteologia (anatomia/osteologia-geral): aula de 10 seções com 6 esquemas e renders do atlas 3D, 36 pontos com fonte, 14 objetivas e 4 discursivas (níveis 1–5), baralho de 44 cartões; atlas ganhou `?lado=`. Check verde (1101); e2e 32 ok. | Gabriel sobe as imagens e revisa |
