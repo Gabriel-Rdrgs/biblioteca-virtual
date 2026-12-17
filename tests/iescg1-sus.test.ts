@@ -19,6 +19,7 @@ import { susApsPromocaoDaSaude } from "@/lib/data/topicos/aulas/sus-aps-promocao
 import { susApsEducacaoEmSaude } from "@/lib/data/topicos/aulas/sus-aps-educacao-em-saude";
 import { susApsVisitaDomiciliarAcs } from "@/lib/data/topicos/aulas/sus-aps-visita-domiciliar-acs";
 import { susApsAbordagemFamiliarComunitaria } from "@/lib/data/topicos/aulas/sus-aps-abordagem-familiar-comunitaria";
+import { susApsSaudePlanetaria } from "@/lib/data/topicos/aulas/sus-aps-saude-planetaria";
 import { lessonCoverage } from "@/lib/domain/lesson-coverage";
 import { BOOK_SHORT } from "@/lib/domain/provenance";
 import { provenanceSchema } from "@/lib/domain/provenance-schema";
@@ -152,6 +153,13 @@ const CASOS: readonly Caso[] = [
     nome: "Abordagem familiar e comunitária",
     lesson: susApsAbordagemFamiliarComunitaria,
     deck: "iescg-abordagem-familiar-comunitaria",
+    discursivas: 2,
+    escala: "1-5",
+  },
+  {
+    nome: "Saúde planetária",
+    lesson: susApsSaudePlanetaria,
+    deck: "iescg-saude-planetaria",
     discursivas: 2,
     escala: "1-5",
   },

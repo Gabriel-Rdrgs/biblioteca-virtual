@@ -6142,5 +6142,195 @@
    }
   ],
   "images": []
+ },
+ {
+  "id": "oficial:iescg-saude-planetaria",
+  "slug": "iescg-saude-planetaria",
+  "origin": "oficial",
+  "title": "Saúde planetária e meio ambiente",
+  "description": "Saúde ambiental, Uma Só Saúde e saúde planetária, o ambiente na CF e na Lei 8.080, clima e saúde (OMS), vigilância em saúde ambiental, AdaptaSUS e o papel da atenção primária.",
+  "disciplineId": "iescg-1",
+  "areaId": "sus-aps",
+  "collection": "SUS e atenção primária",
+  "color": "#4a7a54",
+  "sourceNote": "Escrito a partir da aula do eixo: CF e Lei 8.080 (Planalto), páginas de saúde ambiental do Ministério, fact sheets da OMS e artigos da SciELO, lidos em 17/12/2026. Pendente de revisão da turma.",
+  "cards": [
+   {
+    "id": "iescg-pl-01",
+    "kind": "texto",
+    "front": "CF, art. 225",
+    "back": "Todos têm direito ao **meio ambiente ecologicamente equilibrado**, também para as futuras gerações.",
+    "axisId": "saude-planetaria"
+   },
+   {
+    "id": "iescg-pl-02",
+    "kind": "texto",
+    "front": "Quem deve defender o meio ambiente, pelo art. 225?",
+    "back": "O **poder público** e a **coletividade**.",
+    "axisId": "saude-planetaria"
+   },
+   {
+    "id": "iescg-pl-03",
+    "kind": "texto",
+    "front": "CF, art. 200, VIII",
+    "back": "O SUS **colabora na proteção do meio ambiente**, inclusive o do trabalho.",
+    "axisId": "saude-planetaria"
+   },
+   {
+    "id": "iescg-pl-04",
+    "kind": "texto",
+    "front": "Lei 8.080, art. 3º, e o ambiente",
+    "back": "Meio ambiente e saneamento básico estão entre os **determinantes** da saúde.",
+    "axisId": "saude-planetaria"
+   },
+   {
+    "id": "iescg-pl-05",
+    "kind": "texto",
+    "front": "Lei 8.080, art. 6º, II",
+    "back": "Participação do SUS na política e nas ações de **saneamento básico**.",
+    "axisId": "saude-planetaria"
+   },
+   {
+    "id": "iescg-pl-06",
+    "kind": "texto",
+    "front": "Lei 8.080, art. 18, VI",
+    "back": "O município colabora na fiscalização das **agressões ao ambiente** que afetam a saúde.",
+    "axisId": "saude-planetaria"
+   },
+   {
+    "id": "iescg-pl-07",
+    "kind": "texto",
+    "front": "Saúde ambiental, para o Ministério",
+    "back": "Estuda e reduz os impactos de fatores ambientais, **naturais ou humanos**, sobre a saúde.",
+    "axisId": "saude-planetaria"
+   },
+   {
+    "id": "iescg-pl-08",
+    "kind": "texto",
+    "front": "Vigilância em saúde ambiental",
+    "back": "Ações para **identificar e monitorar** mudanças nos fatores ambientais que afetam a saúde.",
+    "axisId": "saude-planetaria"
+   },
+   {
+    "id": "iescg-pl-09",
+    "kind": "texto",
+    "front": "Vigiagua",
+    "back": "Vigilância da **água para consumo humano**.",
+    "axisId": "saude-planetaria"
+   },
+   {
+    "id": "iescg-pl-10",
+    "kind": "texto",
+    "front": "Vigiar",
+    "back": "Vigilância dos efeitos da **poluição do ar** na saúde.",
+    "axisId": "saude-planetaria"
+   },
+   {
+    "id": "iescg-pl-11",
+    "kind": "texto",
+    "front": "Vigipeq",
+    "back": "Populações expostas a **substâncias químicas**: agrotóxicos, amianto, mercúrio, benzeno, chumbo.",
+    "axisId": "saude-planetaria"
+   },
+   {
+    "id": "iescg-pl-12",
+    "kind": "texto",
+    "front": "ARSH",
+    "back": "**Avaliação de risco** à saúde de populações expostas a contaminantes.",
+    "axisId": "saude-planetaria"
+   },
+   {
+    "id": "iescg-pl-13",
+    "kind": "texto",
+    "front": "Uma Só Saúde, para a OMS",
+    "back": "Abordagem que integra a saúde de **pessoas, animais, plantas e ecossistemas**.",
+    "axisId": "saude-planetaria"
+   },
+   {
+    "id": "iescg-pl-14",
+    "kind": "texto",
+    "front": "Doenças infecciosas emergentes vindas de animais",
+    "back": "**Mais de 60%**, segundo a OMS.",
+    "axisId": "saude-planetaria"
+   },
+   {
+    "id": "iescg-pl-15",
+    "kind": "texto",
+    "front": "Saúde planetária",
+    "back": "Saúde da **civilização humana** e do estado dos **sistemas naturais** de que ela depende.",
+    "axisId": "saude-planetaria"
+   },
+   {
+    "id": "iescg-pl-16",
+    "kind": "texto",
+    "front": "Relatório que consolidou a saúde planetária",
+    "back": "Comissão **Rockefeller Foundation–Lancet**, de **2015** (Whitmee e colaboradores).",
+    "axisId": "saude-planetaria"
+   },
+   {
+    "id": "iescg-pl-17",
+    "kind": "texto",
+    "front": "Fronteiras planetárias",
+    "back": "Proposta de **Rockström** e colaboradores, de **2009**.",
+    "axisId": "saude-planetaria"
+   },
+   {
+    "id": "iescg-pl-18",
+    "kind": "texto",
+    "front": "Crítica de Veiga (2020) ao termo",
+    "back": "A definição seria quase igual à de **desenvolvimento sustentável**; “saúde global” seria mais adequado.",
+    "axisId": "saude-planetaria"
+   },
+   {
+    "id": "iescg-pl-19",
+    "kind": "texto",
+    "front": "Clima, segundo a OMS",
+    "back": "Um **multiplicador de ameaças** à saúde.",
+    "axisId": "saude-planetaria"
+   },
+   {
+    "id": "iescg-pl-20",
+    "kind": "texto",
+    "front": "Efeitos diretos do clima na saúde",
+    "back": "Ondas de **calor**, tempestades, **enchentes**, secas e incêndios.",
+    "axisId": "saude-planetaria"
+   },
+   {
+    "id": "iescg-pl-21",
+    "kind": "texto",
+    "front": "Efeitos indiretos do clima na saúde",
+    "back": "Alimento, água, **vetores**, zoonoses, saúde mental, renda e serviços de saúde.",
+    "axisId": "saude-planetaria"
+   },
+   {
+    "id": "iescg-pl-22",
+    "kind": "texto",
+    "front": "Quem o clima atinge primeiro, para a OMS?",
+    "back": "Os **mais vulneráveis**, que menos contribuíram para o problema.",
+    "axisId": "saude-planetaria"
+   },
+   {
+    "id": "iescg-pl-23",
+    "kind": "texto",
+    "front": "AdaptaSUS",
+    "back": "Plano de **adaptação do SUS à mudança do clima**, lançado em novembro de **2025**.",
+    "axisId": "saude-planetaria"
+   },
+   {
+    "id": "iescg-pl-24",
+    "kind": "texto",
+    "front": "Princípio central do AdaptaSUS",
+    "back": "A **equidade**.",
+    "axisId": "saude-planetaria"
+   },
+   {
+    "id": "iescg-pl-25",
+    "kind": "texto",
+    "front": "Territorialização e saúde ambiental",
+    "back": "Ajuda a **reconhecer riscos** do ambiente e dos processos produtivos do território.",
+    "axisId": "saude-planetaria"
+   }
+  ],
+  "images": []
  }
 ]

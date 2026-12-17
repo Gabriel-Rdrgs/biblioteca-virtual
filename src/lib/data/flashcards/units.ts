@@ -199,6 +199,10 @@ export const deckUnits: Readonly<Record<string, readonly DeckUnit[]>> = {
       title: "Território e família",
       slugs: ["iescg-visita-domiciliar-acs", "iescg-abordagem-familiar-comunitaria"],
     },
+    {
+      title: "Saúde planetária",
+      slugs: ["iescg-saude-planetaria"],
+    },
   ],
   "aes-1": [
     {
