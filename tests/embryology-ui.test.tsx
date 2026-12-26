@@ -50,7 +50,7 @@ describe("EmbryologyExplorer", () => {
     await user.click(screen.getByRole("tab", { name: /Mórula → Blastocisto/i }));
     expect(screen.getByRole("button", { name: /3\. Fluido uterino/i })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /O que está acontecendo\?/i }));
-    expect(screen.getByText(/zona pelúcida/i)).toBeInTheDocument();
+    expect(screen.getByText(/sem aumento do volume total do concepto/i)).toBeInTheDocument();
     await user.click(screen.getByRole("tab", { name: /Linha do tempo/i }));
 
     // Alterna para o Esquema 2D, troca para a 4ª semana e seleciona Notocorda.
