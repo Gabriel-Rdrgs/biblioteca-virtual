@@ -160,40 +160,6 @@ function reliefStageIndexAtDay(day: number): number {
   return idx >= 0 ? idx : RELIEF_STAGES.length - 1;
 }
 
-/** Gera um mapa de relevo anatômico suave diretamente da prancha médica (fallback imediato
- *  enquanto o mapa de profundidade do Depth-Anything-V2 do Colab não foi baixado). */
-function buildReliefDepthFromImage(THREE: typeof ThreeNS, img: HTMLImageElement): ThreeNS.CanvasTexture | null {
-  if (typeof document === "undefined" || !img.naturalWidth) return null;
-  const size = 256;
-  const c = document.createElement("canvas");
-  c.width = size;
-  c.height = size;
-  const ctx = c.getContext("2d");
-  if (!ctx) return null;
-  ctx.filter = "blur(2.5px)";
-  ctx.drawImage(img, 0, 0, size, size);
-  ctx.filter = "none";
-  const data = ctx.getImageData(0, 0, size, size);
-  const px = data.data;
-  for (let i = 0; i < px.length; i += 4) {
-    const r = px[i] ?? 245;
-    const g = px[i + 1] ?? 240;
-    const b = px[i + 2] ?? 230;
-    // Fundo escuro (#0b101b) fica em Z = 0; estruturas biológicas iluminadas sobem em relevo 3D!
-    const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-    const chroma = (Math.max(r, g, b) - Math.min(r, g, b)) / 255;
-    const elevation = lum < 0.12 && chroma < 0.12 ? 0 : Math.max(0, Math.min(255, Math.round(lum * 210 + chroma * 75)));
-    px[i] = elevation;
-    px[i + 1] = elevation;
-    px[i + 2] = elevation;
-    px[i + 3] = 255;
-  }
-  ctx.putImageData(data, 0, 0);
-  const tex = new THREE.CanvasTexture(c);
-  tex.needsUpdate = true;
-  return tex;
-}
-
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const smooth = (t: number) => {
   const c = clamp01(t);
@@ -244,19 +210,19 @@ function makeBioMat(
   color: number,
   bump: ThreeNS.Texture | null,
   opacity = 1,
-  roughness = 0.44,
+  roughness = 0.56,
 ): ThreeNS.MeshPhysicalMaterial {
   return new THREE.MeshPhysicalMaterial({
     color,
     roughness,
-    metalness: 0.04,
-    clearcoat: 0.28,
-    clearcoatRoughness: 0.35,
+    metalness: 0.0,
+    clearcoat: 0.08,
+    clearcoatRoughness: 0.55,
     bumpMap: bump ?? undefined,
-    bumpScale: bump ? 0.035 : 0,
+    bumpScale: bump ? 0.028 : 0,
     transparent: opacity < 1,
     opacity,
-    side: opacity < 1 ? THREE.DoubleSide : THREE.FrontSide,
+    side: THREE.DoubleSide,
   });
 }
 
@@ -299,11 +265,37 @@ function buildContinuousRig(THREE: typeof ThreeNS, bump: ThreeNS.Texture | null)
   const blastocyst = new THREE.Group();
   groupA.add(blastocyst);
 
-  const trophoShell = new THREE.Mesh(
-    new THREE.SphereGeometry(1.45, 34, 24, 0, Math.PI * 1.38),
-    makeBioMat(THREE, 0xf472b6, bump, 0.42, 0.3),
+  // Epitélio celular do trofoblasto: 120 células achatadas em esfera de Fibonacci com janela de corte frontal
+  // (técnica adaptada de pratikgx/embryo-explorer, MIT — 1 único draw call via InstancedMesh a 60fps!)
+  const TROPHO_CELL_COUNT = 120;
+  const trophoCellGeo = new THREE.SphereGeometry(0.18, 14, 10);
+  const trophoShell = new THREE.InstancedMesh(
+    trophoCellGeo,
+    makeBioMat(THREE, 0xf472b6, bump, 0.92, 0.52),
+    TROPHO_CELL_COUNT,
   );
-  tag("A", blastocyst, trophoShell, "trofoblasto", 0xf472b6, 0.42);
+  const dummy = new THREE.Object3D();
+  const upVec = new THREE.Vector3(0, 1, 0);
+  let placed = 0;
+  for (let i = 0; i < 165 && placed < TROPHO_CELL_COUNT; i++) {
+    const a = i * 2.3999632;
+    const y = 1 - (2 * (i + 0.5)) / 165;
+    const rr = Math.sqrt(Math.max(0, 1 - y * y));
+    const nx = Math.cos(a) * rr;
+    const nz = Math.sin(a) * rr;
+    // Mantém janela de corte frontal (+Z/+X) aberta para revelar blastocele e embrioblasto internos!
+    if (nz > 0.38 && nx > -0.35) continue;
+    const posVec = new THREE.Vector3(nx * 1.42, y * 1.42, nz * 1.42);
+    dummy.position.copy(posVec);
+    dummy.quaternion.setFromUnitVectors(upVec, posVec.clone().normalize());
+    dummy.scale.set(1.15, 0.55, 1.15);
+    dummy.updateMatrix();
+    trophoShell.setMatrixAt(placed, dummy.matrix);
+    placed++;
+  }
+  trophoShell.count = placed;
+  trophoShell.instanceMatrix.needsUpdate = true;
+  tag("A", blastocyst, trophoShell, "trofoblasto", 0xf472b6, 0.92);
 
   // Blastocele com SHADER GLSL de fluido osmótico vivo (infla de 0 -> 1 na cavitação!)
   const { material: blastFluidMat, uniforms: blastFluidUniforms } = createBlastocoelFluidMaterial(THREE);
@@ -1151,40 +1143,14 @@ export function Embryo3DViewer({
         scene.add(rig.root);
 
         // =====================================================================
-        // MODO RELEVO 3D + MODELOS GLB GERADOS PELO COLAB A PARTIR DAS PRANCHAS
+        // CARREGADOR DE MODELOS 3D .GLB 360° (SEM PLANOS 2.5D!)
         // =====================================================================
         const reliefRoot = new THREE.Group();
         scene.add(reliefRoot);
 
-        const reliefGeo = new THREE.PlaneGeometry(6.6, 4.6, 96, 96);
-        const reliefMat = new THREE.MeshStandardMaterial({
-          color: 0xffffff,
-          roughness: 0.48,
-          metalness: 0.05,
-          displacementScale: 0.85,
-          displacementBias: -0.15,
-          side: THREE.DoubleSide,
-        });
-        const reliefMesh = new THREE.Mesh(reliefGeo, reliefMat);
-        reliefRoot.add(reliefMesh);
-
-        // Moldura discreta de lâmina anatômica em 3D
-        const frameGeo = new THREE.BoxGeometry(6.85, 4.85, 0.16);
-        const frameMat = new THREE.MeshStandardMaterial({
-          color: 0x161f33,
-          roughness: 0.65,
-          metalness: 0.2,
-        });
-        const frameMesh = new THREE.Mesh(frameGeo, frameMat);
-        frameMesh.position.z = -0.22;
-        reliefRoot.add(frameMesh);
-
         const glbContainer = new THREE.Group();
         reliefRoot.add(glbContainer);
 
-        const texLoader = new THREE.TextureLoader();
-        const plateTexCache = new Map<string, ThreeNS.Texture>();
-        const depthTexCache = new Map<string, ThreeNS.Texture>();
         const glbCache = new Map<
           string,
           { model: ThreeNS.Object3D; mixer: ThreeNS.AnimationMixer | null; duration: number } | null
@@ -1202,76 +1168,15 @@ export function Embryo3DViewer({
           const spec = RELIEF_STAGES[idx];
           if (!spec) return;
 
-          // 1) Carrega textura da prancha médica
-          const cachedPlate = plateTexCache.get(spec.id);
-          if (cachedPlate) {
-            reliefMat.map = cachedPlate;
-            reliefMat.needsUpdate = true;
-          } else {
-            texLoader.load(spec.plateUrl, (tex) => {
-              if (disposed) {
-                tex.dispose();
-                return;
-              }
-              tex.colorSpace = THREE.SRGBColorSpace;
-              plateTexCache.set(spec.id, tex);
-              if (reliefStageIndexAtDay(stateRef.current.day) === idx) {
-                reliefMat.map = tex;
-                reliefMat.needsUpdate = true;
-              }
-              // Fallback imediato de relevo 3D caso o Depth-Anything-V2 ainda não tenha sido baixado
-              if (!depthTexCache.has(spec.id) && tex.image instanceof HTMLImageElement) {
-                const autoDepth = buildReliefDepthFromImage(THREE, tex.image);
-                if (autoDepth) {
-                  depthTexCache.set(spec.id, autoDepth);
-                  if (reliefStageIndexAtDay(stateRef.current.day) === idx) {
-                    reliefMat.displacementMap = autoDepth;
-                    reliefMat.needsUpdate = true;
-                  }
-                }
-              }
-            });
-          }
-
-          // 2) Tenta carregar mapa de profundidade real do Depth-Anything-V2 (Colab GPU)
-          const cachedDepth = depthTexCache.get(spec.id);
-          if (cachedDepth) {
-            reliefMat.displacementMap = cachedDepth;
-            reliefMat.needsUpdate = true;
-          }
-          fetch(spec.depthUrl, { method: "HEAD" })
-            .then((res) => {
-              if (!res.ok || disposed) return;
-              texLoader.load(spec.depthUrl, (dTex) => {
-                if (disposed) {
-                  dTex.dispose();
-                  return;
-                }
-                depthTexCache.set(spec.id, dTex);
-                if (reliefStageIndexAtDay(stateRef.current.day) === idx) {
-                  reliefMat.displacementMap = dTex;
-                  reliefMat.displacementScale = 1.05;
-                  reliefMat.needsUpdate = true;
-                }
-              });
-            })
-            .catch(() => {
-              // Sem depth map do Colab ainda — mantém relevo automático
-            });
-
-          // 3) Carrega modelo 3D .glb 360° do Colab com suporte nativo a AnimationMixer (clips/shape keys do Blender!)
+          // Carrega modelo 3D .glb 360° real com suporte nativo a AnimationMixer + DRACOLoader
           glbContainer.clear();
           activeGlbEntry = null;
           const cachedGlb = glbCache.get(spec.id);
           if (cachedGlb) {
             glbContainer.add(cachedGlb.model);
             activeGlbEntry = { ...cachedGlb, minDay: spec.minDay, maxDay: spec.maxDay };
-            reliefMesh.visible = false;
-            frameMesh.visible = false;
             return;
           }
-          reliefMesh.visible = true;
-          frameMesh.visible = true;
           if (!glbCache.has(spec.id)) {
             glbCache.set(spec.id, null);
             fetch(spec.glbUrl, { method: "HEAD" })
@@ -1319,13 +1224,11 @@ export function Embryo3DViewer({
                     glbContainer.clear();
                     glbContainer.add(model);
                     activeGlbEntry = { ...entry, minDay: spec.minDay, maxDay: spec.maxDay };
-                    reliefMesh.visible = false;
-                    frameMesh.visible = false;
                   }
                 });
               })
               .catch(() => {
-                // Sem GLB do Colab ainda — mantém fallback
+                // Sem GLB disponível para este estágio
               });
           }
         };
@@ -1433,7 +1336,6 @@ export function Embryo3DViewer({
             const pulse = 1 + Math.sin(elapsed * 1.5) * 0.025;
             reliefRoot.rotation.y = Math.sin(elapsed * 0.45) * 0.18;
             reliefRoot.rotation.x = Math.cos(elapsed * 0.35) * 0.05;
-            reliefMat.displacementScale = (exp ? 1.35 : 0.85) * (1 + Math.sin(elapsed * 1.4) * 0.06);
             // Se o .glb tiver AnimationClip real do Blender (Fase 4), faz scrub sincronizado ao `day`!
             if (activeGlbEntry?.mixer && activeGlbEntry.duration > 0) {
               const span = Math.max(0.01, activeGlbEntry.maxDay - activeGlbEntry.minDay);
@@ -1531,12 +1433,6 @@ export function Embryo3DViewer({
           renderer.domElement.removeEventListener("pointerleave", onPointerLeave);
           controls.dispose();
           bump?.dispose();
-          reliefGeo.dispose();
-          reliefMat.dispose();
-          frameGeo.dispose();
-          frameMat.dispose();
-          plateTexCache.forEach((t) => t.dispose());
-          depthTexCache.forEach((t) => t.dispose());
           rig.tagged.forEach((t) => {
             t.mesh.geometry.dispose();
             (t.mesh.material as ThreeNS.Material).dispose();

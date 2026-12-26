@@ -155,12 +155,27 @@ function drawCurvedArrow(
   ctx.restore();
 }
 
+interface SpriteSheetMeta {
+  readonly sheetUrl: string;
+  readonly frames: number;
+  readonly cols: number;
+  readonly rows: number;
+  readonly cellWidth: number;
+  readonly cellHeight: number;
+}
+
+interface SpriteSheetAsset {
+  meta: SpriteSheetMeta | null;
+  image: HTMLImageElement | null;
+}
+
 function renderMorulaFrame(
   ctx: CanvasRenderingContext2D,
   progress: number,
   elapsed: number,
   morulaImg?: HTMLImageElement,
   blastImg?: HTMLImageElement,
+  spriteAsset?: SpriteSheetAsset,
 ) {
   const W = 720;
   const H = 390;
@@ -169,6 +184,61 @@ function renderMorulaFrame(
 
   ctx.fillStyle = "#0b101b";
   ctx.fillRect(0, 0, W, H);
+
+  // 0. MODO PRIORITÁRIO: Sprite Sheet 2D animado gerado na GPU do Colab (32 sprites estilo jogo!)
+  if (
+    spriteAsset?.meta &&
+    spriteAsset.image?.complete &&
+    spriteAsset.image.naturalWidth > 0 &&
+    spriteAsset.meta.frames > 1
+  ) {
+    const m = spriteAsset.meta;
+    const t = clamp01(progress / 6);
+    const frameIdx = Math.min(m.frames - 1, Math.round(t * (m.frames - 1)));
+    const col = frameIdx % m.cols;
+    const row = Math.floor(frameIdx / m.cols);
+    const sx = col * m.cellWidth;
+    const sy = row * m.cellHeight;
+    const drawSize = Math.min(W, H) * 0.96;
+    ctx.drawImage(
+      spriteAsset.image,
+      sx,
+      sy,
+      m.cellWidth,
+      m.cellHeight,
+      (W - drawSize) / 2,
+      (H - drawSize) / 2,
+      drawSize,
+      drawSize,
+    );
+
+    const compactT = seg(progress, 0.5, 1.5);
+    const fluidInT = seg(progress, 1.5, 2.6);
+    const cavityT = seg(progress, 2.2, 4.6);
+    const trophoT = seg(progress, 3.4, 4.8);
+    const icmT = seg(progress, 4.3, 5.5);
+    const finalT = seg(progress, 5.3, 6.0);
+    const flowAlpha = fluidInT * (1 - finalT * 0.72);
+    if (flowAlpha > 0.05) {
+      const angles = [0.45, 1.1, 2.05, 2.7, 3.6, 5.8];
+      for (let i = 0; i < angles.length; i++) {
+        const a = angles[i]!;
+        const x0 = cx + Math.cos(a) * 195;
+        const y0 = cy + Math.sin(a) * 195;
+        const x1 = cx + Math.cos(a) * 102;
+        const y1 = cy + Math.sin(a) * 102;
+        drawCurvedArrow(ctx, x0, y0, (x0 + x1) / 2, (y0 + y1) / 2 - 8, x1, y1, "#38bdf8", flowAlpha * 0.9);
+      }
+    }
+    drawCallout(ctx, cx + 148, cy - 35, 606, 94, "Zona pelúcida", "#e2b552", 0.95);
+    if (compactT > 0.35 && cavityT < 0.45) {
+      drawCallout(ctx, cx - 95, cy - 28, 128, 108, "Junções celulares (E-caderina)", "#facc15", compactT);
+    }
+    if (cavityT > 0.25) drawCallout(ctx, cx, cy + 45, 128, 294, "Blastocele", "#38bdf8", cavityT);
+    if (trophoT > 0.25) drawCallout(ctx, cx + 128, cy + 8, 604, 210, "Trofoblasto", "#f472b6", trophoT);
+    if (icmT > 0.25) drawCallout(ctx, cx, cy - 82, 134, 86, "Embrioblasto (massa interna)", "#60a5fa", icmT);
+    return;
+  }
 
   // Se as ilustrações médicas reais carregaram, faz cross-dissolve suave de 01-morula → 02-blastocisto
   // sobrepondo partículas/setas de entrada de fluido uterino, junções e rótulos sincronizados!
@@ -477,14 +547,33 @@ export function MorulaBlastocystLab() {
     const blastImg = new window.Image();
     blastImg.src = "/assets/embriologia/pranchas/02-blastocisto.jpg";
 
+    // Detecta automaticamente o Sprite Sheet 2D gerado pelo Notebook 04 no Colab!
+    const spriteAsset: SpriteSheetAsset = { meta: null, image: null };
+    let aborted = false;
+    fetch("/assets/embriologia/sprites/sprites_meta.json")
+      .then((res) => (res.ok ? (res.json() as Promise<SpriteSheetMeta>) : null))
+      .then((meta) => {
+        if (aborted || !meta || !meta.sheetUrl) return;
+        const img = new window.Image();
+        img.src = meta.sheetUrl;
+        spriteAsset.meta = meta;
+        spriteAsset.image = img;
+      })
+      .catch(() => {
+        // Sem sprite sheet instalado ainda — usa as pranchas médicas
+      });
+
     let raf = 0;
     const t0 = performance.now();
     const loop = (now: number) => {
-      renderMorulaFrame(ctx, progRef.current, (now - t0) / 1000, morulaImg, blastImg);
+      renderMorulaFrame(ctx, progRef.current, (now - t0) / 1000, morulaImg, blastImg, spriteAsset);
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      aborted = true;
+      cancelAnimationFrame(raf);
+    };
   }, []);
 
   function exportPng() {

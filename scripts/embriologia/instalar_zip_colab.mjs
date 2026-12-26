@@ -45,8 +45,25 @@ execFileSync(
   { stdio: "inherit" },
 );
 
+// Também instala sprite sheets 2D do Notebook 04 caso estejam em Downloads!
+const dlDir = path.join(os.homedir(), "Downloads");
+const spriteFiles = ["sprites_morula_blastocisto.webp", "sprites_meta.json"];
+const spritesOut = path.join(targetDir, "sprites");
+let installedSprites = 0;
+for (const sf of spriteFiles) {
+  const src = path.join(dlDir, sf);
+  if (fs.existsSync(src)) {
+    fs.mkdirSync(spritesOut, { recursive: true });
+    fs.copyFileSync(src, path.join(spritesOut, sf));
+    installedSprites++;
+  }
+}
+
 const modelsDir = path.join(targetDir, "models");
 const glbs = fs.existsSync(modelsDir) ? fs.readdirSync(modelsDir).filter((f) => f.endsWith(".glb")) : [];
 console.log(`\nPronto! ${glbs.length} modelos 3D .glb instalados em public/assets/embriologia/models/:`);
 for (const f of glbs) console.log(`  - ${f}`);
-console.log("\nRecarregue http://localhost:3000/embriologia e clique em 'Modelos GLB (Colab)' no visualizador 3D!");
+if (installedSprites > 0) {
+  console.log(`Sprite Sheet 2D instalado (${installedSprites} arquivos) em public/assets/embriologia/sprites/!`);
+}
+console.log("\nRecarregue http://localhost:3000/embriologia!");
