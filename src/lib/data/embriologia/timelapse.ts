@@ -32,10 +32,10 @@ export const TIMELAPSE_MILESTONES: readonly TimelapseMilestone[] = [
     dayEnd: 3.5,
     week: 1,
     stageId: "luteo",
-    title: "Fecundação e clivagem (2 → 4 → 8 → mórula)",
-    process: "Divisões mitóticas sem aumento de volume",
+    title: "Clivagem, compactação e polarização celular",
+    process: "Mitose sem aumento de volume → mórula compacta (16 células)",
     explanation:
-      "Dentro da zona pelúcida, o zigoto sofre clivagens sucessivas formando blastômeros cada vez menores até constituir a mórula compacta (16 células).",
+      "Dentro da zona pelúcida, os blastômeros dividem-se e sofrem compactação (mediada por E-caderina). Surge a polarização: células externas polarizadas darão origem ao trofoblasto, enquanto as internas apolares formarão o embrioblasto (massa celular interna).",
     focusStructureId: "embrioblasto",
   },
   {
@@ -44,10 +44,10 @@ export const TIMELAPSE_MILESTONES: readonly TimelapseMilestone[] = [
     dayEnd: 6,
     week: 1,
     stageId: "luteo",
-    title: "Cavitação e formação do blastocisto",
-    process: "Separação em embrioblasto e trofoblasto",
+    title: "Cavitação osmótica → Blastocele e blastocisto",
+    process: "Bombas de Na⁺/K⁺ no trofoblasto puxam fluido para o interior",
     explanation:
-      "Líquido entra na mórula abrindo a blastocele. As células internas concentram-se num polo (embrioblasto = futuro embrião) e a camada externa forma o trofoblasto.",
+      "As células externas (trofoblasto) bombeiam sódio para os espaços intercelulares, atraindo água por osmose. Pequenas cavidades coalescem formando a blastocele, que empurra o embrioblasto para o polo embrionário.",
     focusStructureId: "embrioblasto",
   },
   {
@@ -56,11 +56,12 @@ export const TIMELAPSE_MILESTONES: readonly TimelapseMilestone[] = [
     dayEnd: 8,
     week: 1,
     stageId: "luteo",
-    title: "Implantação no endométrio e secreção de β-hCG",
-    process: "Trofoblasto → sinciciotrofoblasto → β-hCG",
+    title: "Implantação: citotrofoblasto × sinciciotrofoblasto",
+    process: "Diferenciação do trofoblasto ao contactar o endométrio",
     explanation:
-      "Após sair da zona pelúcida, o blastocisto adere ao endométrio. O sinciciotrofoblasto invade a mucosa e secreta β-hCG, que mantém o corpo lúteo produzindo progesterona.",
-    clinical: "O β-hCG já começa a ser detectado nos exames laboratoriais no fim da 1ª/início da 2ª semana.",
+      "Após a eclosão da zona pelúcida, o trofoblasto diferencia-se em duas camadas: o citotrofoblasto (interno, celular e mitótico, com limites celulares nítidos) que se divide e funde suas células para gerar o sinciciotrofoblasto (externo, massa multinucleada sem limites celulares que invade o endométrio e secreta β-hCG).",
+    clinical:
+      "O β-hCG do sinciciotrofoblasto impede a regressão do corpo lúteo, mantendo a progesterona e o endométrio decidualizado.",
     focusStructureId: "trofoblasto",
   },
   {

@@ -340,10 +340,28 @@ function renderEmbryoFrame(
         const fx = lerp(x3, Math.cos(targetAng) * targetRing, d4);
         const fy = lerp(y3, Math.sin(targetAng) * targetRing + s4 * 2, d4);
 
-        // Desenha apenas as células únicas já separadas (evita sobreposição excessiva)
+        // Desenha células diferenciando polarização: externas (futuro trofoblasto) ganham tom rosado na compactação!
+        const polarT = range(day, 2.8, 3.6);
+        const isOuter = i < 10;
         const step = d4 > 0.02 ? 1 : d3 > 0.02 ? 2 : d2 > 0.02 ? 4 : d1 > 0.02 ? 8 : 16;
         if (i % step === 0) {
-          drawCell(ctx, cx + fx, cy + fy, cellR, "#93c5fd", "#2563eb", "#dbeafe", "#172554");
+          if (isOuter && polarT > 0.25) {
+            drawCell(ctx, cx + fx, cy + fy, cellR, "#f9a8d4", "#db2777", "#fce7f3", "#831843");
+          } else {
+            drawCell(ctx, cx + fx, cy + fy, cellR, "#93c5fd", "#2563eb", "#dbeafe", "#172554");
+          }
+        }
+      }
+
+      // Gotículas de fluido osmótico começando a surgir entre as células (cavitação inicial)
+      const fluidPre = range(day, 3.2, 4.1);
+      if (fluidPre > 0.05) {
+        for (let k = 0; k < 5; k++) {
+          const ang = (k / 5) * Math.PI * 2 + 0.4;
+          ctx.beginPath();
+          ctx.arc(cx + Math.cos(ang) * 26, cy + 16 + Math.sin(ang) * 16, 12 * fluidPre, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(56, 189, 248, ${0.42 * fluidPre})`;
+          ctx.fill();
         }
       }
       ctx.restore();
@@ -360,23 +378,33 @@ function renderEmbryoFrame(
       ctx.fillStyle = blastGrad;
       ctx.fill();
 
-      // Sinciciotrofoblasto invadindo o endométrio (a partir do dia 6.2)
-      const syncT = range(day, 6.2, 8.2);
+      // Sinciciotrofoblasto (massa multinucleada SEM limites celulares) invadindo o endométrio (dia 6,0+)
+      const syncT = range(day, 6.0, 8.2);
       if (syncT > 0.05) {
         ctx.save();
-        ctx.fillStyle = "rgba(244, 114, 182, 0.55)";
+        ctx.fillStyle = "rgba(190, 24, 93, 0.72)";
         ctx.strokeStyle = "#f9a8d4";
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(cx - 75, cy + 68);
+        ctx.moveTo(cx - 82, cy + 66);
         for (let i = -3; i <= 3; i++) {
-          const px = cx + i * 24;
-          const py = cy + 98 + (i % 2 === 0 ? 34 : 18) * syncT;
-          ctx.quadraticCurveTo(px - 10, py + 12 * syncT, px + 12, cy + 88 + 14 * syncT);
+          const px = cx + i * 26;
+          const py = cy + 100 + (i % 2 === 0 ? 38 : 20) * syncT;
+          ctx.quadraticCurveTo(px - 10, py + 14 * syncT, px + 13, cy + 88 + 16 * syncT);
         }
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
+
+        // Múltiplos núcleos soltos no citoplasma contínuo (característica do sincício!)
+        for (let n = 0; n < 9; n++) {
+          const nx = cx - 56 + n * 14;
+          const ny = cy + 92 + (n % 2) * 14 * syncT;
+          ctx.beginPath();
+          ctx.arc(nx, ny, 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = "#fdf2f8";
+          ctx.fill();
+        }
 
         // Pulsos dourados de β-hCG saindo do sinciciotrofoblasto (ou alerta se cenário hcg-baixo)
         if (scenario === "hcg-baixo") {
@@ -457,9 +485,19 @@ function renderEmbryoFrame(
           "embrioblasto",
         );
       } else {
-        drawCallout(ctx, cx, cy - 48, 138, 86, "Embrioblasto", "#60a5fa", hits, "embrioblasto");
-        drawCallout(ctx, cx + R, cy, 590, 170, "Trofoblasto", "#f472b6", hits, "trofoblasto");
-        drawCallout(ctx, cx - 22, cy + 36, 130, 245, "Blastocele", "#38bdf8");
+        drawCallout(ctx, cx, cy - 48, 138, 86, "Embrioblasto (massa interna)", "#60a5fa", hits, "embrioblasto");
+        drawCallout(
+          ctx,
+          cx + R,
+          cy,
+          586,
+          170,
+          implantT > 0.35 ? "Citotrofoblasto (celular)" : "Trofoblasto (externo)",
+          "#f472b6",
+          hits,
+          "trofoblasto",
+        );
+        drawCallout(ctx, cx - 22, cy + 36, 136, 245, "Blastocele (fluido osmótico)", "#38bdf8");
         if (implantT > 0.4) {
           drawCallout(ctx, cx + 80, 325, 585, 338, "Endométrio", "#fb7185", hits, "endometrio");
           drawCallout(
