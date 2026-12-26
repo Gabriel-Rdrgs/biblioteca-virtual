@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
+  AlertTriangle,
   ChevronLeft,
   ChevronRight,
   Compass,
@@ -11,10 +12,13 @@ import {
   Tag,
 } from "lucide-react";
 import {
+  CLINICAL_SCENARIOS,
   TIMELAPSE_MILESTONES,
   WEEK_MARKS,
   gestationalWeekLabel,
   milestoneAtDay,
+  scenarioById,
+  type ClinicalScenarioId,
 } from "@/lib/data/embriologia/timelapse";
 import type { EmbryoStageId } from "@/lib/domain/embryology";
 import { cn } from "@/lib/utils";
@@ -33,6 +37,15 @@ interface EmbryoTimelapseProps {
   readonly day: number;
   readonly onDayChange: (day: number) => void;
   readonly onStageSync?: (stageId: EmbryoStageId, structureId: string) => void;
+  readonly onStructurePick?: (structureId: string) => void;
+}
+
+interface CalloutHit {
+  readonly structureId: string;
+  readonly x: number;
+  readonly y: number;
+  readonly w: number;
+  readonly h: number;
 }
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
@@ -107,7 +120,7 @@ function drawColumnarCell(
   ctx.restore();
 }
 
-/** Rótulo anatômico com linha-guia (estilo prancha médica). */
+/** Rótulo anatômico com linha-guia (estilo prancha médica), registrando área clicável. */
 function drawCallout(
   ctx: CanvasRenderingContext2D,
   targetX: number,
@@ -116,6 +129,8 @@ function drawCallout(
   labelY: number,
   text: string,
   accent = "#e2b552",
+  hitList?: CalloutHit[],
+  structureId?: string,
 ) {
   ctx.save();
   ctx.beginPath();
@@ -150,6 +165,21 @@ function drawCallout(
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText(text, bx + bw / 2, by + bh / 2 + 0.5);
+  ctx.restore();
+
+  if (hitList && structureId) {
+    hitList.push({ structureId, x: bx, y: by, w: bw, h: bh });
+  }
+}
+
+/** Bússola discreta de orientação anatômica (Dorsal ↑ / Ventral ↓). */
+function drawOrientationCompass(ctx: CanvasRenderingContext2D, topLabel: string, bottomLabel: string) {
+  ctx.save();
+  ctx.font = "600 10px ui-monospace, SFMono-Regular, monospace";
+  ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+  ctx.textAlign = "right";
+  ctx.fillText(`↑ ${topLabel}`, 706, 22);
+  ctx.fillText(`↓ ${bottomLabel}`, 706, 396);
   ctx.restore();
 }
 
@@ -196,7 +226,10 @@ function renderEmbryoFrame(
   elapsed: number,
   showLabels: boolean,
   showFlows: boolean,
+  scenario: ClinicalScenarioId,
+  hits: CalloutHit[],
 ) {
+  hits.length = 0;
   const W = 720;
   const H = 410;
 
@@ -323,8 +356,17 @@ function renderEmbryoFrame(
         ctx.fill();
         ctx.stroke();
 
-        // Pulsos dourados de β-hCG saindo do sinciciotrofoblasto
-        if (showFlows) {
+        // Pulsos dourados de β-hCG saindo do sinciciotrofoblasto (ou alerta se cenário hcg-baixo)
+        if (scenario === "hcg-baixo") {
+          const pulse = 0.55 + Math.sin(elapsed * 4) * 0.35;
+          ctx.beginPath();
+          ctx.arc(cx, cy + 110, 26, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(248, 113, 113, ${pulse})`;
+          ctx.lineWidth = 3;
+          ctx.setLineDash([4, 4]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        } else if (showFlows) {
           for (let i = 0; i < 6; i++) {
             const u = (elapsed * 0.55 + i / 6) % 1;
             const bx = cx - 60 + i * 24 + Math.sin(u * 5 + i) * 6;
@@ -375,6 +417,8 @@ function renderEmbryoFrame(
       });
     }
 
+    drawOrientationCompass(ctx, "Polo embrionário", "Endométrio");
+
     if (showLabels) {
       if (zpAlpha > 0.3) drawCallout(ctx, cx + R + 14, cy - 30, 585, 110, "Zona pelúcida", "#e2b552");
       if (cavitT < 0.05) {
@@ -386,14 +430,26 @@ function renderEmbryoFrame(
           120,
           day < 1.5 ? "Zigoto" : day < 3.1 ? "Blastômeros (clivagem)" : "Mórula compacta",
           "#60a5fa",
+          hits,
+          "embrioblasto",
         );
       } else {
-        drawCallout(ctx, cx, cy - 48, 138, 86, "Embrioblasto", "#60a5fa");
-        drawCallout(ctx, cx + R, cy, 590, 170, "Trofoblasto", "#f472b6");
+        drawCallout(ctx, cx, cy - 48, 138, 86, "Embrioblasto", "#60a5fa", hits, "embrioblasto");
+        drawCallout(ctx, cx + R, cy, 590, 170, "Trofoblasto", "#f472b6", hits, "trofoblasto");
         drawCallout(ctx, cx - 22, cy + 36, 130, 245, "Blastocele", "#38bdf8");
         if (implantT > 0.4) {
-          drawCallout(ctx, cx + 80, 325, 585, 338, "Endométrio", "#fb7185");
-          drawCallout(ctx, cx - 10, cy + 115, 165, 342, "Sinciciotrofoblasto (β-hCG)", "#facc15");
+          drawCallout(ctx, cx + 80, 325, 585, 338, "Endométrio", "#fb7185", hits, "endometrio");
+          drawCallout(
+            ctx,
+            cx - 10,
+            cy + 115,
+            170,
+            342,
+            scenario === "hcg-baixo" ? "β-hCG insuficiente!" : "Sinciciotrofoblasto (β-hCG)",
+            scenario === "hcg-baixo" ? "#f87171" : "#facc15",
+            hits,
+            "trofoblasto",
+          );
         }
       }
     }
@@ -491,12 +547,14 @@ function renderEmbryoFrame(
 
     ctx.restore();
 
+    drawOrientationCompass(ctx, "Dorsal (âmnio)", "Ventral (vitelino)");
+
     if (showLabels && zoomToDisc < 0.75) {
-      drawCallout(ctx, cx, cy - 60 * scale, 132, 74, "Cavidade amniótica (âmnio)", "#38bdf8");
-      drawCallout(ctx, cx + 92 * scale, cy - 12 * scale, 594, 156, "Epiblasto (colunar)", "#60a5fa");
-      drawCallout(ctx, cx + 92 * scale, cy + 10 * scale, 594, 246, "Hipoblasto (cúbico)", "#fbbf24");
-      drawCallout(ctx, cx, cy + 68 * scale, 146, 338, "Saco vitelino", "#fbbf24");
-      drawCallout(ctx, cx - chorionRx + 10, cy, 118, 206, "Córion", "#f472b6");
+      drawCallout(ctx, cx, cy - 60 * scale, 132, 74, "Cavidade amniótica (âmnio)", "#38bdf8", hits, "amnio");
+      drawCallout(ctx, cx + 92 * scale, cy - 12 * scale, 594, 156, "Epiblasto (colunar)", "#60a5fa", hits, "epiblasto");
+      drawCallout(ctx, cx + 92 * scale, cy + 10 * scale, 594, 246, "Hipoblasto (cúbico)", "#fbbf24", hits, "hipoblasto");
+      drawCallout(ctx, cx, cy + 68 * scale, 146, 338, "Saco vitelino", "#fbbf24", hits, "saco-vitelino");
+      drawCallout(ctx, cx - chorionRx + 10, cy, 118, 206, "Córion", "#f472b6", hits, "corion");
     }
     return;
   }
@@ -606,8 +664,41 @@ function renderEmbryoFrame(
       }
     }
 
+    // Cenário clínico: persistência da linha primitiva (teratoma sacrococcígeo)
+    if (scenario === "teratoma") {
+      const pulse = 0.55 + Math.sin(elapsed * 4) * 0.3;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, ectoY + 34, 34, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(248, 113, 113, 0.25)";
+      ctx.fill();
+      ctx.strokeStyle = `rgba(248, 113, 113, ${pulse})`;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2 + elapsed * 0.4;
+        const cColor = i % 3 === 0 ? "#60a5fa" : i % 3 === 1 ? "#f87171" : "#fbbf24";
+        drawCell(ctx, cx + Math.cos(a) * 16, ectoY + 34 + Math.sin(a) * 16, 7, "#ffffff", cColor, "#fee2e2", "#1e293b");
+      }
+      ctx.restore();
+    }
+
+    drawOrientationCompass(ctx, "Dorsal (epiblasto)", "Ventral (endoderma)");
+
     if (showLabels) {
-      drawCallout(ctx, cx, ectoY + 26 * streakT, cx, 46, "Linha primitiva (invaginação)", "#e2b552");
+      drawCallout(
+        ctx,
+        cx,
+        ectoY + 26 * streakT,
+        cx,
+        46,
+        scenario === "teratoma"
+          ? "Remanescente pluripotente (teratoma!)"
+          : "Linha primitiva (invaginação)",
+        scenario === "teratoma" ? "#f87171" : "#e2b552",
+        hits,
+        "linha-primitiva",
+      );
       drawCallout(
         ctx,
         x0 + 48,
@@ -616,9 +707,11 @@ function renderEmbryoFrame(
         92,
         mesoWave > 0.6 ? "Ectoderma" : "Epiblasto",
         "#60a5fa",
+        hits,
+        "ectoderma",
       );
       if (mesoWave > 0.2) {
-        drawCallout(ctx, cx + 125, mesoY, 608, 205, "Mesoderma", "#f87171");
+        drawCallout(ctx, cx + 125, mesoY, 608, 205, "Mesoderma", "#f87171", hits, "mesoderma");
       }
       drawCallout(
         ctx,
@@ -628,6 +721,8 @@ function renderEmbryoFrame(
         345,
         endoWave > 0.5 ? "Endoderma" : "Hipoblasto → Endoderma",
         "#fbbf24",
+        hits,
+        "endoderma",
       );
     }
     return;
@@ -637,7 +732,9 @@ function renderEmbryoFrame(
   // FASE D: DIAS 21.0 → 28.0 (4ª semana: Notocorda → Neurulação → Somitos → Dobramento)
   // =========================================================================
   const cx = W / 2;
-  const neuroT = range(day, 21.5, 26.8); // 0 = placa neural, 0.5 = sulco/pregas, 1 = tubo fechado!
+  const rawNeuroT = range(day, 21.5, 26.8);
+  // No cenário clínico "tubo-aberto", o fechamento para em 55% (pregas não se fundem!)
+  const neuroT = scenario === "tubo-aberto" ? Math.min(rawNeuroT, 0.55) : rawNeuroT;
   const somiteT = range(day, 22.8, 26.2);
   const crestT = range(day, 25.8, 28.0);
   const foldT = range(day, 23.5, 28.0);
@@ -710,7 +807,8 @@ function renderEmbryoFrame(
   const surfCount = 16;
   for (let i = 0; i < surfCount; i++) {
     const u = i / (surfCount - 1) - 0.5;
-    const gapHalf = lerp(0.24, 0.0, range(day, 24.8, 26.8));
+    const gapHalf =
+      scenario === "tubo-aberto" ? 0.22 : lerp(0.24, 0.0, range(day, 24.8, 26.8));
     if (Math.abs(u) < gapHalf) continue;
     const ex = cx + u * lerp(460, 410, foldT);
     const ey = 92 + Math.pow(u * 2, 2) * (16 + foldT * 28);
@@ -753,6 +851,22 @@ function renderEmbryoFrame(
     }
   }
 
+  // Alerta visual pulsante se o tubo neural falhou em fechar
+  if (scenario === "tubo-aberto") {
+    const pulse = 0.55 + Math.sin(elapsed * 4.5) * 0.35;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, 114, 34, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(248, 113, 113, ${pulse})`;
+    ctx.lineWidth = 3;
+    ctx.setLineDash([5, 4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+  }
+
+  drawOrientationCompass(ctx, "Dorsal (tubo neural)", "Ventral (intestino)");
+
   if (showLabels) {
     drawCallout(
       ctx,
@@ -760,28 +874,45 @@ function renderEmbryoFrame(
       tubeCy - (neuroT > 0.6 ? tubeR : 6),
       152,
       44,
-      neuroT < 0.3 ? "Placa neural" : neuroT < 0.78 ? "Sulco e pregas neurais" : "Tubo neural",
-      "#60a5fa",
+      scenario === "tubo-aberto"
+        ? "Falha de fechamento (tubo aberto!)"
+        : neuroT < 0.3
+          ? "Placa neural"
+          : neuroT < 0.78
+            ? "Sulco e pregas neurais"
+            : "Tubo neural",
+      scenario === "tubo-aberto" ? "#f87171" : "#60a5fa",
+      hits,
+      "tubo-neural",
     );
     if (crestT > 0.15) {
-      drawCallout(ctx, cx + 68, 126, 586, 86, "Crista neural (migrando)", "#c084fc");
+      drawCallout(ctx, cx + 68, 126, 586, 86, "Crista neural (migrando)", "#c084fc", hits, "crista-neural");
     }
-    drawCallout(ctx, cx, notoY, 594, 342, "Notocorda", "#e2b552");
-    drawCallout(ctx, cx - 98, 216, 108, 202, "Somito (paraxial)", "#f87171");
-    drawCallout(ctx, cx + latOffset, 224, 608, 218, "M. interm. e lateral", "#fb7185");
-    drawCallout(ctx, cx - 40, 304, 146, 358, "Intestino primitivo (endoderma)", "#fbbf24");
+    drawCallout(ctx, cx, notoY, 594, 342, "Notocorda", "#e2b552", hits, "notocorda");
+    drawCallout(ctx, cx - 98, 216, 108, 202, "Somito (paraxial)", "#f87171", hits, "somitos");
+    drawCallout(ctx, cx + latOffset, 224, 608, 218, "M. interm. e lateral", "#fb7185", hits, "mesoderma-lateral");
+    drawCallout(ctx, cx - 40, 304, 146, 358, "Intestino primitivo (endoderma)", "#fbbf24", hits, "intestino-primitivo");
   }
 }
 
-export function EmbryoTimelapse({ day, onDayChange, onStageSync }: EmbryoTimelapseProps) {
+export function EmbryoTimelapse({
+  day,
+  onDayChange,
+  onStageSync,
+  onStructurePick,
+}: EmbryoTimelapseProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const hitsRef = useRef<CalloutHit[]>([]);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState<0.5 | 1 | 2>(1);
   const [showLabels, setShowLabels] = useState(true);
   const [showFlows, setShowFlows] = useState(true);
+  const [scenarioId, setScenarioId] = useState<ClinicalScenarioId>("normal");
+  const [hoverClickable, setHoverClickable] = useState(false);
 
   const milestone = milestoneAtDay(day);
   const milestoneIdx = TIMELAPSE_MILESTONES.findIndex((m) => m.id === milestone.id);
+  const scenario = scenarioById(scenarioId);
 
   // Mantém a etapa e estrutura sincronizadas com o painel lateral
   useEffect(() => {
@@ -812,8 +943,8 @@ export function EmbryoTimelapse({ day, onDayChange, onStageSync }: EmbryoTimelap
   }, [playing, speed, onDayChange]);
 
   // Loop de renderização em 60fps para manter as células e fluxos vivos mesmo pausado!
-  const renderOpts = useRef({ day, showLabels, showFlows });
-  renderOpts.current = { day, showLabels, showFlows };
+  const renderOpts = useRef({ day, showLabels, showFlows, scenarioId });
+  renderOpts.current = { day, showLabels, showFlows, scenarioId };
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -833,13 +964,32 @@ export function EmbryoTimelapse({ day, onDayChange, onStageSync }: EmbryoTimelap
     let raf = 0;
     const t0 = performance.now();
     const draw = (now: number) => {
-      const { day: d, showLabels: lbl, showFlows: flw } = renderOpts.current;
-      renderEmbryoFrame(ctx, d, (now - t0) / 1000, lbl, flw);
+      const { day: d, showLabels: lbl, showFlows: flw, scenarioId: sc } = renderOpts.current;
+      renderEmbryoFrame(ctx, d, (now - t0) / 1000, lbl, flw, sc, hitsRef.current);
       raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(raf);
   }, []);
+
+  function findHit(clientX: number, clientY: number): CalloutHit | undefined {
+    const canvas = canvasRef.current;
+    if (!canvas) return undefined;
+    const rect = canvas.getBoundingClientRect();
+    const x = ((clientX - rect.left) / rect.width) * 720;
+    const y = ((clientY - rect.top) / rect.height) * 410;
+    return hitsRef.current.find(
+      (h) => x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h,
+    );
+  }
+
+  function selectScenario(id: ClinicalScenarioId) {
+    setScenarioId(id);
+    if (id !== "normal") {
+      setPlaying(false);
+      onDayChange(scenarioById(id).day);
+    }
+  }
 
   function jumpToMilestone(index: number) {
     const target = TIMELAPSE_MILESTONES[Math.max(0, Math.min(TIMELAPSE_MILESTONES.length - 1, index))];
@@ -887,9 +1037,42 @@ export function EmbryoTimelapse({ day, onDayChange, onStageSync }: EmbryoTimelap
       <div className="relative aspect-[720/410] w-full bg-[#0b101b]">
         <canvas
           ref={canvasRef}
-          className="block size-full"
+          onPointerMove={(e) => setHoverClickable(Boolean(findHit(e.clientX, e.clientY)))}
+          onPointerLeave={() => setHoverClickable(false)}
+          onClick={(e) => {
+            const hit = findHit(e.clientX, e.clientY);
+            if (hit) onStructurePick?.(hit.structureId);
+          }}
+          className={cn("block size-full", hoverClickable && "cursor-pointer")}
           aria-label={`Timelapse contínuo do desenvolvimento embrionário — Dia ${Math.round(day)}`}
         />
+      </div>
+
+      {/* Legenda universal de cores dos folhetos */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-black/25 px-4 py-2 text-[11px] text-white/75">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="size-2.5 rounded-full bg-[#60a5fa]" aria-hidden="true" />
+            Epiblasto / Ectoderma
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="size-2.5 rounded-full bg-[#f87171]" aria-hidden="true" />
+            Mesoderma
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="size-2.5 rounded-full bg-[#fbbf24]" aria-hidden="true" />
+            Hipoblasto / Endoderma
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="size-2.5 rounded-full bg-[#c084fc]" aria-hidden="true" />
+            Crista neural
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="size-2.5 rounded-full bg-[#f472b6]" aria-hidden="true" />
+            Trofoblasto / Córion
+          </span>
+        </div>
+        <span className="text-white/50">Toque em qualquer rótulo para abrir a ficha</span>
       </div>
 
       {/* Barra contínua de desenvolvimento (Dia 1 → Dia 28) */}
@@ -1015,6 +1198,46 @@ export function EmbryoTimelapse({ day, onDayChange, onStageSync }: EmbryoTimelap
             <p className="mt-2 border-t border-white/10 pt-2 text-xs text-white/75">
               <strong className="text-white">Correlação clínica:</strong> {milestone.clinical}
             </p>
+          ) : null}
+        </div>
+
+        {/* Simulador clínico: "E se der errado?" */}
+        <div className="rounded-xl border border-white/10 bg-black/25 p-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/90">
+              <AlertTriangle className="text-gold size-3.5" aria-hidden="true" />
+              E se der errado? (Simulador clínico)
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {CLINICAL_SCENARIOS.map((sc) => (
+                <button
+                  key={sc.id}
+                  type="button"
+                  aria-pressed={scenarioId === sc.id}
+                  onClick={() => selectScenario(sc.id)}
+                  className={cn(
+                    "rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors",
+                    scenarioId === sc.id
+                      ? sc.id === "normal"
+                        ? "bg-white text-[#0b101b]"
+                        : "bg-[#ef4444] text-white"
+                      : "bg-white/10 text-white/75 hover:bg-white/20",
+                  )}
+                >
+                  {sc.shortLabel}
+                </button>
+              ))}
+            </div>
+          </div>
+          {scenarioId !== "normal" ? (
+            <div className="mt-2.5 space-y-1 text-xs leading-relaxed text-white/85">
+              <p className="font-semibold text-[#fca5a5]">{scenario.label}</p>
+              <p>{scenario.summary} {scenario.mechanism}</p>
+              <p className="text-white/70">
+                <strong className="text-white">Na prática:</strong> {scenario.preventionOrNote}{" "}
+                <span className="text-white/50">({scenario.source})</span>
+              </p>
+            </div>
           ) : null}
         </div>
       </div>

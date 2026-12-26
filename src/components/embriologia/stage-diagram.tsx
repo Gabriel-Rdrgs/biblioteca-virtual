@@ -15,6 +15,7 @@ interface DiagramProps {
   readonly stageId: EmbryoStageId;
   readonly activeId: string | null;
   readonly hoveredId: string | null;
+  readonly hideLabels?: boolean;
   readonly onSelect: (id: string) => void;
   readonly onHover: (id: string | null) => void;
 }
@@ -73,6 +74,7 @@ export function StageDiagram({
   stageId,
   activeId,
   hoveredId,
+  hideLabels = false,
   onSelect,
   onHover,
 }: DiagramProps) {
@@ -82,7 +84,7 @@ export function StageDiagram({
     <div className="bg-night rounded-panel relative overflow-hidden p-4 text-white sm:p-6">
       <svg
         viewBox="0 0 640 340"
-        className="mx-auto block h-auto w-full max-w-[640px]"
+        className={`mx-auto block h-auto w-full max-w-[640px]${hideLabels ? " [&_text]:opacity-0" : ""}`}
         role="img"
         aria-label={`Esquema interativo: ${stageId}`}
       >

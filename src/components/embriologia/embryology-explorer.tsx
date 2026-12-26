@@ -6,6 +6,7 @@ import {
   ArrowRight,
   Box,
   CheckCircle2,
+  Crosshair,
   Film,
   Layers,
   Lightbulb,
@@ -32,7 +33,7 @@ import {
 import { recordAnswer } from "@/lib/study-log";
 import { cn } from "@/lib/utils";
 
-type Tab = "linha" | "folhetos" | "treinar";
+type Tab = "linha" | "folhetos" | "prova" | "treinar";
 
 const LAYER_LABELS: Record<GermLayerId, string> = {
   ectoderma: "Ectoderma",
@@ -71,6 +72,46 @@ export function EmbryologyExplorer({
   // Aba Folhetos
   const [layerFilter, setLayerFilter] = useState<GermLayerId | "todos">("todos");
   const [query, setQuery] = useState("");
+
+  // Aba Prova no esquema ("Toque na estrutura")
+  const examPool = useMemo(
+    () =>
+      stages.flatMap((s) =>
+        s.structures.map((st) => ({
+          stage: s,
+          structure: st,
+        })),
+      ),
+    [stages],
+  );
+  const [examIndex, setExamIndex] = useState(0);
+  const [examPicked, setExamPicked] = useState<string | null>(null);
+  const [examHits, setExamHits] = useState(0);
+  const [examTotal, setExamTotal] = useState(0);
+  const currentExam = examPool[examIndex % examPool.length];
+
+  function answerExam(structureId: string) {
+    if (examPicked || !currentExam) return;
+    const ok = structureId === currentExam.structure.id;
+    setExamPicked(structureId);
+    setExamTotal((n) => n + 1);
+    if (ok) setExamHits((n) => n + 1);
+    recordAnswer({
+      mode: "pratica",
+      ref: `embriologia:esquema:${currentExam.stage.id}:${currentExam.structure.id}`,
+      ok,
+      t: Date.now(),
+      group: "embriologia",
+      groupLabel: "Embriologia",
+      axis: "embriologia:esquemas",
+      axisLabel: "Identificação no esquema",
+    });
+  }
+
+  function nextExam() {
+    setExamPicked(null);
+    setExamIndex((i) => (i + 1) % examPool.length);
+  }
 
   // Aba Treinar
   const [quizSeed, setQuizSeed] = useState(1);
@@ -150,6 +191,7 @@ export function EmbryologyExplorer({
           [
             ["linha", "Linha do tempo", Sparkles],
             ["folhetos", "Folhetos e derivados", Layers],
+            ["prova", "Prova no esquema", Crosshair],
             ["treinar", "Treinar folhetos", CheckCircle2],
           ] as const
         ).map(([id, label, Icon]) => (
@@ -262,6 +304,7 @@ export function EmbryologyExplorer({
                   day={timelapseDay}
                   onDayChange={setTimelapseDay}
                   onStageSync={handleTimelapseSync}
+                  onStructurePick={setActiveStructureId}
                 />
               ) : viewMode === "3d" ? (
                 <Embryo3DViewer
@@ -479,7 +522,69 @@ export function EmbryologyExplorer({
         </div>
       ) : null}
 
-      {/* ABA 3: TREINAR FOLHETOS */}
+      {/* ABA 3: PROVA NO ESQUEMA ("TOQUE NA ESTRUTURA") */}
+      {tab === "prova" && currentExam ? (
+        <section className="space-y-4">
+          <div className="glass rounded-panel flex flex-wrap items-center justify-between gap-3 p-4">
+            <div>
+              <p className="text-ink-faint font-mono text-xs">
+                {currentExam.stage.shortLabel} · {currentExam.stage.title}
+              </p>
+              <h2 className="mt-0.5 text-xl font-semibold">
+                Toque em: <span className="text-gold-deep">{currentExam.structure.name}</span>
+              </h2>
+            </div>
+            <div className="flex items-center gap-3 text-xs">
+              <span className="text-ink-muted font-mono">
+                Acertos: {examHits}/{examTotal}
+              </span>
+              {examPicked ? (
+                <button
+                  type="button"
+                  onClick={nextExam}
+                  className="btn-gold inline-flex min-h-9 items-center gap-1.5 rounded-full px-4 font-semibold"
+                >
+                  Próxima estrutura
+                  <ArrowRight className="size-3.5" aria-hidden="true" />
+                </button>
+              ) : null}
+            </div>
+          </div>
+
+          <StageDiagram
+            stageId={currentExam.stage.id}
+            activeId={examPicked ? currentExam.structure.id : null}
+            hoveredId={null}
+            hideLabels={!examPicked}
+            onSelect={answerExam}
+            onHover={() => {}}
+          />
+
+          {examPicked ? (
+            <div
+              className={cn(
+                "rounded-panel border p-4 text-sm",
+                examPicked === currentExam.structure.id
+                  ? "border-ok bg-ok-soft"
+                  : "border-danger bg-danger-soft",
+              )}
+            >
+              <p className="font-semibold">
+                {examPicked === currentExam.structure.id
+                  ? "Acertou!"
+                  : `Quase — a estrutura pedida (${currentExam.structure.name}) está acesa no esquema acima.`}
+              </p>
+              <p className="text-ink-muted mt-1 leading-relaxed">{currentExam.structure.summary}</p>
+            </div>
+          ) : (
+            <p className="text-ink-faint text-xs">
+              Os rótulos ficam ocultos até você tocar na peça correta — assim como na prova prática.
+            </p>
+          )}
+        </section>
+      ) : null}
+
+      {/* ABA 4: TREINAR FOLHETOS */}
       {tab === "treinar" ? (
         <section className="glass rounded-hero mx-auto max-w-2xl p-6">
           {quizFinished ? (

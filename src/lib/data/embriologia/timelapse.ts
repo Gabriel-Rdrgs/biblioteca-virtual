@@ -196,3 +196,69 @@ export function gestationalWeekLabel(day: number): string {
   const igWeeks = (day + 14) / 7;
   return `≈ ${igWeeks.toFixed(1).replace(".", ",")} sem de IG`;
 }
+
+export type ClinicalScenarioId = "normal" | "tubo-aberto" | "hcg-baixo" | "teratoma";
+
+export interface ClinicalScenario {
+  readonly id: ClinicalScenarioId;
+  readonly label: string;
+  readonly shortLabel: string;
+  readonly day: number;
+  readonly summary: string;
+  readonly mechanism: string;
+  readonly preventionOrNote: string;
+  readonly source: string;
+}
+
+export const CLINICAL_SCENARIOS: readonly ClinicalScenario[] = [
+  {
+    id: "normal",
+    label: "Desenvolvimento normal",
+    shortLabel: "Normal",
+    day: 17.5,
+    summary: "Sequência fisiológica da fecundação ao fechamento do tubo neural.",
+    mechanism: "Clivagem, implantação, gastrulação e neurulação sem desvios.",
+    preventionOrNote: "Use os outros botões para comparar o que acontece quando uma etapa falha.",
+    source: "Moore, Embriologia Clínica, cap. 2 a 5.",
+  },
+  {
+    id: "hcg-baixo",
+    label: "Queda de β-hCG (1ª–2ª semana)",
+    shortLabel: "β-hCG baixo",
+    day: 7.2,
+    summary: "Sem β-hCG suficiente do sinciciotrofoblasto, o corpo lúteo regride precocemente.",
+    mechanism:
+      "A queda da progesterona desestabiliza o endométrio decidualizado, comprometendo a manutenção da gestação inicial.",
+    preventionOrNote:
+      "Na prática clínica, o β-hCG seriado avalia se a evolução inicial do trofoblasto está adequada.",
+    source: "Moore, Embriologia Clínica, cap. 2 e 3.",
+  },
+  {
+    id: "teratoma",
+    label: "Persistência da linha primitiva (3ª semana)",
+    shortLabel: "Teratoma sacrococcígeo",
+    day: 19.5,
+    summary: "Remanescentes da linha primitiva na extremidade caudal continuam proliferando.",
+    mechanism:
+      "Como as células da linha primitiva são pluripotentes, o tumor pode conter tecidos derivados dos três folhetos germinativos (ectoderma, mesoderma e endoderma).",
+    preventionOrNote:
+      "É o tumor de células germinativas mais comum no recém-nascido; normalmente a linha primitiva regride até o fim da 4ª semana.",
+    source: "Moore, Embriologia Clínica, cap. 4 (Gastrulação).",
+  },
+  {
+    id: "tubo-aberto",
+    label: "Falha no fechamento do tubo neural (4ª semana)",
+    shortLabel: "Defeito do tubo neural",
+    day: 26.8,
+    summary: "As pregas neurais não se fundem completamente na linha mediana dorsal.",
+    mechanism:
+      "O neuroectoderma permanece aberto (ex.: espinha bífida na região caudal ou anencefalia na cranial), expondo o tecido nervoso em desenvolvimento.",
+    preventionOrNote:
+      "A suplementação de ácido fólico antes da concepção e no início da gestação reduz significativamente o risco.",
+    source: "Moore, Embriologia Clínica, cap. 4 e 17 (Neurulação).",
+  },
+];
+
+export function scenarioById(id: ClinicalScenarioId): ClinicalScenario {
+  return CLINICAL_SCENARIOS.find((s) => s.id === id) ?? CLINICAL_SCENARIOS[0]!;
+}

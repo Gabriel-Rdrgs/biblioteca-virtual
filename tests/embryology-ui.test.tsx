@@ -25,6 +25,15 @@ describe("EmbryologyExplorer", () => {
     expect(screen.getByRole("slider", { name: /Barra de desenvolvimento/i })).toBeInTheDocument();
     expect(screen.getByText(/1ª onda de invaginação/i)).toBeInTheDocument();
 
+    // Simulador clínico "E se der errado?" abre a explicação de defeito do tubo neural.
+    await user.click(screen.getByRole("button", { name: /Defeito do tubo neural/i }));
+    expect(screen.getByText(/Falha no fechamento do tubo neural/i)).toBeInTheDocument();
+
+    // Aba Prova no esquema: pede para tocar numa estrutura com rótulos ocultos.
+    await user.click(screen.getByRole("tab", { name: /Prova no esquema/i }));
+    expect(screen.getByText(/Toque em:/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("tab", { name: /Linha do tempo/i }));
+
     // Alterna para o modo 3D interativo e confirma os controles.
     await user.click(screen.getByRole("button", { name: /3D interativo/i }));
     expect(screen.getByRole("button", { name: /Passo 1/i })).toBeInTheDocument();
