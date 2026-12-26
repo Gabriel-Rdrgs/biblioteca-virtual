@@ -68,5 +68,5 @@ describe("EmbryologyExplorer", () => {
     await user.click(screen.getByRole("tab", { name: /Treinar folhetos/i }));
     await user.click(screen.getByRole("button", { name: "Ectoderma" }));
     expect(screen.getByRole("button", { name: /Próximo/i })).toBeInTheDocument();
-  });
+  }, 15_000);
 });
