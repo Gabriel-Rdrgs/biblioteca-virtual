@@ -17,12 +17,18 @@ describe("EmbryologyExplorer", () => {
     );
 
     expect(screen.getByRole("heading", { name: /Gastrulação e folhetos/i })).toBeInTheDocument();
-    // Começa no modo 3D interativo com os controles de evolução e separação de camadas.
+    // Começa no modo 3D interativo com capítulos narrados, rótulos e separação de camadas.
     expect(screen.getByRole("button", { name: /3D interativo/i })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
+    expect(screen.getByRole("button", { name: /Passo 1/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Rótulos/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Separar camadas/i })).toBeInTheDocument();
+
+    // Clicar no Passo 2 muda a narração da gastrulação.
+    await user.click(screen.getByRole("button", { name: /Passo 2/i }));
+    expect(screen.getByText(/1ª onda de invaginação/i)).toBeInTheDocument();
 
     // Alterna para o Esquema 2D, troca para a 4ª semana e seleciona Notocorda.
     await user.click(screen.getByRole("button", { name: /Esquema 2D/i }));

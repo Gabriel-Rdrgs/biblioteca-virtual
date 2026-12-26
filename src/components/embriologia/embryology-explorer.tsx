@@ -232,6 +232,7 @@ export function EmbryologyExplorer({
               {viewMode === "3d" ? (
                 <Embryo3DViewer
                   stageId={stage.id}
+                  structures={stage.structures}
                   activeId={activeStructureId}
                   hoveredId={hoveredStructureId}
                   onSelect={setActiveStructureId}

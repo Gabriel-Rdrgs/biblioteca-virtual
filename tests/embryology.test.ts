@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { EMBRYO_STAGES, GERM_DERIVATIVES, GERM_LAYERS } from "@/lib/data/embriologia";
+import { STAGE_CHAPTERS, chapterAt } from "@/lib/data/embriologia/animation-steps";
 import { filterDerivatives, pickLayerQuiz, stageById } from "@/lib/domain/embryology";
 import { resolveLink } from "@/lib/topic-links";
 
@@ -63,5 +64,18 @@ describe("embriologia: domínio puro", () => {
     expect(a).toEqual(b);
     expect(a).toHaveLength(8);
     expect(new Set(a.map((d) => d.id)).size).toBe(8);
+  });
+
+  it("toda etapa tem 4 capítulos narrados cujos focos existem nas estruturas da etapa", () => {
+    for (const stage of EMBRYO_STAGES) {
+      const chapters = STAGE_CHAPTERS[stage.id];
+      expect(chapters, stage.id).toHaveLength(4);
+      const validIds = new Set(stage.structures.map((s) => s.id));
+      for (const ch of chapters) {
+        expect(validIds.has(ch.focusStructureId), `${stage.id}/${ch.focusStructureId}`).toBe(true);
+      }
+      expect(chapterAt(stage.id, 0).index).toBe(0);
+      expect(chapterAt(stage.id, 0.99).index).toBe(3);
+    }
   });
 });
