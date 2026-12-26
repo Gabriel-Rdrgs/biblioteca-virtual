@@ -148,11 +148,90 @@ function drawCurvedArrow(
   ctx.restore();
 }
 
-function renderMorulaFrame(ctx: CanvasRenderingContext2D, progress: number, elapsed: number) {
+function renderMorulaFrame(
+  ctx: CanvasRenderingContext2D,
+  progress: number,
+  elapsed: number,
+  morulaImg?: HTMLImageElement,
+  blastImg?: HTMLImageElement,
+) {
   const W = 720;
   const H = 390;
   const cx = W / 2;
   const cy = H / 2;
+
+  ctx.fillStyle = "#0b101b";
+  ctx.fillRect(0, 0, W, H);
+
+  // Se as ilustrações médicas reais carregaram, faz cross-dissolve suave de 01-morula → 02-blastocisto
+  // sobrepondo partículas/setas de entrada de fluido uterino, junções e rótulos sincronizados!
+  if (morulaImg?.complete && blastImg?.complete && morulaImg.naturalWidth > 0 && blastImg.naturalWidth > 0) {
+    const compactT = seg(progress, 0.5, 1.5);
+    const fluidInT = seg(progress, 1.5, 2.6);
+    const cavityT = seg(progress, 2.2, 4.6);
+    const trophoT = seg(progress, 3.4, 4.8);
+    const icmT = seg(progress, 4.3, 5.5);
+    const finalT = seg(progress, 5.3, 6.0);
+
+    const drawCentered = (img: HTMLImageElement, alpha: number, zoom: number) => {
+      if (alpha < 0.01) return;
+      const sc = Math.min(W / img.naturalWidth, H / img.naturalHeight) * zoom;
+      const dw = img.naturalWidth * sc;
+      const dh = img.naturalHeight * sc;
+      ctx.save();
+      ctx.globalAlpha = clamp01(alpha);
+      ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      ctx.restore();
+    };
+
+    drawCentered(morulaImg, 1 - cavityT, lerp(0.92, 1.0, compactT));
+    drawCentered(blastImg, cavityT, lerp(0.94, 1.02, finalT));
+
+    if (fluidInT > 0.02) {
+      ctx.save();
+      ctx.font = "600 11px ui-monospace, SFMono-Regular, monospace";
+      ctx.fillStyle = `rgba(125, 211, 252, ${fluidInT * 0.75})`;
+      ctx.textAlign = "left";
+      ctx.fillText("Fluido da cavidade uterina (H₂O + Na⁺)", 20, 26);
+      ctx.restore();
+    }
+
+    const flowAlpha = fluidInT * (1 - finalT * 0.72);
+    if (flowAlpha > 0.05) {
+      const angles = [0.45, 1.1, 2.05, 2.7, 3.6, 5.8];
+      for (let i = 0; i < angles.length; i++) {
+        const a = angles[i]!;
+        const x0 = cx + Math.cos(a) * 195;
+        const y0 = cy + Math.sin(a) * 195;
+        const x1 = cx + Math.cos(a) * 95;
+        const y1 = cy + Math.sin(a) * 95;
+        drawCurvedArrow(ctx, x0, y0, (x0 + x1) / 2, (y0 + y1) / 2 - 8, x1, y1, "#38bdf8", flowAlpha * 0.9);
+        const u = (elapsed * 0.65 + i / angles.length) % 1;
+        ctx.beginPath();
+        ctx.arc(lerp(x0, x1, u), lerp(y0, y1, u), 4, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(186, 230, 253, ${flowAlpha * (1 - u * 0.3)})`;
+        ctx.fill();
+      }
+    }
+
+    drawCallout(ctx, cx + 148, cy - 35, 606, 94, "Zona pelúcida", "#e2b552", 0.95);
+    if (compactT > 0.35 && cavityT < 0.45) {
+      drawCallout(ctx, cx - 95, cy - 28, 128, 108, "Junções celulares (E-caderina)", "#facc15", compactT);
+    }
+    if (flowAlpha > 0.35 && cavityT < 0.55) {
+      drawCallout(ctx, cx + 155, cy + 52, 594, 286, "Entrada de líquido uterino", "#38bdf8", flowAlpha);
+    }
+    if (cavityT > 0.25) {
+      drawCallout(ctx, cx, cy + 45, 128, 294, "Blastocele", "#38bdf8", cavityT);
+    }
+    if (trophoT > 0.25) {
+      drawCallout(ctx, cx + 128, cy + 8, 604, 210, "Trofoblasto", "#f472b6", trophoT);
+    }
+    if (icmT > 0.25) {
+      drawCallout(ctx, cx, cy - 82, 134, 86, "Embrioblasto (massa interna)", "#60a5fa", icmT);
+    }
+    return;
+  }
 
   const bg = ctx.createRadialGradient(cx, cy, 30, cx, cy, W * 0.65);
   bg.addColorStop(0, "#162238");
@@ -377,10 +456,15 @@ export function MorulaBlastocystLab() {
     canvas.height = 390 * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+    const morulaImg = new window.Image();
+    morulaImg.src = "/assets/embriologia/pranchas/01-morula.jpg";
+    const blastImg = new window.Image();
+    blastImg.src = "/assets/embriologia/pranchas/02-blastocisto.jpg";
+
     let raf = 0;
     const t0 = performance.now();
     const loop = (now: number) => {
-      renderMorulaFrame(ctx, progRef.current, (now - t0) / 1000);
+      renderMorulaFrame(ctx, progRef.current, (now - t0) / 1000, morulaImg, blastImg);
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);

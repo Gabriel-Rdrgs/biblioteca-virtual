@@ -46,12 +46,11 @@ describe("EmbryologyExplorer", () => {
     expect(screen.getByRole("slider", { name: /Barra de desenvolvimento \(Dia 1 a Dia 28\)/i })).toBeInTheDocument();
     expect(screen.getByRole("slider", { name: /Barra de desenvolvimento 3D/i })).toBeInTheDocument();
 
-    // Aba Mórula → Blastocisto (7 etapas + botão "O que está acontecendo?")
-    await user.click(screen.getByRole("tab", { name: /Mórula → Blastocisto/i }));
+    // Modo Mórula → Blastocisto (7 etapas + botão "O que está acontecendo?") dentro da aba principal!
+    await user.click(screen.getByRole("button", { name: /Mórula → Blastocisto/i }));
     expect(screen.getByRole("button", { name: /3\. Fluido uterino/i })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /O que está acontecendo\?/i }));
     expect(screen.getByText(/sem aumento do volume total do concepto/i)).toBeInTheDocument();
-    await user.click(screen.getByRole("tab", { name: /Linha do tempo/i }));
 
     // Alterna para o Esquema 2D, troca para a 4ª semana e seleciona Notocorda.
     await user.click(screen.getByRole("button", { name: /Esquema 2D/i }));

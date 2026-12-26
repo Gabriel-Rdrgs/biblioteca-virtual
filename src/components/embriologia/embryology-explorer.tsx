@@ -37,7 +37,7 @@ import {
 import { recordAnswer } from "@/lib/study-log";
 import { cn } from "@/lib/utils";
 
-type Tab = "linha" | "morula" | "folhetos" | "prova" | "treinar";
+type Tab = "linha" | "folhetos" | "prova" | "treinar";
 
 const LAYER_LABELS: Record<GermLayerId, string> = {
   ectoderma: "Ectoderma",
@@ -65,7 +65,7 @@ export function EmbryologyExplorer({
   };
   const firstStage = stageById(stages, initialStage) ?? stages[0]!;
   const [tab, setTab] = useState<Tab>("linha");
-  const [viewMode, setViewMode] = useState<"timelapse" | "3d" | "comparar" | "2d">("timelapse");
+  const [viewMode, setViewMode] = useState<"timelapse" | "morula" | "3d" | "comparar" | "2d">("timelapse");
   const [timelapseDay, setTimelapseDay] = useState<number>(STAGE_DEFAULT_DAY[firstStage.id]);
   const [scenarioId, setScenarioId] = useState<ClinicalScenarioId>("normal");
   const [stageId, setStageId] = useState<EmbryoStageId>(firstStage.id);
@@ -194,8 +194,7 @@ export function EmbryologyExplorer({
       >
         {(
           [
-            ["linha", "Linha do tempo", Sparkles],
-            ["morula", "Mórula → Blastocisto", Microscope],
+            ["linha", "Animação e linha do tempo", Sparkles],
             ["folhetos", "Folhetos e derivados", Layers],
             ["prova", "Prova no esquema", Crosshair],
             ["treinar", "Treinar folhetos", CheckCircle2],
@@ -280,6 +279,18 @@ export function EmbryologyExplorer({
                   </button>
                   <button
                     type="button"
+                    aria-pressed={viewMode === "morula"}
+                    onClick={() => setViewMode("morula")}
+                    className={cn(
+                      "inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 font-medium transition-colors",
+                      viewMode === "morula" ? "seg-on" : "text-ink-muted hover:text-ink",
+                    )}
+                  >
+                    <Microscope className="size-3.5" aria-hidden="true" />
+                    Mórula → Blastocisto (7 etapas)
+                  </button>
+                  <button
+                    type="button"
                     aria-pressed={viewMode === "3d"}
                     onClick={() => setViewMode("3d")}
                     className={cn(
@@ -326,6 +337,8 @@ export function EmbryologyExplorer({
                   onStageSync={handleTimelapseSync}
                   onStructurePick={setActiveStructureId}
                 />
+              ) : viewMode === "morula" ? (
+                <MorulaBlastocystLab />
               ) : viewMode === "3d" ? (
                 <Embryo3DViewer
                   day={timelapseDay}
@@ -480,9 +493,6 @@ export function EmbryologyExplorer({
           </div>
         </div>
       ) : null}
-
-      {/* ABA MÓRULA → BLASTOCISTO (7 ETAPAS) */}
-      {tab === "morula" ? <MorulaBlastocystLab /> : null}
 
       {/* ABA 2: FOLHETOS E DERIVADOS */}
       {tab === "folhetos" ? (

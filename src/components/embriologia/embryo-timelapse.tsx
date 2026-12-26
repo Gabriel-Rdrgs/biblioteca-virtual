@@ -222,9 +222,45 @@ function drawFlowArrow(
   ctx.restore();
 }
 
+const PLATE_URLS = {
+  morula: "/assets/embriologia/pranchas/01-morula.jpg",
+  blastocisto: "/assets/embriologia/pranchas/02-blastocisto.jpg",
+  implantacao: "/assets/embriologia/pranchas/03-implantacao.jpg",
+  bilaminar: "/assets/embriologia/pranchas/04-disco-bilaminar.jpg",
+  gastrulacao: "/assets/embriologia/pranchas/05-gastrulacao.jpg",
+  neurulacao: "/assets/embriologia/pranchas/06-neurulacao.jpg",
+} as const;
+
+type PlateKey = keyof typeof PLATE_URLS;
+type PlateMap = Partial<Record<PlateKey, HTMLImageElement>>;
+
+/** Desenha uma prancha médica centralizada (contain) com zoom suave e alpha. */
+function drawPlate(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement | undefined,
+  alpha: number,
+  zoom = 1,
+  offsetY = 0,
+) {
+  if (!img || !img.complete || img.naturalWidth === 0 || alpha < 0.01) return false;
+  const W = 720;
+  const H = 410;
+  const scale = Math.min(W / img.naturalWidth, H / img.naturalHeight) * zoom;
+  const dw = img.naturalWidth * scale;
+  const dh = img.naturalHeight * scale;
+  const dx = (W - dw) / 2;
+  const dy = (H - dh) / 2 + offsetY;
+  ctx.save();
+  ctx.globalAlpha = clamp01(alpha);
+  ctx.drawImage(img, dx, dy, dw, dh);
+  ctx.restore();
+  return true;
+}
+
 /** Renderiza o quadro exato da progressão contínua para qualquer `day` em [1..28].
- *  Usa sobreposição com cross-fade suave entre semanas (Dias 7,8–9,2; 14,0–15,4; 20,4–21,6)
- *  para eliminar qualquer corte brusco visual. */
+ *  Usa pranchas de ilustração médica reais com cross-fade suave entre todos os
+ *  estágios (sem polígonos artificiais), sobrepondo setas de fluxo, rótulos
+ *  clicáveis e alertas clínicos. */
 function renderEmbryoFrame(
   ctx: CanvasRenderingContext2D,
   day: number,
@@ -233,12 +269,193 @@ function renderEmbryoFrame(
   showFlows: boolean,
   scenario: ClinicalScenarioId,
   hits: CalloutHit[],
+  plates: PlateMap,
 ) {
   hits.length = 0;
   const W = 720;
   const H = 410;
 
-  // Fundo limpo de estúdio médico (gradiente radial suave)
+  ctx.fillStyle = "#0b101b";
+  ctx.fillRect(0, 0, W, H);
+
+  // Pesos contínuos com sobreposição suave (zero cortes bruscos entre os 6 estágios!)
+  const w1 = 1 - range(day, 3.3, 4.7); // Mórula (Dia 1 → 4,7)
+  const w2 = range(day, 3.3, 4.7) * (1 - range(day, 5.7, 7.1)); // Blastocisto (Dia 3,3 → 7,1)
+  const w3 = range(day, 5.7, 7.1) * (1 - range(day, 8.2, 9.8)); // Implantação (Dia 5,7 → 9,8)
+  const w4 = range(day, 8.2, 9.8) * (1 - range(day, 14.0, 15.6)); // Disco bilaminar (Dia 8,2 → 15,6)
+  const w5 = range(day, 14.0, 15.6) * (1 - range(day, 20.2, 21.8)); // Gastrulação (Dia 14,0 → 21,8)
+  const w6 = range(day, 20.2, 21.8); // Neurulação (Dia 20,2 → 28,0)
+
+  const hasPlates = Boolean(plates.morula?.complete && plates.neurulacao?.complete);
+  if (hasPlates) {
+    // 1. Pranchas médicas com zoom/enquadramento suave
+    drawPlate(ctx, plates.morula, w1, lerp(0.9, 1.04, range(day, 1, 3.8)));
+    drawPlate(ctx, plates.blastocisto, w2, lerp(0.95, 1.05, range(day, 3.8, 6.2)));
+    drawPlate(ctx, plates.implantacao, w3, lerp(0.96, 1.06, range(day, 6.0, 8.6)));
+    drawPlate(ctx, plates.bilaminar, w4, lerp(0.94, 1.28, range(day, 9.0, 15.0)));
+    drawPlate(ctx, plates.gastrulacao, w5, lerp(0.96, 1.06, range(day, 15.0, 21.0)));
+    drawPlate(ctx, plates.neurulacao, w6, lerp(0.96, 1.05, range(day, 21.0, 28.0)));
+
+    // 2. Fluxos celulares animados sutis sobre as ilustrações reais
+    if (showFlows) {
+      if (w2 > 0.35) {
+        // Fluxo osmótico de líquido uterino entrando na blastocele
+        for (let i = 0; i < 6; i++) {
+          const a = 0.4 + i * 0.95;
+          const u = (elapsed * 0.6 + i / 6) % 1;
+          const x = W / 2 + Math.cos(a) * lerp(185, 78, u);
+          const y = H / 2 + Math.sin(a) * lerp(185, 78, u);
+          ctx.beginPath();
+          ctx.arc(x, y, 3.6, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(125, 211, 252, ${w2 * (1 - u * 0.4)})`;
+          ctx.fill();
+        }
+      }
+      if (w3 > 0.35 && scenario !== "hcg-baixo") {
+        // Pulsos dourados de β-hCG do sinciciotrofoblasto
+        for (let i = 0; i < 7; i++) {
+          const u = (elapsed * 0.55 + i / 7) % 1;
+          const x = W / 2 - 90 + i * 30 + Math.sin(u * 4 + i) * 6;
+          const y = 290 + u * 85;
+          ctx.beginPath();
+          ctx.arc(x, y, 3.8, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(250, 204, 21, ${w3 * (1 - u)})`;
+          ctx.fill();
+        }
+      }
+      if (w5 > 0.35) {
+        // Setas de invaginação pela linha primitiva
+        drawFlowArrow(ctx, 250, 145, 340, 155, 355, 222, "#e2b552", w5 * 0.9);
+        drawFlowArrow(ctx, 470, 145, 380, 155, 365, 222, "#e2b552", w5 * 0.9);
+        drawFlowArrow(ctx, 342, 240, 260, 244, 195, 244, "#fca5a5", w5 * 0.85);
+        drawFlowArrow(ctx, 378, 240, 460, 244, 525, 244, "#fca5a5", w5 * 0.85);
+      }
+      if (w6 > 0.35) {
+        // Ondas indutoras da notocorda para o tubo neural
+        for (let k = 0; k < 3; k++) {
+          const u = (elapsed * 0.65 + k / 3) % 1;
+          ctx.beginPath();
+          ctx.arc(328, 245 - u * 44, 10 + u * 16, Math.PI * 1.15, Math.PI * 1.85);
+          ctx.strokeStyle = `rgba(250, 204, 21, ${w6 * (1 - u) * 0.85})`;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+      }
+    }
+
+    // 3. Alertas visuais do simulador clínico ("E se der errado?")
+    if (scenario !== "normal") {
+      const pulse = 0.55 + Math.sin(elapsed * 4.5) * 0.35;
+      ctx.save();
+      ctx.strokeStyle = `rgba(248, 113, 113, ${pulse})`;
+      ctx.lineWidth = 3.5;
+      ctx.setLineDash([6, 4]);
+      if ((scenario === "hcg-baixo" || scenario === "ectopica") && w3 > 0.3) {
+        ctx.beginPath();
+        ctx.arc(W / 2, 310, 56, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (scenario === "teratoma" && w5 > 0.3) {
+        ctx.beginPath();
+        ctx.arc(W / 2, 205, 42, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (scenario === "tubo-aberto" && w6 > 0.3) {
+        ctx.beginPath();
+        ctx.arc(316, 175, 48, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 4. Bússola de orientação e rótulos clicáveis sobre as ilustrações reais
+    if (w1 >= 0.5) {
+      drawOrientationCompass(ctx, "Compactação", "Zona pelúcida");
+      if (showLabels) {
+        drawCallout(ctx, 275, 130, 128, 92, "Células externas (futuro trofoblasto)", "#f472b6", hits, "trofoblasto");
+        drawCallout(ctx, 360, 205, 594, 150, "Células internas (embrioblasto)", "#60a5fa", hits, "embrioblasto");
+        drawCallout(ctx, 495, 240, 598, 300, "Zona pelúcida", "#e2b552");
+      }
+    } else if (w2 >= 0.5) {
+      drawOrientationCompass(ctx, "Polo embrionário", "Blastocele");
+      if (showLabels) {
+        drawCallout(ctx, 360, 130, 135, 86, "Embrioblasto (massa interna)", "#60a5fa", hits, "embrioblasto");
+        drawCallout(ctx, 478, 205, 598, 168, "Trofoblasto (periferia)", "#f472b6", hits, "trofoblasto");
+        drawCallout(ctx, 360, 250, 135, 295, "Blastocele (fluido osmótico)", "#38bdf8");
+        drawCallout(ctx, 495, 295, 598, 326, "Zona pelúcida", "#e2b552");
+      }
+    } else if (w3 >= 0.5) {
+      drawOrientationCompass(ctx, "Cavidade uterina", "Endométrio");
+      if (showLabels) {
+        drawCallout(ctx, 360, 240, 136, 98, "Epiblasto e hipoblasto", "#60a5fa", hits, "embrioblasto");
+        drawCallout(ctx, 448, 165, 592, 118, "Citotrofoblasto (celular)", "#f472b6", hits, "trofoblasto");
+        drawCallout(
+          ctx,
+          360,
+          325,
+          172,
+          355,
+          scenario === "hcg-baixo"
+            ? "β-hCG insuficiente!"
+            : scenario === "ectopica"
+              ? "Implantação ectópica (tuba)!"
+              : "Sinciciotrofoblasto (multinucleado · β-hCG)",
+          scenario === "normal" ? "#facc15" : "#f87171",
+          hits,
+          "trofoblasto",
+        );
+        drawCallout(ctx, 560, 290, 608, 348, "Endométrio vascular", "#fb7185", hits, "endometrio");
+      }
+    } else if (w4 >= 0.5) {
+      drawOrientationCompass(ctx, "Dorsal (âmnio)", "Ventral (vitelino)");
+      if (showLabels) {
+        drawCallout(ctx, 355, 148, 136, 78, "Cavidade amniótica (âmnio)", "#38bdf8", hits, "amnio");
+        drawCallout(ctx, 415, 195, 596, 152, "Epiblasto (colunar)", "#60a5fa", hits, "epiblasto");
+        drawCallout(ctx, 415, 222, 596, 252, "Hipoblasto (cúbico)", "#fbbf24", hits, "hipoblasto");
+        drawCallout(ctx, 355, 265, 138, 344, "Saco vitelino", "#fbbf24", hits, "saco-vitelino");
+        drawCallout(ctx, 210, 205, 110, 205, "Córion (vilosidades)", "#f472b6", hits, "corion");
+      }
+    } else if (w5 >= 0.5) {
+      drawOrientationCompass(ctx, "Dorsal (epiblasto)", "Ventral (endoderma)");
+      if (showLabels) {
+        drawCallout(
+          ctx,
+          360,
+          195,
+          360,
+          44,
+          scenario === "teratoma" ? "Remanescente pluripotente (teratoma!)" : "Linha primitiva (invaginação)",
+          scenario === "teratoma" ? "#f87171" : "#e2b552",
+          hits,
+          "linha-primitiva",
+        );
+        drawCallout(ctx, 215, 185, 118, 94, "Ectoderma / Epiblasto", "#60a5fa", hits, "ectoderma");
+        drawCallout(ctx, 505, 238, 608, 226, "Mesoderma (migrando)", "#f87171", hits, "mesoderma");
+        drawCallout(ctx, 220, 285, 126, 350, "Endoderma", "#fbbf24", hits, "endoderma");
+      }
+    } else if (w6 >= 0.5) {
+      drawOrientationCompass(ctx, "Dorsal (tubo neural)", "Ventral (intestino)");
+      if (showLabels) {
+        drawCallout(
+          ctx,
+          312,
+          185,
+          144,
+          56,
+          scenario === "tubo-aberto" ? "Falha de fechamento (tubo aberto!)" : "Tubo neural",
+          scenario === "tubo-aberto" ? "#f87171" : "#60a5fa",
+          hits,
+          "tubo-neural",
+        );
+        drawCallout(ctx, 378, 154, 588, 86, "Crista neural (migrando)", "#c084fc", hits, "crista-neural");
+        drawCallout(ctx, 326, 255, 594, 344, "Notocorda", "#e2b552", hits, "notocorda");
+        drawCallout(ctx, 255, 215, 108, 206, "Somito (paraxial)", "#f87171", hits, "somitos");
+        drawCallout(ctx, 515, 240, 610, 220, "Mesoderma lateral", "#fb7185", hits, "mesoderma-lateral");
+        drawCallout(ctx, 250, 295, 148, 358, "Intestino primitivo (endoderma)", "#fbbf24", hits, "intestino-primitivo");
+      }
+    }
+    return;
+  }
+
+  // Fallback vetorial enquanto as pranchas carregam
   const bg = ctx.createRadialGradient(W / 2, H / 2, 30, W / 2, H / 2, W * 0.65);
   bg.addColorStop(0, "#172033");
   bg.addColorStop(1, "#0b101b");
@@ -1032,11 +1249,19 @@ export function EmbryoTimelapse({
     canvas.height = 410 * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+    // Carrega as 6 pranchas médicas reais uma única vez em memória
+    const plates: PlateMap = {};
+    for (const [key, url] of Object.entries(PLATE_URLS) as [PlateKey, string][]) {
+      const img = new window.Image();
+      img.src = url;
+      plates[key] = img;
+    }
+
     let raf = 0;
     const t0 = performance.now();
     const draw = (now: number) => {
       const { day: d, showLabels: lbl, showFlows: flw, scenarioId: sc } = renderOpts.current;
-      renderEmbryoFrame(ctx, d, (now - t0) / 1000, lbl, flw, sc, hitsRef.current);
+      renderEmbryoFrame(ctx, d, (now - t0) / 1000, lbl, flw, sc, hitsRef.current, plates);
       raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw);
