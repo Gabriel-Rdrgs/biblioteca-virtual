@@ -311,6 +311,94 @@ function buildContinuousRig(THREE: typeof ThreeNS, bump: ThreeNS.Texture | null)
     });
   }
 
+  // ---- Dia 0–1,6: Corona radiata, 8 espermatozoides 3D nadando e pró-núcleos fundindo ----
+  const coronaGroup = new THREE.Group();
+  groupA.add(coronaGroup);
+  for (let i = 0; i < 14; i++) {
+    const phi = Math.acos(1 - (2 * (i + 0.5)) / 14);
+    const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+    const cell = new THREE.Mesh(
+      new THREE.SphereGeometry(0.24, 14, 12),
+      makeBioMat(THREE, 0xd8b4fe, bump, 0.72, 0.35),
+    );
+    cell.position.set(
+      Math.sin(phi) * Math.cos(theta) * 2.05,
+      Math.cos(phi) * 2.05,
+      Math.sin(phi) * Math.sin(theta) * 2.05,
+    );
+    coronaGroup.add(cell);
+  }
+
+  const spermList: { group: ThreeNS.Group; tail: ThreeNS.Mesh; baseAngle: number; yOff: number; zOff: number; isWinner: boolean }[] = [];
+  const spermGroup = new THREE.Group();
+  groupA.add(spermGroup);
+  for (let i = 0; i < 8; i++) {
+    const sg = new THREE.Group();
+    const head = new THREE.Mesh(
+      new THREE.SphereGeometry(0.11, 12, 10),
+      makeBioMat(THREE, 0x94a3b8, null, 1, 0.25),
+    );
+    head.scale.set(1.5, 0.9, 0.9);
+    sg.add(head);
+    const acro = new THREE.Mesh(
+      new THREE.SphereGeometry(0.08, 10, 8),
+      makeBioMat(THREE, 0xfde68a, null, 0.95, 0.2),
+    );
+    acro.position.set(-0.1, 0, 0);
+    sg.add(acro);
+    const tail = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.018, 0.008, 0.9, 8),
+      makeBioMat(THREE, 0xcbd5e1, null, 0.9, 0.3),
+    );
+    tail.rotation.z = Math.PI / 2;
+    tail.position.set(0.55, 0, 0);
+    sg.add(tail);
+    spermGroup.add(sg);
+    spermList.push({
+      group: sg,
+      tail,
+      baseAngle: (i / 8) * Math.PI * 2,
+      yOff: ((i % 4) - 1.5) * 0.65,
+      zOff: (i % 2 === 0 ? 1 : -1) * 0.55,
+      isWinner: i === 1,
+    });
+  }
+
+  const pronucleusFemale = new THREE.Mesh(
+    new THREE.SphereGeometry(0.32, 18, 14),
+    makeBioMat(THREE, 0xfb7185, bump, 0.95, 0.25),
+  );
+  const pronucleusMale = new THREE.Mesh(
+    new THREE.SphereGeometry(0.32, 18, 14),
+    makeBioMat(THREE, 0x60a5fa, bump, 0.95, 0.25),
+  );
+  groupA.add(pronucleusFemale, pronucleusMale);
+
+  const corticalWave = new THREE.Mesh(
+    new THREE.SphereGeometry(1.78, 28, 20),
+    makeBioMat(THREE, 0x38bdf8, null, 0.25, 0.15),
+  );
+  groupA.add(corticalWave);
+
+  // ---- Projeções orgânicas ramificadas do sinciciotrofoblasto em 3D (CatmullRomCurve3) ----
+  const syncGroup = new THREE.Group();
+  blastocyst.add(syncGroup);
+  const branchDefs: [number, number, number][][] = [
+    [[-0.5, -0.9, 0.1], [-0.85, -1.4, 0.3], [-1.1, -1.85, 0.45]],
+    [[-0.15, -1.0, -0.2], [-0.28, -1.55, -0.45], [-0.4, -2.0, -0.65]],
+    [[0.22, -1.0, 0.25], [0.38, -1.55, 0.5], [0.55, -1.98, 0.72]],
+    [[0.55, -0.88, -0.15], [0.95, -1.38, -0.35], [1.22, -1.8, -0.48]],
+    [[0.0, -1.05, 0.0], [0.08, -1.6, 0.12], [-0.08, -2.05, 0.22]],
+  ];
+  for (const pts of branchDefs) {
+    const curve = new THREE.CatmullRomCurve3(pts.map(([px, py, pz]) => new THREE.Vector3(px, py, pz)));
+    const tube = new THREE.Mesh(
+      new THREE.TubeGeometry(curve, 16, 0.16, 10, false),
+      makeBioMat(THREE, 0xbe185d, bump, 0.96, 0.42),
+    );
+    tag("A", syncGroup, tube, "trofoblasto", 0xbe185d, 0.96);
+  }
+
   // Endométrio curvo abaixo do blastocisto
   const endoGeo = new THREE.PlaneGeometry(5.6, 3.2, 24, 16);
   const ePos = endoGeo.attributes.position as ThreeNS.BufferAttribute;
@@ -599,21 +687,66 @@ function buildContinuousRig(THREE: typeof ThreeNS, bump: ThreeNS.Texture | null)
       groupC.scale.setScalar(0.9 + 0.1 * wC);
       groupD.scale.setScalar(0.9 + 0.1 * wD);
 
-      // ---- Fase A: Clivagem → Blastocisto → Implantação ----
+      // ---- Fase A: Ovulação (Dia 0) → Fecundação → Clivagem → Blastocisto → Implantação ----
       if (groupA.visible) {
+        const fertT = range(day, 0.55, 1.45);
+        const cleavStart = range(day, 1.45, 2.05);
         const cavitT = range(day, 3.5, 6.0);
         const implantT = range(day, 5.5, 8.2);
         const zpFade = 1 - range(day, 5.0, 6.4);
         zp.visible = zpFade > 0.02;
-        (zp.material as ThreeNS.MeshPhysicalMaterial).opacity = 0.2 * zpFade * wA;
+        (zp.material as ThreeNS.MeshPhysicalMaterial).opacity = 0.22 * zpFade * wA;
         blastocyst.position.y = 0.35 - implantT * 0.45;
         trophoShell.scale.setScalar(0.7 + cavitT * 0.32);
+        trophoShell.visible = day >= 2.6;
 
-        const d1 = range(day, 1.15, 1.75);
-        const d2 = range(day, 1.8, 2.35);
-        const d3 = range(day, 2.4, 3.15);
+        // Corona radiata (visível na ovulação/fecundação, dispersa na clivagem)
+        const coronaOp = (1 - cleavStart) * wA;
+        coronaGroup.visible = coronaOp > 0.03;
+        coronaGroup.rotation.y = elapsed * 0.15;
+        coronaGroup.scale.setScalar(1 + cleavStart * 0.28);
+
+        // 8 Espermatozoides 3D com flagelos ondulantes nadando até a zona pelúcida
+        const spermVis = day < 1.85;
+        spermGroup.visible = spermVis;
+        if (spermVis) {
+          spermList.forEach((sp, idx) => {
+            const targetDist = sp.isWinner ? 1.55 - fertT * 0.55 : 2.8 - fertT * 0.7;
+            const swim = Math.sin(elapsed * 2.8 + idx) * 0.14;
+            sp.group.position.set(targetDist + swim, sp.yOff * (1 - fertT * 0.35), sp.zOff);
+            sp.tail.rotation.y = Math.sin(elapsed * 12 + idx * 1.4) * 0.42;
+            sp.group.visible = showFlows || sp.isWinner;
+          });
+        }
+
+        // Pró-núcleos masculino e feminino convergindo na fecundação (Dia 0,6 → 1,6)
+        const showPN = day >= 0.4 && day < 1.85;
+        pronucleusFemale.visible = showPN;
+        pronucleusMale.visible = showPN;
+        if (showPN) {
+          const pnSep = (1 - range(day, 0.75, 1.55)) * 0.65;
+          pronucleusFemale.position.set(-pnSep, 0.35, 0);
+          pronucleusMale.position.set(pnSep, 0.35, 0);
+        }
+
+        // Onda cortical 3D bloqueando poliespermia
+        const showCortical = showFlows && day >= 0.65 && day < 1.6;
+        corticalWave.visible = showCortical;
+        if (showCortical) {
+          const w = (elapsed * 0.75) % 1;
+          corticalWave.scale.setScalar(0.92 + w * 0.22);
+          (corticalWave.material as ThreeNS.MeshPhysicalMaterial).opacity = (1 - w) * 0.28;
+        }
+
+        // Projeções orgânicas ramificadas do sinciciotrofoblasto invadindo o endométrio
+        syncGroup.visible = implantT > 0.12;
+        syncGroup.scale.set(1, Math.max(0.1, implantT), 1);
+
+        const d1 = range(day, 1.55, 2.05);
+        const d2 = range(day, 2.05, 2.55);
+        const d3 = range(day, 2.55, 3.25);
         blastomeres.forEach(({ mesh, morulaPos, icmPos }, i) => {
-          mesh.visible = true;
+          mesh.visible = day >= 1.55;
           const s1 = i < 6 ? -1 : 1;
           const s2 = i % 6 < 3 ? -1 : 1;
           const splitX = s1 * 0.42 * d1;
@@ -625,7 +758,7 @@ function buildContinuousRig(THREE: typeof ThreeNS, bump: ThreeNS.Texture | null)
           const y = my * (1 - cavitT) + icmPos[1] * cavitT;
           const z = mz * (1 - cavitT) + icmPos[2] * cavitT;
           mesh.position.set(x, y, z);
-          const rScale = 1.95 * (1 - d1) + (1.25 * (1 - d3) + 0.92 * d3) * d1;
+          const rScale = 1.65 * (1 - d1) + (1.2 * (1 - d3) + 0.92 * d3) * d1;
           mesh.scale.setScalar(rScale * (1 - cavitT * 0.2));
         });
 
@@ -790,6 +923,7 @@ export function Embryo3DViewer({
   const [showFlows, setShowFlows] = useState(true);
   const [webglError, setWebglError] = useState(false);
   const [resetTick, setResetTick] = useState(0);
+  const [cameraPreset, setCameraPreset] = useState<"auto" | "frontal" | "lateral" | "superior">("auto");
   // Padrão: peças 3D volumétricas reais em 360° (com carregamento automático de modelos .glb do Colab!)
   const [renderMode, setRenderMode] = useState<Viewer3DMode>("volumetric");
   const [hasColabGlb, setHasColabGlb] = useState(false);
@@ -808,6 +942,7 @@ export function Embryo3DViewer({
     showFlows,
     scenarioId,
     renderMode,
+    cameraPreset,
     onSelect,
     onHover,
   });
@@ -821,6 +956,7 @@ export function Embryo3DViewer({
     showFlows,
     scenarioId,
     renderMode,
+    cameraPreset,
     onSelect,
     onHover,
   };
@@ -1058,6 +1194,30 @@ export function Embryo3DViewer({
           }
         };
 
+        // Vetores de explosão anatômica para cada tecido nomeado nos .glb 360° do Colab!
+        const GLB_EXPLODE_VECTORS: Record<string, [number, number, number]> = {
+          zona_pelucida: [0, 0.55, 0.35],
+          trofoblasto: [0.35, 0.25, 0],
+          embrioblasto: [0, 0.55, 0],
+          blastocele: [0, -0.45, 0],
+          endometrio: [0, -0.65, 0],
+          sinciciotrofoblasto: [0, -0.25, 0.2],
+          citotrofoblasto: [0, 0.2, 0.15],
+          corion: [0, 0.45, -0.35],
+          amnio: [0, 0.72, 0],
+          saco_vitelino: [0, -0.72, 0],
+          epiblasto: [0, 0.22, 0],
+          hipoblasto: [0, -0.22, 0],
+          ectoderma: [0, 0.65, 0],
+          mesoderma: [0, 0, 0],
+          endoderma: [0, -0.65, 0],
+          tubo_neural: [0, 0.78, 0],
+          crista_neural: [0.35, 0.65, 0],
+          notocorda: [0, 0.08, 0.25],
+          somitos: [0.52, 0.05, 0],
+          intestino: [0, -0.78, 0],
+        };
+
         const raycaster = new THREE.Raycaster();
         const pointer = new THREE.Vector2();
         const proj = new THREE.Vector3();
@@ -1120,6 +1280,7 @@ export function Embryo3DViewer({
             showFlows: flowsOn,
             scenarioId: sc,
             renderMode: mode,
+            cameraPreset: preset,
           } = stateRef.current;
           const elapsed = (now - t0) / 1000;
           const isRelief = mode === "relief";
@@ -1132,17 +1293,34 @@ export function Embryo3DViewer({
               activeReliefIdx = idx;
               applyReliefStage(idx);
             }
-            // Respiração orgânica e inclinação suave para destacar o relevo 3D
-            reliefRoot.rotation.y = Math.sin(elapsed * 0.45) * 0.14;
+            // Respiração orgânica e animação por tecido nos modelos 3D .glb 360° do Colab!
+            const pulse = 1 + Math.sin(elapsed * 1.5) * 0.025;
+            reliefRoot.rotation.y = Math.sin(elapsed * 0.45) * 0.18;
             reliefRoot.rotation.x = Math.cos(elapsed * 0.35) * 0.05;
             reliefMat.displacementScale = (exp ? 1.35 : 0.85) * (1 + Math.sin(elapsed * 1.4) * 0.06);
+            glbContainer.scale.setScalar(pulse);
+            glbContainer.traverse((obj) => {
+              const key = obj.name.toLowerCase();
+              const vec = GLB_EXPLODE_VECTORS[key];
+              if (vec) {
+                const factor = exp ? 1 : 0;
+                obj.position.x += (vec[0] * factor - obj.position.x) * 0.1;
+                obj.position.y += (vec[1] * factor - obj.position.y) * 0.1;
+                obj.position.z += (vec[2] * factor - obj.position.z) * 0.1;
+              }
+            });
           }
 
           const weights = rig.update(d, exp, flowsOn, sc, elapsed);
           const weightOf = { A: weights.wA, B: weights.wB, C: weights.wC, D: weights.wD };
 
-          // Câmera guiada por semana (desliza suavemente enquanto o aluno não assumiu o orbit)
-          if (!userOrbited && Math.abs(d - lastCamDay) > 0.02) {
+          // Câmera guiada por semana ou por ângulo escolhido pelo aluno (Frontal / Lateral / Superior)
+          if (preset !== "auto") {
+            userOrbited = false;
+            if (preset === "frontal") desiredCamPos.set(0, 0.8, 7.2);
+            else if (preset === "lateral") desiredCamPos.set(7.2, 1.1, 0.4);
+            else if (preset === "superior") desiredCamPos.set(0, 7.4, 1.4);
+          } else if (!userOrbited && Math.abs(d - lastCamDay) > 0.02) {
             lastCamDay = d;
             if (isRelief) desiredCamPos.set(0.35, 0.45, 7.6);
             else if (d < 8.5) desiredCamPos.set(0.2, 1.5, 6.8);
@@ -1150,7 +1328,7 @@ export function Embryo3DViewer({
             else if (d < 21.0) desiredCamPos.set(0.5, 3.1, 7.0);
             else desiredCamPos.set(0.4, 2.6, 7.4);
           }
-          if (!userOrbited) camera.position.lerp(desiredCamPos, 0.04);
+          if (!userOrbited) camera.position.lerp(desiredCamPos, 0.06);
 
           renderer.clippingPlanes = slc ? [clipPlane] : [];
 
@@ -1363,9 +1541,30 @@ export function Embryo3DViewer({
             {hasColabGlb ? "Modelos GLB (Colab)" : "GLB / Prancha 3D"}
           </button>
         </div>
+        <div className="absolute right-3 bottom-3 flex items-center gap-1 rounded-full bg-black/70 p-1 backdrop-blur">
+          {(
+            [
+              ["auto", "Livre 360°"],
+              ["frontal", "Frontal"],
+              ["lateral", "Lateral"],
+              ["superior", "Superior"],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={cameraPreset === id}
+              onClick={() => setCameraPreset(id)}
+              className={cn(
+                "rounded-full px-2 py-0.5 text-[10px] font-medium transition-colors",
+                cameraPreset === id ? "bg-white text-[#0b101b]" : "text-white/75 hover:text-white",
+              )}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
-
-      {/* Legenda universal de cores */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-black/25 px-4 py-2 text-[11px] text-white/75">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <span className="inline-flex items-center gap-1.5">

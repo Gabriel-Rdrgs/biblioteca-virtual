@@ -23,6 +23,7 @@
     "render:osteologia": "node tools/render-osteologia.mjs",
     "render:atlas": "node tools/render-atlas.mjs",
     "dificuldade:aplicar": "node tools/aplicar-dificuldade.mjs",
+    "embriologia:instalar-gpu": "node scripts/embriologia/instalar_zip_colab.mjs",
     "audit:nervos": "vite-node --config vitest.config.ts scripts/anatomia/auditar-nervos.ts"
   },
   "dependencies": {
