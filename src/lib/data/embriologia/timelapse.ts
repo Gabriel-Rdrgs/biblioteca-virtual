@@ -1,0 +1,198 @@
+import type { EmbryoStageId } from "@/lib/domain/embryology";
+
+/**
+ * Roteiro contínuo em estilo timelapse (Dia 1 → Dia 28 pós-fecundação).
+ *
+ * Inspirado na clareza esquemática de animações médicas didáticas: cada semana
+ * termina exatamente onde a próxima começa, detalhando clivagem, compactação,
+ * blastocisto, implantação, disco bilaminar, invaginação celular na
+ * gastrulação, indução pela notocorda, neurulação e dobramento.
+ *
+ * Referência: Moore, Persaud & Torchia — Embriologia Clínica (cap. 2 a 5).
+ */
+
+export interface TimelapseMilestone {
+  readonly id: string;
+  /** Dia inicial e final dentro da escala contínua 1..28. */
+  readonly dayStart: number;
+  readonly dayEnd: number;
+  readonly week: 1 | 2 | 3 | 4;
+  readonly stageId: EmbryoStageId;
+  readonly title: string;
+  readonly process: string;
+  readonly explanation: string;
+  readonly clinical?: string;
+  readonly focusStructureId: string;
+}
+
+export const TIMELAPSE_MILESTONES: readonly TimelapseMilestone[] = [
+  {
+    id: "zigoto-clivagem",
+    dayStart: 1,
+    dayEnd: 3.5,
+    week: 1,
+    stageId: "luteo",
+    title: "Fecundação e clivagem (2 → 4 → 8 → mórula)",
+    process: "Divisões mitóticas sem aumento de volume",
+    explanation:
+      "Dentro da zona pelúcida, o zigoto sofre clivagens sucessivas formando blastômeros cada vez menores até constituir a mórula compacta (16 células).",
+    focusStructureId: "embrioblasto",
+  },
+  {
+    id: "blastocisto",
+    dayStart: 3.5,
+    dayEnd: 6,
+    week: 1,
+    stageId: "luteo",
+    title: "Cavitação e formação do blastocisto",
+    process: "Separação em embrioblasto e trofoblasto",
+    explanation:
+      "Líquido entra na mórula abrindo a blastocele. As células internas concentram-se num polo (embrioblasto = futuro embrião) e a camada externa forma o trofoblasto.",
+    focusStructureId: "embrioblasto",
+  },
+  {
+    id: "implantacao-hcg",
+    dayStart: 6,
+    dayEnd: 8,
+    week: 1,
+    stageId: "luteo",
+    title: "Implantação no endométrio e secreção de β-hCG",
+    process: "Trofoblasto → sinciciotrofoblasto → β-hCG",
+    explanation:
+      "Após sair da zona pelúcida, o blastocisto adere ao endométrio. O sinciciotrofoblasto invade a mucosa e secreta β-hCG, que mantém o corpo lúteo produzindo progesterona.",
+    clinical: "O β-hCG já começa a ser detectado nos exames laboratoriais no fim da 1ª/início da 2ª semana.",
+    focusStructureId: "trofoblasto",
+  },
+  {
+    id: "disco-bilaminar",
+    dayStart: 8,
+    dayEnd: 11,
+    week: 2,
+    stageId: "extra",
+    title: "Diferenciação do disco bilaminar",
+    process: "Embrioblasto → epiblasto + hipoblasto",
+    explanation:
+      "O embrioblasto achata-se em duas camadas celulares nítidas: o epiblasto (células colunares altas, dorsal) e o hipoblasto (células cúbicas, ventral).",
+    focusStructureId: "epiblasto",
+  },
+  {
+    id: "anexos-cavidades",
+    dayStart: 11,
+    dayEnd: 14.5,
+    week: 2,
+    stageId: "extra",
+    title: "Cavidade amniótica, saco vitelino e córion",
+    process: "Organização das membranas extraembrionárias",
+    explanation:
+      "Acima do epiblasto abre-se a cavidade amniótica; abaixo do hipoblasto fecha-se o saco vitelino (hematopoiese primitiva). Todo o conjunto fica envolto pelo córion.",
+    clinical: "A cavidade coriônica corresponde ao saco gestacional visto na ultrassonografia inicial (~5 sem IG).",
+    focusStructureId: "corion",
+  },
+  {
+    id: "linha-primitiva",
+    dayStart: 14.5,
+    dayEnd: 16.5,
+    week: 3,
+    stageId: "gastr",
+    title: "Início da gastrulação: linha e nó primitivos",
+    process: "Eixos craniocaudal e dorsoventral definidos",
+    explanation:
+      "Aproximando o corte do disco bilaminar: na superfície dorsal caudal do epiblasto surge a linha primitiva, a porta de entrada para a migração celular.",
+    clinical: "3ª semana embrionária (≈ 5 semanas de IG): janela crítica de alta sensibilidade a teratógenos.",
+    focusStructureId: "linha-primitiva",
+  },
+  {
+    id: "invaginacao-endoderma",
+    dayStart: 16.5,
+    dayEnd: 18.5,
+    week: 3,
+    stageId: "gastr",
+    title: "1ª onda de invaginação → Endoderma",
+    process: "Células do epiblasto substituem o hipoblasto",
+    explanation:
+      "Células do epiblasto deslizam até a linha primitiva, mergulham (invaginam) e deslocam as células do hipoblasto para os lados, formando o endoderma embrionário.",
+    focusStructureId: "endoderma",
+  },
+  {
+    id: "invaginacao-mesoderma",
+    dayStart: 18.5,
+    dayEnd: 21,
+    week: 3,
+    stageId: "gastr",
+    title: "2ª onda → Mesoderma e disco trilaminar",
+    process: "Epiblasto origina os três folhetos germinativos",
+    explanation:
+      "Uma segunda onda de células mergulha pela linha primitiva e espalha-se entre as camadas formando o mesoderma; o epiblasto restante torna-se ectoderma.",
+    focusStructureId: "mesoderma",
+  },
+  {
+    id: "notocorda-placa",
+    dayStart: 21,
+    dayEnd: 23,
+    week: 4,
+    stageId: "neuro",
+    title: "Notocorda e indução da placa neural",
+    process: "Sinalização indutora mesoderma → ectoderma",
+    explanation:
+      "Na linha mediana do mesoderma forma-se a notocorda, que libera sinais indutores fazendo o ectoderma logo acima espessar-se na placa neural.",
+    focusStructureId: "notocorda",
+  },
+  {
+    id: "sulco-pregas-somitos",
+    dayStart: 23,
+    dayEnd: 25.5,
+    week: 4,
+    stageId: "neuro",
+    title: "Sulco neural, pregas neurais e somitos",
+    process: "Dobra dorsal do ectoderma + segmentação paraxial",
+    explanation:
+      "A placa neural dobra-se formando o sulco neural e elevando as pregas neurais. Ao lado da notocorda, o mesoderma paraxial condensa-se em somitos (esclerótomo, miótomo e dermátomo).",
+    focusStructureId: "somitos",
+  },
+  {
+    id: "fechamento-tubo",
+    dayStart: 25.5,
+    dayEnd: 27,
+    week: 4,
+    stageId: "neuro",
+    title: "Fusão das pregas → Tubo neural fechado",
+    process: "Fechamento do sistema nervoso central",
+    explanation:
+      "As pregas neurais tocam-se na linha mediana e fundem-se no tubo neural oco (futuro encéfalo e medula espinal), enquanto o ectoderma superficial fecha por cima.",
+    clinical: "Falhas nesse fechamento geram defeitos do tubo neural; o ácido fólico reduz drasticamente esse risco.",
+    focusStructureId: "tubo-neural",
+  },
+  {
+    id: "crista-dobramento",
+    dayStart: 27,
+    dayEnd: 28,
+    week: 4,
+    stageId: "neuro",
+    title: "Migração da crista neural e intestino primitivo",
+    process: "Dobramento lateral e incorporação do endoderma",
+    explanation:
+      "Células da crista neural destacam-se da borda dorsal e migram lateralmente (gânglios, Schwann, melanócitos). Abaixo, o dobramento encurva o endoderma fechando o intestino primitivo.",
+    focusStructureId: "crista-neural",
+  },
+];
+
+export const WEEK_MARKS = [
+  { week: 1 as const, label: "1ª semana", subtitle: "Clivagem e blastocisto", day: 1 },
+  { week: 2 as const, label: "2ª semana", subtitle: "Disco bilaminar e anexos", day: 8 },
+  { week: 3 as const, label: "3ª semana", subtitle: "Gastrulação e folhetos", day: 15 },
+  { week: 4 as const, label: "4ª semana", subtitle: "Neurulação e dobramento", day: 21.5 },
+] as const;
+
+export function milestoneAtDay(day: number): TimelapseMilestone {
+  const clamped = Math.max(1, Math.min(28, day));
+  return (
+    TIMELAPSE_MILESTONES.find((m) => clamped >= m.dayStart && clamped <= m.dayEnd) ??
+    TIMELAPSE_MILESTONES[TIMELAPSE_MILESTONES.length - 1]!
+  );
+}
+
+/** Converte dia pós-fecundação em idade gestacional clínica aproximada (DUM ≈ +14 dias). */
+export function gestationalWeekLabel(day: number): string {
+  const igWeeks = (day + 14) / 7;
+  return `≈ ${igWeeks.toFixed(1).replace(".", ",")} sem de IG`;
+}

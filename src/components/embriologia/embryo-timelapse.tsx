@@ -1,0 +1,1023 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Compass,
+  Pause,
+  Play,
+  RotateCcw,
+  Tag,
+} from "lucide-react";
+import {
+  TIMELAPSE_MILESTONES,
+  WEEK_MARKS,
+  gestationalWeekLabel,
+  milestoneAtDay,
+} from "@/lib/data/embriologia/timelapse";
+import type { EmbryoStageId } from "@/lib/domain/embryology";
+import { cn } from "@/lib/utils";
+
+/**
+ * Timelapse contínuo de Embriologia (Dia 1 → Dia 28 pós-fecundação).
+ *
+ * Desenhado em estilo ilustração médica didática (células individuais com
+ * membrana e núcleo, curvas orgânicas, setas de migração celular e rótulos
+ * com linhas-guia). O final de cada semana emenda diretamente no início da
+ * semana seguinte, permitindo assistir continuamente ou arrastar a barra de
+ * desenvolvimento para qualquer dia.
+ */
+
+interface EmbryoTimelapseProps {
+  readonly day: number;
+  readonly onDayChange: (day: number) => void;
+  readonly onStageSync?: (stageId: EmbryoStageId, structureId: string) => void;
+}
+
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+const smooth = (t: number) => {
+  const c = clamp01(t);
+  return c * c * (3 - 2 * c);
+};
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const range = (v: number, a: number, b: number) => smooth((v - a) / (b - a));
+
+/** Desenha uma célula arredondada com gradiente citoplasmático, membrana e núcleo. */
+function drawCell(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  r: number,
+  fillLight: string,
+  fillDark: string,
+  stroke: string,
+  nucleusColor = "#1e293b",
+) {
+  const grad = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
+  grad.addColorStop(0, fillLight);
+  grad.addColorStop(1, fillDark);
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.lineWidth = 1.4;
+  ctx.strokeStyle = stroke;
+  ctx.stroke();
+
+  // Núcleo celular
+  ctx.beginPath();
+  ctx.arc(x + r * 0.08, y + r * 0.06, Math.max(2.2, r * 0.3), 0, Math.PI * 2);
+  ctx.fillStyle = nucleusColor;
+  ctx.fill();
+}
+
+/** Desenha uma célula colunar (epiblasto / placa neural) orientada por um ângulo. */
+function drawColumnarCell(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  angle: number,
+  fillTop: string,
+  fillBot: string,
+  stroke: string,
+  nucleusColor = "#1e3a8a",
+) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  const grad = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+  grad.addColorStop(0, fillTop);
+  grad.addColorStop(1, fillBot);
+  ctx.beginPath();
+  ctx.roundRect(-w / 2, -h / 2, w, h, Math.min(w * 0.38, 6));
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.lineWidth = 1.2;
+  ctx.strokeStyle = stroke;
+  ctx.stroke();
+
+  // Núcleo ovalado basal
+  ctx.beginPath();
+  ctx.ellipse(0, h * 0.14, Math.max(2, w * 0.24), Math.max(2.8, h * 0.18), 0, 0, Math.PI * 2);
+  ctx.fillStyle = nucleusColor;
+  ctx.fill();
+  ctx.restore();
+}
+
+/** Rótulo anatômico com linha-guia (estilo prancha médica). */
+function drawCallout(
+  ctx: CanvasRenderingContext2D,
+  targetX: number,
+  targetY: number,
+  labelX: number,
+  labelY: number,
+  text: string,
+  accent = "#e2b552",
+) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(targetX, targetY);
+  ctx.lineTo(labelX, labelY);
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(targetX, targetY, 3.2, 0, Math.PI * 2);
+  ctx.fillStyle = accent;
+  ctx.fill();
+
+  ctx.font = "600 12px system-ui, -apple-system, sans-serif";
+  const padX = 9;
+  const tw = ctx.measureText(text).width;
+  const bw = tw + padX * 2;
+  const bh = 23;
+  const bx = Math.max(8, Math.min(720 - bw - 8, labelX - bw / 2));
+  const by = Math.max(8, Math.min(410 - bh - 8, labelY - bh / 2));
+
+  ctx.beginPath();
+  ctx.roundRect(bx, by, bw, bh, 999);
+  ctx.fillStyle = "rgba(11, 15, 25, 0.86)";
+  ctx.fill();
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = accent;
+  ctx.stroke();
+
+  ctx.fillStyle = "#f8fafc";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, bx + bw / 2, by + bh / 2 + 0.5);
+  ctx.restore();
+}
+
+/** Seta curva animada indicando direção de migração celular ou dobra. */
+function drawFlowArrow(
+  ctx: CanvasRenderingContext2D,
+  x0: number,
+  y0: number,
+  cx: number,
+  cy: number,
+  x1: number,
+  y1: number,
+  color: string,
+  alpha = 0.85,
+) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.beginPath();
+  ctx.moveTo(x0, y0);
+  ctx.quadraticCurveTo(cx, cy, x1, y1);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2.2;
+  ctx.setLineDash([5, 4]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  const angle = Math.atan2(y1 - cy, x1 - cx);
+  ctx.translate(x1, y1);
+  ctx.rotate(angle);
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(-8, -4.5);
+  ctx.lineTo(-8, 4.5);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.restore();
+}
+
+/** Renderiza o quadro exato do timelapse para qualquer `day` em [1..28]. */
+function renderEmbryoFrame(
+  ctx: CanvasRenderingContext2D,
+  day: number,
+  elapsed: number,
+  showLabels: boolean,
+  showFlows: boolean,
+) {
+  const W = 720;
+  const H = 410;
+
+  // Fundo limpo de estúdio médico (gradiente radial suave)
+  const bg = ctx.createRadialGradient(W / 2, H / 2, 30, W / 2, H / 2, W * 0.65);
+  bg.addColorStop(0, "#172033");
+  bg.addColorStop(1, "#0b101b");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // =========================================================================
+  // FASE A: DIAS 1 → 8 (Zigoto → Clivagem → Mórula → Blastocisto → Implantação)
+  // =========================================================================
+  if (day < 8.6) {
+    const cx = W / 2;
+    const cy = lerp(205, 175, range(day, 5.5, 8));
+    const R = 104;
+
+    // 1. Endométrio subindo na base a partir do dia 5.5 (implantação)
+    const implantT = range(day, 5.2, 8.2);
+    if (implantT > 0.01) {
+      const endoY = lerp(420, 275, implantT);
+      const endoGrad = ctx.createLinearGradient(0, endoY, 0, H);
+      endoGrad.addColorStop(0, "#fb7185");
+      endoGrad.addColorStop(0.35, "#be123c");
+      endoGrad.addColorStop(1, "#4c0519");
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      ctx.lineTo(0, endoY);
+      // Depressão central recebendo o blastocisto
+      ctx.bezierCurveTo(210, endoY - 8, 250, endoY + 34 * implantT, cx, endoY + 36 * implantT);
+      ctx.bezierCurveTo(470, endoY + 34 * implantT, 510, endoY - 8, W, endoY);
+      ctx.lineTo(W, H);
+      ctx.closePath();
+      ctx.fillStyle = endoGrad;
+      ctx.fill();
+
+      // Glândulas e capilares maternos estilizados no endométrio
+      ctx.strokeStyle = "rgba(255, 228, 230, 0.3)";
+      ctx.lineWidth = 2;
+      for (let gx = 60; gx <= 660; gx += 120) {
+        ctx.beginPath();
+        ctx.moveTo(gx, endoY + 18);
+        ctx.quadraticCurveTo(gx + 14, endoY + 55, gx - 6, H - 12);
+        ctx.stroke();
+      }
+    }
+
+    // 2. Zona pelúcida translúcida (dissolve na eclosão entre dias 5.2 e 6.4)
+    const zpAlpha = 1 - range(day, 5.0, 6.4);
+    if (zpAlpha > 0.02) {
+      ctx.save();
+      ctx.globalAlpha = zpAlpha;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R + 14, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(226, 181, 82, 0.55)";
+      ctx.lineWidth = 10;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx, cy, R + 19, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(254, 240, 138, 0.4)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 3. Progresso de clivagem (Dia 1 → 3.5) até cavitação em blastocisto (Dia 3.5 → 8)
+    const cavitT = range(day, 3.5, 6.2);
+    if (cavitT < 0.05) {
+      // Clivagem: 1 → 2 → 4 → 8 → 16 blastômeros
+      const stage = day < 1.5 ? 1 : day < 2.2 ? 2 : day < 2.8 ? 4 : day < 3.2 ? 8 : 16;
+      const cellR = stage === 1 ? 76 : stage === 2 ? 52 : stage === 4 ? 42 : stage === 8 ? 31 : 23;
+      const coords: [number, number][] = [];
+      if (stage === 1) {
+        coords.push([0, 0]);
+      } else if (stage === 2) {
+        coords.push([-38, 0], [38, 0]);
+      } else if (stage === 4) {
+        coords.push([-34, -30], [34, -30], [-34, 30], [34, 30]);
+      } else if (stage === 8) {
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2;
+          coords.push([Math.cos(a) * 48, Math.sin(a) * 48]);
+        }
+        coords.push([-14, -8], [16, 12]);
+      } else {
+        for (let i = 0; i < 10; i++) {
+          const a = (i / 10) * Math.PI * 2;
+          coords.push([Math.cos(a) * 62, Math.sin(a) * 62]);
+        }
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2 + 0.3;
+          coords.push([Math.cos(a) * 28, Math.sin(a) * 28]);
+        }
+      }
+      coords.forEach(([ox, oy]) => {
+        drawCell(ctx, cx + ox, cy + oy, cellR, "#93c5fd", "#2563eb", "#dbeafe", "#172554");
+      });
+    } else {
+      // Blastocisto: blastocele + anel celular do trofoblasto + polo do embrioblasto
+      const blastGrad = ctx.createRadialGradient(cx, cy + 16, 10, cx, cy, R);
+      blastGrad.addColorStop(0, "rgba(56, 189, 248, 0.36)");
+      blastGrad.addColorStop(1, "rgba(30, 58, 138, 0.14)");
+      ctx.beginPath();
+      ctx.arc(cx, cy, R - 4, 0, Math.PI * 2);
+      ctx.fillStyle = blastGrad;
+      ctx.fill();
+
+      // Sinciciotrofoblasto invadindo o endométrio (a partir do dia 6.2)
+      const syncT = range(day, 6.2, 8.2);
+      if (syncT > 0.05) {
+        ctx.save();
+        ctx.fillStyle = "rgba(244, 114, 182, 0.55)";
+        ctx.strokeStyle = "#f9a8d4";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx - 75, cy + 68);
+        for (let i = -3; i <= 3; i++) {
+          const px = cx + i * 24;
+          const py = cy + 98 + (i % 2 === 0 ? 34 : 18) * syncT;
+          ctx.quadraticCurveTo(px - 10, py + 12 * syncT, px + 12, cy + 88 + 14 * syncT);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Pulsos dourados de β-hCG saindo do sinciciotrofoblasto
+        if (showFlows) {
+          for (let i = 0; i < 6; i++) {
+            const u = (elapsed * 0.55 + i / 6) % 1;
+            const bx = cx - 60 + i * 24 + Math.sin(u * 5 + i) * 6;
+            const by = cy + 106 + u * 54;
+            ctx.beginPath();
+            ctx.arc(bx, by, 3.5, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(250, 204, 21, ${1 - u})`;
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+      }
+
+      // Anel de células do trofoblasto (24 células individuais!)
+      for (let i = 0; i < 24; i++) {
+        const a = (i / 24) * Math.PI * 2;
+        const tx = cx + Math.cos(a) * R;
+        const ty = cy + Math.sin(a) * R;
+        drawCell(ctx, tx, ty, 13, "#f9a8d4", "#db2777", "#fce7f3", "#831843");
+      }
+
+      // Embrioblasto (massa celular interna) reagrupando-se no polo superior → iniciando achatamento no dia 8
+      const flatten = range(day, 7.2, 8.6);
+      const icmCells: [number, number][] = [
+        [-42, -46],
+        [-22, -56],
+        [0, -60],
+        [22, -56],
+        [42, -46],
+        [-30, -32],
+        [-10, -36],
+        [10, -36],
+        [30, -32],
+        [-18, -20],
+        [0, -20],
+        [18, -20],
+      ];
+      icmCells.forEach(([ox, oy], idx) => {
+        const isLower = idx >= 9;
+        const targetY = isLower ? -18 : -44;
+        const x = cx + ox * lerp(1, 1.15, flatten);
+        const y = cy + lerp(oy, targetY, flatten);
+        if (isLower && flatten > 0.3) {
+          drawCell(ctx, x, y, 13, "#fde68a", "#d97706", "#fef3c7", "#78350f");
+        } else {
+          drawCell(ctx, x, y, 14, "#93c5fd", "#2563eb", "#dbeafe", "#172554");
+        }
+      });
+    }
+
+    if (showLabels) {
+      if (zpAlpha > 0.3) drawCallout(ctx, cx + R + 14, cy - 30, 585, 110, "Zona pelúcida", "#e2b552");
+      if (cavitT < 0.05) {
+        drawCallout(
+          ctx,
+          cx,
+          cy,
+          145,
+          120,
+          day < 1.5 ? "Zigoto" : day < 3.1 ? "Blastômeros (clivagem)" : "Mórula compacta",
+          "#60a5fa",
+        );
+      } else {
+        drawCallout(ctx, cx, cy - 48, 138, 86, "Embrioblasto", "#60a5fa");
+        drawCallout(ctx, cx + R, cy, 590, 170, "Trofoblasto", "#f472b6");
+        drawCallout(ctx, cx - 22, cy + 36, 130, 245, "Blastocele", "#38bdf8");
+        if (implantT > 0.4) {
+          drawCallout(ctx, cx + 80, 325, 585, 338, "Endométrio", "#fb7185");
+          drawCallout(ctx, cx - 10, cy + 115, 165, 342, "Sinciciotrofoblasto (β-hCG)", "#facc15");
+        }
+      }
+    }
+    return;
+  }
+
+  // =========================================================================
+  // FASE B: DIAS 8.6 → 14.8 (2ª semana: Disco Bilaminar + Âmnio + Vitelino + Córion)
+  // =========================================================================
+  if (day < 14.8) {
+    const cx = W / 2;
+    const cy = 205;
+    const openT = range(day, 8.6, 12.2);
+    // Zoom suave nos últimos dias (13.4 → 14.8) entrando direto no disco da 3ª semana!
+    const zoomToDisc = range(day, 13.4, 14.8);
+    const scale = lerp(1, 1.55, zoomToDisc);
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+
+    // 1. Córion e cavidade coriônica (saco gestacional) com vilosidades orgânicas
+    const chorionRx = lerp(138, 248, openT);
+    const chorionRy = lerp(118, 174, openT);
+    ctx.save();
+    ctx.globalAlpha = 1 - zoomToDisc * 0.7;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, chorionRx, chorionRy, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(244, 114, 182, 0.10)";
+    ctx.fill();
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = "#f472b6";
+    ctx.stroke();
+
+    // Vilosidades coriônicas na borda externa
+    for (let i = 0; i < 28; i++) {
+      const a = (i / 28) * Math.PI * 2;
+      const x0 = Math.cos(a) * chorionRx;
+      const y0 = Math.sin(a) * chorionRy;
+      const x1 = Math.cos(a) * (chorionRx + 14 * openT);
+      const y1 = Math.sin(a) * (chorionRy + 14 * openT);
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.lineTo(x1, y1);
+      ctx.strokeStyle = "rgba(249, 168, 212, 0.7)";
+      ctx.lineWidth = 4;
+      ctx.lineCap = "round";
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // 2. Cavidade amniótica (azul-celeste acima do epiblasto)
+    const cavW = lerp(82, 126, openT);
+    const amnioH = lerp(34, 82, openT);
+    ctx.beginPath();
+    ctx.ellipse(0, -14, cavW, amnioH, 0, Math.PI, Math.PI * 2);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(56, 189, 248, 0.28)";
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = "#38bdf8";
+    ctx.stroke();
+
+    // 3. Saco vitelino (dourado abaixo do hipoblasto) + ilhotas sanguíneas
+    const yolkH = lerp(34, 86, openT);
+    ctx.beginPath();
+    ctx.ellipse(0, 14, cavW, yolkH, 0, 0, Math.PI);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(251, 191, 36, 0.24)";
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = "#fbbf24";
+    ctx.stroke();
+
+    if (openT > 0.45) {
+      for (let i = 0; i < 5; i++) {
+        const a = 0.35 + (i / 4) * (Math.PI - 0.7);
+        const ix = Math.cos(a) * (cavW - 6);
+        const iy = 14 + Math.sin(a) * (yolkH - 4);
+        ctx.beginPath();
+        ctx.arc(ix, iy, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#ef4444";
+        ctx.fill();
+      }
+    }
+
+    // 4. Disco bilaminar: fileira de células colunares do Epiblasto + cúbicas do Hipoblasto
+    const count = 13;
+    const cellW = (cavW * 1.92) / count;
+    for (let i = 0; i < count; i++) {
+      const x = -cavW * 0.96 + cellW * (i + 0.5);
+      drawColumnarCell(ctx, x, -12, cellW - 1.5, 24, 0, "#93c5fd", "#2563eb", "#dbeafe", "#172554");
+      drawColumnarCell(ctx, x, 10, cellW - 1.5, 15, 0, "#fde68a", "#d97706", "#fef3c7", "#78350f");
+    }
+
+    ctx.restore();
+
+    if (showLabels && zoomToDisc < 0.75) {
+      drawCallout(ctx, cx, cy - 60 * scale, 132, 74, "Cavidade amniótica (âmnio)", "#38bdf8");
+      drawCallout(ctx, cx + 92 * scale, cy - 12 * scale, 594, 156, "Epiblasto (colunar)", "#60a5fa");
+      drawCallout(ctx, cx + 92 * scale, cy + 10 * scale, 594, 246, "Hipoblasto (cúbico)", "#fbbf24");
+      drawCallout(ctx, cx, cy + 68 * scale, 146, 338, "Saco vitelino", "#fbbf24");
+      drawCallout(ctx, cx - chorionRx + 10, cy, 118, 206, "Córion", "#f472b6");
+    }
+    return;
+  }
+
+  // =========================================================================
+  // FASE C: DIAS 14.8 → 21.0 (3ª semana: Gastrulação · Invaginação visível!)
+  // =========================================================================
+  if (day < 21.0) {
+    const cx = W / 2;
+    const discW = 460;
+    const x0 = cx - discW / 2;
+
+    const streakT = range(day, 14.8, 16.5);
+    const endoWave = range(day, 16.2, 18.6);
+    const mesoWave = range(day, 18.2, 20.8);
+
+    const ectoY = 132;
+    const mesoY = 205;
+    const endoY = 278;
+
+    // Fundo sutil de cavidade amniótica acima e saco vitelino abaixo
+    ctx.fillStyle = "rgba(56, 189, 248, 0.08)";
+    ctx.fillRect(0, 0, W, ectoY - 12);
+    ctx.fillStyle = "rgba(251, 191, 36, 0.07)";
+    ctx.fillRect(0, endoY + 18, W, H - endoY);
+
+    // 1. Camada inferior: Hipoblasto sendo substituído de dentro para fora pelo Endoderma!
+    const cols = 19;
+    const cw = discW / cols;
+    for (let i = 0; i < cols; i++) {
+      const x = x0 + cw * (i + 0.5);
+      const distNorm = Math.abs(i - (cols - 1) / 2) / ((cols - 1) / 2);
+      const isEndo = endoWave > distNorm * 0.92;
+      if (isEndo) {
+        drawColumnarCell(ctx, x, endoY, cw - 2, 22, 0, "#fcd34d", "#d97706", "#fef08a", "#78350f");
+      } else {
+        drawColumnarCell(ctx, x, endoY, cw - 2, 17, 0, "#fef3c7", "#a16207", "#fde68a", "#713f12");
+      }
+    }
+
+    // 2. Camada intermediária: Mesoderma espalhando-se lateralmente a partir da linha primitiva!
+    if (mesoWave > 0.02) {
+      const mesoSpan = (discW * 0.48) * mesoWave;
+      const mesoCells = Math.max(2, Math.floor(18 * mesoWave));
+      for (let i = 0; i < mesoCells; i++) {
+        const u = mesoCells === 1 ? 0 : (i / (mesoCells - 1)) * 2 - 1;
+        const mx = cx + u * mesoSpan;
+        const my = mesoY + Math.sin(i * 1.9) * 10;
+        drawCell(ctx, mx, my, 13, "#fca5a5", "#dc2626", "#fee2e2", "#7f1d1d");
+      }
+    }
+
+    // 3. Camada superior: Epiblasto / Ectoderma com invaginação na Linha Primitiva!
+    for (let i = 0; i < cols; i++) {
+      const x = x0 + cw * (i + 0.5);
+      const dist = i - (cols - 1) / 2;
+      const dip = Math.exp(-(dist * dist) / 2.2) * 30 * streakT;
+      const tilt = -dist * Math.exp(-(dist * dist) / 3.2) * 0.35 * streakT;
+      drawColumnarCell(ctx, x, ectoY + dip, cw - 2, 30, tilt, "#93c5fd", "#2563eb", "#dbeafe", "#172554");
+    }
+
+    // 4. Células migrando ao vivo pela linha primitiva (invaginação visível!)
+    if (endoWave > 0.05) {
+      for (let k = 0; k < 8; k++) {
+        const side = k % 2 === 0 ? 1 : -1;
+        const u = (elapsed * 0.42 + (k % 4) / 4) % 1;
+        const isMeso = mesoWave > 0.15 && k >= 4;
+        const targetY = isMeso ? mesoY : endoY - 8;
+        let px = cx;
+        let py = ectoY;
+        if (u < 0.35) {
+          const t = u / 0.35;
+          px = cx + side * lerp(110, 8, t);
+          py = ectoY - 6 + 24 * t;
+        } else if (u < 0.6) {
+          const t = (u - 0.35) / 0.25;
+          px = cx + side * 6;
+          py = lerp(ectoY + 18, targetY, t);
+        } else {
+          const t = (u - 0.6) / 0.4;
+          px = cx + side * lerp(8, 175, t);
+          py = targetY;
+        }
+        drawCell(
+          ctx,
+          px,
+          py,
+          9.5,
+          isMeso ? "#fca5a5" : "#fde68a",
+          isMeso ? "#dc2626" : "#d97706",
+          "#ffffff",
+          "#1e293b",
+        );
+      }
+
+      // Setas esquemáticas de fluxo (iguais às pranchas de Moore / Alila!)
+      if (showFlows) {
+        drawFlowArrow(ctx, cx - 105, ectoY - 26, cx - 18, ectoY - 18, cx - 8, ectoY + 34, "#e2b552");
+        drawFlowArrow(ctx, cx + 105, ectoY - 26, cx + 18, ectoY - 18, cx + 8, ectoY + 34, "#e2b552");
+        if (mesoWave > 0.15) {
+          drawFlowArrow(ctx, cx - 14, mesoY, cx - 85, mesoY, cx - 150, mesoY, "#f87171");
+          drawFlowArrow(ctx, cx + 14, mesoY, cx + 85, mesoY, cx + 150, mesoY, "#f87171");
+        } else {
+          drawFlowArrow(ctx, cx - 14, endoY - 16, cx - 85, endoY - 18, cx - 150, endoY - 16, "#fbbf24");
+          drawFlowArrow(ctx, cx + 14, endoY - 16, cx + 85, endoY - 18, cx + 150, endoY - 16, "#fbbf24");
+        }
+      }
+    }
+
+    if (showLabels) {
+      drawCallout(ctx, cx, ectoY + 26 * streakT, cx, 46, "Linha primitiva (invaginação)", "#e2b552");
+      drawCallout(
+        ctx,
+        x0 + 48,
+        ectoY,
+        118,
+        92,
+        mesoWave > 0.6 ? "Ectoderma" : "Epiblasto",
+        "#60a5fa",
+      );
+      if (mesoWave > 0.2) {
+        drawCallout(ctx, cx + 125, mesoY, 608, 205, "Mesoderma", "#f87171");
+      }
+      drawCallout(
+        ctx,
+        x0 + 60,
+        endoY,
+        130,
+        345,
+        endoWave > 0.5 ? "Endoderma" : "Hipoblasto → Endoderma",
+        "#fbbf24",
+      );
+    }
+    return;
+  }
+
+  // =========================================================================
+  // FASE D: DIAS 21.0 → 28.0 (4ª semana: Notocorda → Neurulação → Somitos → Dobramento)
+  // =========================================================================
+  const cx = W / 2;
+  const neuroT = range(day, 21.5, 26.8); // 0 = placa neural, 0.5 = sulco/pregas, 1 = tubo fechado!
+  const somiteT = range(day, 22.8, 26.2);
+  const crestT = range(day, 25.8, 28.0);
+  const foldT = range(day, 23.5, 28.0);
+
+  // 1. Intestino primitivo (endoderma encurvando-se em arco ventral no dobramento!)
+  const gutCount = 17;
+  for (let i = 0; i < gutCount; i++) {
+    const u = i / (gutCount - 1) - 0.5; // -0.5..0.5
+    const gx = cx + u * lerp(450, 320, foldT);
+    const gy = 294 + Math.pow(u * 2, 2) * (10 + foldT * 58);
+    const ang = u * foldT * 1.15;
+    drawColumnarCell(ctx, gx, gy, 20, 18, ang, "#fcd34d", "#d97706", "#fef08a", "#78350f");
+  }
+
+  // 2. Mesoderma intermediário e lateral (esplâncnico/somático)
+  const latOffset = lerp(200, 182, foldT);
+  for (const side of [-1, 1]) {
+    ctx.beginPath();
+    ctx.ellipse(cx + side * latOffset, 224 + foldT * 14, 54, 22, side * foldT * 0.25, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(251, 113, 133, 0.45)";
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#fda4af";
+    ctx.stroke();
+
+    // Somitos (mesoderma paraxial) condensando-se em roseta celular ao lado da notocorda!
+    const sx = cx + side * 98;
+    const sy = 216;
+    const sr = lerp(18, 34, somiteT);
+    ctx.beginPath();
+    ctx.ellipse(sx, sy, sr * 1.1, sr * 0.9, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(248, 113, 113, 0.3)";
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#f87171";
+    ctx.stroke();
+
+    const sCells = 7;
+    for (let j = 0; j < sCells; j++) {
+      const a = (j / sCells) * Math.PI * 2;
+      drawCell(
+        ctx,
+        sx + Math.cos(a) * (sr * 0.58),
+        sy + Math.sin(a) * (sr * 0.48),
+        8.5,
+        "#fca5a5",
+        "#dc2626",
+        "#fee2e2",
+        "#7f1d1d",
+      );
+    }
+  }
+
+  // 3. Notocorda mediana + ondas indutoras para cima!
+  const notoY = 224;
+  drawCell(ctx, cx, notoY, 22, "#fde047", "#ca8a04", "#fef9c3", "#422006");
+  if (showFlows && neuroT < 0.7) {
+    for (let k = 0; k < 3; k++) {
+      const u = (elapsed * 0.7 + k / 3) % 1;
+      const ry = notoY - 26 - u * 48;
+      ctx.beginPath();
+      ctx.arc(cx, ry, 10 + u * 16, Math.PI * 1.15, Math.PI * 1.85);
+      ctx.strokeStyle = `rgba(250, 204, 21, ${(1 - u) * 0.85})`;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+  }
+
+  // 4. Ectoderma superficial fechando por cima conforme o tubo neural se destaca
+  const surfCount = 16;
+  for (let i = 0; i < surfCount; i++) {
+    const u = i / (surfCount - 1) - 0.5;
+    const gapHalf = lerp(0.24, 0.0, range(day, 24.8, 26.8));
+    if (Math.abs(u) < gapHalf) continue;
+    const ex = cx + u * lerp(460, 410, foldT);
+    const ey = 92 + Math.pow(u * 2, 2) * (16 + foldT * 28);
+    drawColumnarCell(ctx, ex, ey, 22, 16, u * 0.45, "#bae6fd", "#0284c7", "#e0f2fe", "#0c4a6e");
+  }
+
+  // 5. NEURULAÇÃO CONTÍNUA: 14 células colunares reais dobrando da placa plana → sulco → tubo neural fechado!
+  const nCells = 14;
+  const tubeR = 38;
+  const tubeCy = lerp(124, 152, neuroT);
+  for (let i = 0; i < nCells; i++) {
+    const u = i / (nCells - 1) - 0.5; // -0.5 .. 0.5
+    const flatX = cx + u * 195;
+    const flatY = 122 + Math.cos(u * Math.PI) * 14 * neuroT;
+
+    const ang = Math.PI / 2 - u * Math.PI * 1.92;
+    const circX = cx + Math.cos(ang) * tubeR;
+    const circY = tubeCy + Math.sin(ang) * tubeR;
+
+    const x = lerp(flatX, circX, neuroT);
+    const y = lerp(flatY, circY, neuroT);
+    const cellAngle = lerp(0, ang + Math.PI / 2, neuroT);
+
+    drawColumnarCell(ctx, x, y, 16, 24, cellAngle, "#60a5fa", "#1d4ed8", "#dbeafe", "#172554");
+  }
+
+  // Setas mostrando as pregas neurais se fechando
+  if (showFlows && neuroT > 0.15 && neuroT < 0.85) {
+    drawFlowArrow(ctx, cx - 72, 108, cx - 38, 86, cx - 18, 106, "#93c5fd");
+    drawFlowArrow(ctx, cx + 72, 108, cx + 38, 86, cx + 18, 106, "#93c5fd");
+  }
+
+  // 6. Células da CRISTA NEURAL desprendendo-se e migrando lateralmente!
+  for (const side of [-1, 1]) {
+    for (let j = 0; j < 4; j++) {
+      const mig = crestT * (0.45 + j * 0.22);
+      const x = cx + side * lerp(92 * (1 - neuroT) + 26 * neuroT, 62 + j * 24, mig);
+      const y = lerp(116, 128 + j * 14, mig);
+      drawCell(ctx, x, y, 7.5, "#e9d5ff", "#9333ea", "#f3e8ff", "#3b0764");
+    }
+  }
+
+  if (showLabels) {
+    drawCallout(
+      ctx,
+      cx,
+      tubeCy - (neuroT > 0.6 ? tubeR : 6),
+      152,
+      44,
+      neuroT < 0.3 ? "Placa neural" : neuroT < 0.78 ? "Sulco e pregas neurais" : "Tubo neural",
+      "#60a5fa",
+    );
+    if (crestT > 0.15) {
+      drawCallout(ctx, cx + 68, 126, 586, 86, "Crista neural (migrando)", "#c084fc");
+    }
+    drawCallout(ctx, cx, notoY, 594, 342, "Notocorda", "#e2b552");
+    drawCallout(ctx, cx - 98, 216, 108, 202, "Somito (paraxial)", "#f87171");
+    drawCallout(ctx, cx + latOffset, 224, 608, 218, "M. interm. e lateral", "#fb7185");
+    drawCallout(ctx, cx - 40, 304, 146, 358, "Intestino primitivo (endoderma)", "#fbbf24");
+  }
+}
+
+export function EmbryoTimelapse({ day, onDayChange, onStageSync }: EmbryoTimelapseProps) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState<0.5 | 1 | 2>(1);
+  const [showLabels, setShowLabels] = useState(true);
+  const [showFlows, setShowFlows] = useState(true);
+
+  const milestone = milestoneAtDay(day);
+  const milestoneIdx = TIMELAPSE_MILESTONES.findIndex((m) => m.id === milestone.id);
+
+  // Mantém a etapa e estrutura sincronizadas com o painel lateral
+  useEffect(() => {
+    onStageSync?.(milestone.stageId, milestone.focusStructureId);
+  }, [milestone.stageId, milestone.focusStructureId, onStageSync]);
+
+  // Avança o dia continuamente quando Play está ligado (1 dia por segundo em 1× → 28s completo)
+  const dayRef = useRef(day);
+  dayRef.current = day;
+  useEffect(() => {
+    if (!playing) return;
+    let raf = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = (now - last) / 1000;
+      last = now;
+      const next = dayRef.current + dt * 0.95 * speed;
+      if (next >= 28) {
+        onDayChange(28);
+        setPlaying(false);
+        return;
+      }
+      onDayChange(next);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [playing, speed, onDayChange]);
+
+  // Loop de renderização em 60fps para manter as células e fluxos vivos mesmo pausado!
+  const renderOpts = useRef({ day, showLabels, showFlows });
+  renderOpts.current = { day, showLabels, showFlows };
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    let ctx: CanvasRenderingContext2D | null = null;
+    try {
+      ctx = canvas.getContext("2d");
+    } catch {
+      ctx = null;
+    }
+    if (!ctx) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = 720 * dpr;
+    canvas.height = 410 * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    let raf = 0;
+    const t0 = performance.now();
+    const draw = (now: number) => {
+      const { day: d, showLabels: lbl, showFlows: flw } = renderOpts.current;
+      renderEmbryoFrame(ctx, d, (now - t0) / 1000, lbl, flw);
+      raf = requestAnimationFrame(draw);
+    };
+    raf = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  function jumpToMilestone(index: number) {
+    const target = TIMELAPSE_MILESTONES[Math.max(0, Math.min(TIMELAPSE_MILESTONES.length - 1, index))];
+    if (!target) return;
+    setPlaying(false);
+    onDayChange(target.dayStart + (target.dayEnd - target.dayStart) * 0.55);
+  }
+
+  return (
+    <div className="bg-night rounded-panel overflow-hidden text-white">
+      {/* Cabeçalho do dia atual no timelapse */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-2.5 text-xs">
+        <div className="flex items-center gap-2">
+          <span className="bg-gold rounded-full px-2.5 py-0.5 font-mono font-semibold text-[#241703]">
+            Dia {Math.round(day)}
+          </span>
+          <span className="font-mono text-white/75">{gestationalWeekLabel(day)}</span>
+          <span className="text-white/40">·</span>
+          <span className="font-medium text-white/90">{milestone.week}ª semana embrionária</span>
+        </div>
+        <div className="flex flex-wrap gap-1">
+          {WEEK_MARKS.map((w) => (
+            <button
+              key={w.week}
+              type="button"
+              onClick={() => {
+                setPlaying(false);
+                onDayChange(w.day);
+              }}
+              aria-pressed={milestone.week === w.week}
+              className={cn(
+                "rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors",
+                milestone.week === w.week
+                  ? "bg-white text-[#0b101b]"
+                  : "bg-white/10 text-white/75 hover:bg-white/20",
+              )}
+            >
+              {w.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Palco do Timelapse contínuo */}
+      <div className="relative aspect-[720/410] w-full bg-[#0b101b]">
+        <canvas
+          ref={canvasRef}
+          className="block size-full"
+          aria-label={`Timelapse contínuo do desenvolvimento embrionário — Dia ${Math.round(day)}`}
+        />
+      </div>
+
+      {/* Barra contínua de desenvolvimento (Dia 1 → Dia 28) */}
+      <div className="space-y-3 border-t border-white/10 px-4 py-3.5">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => {
+              if (!playing && day >= 27.8) onDayChange(1);
+              setPlaying((p) => !p);
+            }}
+            aria-label={playing ? "Pausar timelapse" : "Reproduzir timelapse contínuo"}
+            className="bg-gold inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold text-[#241703]"
+          >
+            {playing ? <Pause className="size-3.5" aria-hidden="true" /> : <Play className="size-3.5" aria-hidden="true" />}
+            {playing ? "Pausar" : "Assistir timelapse"}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setSpeed((s) => (s === 1 ? 0.5 : s === 0.5 ? 2 : 1))}
+            aria-label="Velocidade do timelapse"
+            className="min-h-9 rounded-full bg-white/10 px-2.5 font-mono text-xs text-white/85 hover:bg-white/20"
+          >
+            {speed === 0.5 ? "0,5×" : `${speed}×`}
+          </button>
+
+          <div className="flex min-w-[180px] flex-1 flex-col gap-1">
+            <input
+              type="range"
+              min={1}
+              max={28}
+              step={0.05}
+              value={day}
+              onChange={(e) => {
+                setPlaying(false);
+                onDayChange(Number(e.target.value));
+              }}
+              aria-label="Barra de desenvolvimento (Dia 1 a Dia 28)"
+              className="accent-gold h-2 w-full cursor-pointer"
+            />
+            <div className="flex justify-between font-mono text-[10px] text-white/55">
+              <span>Dia 1 · Zigoto</span>
+              <span>Dia 8 · Bilaminar</span>
+              <span>Dia 15 · Gastrulação</span>
+              <span>Dia 21 · Neurulação</span>
+              <span>Dia 28</span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              aria-pressed={showLabels}
+              onClick={() => setShowLabels((v) => !v)}
+              className={cn(
+                "inline-flex min-h-9 items-center gap-1 rounded-full px-2.5 text-xs font-medium",
+                showLabels ? "bg-white/20 text-white" : "bg-white/10 text-white/60",
+              )}
+            >
+              <Tag className="size-3.5" aria-hidden="true" />
+              Rótulos
+            </button>
+            <button
+              type="button"
+              aria-pressed={showFlows}
+              onClick={() => setShowFlows((v) => !v)}
+              className={cn(
+                "inline-flex min-h-9 items-center gap-1 rounded-full px-2.5 text-xs font-medium",
+                showFlows ? "bg-white/20 text-white" : "bg-white/10 text-white/60",
+              )}
+            >
+              <Compass className="size-3.5" aria-hidden="true" />
+              Fluxos
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setPlaying(false);
+                onDayChange(1);
+              }}
+              aria-label="Voltar ao Dia 1"
+              title="Voltar ao Dia 1"
+              className="grid size-9 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20"
+            >
+              <RotateCcw className="size-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        {/* Narração detalhada do marco atual */}
+        <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="font-mono text-[11px] text-white/60">
+                Marco {milestoneIdx + 1} de {TIMELAPSE_MILESTONES.length} · {milestone.process}
+              </p>
+              <h3 className="text-gold mt-0.5 text-sm font-semibold">{milestone.title}</h3>
+            </div>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => jumpToMilestone(milestoneIdx - 1)}
+                disabled={milestoneIdx <= 0}
+                aria-label="Marco anterior"
+                className="grid size-8 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 disabled:opacity-35"
+              >
+                <ChevronLeft className="size-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => jumpToMilestone(milestoneIdx + 1)}
+                disabled={milestoneIdx >= TIMELAPSE_MILESTONES.length - 1}
+                aria-label="Próximo marco"
+                className="grid size-8 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 disabled:opacity-35"
+              >
+                <ChevronRight className="size-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+          <p className="mt-1.5 text-xs leading-relaxed text-white/85">{milestone.explanation}</p>
+          {milestone.clinical ? (
+            <p className="mt-2 border-t border-white/10 pt-2 text-xs text-white/75">
+              <strong className="text-white">Correlação clínica:</strong> {milestone.clinical}
+            </p>
+          ) : null}
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import {
   ArrowRight,
   Box,
   CheckCircle2,
+  Film,
   Layers,
   Lightbulb,
   RotateCcw,
@@ -16,6 +17,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { Embryo3DViewer } from "@/components/embriologia/embryo-3d-viewer";
+import { EmbryoTimelapse } from "@/components/embriologia/embryo-timelapse";
 import { StageDiagram } from "@/components/embriologia/stage-diagram";
 import {
   filterDerivatives,
@@ -49,9 +51,17 @@ export function EmbryologyExplorer({
   readonly derivatives: readonly GermDerivative[];
   readonly initialStage?: string;
 }) {
+  const STAGE_DEFAULT_DAY: Record<EmbryoStageId, number> = {
+    ovario: 1,
+    luteo: 5,
+    extra: 12,
+    gastr: 17.5,
+    neuro: 25,
+  };
   const firstStage = stageById(stages, initialStage) ?? stages[0]!;
   const [tab, setTab] = useState<Tab>("linha");
-  const [viewMode, setViewMode] = useState<"3d" | "2d">("3d");
+  const [viewMode, setViewMode] = useState<"timelapse" | "3d" | "2d">("timelapse");
+  const [timelapseDay, setTimelapseDay] = useState<number>(STAGE_DEFAULT_DAY[firstStage.id]);
   const [stageId, setStageId] = useState<EmbryoStageId>(firstStage.id);
   const [activeStructureId, setActiveStructureId] = useState<string>(
     firstStage.structures[0]?.id ?? "",
@@ -82,9 +92,15 @@ export function EmbryologyExplorer({
 
   function selectStage(next: EmbryoStage) {
     setStageId(next.id);
+    setTimelapseDay(STAGE_DEFAULT_DAY[next.id]);
     setActiveStructureId(next.structures[0]?.id ?? "");
     setHoveredStructureId(null);
   }
+
+  const handleTimelapseSync = useCallback((nextStageId: EmbryoStageId, structureId: string) => {
+    setStageId(nextStageId);
+    setActiveStructureId(structureId);
+  }, []);
 
   function answerQuiz(choice: GermLayerId) {
     if (pickedLayer) return;
@@ -198,10 +214,22 @@ export function EmbryologyExplorer({
                   <h2 className="mt-0.5 text-2xl font-medium tracking-[-0.02em]">{stage.title}</h2>
                 </div>
                 <div
-                  className="bg-surface-sunken inline-flex rounded-full p-0.5 text-xs"
+                  className="bg-surface-sunken inline-flex flex-wrap rounded-full p-0.5 text-xs"
                   role="group"
                   aria-label="Modo de visualização"
                 >
+                  <button
+                    type="button"
+                    aria-pressed={viewMode === "timelapse"}
+                    onClick={() => setViewMode("timelapse")}
+                    className={cn(
+                      "inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 font-medium transition-colors",
+                      viewMode === "timelapse" ? "seg-on" : "text-ink-muted hover:text-ink",
+                    )}
+                  >
+                    <Film className="size-3.5" aria-hidden="true" />
+                    Timelapse Dia 1–28
+                  </button>
                   <button
                     type="button"
                     aria-pressed={viewMode === "3d"}
@@ -229,7 +257,13 @@ export function EmbryologyExplorer({
               </div>
               <p className="text-ink-muted leading-relaxed">{stage.lead}</p>
 
-              {viewMode === "3d" ? (
+              {viewMode === "timelapse" ? (
+                <EmbryoTimelapse
+                  day={timelapseDay}
+                  onDayChange={setTimelapseDay}
+                  onStageSync={handleTimelapseSync}
+                />
+              ) : viewMode === "3d" ? (
                 <Embryo3DViewer
                   stageId={stage.id}
                   structures={stage.structures}

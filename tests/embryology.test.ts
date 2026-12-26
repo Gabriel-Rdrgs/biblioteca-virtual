@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { EMBRYO_STAGES, GERM_DERIVATIVES, GERM_LAYERS } from "@/lib/data/embriologia";
 import { STAGE_CHAPTERS, chapterAt } from "@/lib/data/embriologia/animation-steps";
+import {
+  TIMELAPSE_MILESTONES,
+  gestationalWeekLabel,
+  milestoneAtDay,
+} from "@/lib/data/embriologia/timelapse";
 import { filterDerivatives, pickLayerQuiz, stageById } from "@/lib/domain/embryology";
 import { resolveLink } from "@/lib/topic-links";
 
@@ -77,5 +82,17 @@ describe("embriologia: domínio puro", () => {
       expect(chapterAt(stage.id, 0).index).toBe(0);
       expect(chapterAt(stage.id, 0.99).index).toBe(3);
     }
+  });
+
+  it("o timelapse cobre continuamente do Dia 1 ao Dia 28 sem lacunas", () => {
+    expect(TIMELAPSE_MILESTONES[0]?.dayStart).toBe(1);
+    expect(TIMELAPSE_MILESTONES[TIMELAPSE_MILESTONES.length - 1]?.dayEnd).toBe(28);
+    for (let i = 1; i < TIMELAPSE_MILESTONES.length; i++) {
+      expect(TIMELAPSE_MILESTONES[i]!.dayStart).toBe(TIMELAPSE_MILESTONES[i - 1]!.dayEnd);
+    }
+    expect(milestoneAtDay(1).id).toBe("zigoto-clivagem");
+    expect(milestoneAtDay(17).id).toBe("invaginacao-endoderma");
+    expect(milestoneAtDay(26).id).toBe("fechamento-tubo");
+    expect(gestationalWeekLabel(21)).toBe("≈ 5,0 sem de IG");
   });
 });
