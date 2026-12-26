@@ -36,6 +36,8 @@ import { cn } from "@/lib/utils";
 interface EmbryoTimelapseProps {
   readonly day: number;
   readonly onDayChange: (day: number) => void;
+  readonly scenarioId: ClinicalScenarioId;
+  readonly onScenarioChange: (id: ClinicalScenarioId) => void;
   readonly onStageSync?: (stageId: EmbryoStageId, structureId: string) => void;
   readonly onStructurePick?: (structureId: string) => void;
 }
@@ -219,7 +221,9 @@ function drawFlowArrow(
   ctx.restore();
 }
 
-/** Renderiza o quadro exato do timelapse para qualquer `day` em [1..28]. */
+/** Renderiza o quadro exato da progressão contínua para qualquer `day` em [1..28].
+ *  Usa sobreposição com cross-fade suave entre semanas (Dias 7,8–9,2; 14,0–15,4; 20,4–21,6)
+ *  para eliminar qualquer corte brusco visual. */
 function renderEmbryoFrame(
   ctx: CanvasRenderingContext2D,
   day: number,
@@ -240,13 +244,20 @@ function renderEmbryoFrame(
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
+  const wA = 1 - range(day, 7.8, 9.2);
+  const wB = range(day, 7.8, 9.2) * (1 - range(day, 14.0, 15.4));
+  const wC = range(day, 14.0, 15.4) * (1 - range(day, 20.4, 21.6));
+  const wD = range(day, 20.4, 21.6);
+
   // =========================================================================
-  // FASE A: DIAS 1 → 8 (Zigoto → Clivagem → Mórula → Blastocisto → Implantação)
+  // FASE A: DIAS 1 → 9,2 (Zigoto → Clivagem → Mórula → Blastocisto → Implantação)
   // =========================================================================
-  if (day < 8.6) {
+  if (wA > 0.01) {
+    ctx.save();
+    ctx.globalAlpha = wA;
     const cx = W / 2;
-    const cy = lerp(205, 175, range(day, 5.5, 8));
-    const R = 104;
+    const cy = lerp(205, 188, range(day, 5.5, 8.2));
+    const R = lerp(104, 128, range(day, 7.8, 9.2));
 
     // 1. Endométrio subindo na base a partir do dia 5.5 (implantação)
     const implantT = range(day, 5.2, 8.2);
@@ -296,39 +307,50 @@ function renderEmbryoFrame(
       ctx.restore();
     }
 
-    // 3. Progresso de clivagem (Dia 1 → 3.5) até cavitação em blastocisto (Dia 3.5 → 8)
-    const cavitT = range(day, 3.5, 6.2);
-    if (cavitT < 0.05) {
-      // Clivagem: 1 → 2 → 4 → 8 → 16 blastômeros
-      const stage = day < 1.5 ? 1 : day < 2.2 ? 2 : day < 2.8 ? 4 : day < 3.2 ? 8 : 16;
-      const cellR = stage === 1 ? 76 : stage === 2 ? 52 : stage === 4 ? 42 : stage === 8 ? 31 : 23;
-      const coords: [number, number][] = [];
-      if (stage === 1) {
-        coords.push([0, 0]);
-      } else if (stage === 2) {
-        coords.push([-38, 0], [38, 0]);
-      } else if (stage === 4) {
-        coords.push([-34, -30], [34, -30], [-34, 30], [34, 30]);
-      } else if (stage === 8) {
-        for (let i = 0; i < 6; i++) {
-          const a = (i / 6) * Math.PI * 2;
-          coords.push([Math.cos(a) * 48, Math.sin(a) * 48]);
-        }
-        coords.push([-14, -8], [16, 12]);
-      } else {
-        for (let i = 0; i < 10; i++) {
-          const a = (i / 10) * Math.PI * 2;
-          coords.push([Math.cos(a) * 62, Math.sin(a) * 62]);
-        }
-        for (let i = 0; i < 6; i++) {
-          const a = (i / 6) * Math.PI * 2 + 0.3;
-          coords.push([Math.cos(a) * 28, Math.sin(a) * 28]);
+    // 3. Progresso contínuo de clivagem (Dia 1 → 3,6) até cavitação em blastocisto (Dia 3,4 → 6,2)
+    // Cada divisão celular separa suavemente as células-filhas sem nenhum salto brusco!
+    const cavitT = range(day, 3.4, 6.2);
+    const morulaAlpha = 1 - range(day, 3.5, 4.6);
+    if (morulaAlpha > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = wA * morulaAlpha;
+      const d1 = range(day, 1.15, 1.75); // 1 → 2
+      const d2 = range(day, 1.8, 2.35); // 2 → 4
+      const d3 = range(day, 2.4, 2.95); // 4 → 8
+      const d4 = range(day, 3.0, 3.55); // 8 → 16
+
+      // Cada célula final nasce da posição da sua célula-mãe e desliza suavemente
+      const cellR = lerp(
+        76,
+        lerp(52, lerp(42, lerp(31, 23, d4), d3), d2),
+        d1,
+      );
+      for (let i = 0; i < 16; i++) {
+        const s1 = i < 8 ? -1 : 1; // divisão 1 (esq / dir)
+        const s2 = i % 8 < 4 ? -1 : 1; // divisão 2 (cima / baixo)
+        const s4 = i % 2 === 0 ? -1 : 1; // divisão 4
+
+        const x1 = s1 * 38 * d1;
+        const y2 = s2 * 30 * d2;
+        const ang = (i / 16) * Math.PI * 2;
+        const x3 = x1 + Math.cos(ang) * 18 * d3;
+        const y3 = y2 + Math.sin(ang) * 18 * d3;
+        const targetRing = i < 10 ? 62 : 28;
+        const targetAng = i < 10 ? (i / 10) * Math.PI * 2 : ((i - 10) / 6) * Math.PI * 2 + 0.3;
+        const fx = lerp(x3, Math.cos(targetAng) * targetRing, d4);
+        const fy = lerp(y3, Math.sin(targetAng) * targetRing + s4 * 2, d4);
+
+        // Desenha apenas as células únicas já separadas (evita sobreposição excessiva)
+        const step = d4 > 0.02 ? 1 : d3 > 0.02 ? 2 : d2 > 0.02 ? 4 : d1 > 0.02 ? 8 : 16;
+        if (i % step === 0) {
+          drawCell(ctx, cx + fx, cy + fy, cellR, "#93c5fd", "#2563eb", "#dbeafe", "#172554");
         }
       }
-      coords.forEach(([ox, oy]) => {
-        drawCell(ctx, cx + ox, cy + oy, cellR, "#93c5fd", "#2563eb", "#dbeafe", "#172554");
-      });
-    } else {
+      ctx.restore();
+    }
+    if (cavitT > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = wA * range(day, 3.5, 4.7);
       // Blastocisto: blastocele + anel celular do trofoblasto + polo do embrioblasto
       const blastGrad = ctx.createRadialGradient(cx, cy + 16, 10, cx, cy, R);
       blastGrad.addColorStop(0, "rgba(56, 189, 248, 0.36)");
@@ -415,11 +437,12 @@ function renderEmbryoFrame(
           drawCell(ctx, x, y, 14, "#93c5fd", "#2563eb", "#dbeafe", "#172554");
         }
       });
+      ctx.restore();
     }
 
-    drawOrientationCompass(ctx, "Polo embrionário", "Endométrio");
+    if (wA >= 0.5) drawOrientationCompass(ctx, "Polo embrionário", "Endométrio");
 
-    if (showLabels) {
+    if (showLabels && wA >= 0.5) {
       if (zpAlpha > 0.3) drawCallout(ctx, cx + R + 14, cy - 30, 585, 110, "Zona pelúcida", "#e2b552");
       if (cavitT < 0.05) {
         drawCallout(
@@ -453,19 +476,21 @@ function renderEmbryoFrame(
         }
       }
     }
-    return;
+    ctx.restore();
   }
 
   // =========================================================================
-  // FASE B: DIAS 8.6 → 14.8 (2ª semana: Disco Bilaminar + Âmnio + Vitelino + Córion)
+  // FASE B: DIAS 7,8 → 15,4 (2ª semana: Disco Bilaminar + Âmnio + Vitelino + Córion)
   // =========================================================================
-  if (day < 14.8) {
+  if (wB > 0.01) {
+    ctx.save();
+    ctx.globalAlpha = wB;
     const cx = W / 2;
-    const cy = 205;
-    const openT = range(day, 8.6, 12.2);
-    // Zoom suave nos últimos dias (13.4 → 14.8) entrando direto no disco da 3ª semana!
-    const zoomToDisc = range(day, 13.4, 14.8);
-    const scale = lerp(1, 1.55, zoomToDisc);
+    const cy = lerp(188, 205, range(day, 7.8, 9.6));
+    const openT = range(day, 8.0, 12.2);
+    // Zoom suave nos últimos dias (13.4 → 15.2) entrando direto no disco da 3ª semana!
+    const zoomToDisc = range(day, 13.4, 15.2);
+    const scale = lerp(0.92, 1.55, zoomToDisc);
 
     ctx.save();
     ctx.translate(cx, cy);
@@ -547,22 +572,24 @@ function renderEmbryoFrame(
 
     ctx.restore();
 
-    drawOrientationCompass(ctx, "Dorsal (âmnio)", "Ventral (vitelino)");
+    if (wB >= 0.5) drawOrientationCompass(ctx, "Dorsal (âmnio)", "Ventral (vitelino)");
 
-    if (showLabels && zoomToDisc < 0.75) {
+    if (showLabels && wB >= 0.5 && zoomToDisc < 0.75) {
       drawCallout(ctx, cx, cy - 60 * scale, 132, 74, "Cavidade amniótica (âmnio)", "#38bdf8", hits, "amnio");
       drawCallout(ctx, cx + 92 * scale, cy - 12 * scale, 594, 156, "Epiblasto (colunar)", "#60a5fa", hits, "epiblasto");
       drawCallout(ctx, cx + 92 * scale, cy + 10 * scale, 594, 246, "Hipoblasto (cúbico)", "#fbbf24", hits, "hipoblasto");
       drawCallout(ctx, cx, cy + 68 * scale, 146, 338, "Saco vitelino", "#fbbf24", hits, "saco-vitelino");
       drawCallout(ctx, cx - chorionRx + 10, cy, 118, 206, "Córion", "#f472b6", hits, "corion");
     }
-    return;
+    ctx.restore();
   }
 
   // =========================================================================
-  // FASE C: DIAS 14.8 → 21.0 (3ª semana: Gastrulação · Invaginação visível!)
+  // FASE C: DIAS 14,0 → 21,6 (3ª semana: Gastrulação · Invaginação visível!)
   // =========================================================================
-  if (day < 21.0) {
+  if (wC > 0.01) {
+    ctx.save();
+    ctx.globalAlpha = wC;
     const cx = W / 2;
     const discW = 460;
     const x0 = cx - discW / 2;
@@ -683,9 +710,9 @@ function renderEmbryoFrame(
       ctx.restore();
     }
 
-    drawOrientationCompass(ctx, "Dorsal (epiblasto)", "Ventral (endoderma)");
+    if (wC >= 0.5) drawOrientationCompass(ctx, "Dorsal (epiblasto)", "Ventral (endoderma)");
 
-    if (showLabels) {
+    if (showLabels && wC >= 0.5) {
       drawCallout(
         ctx,
         cx,
@@ -725,12 +752,15 @@ function renderEmbryoFrame(
         "endoderma",
       );
     }
-    return;
+    ctx.restore();
   }
 
   // =========================================================================
-  // FASE D: DIAS 21.0 → 28.0 (4ª semana: Notocorda → Neurulação → Somitos → Dobramento)
+  // FASE D: DIAS 20,4 → 28,0 (4ª semana: Notocorda → Neurulação → Somitos → Dobramento)
   // =========================================================================
+  if (wD <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha = wD;
   const cx = W / 2;
   const rawNeuroT = range(day, 21.5, 26.8);
   // No cenário clínico "tubo-aberto", o fechamento para em 55% (pregas não se fundem!)
@@ -865,9 +895,9 @@ function renderEmbryoFrame(
     ctx.restore();
   }
 
-  drawOrientationCompass(ctx, "Dorsal (tubo neural)", "Ventral (intestino)");
+  if (wD >= 0.5) drawOrientationCompass(ctx, "Dorsal (tubo neural)", "Ventral (intestino)");
 
-  if (showLabels) {
+  if (showLabels && wD >= 0.5) {
     drawCallout(
       ctx,
       cx,
@@ -893,11 +923,14 @@ function renderEmbryoFrame(
     drawCallout(ctx, cx + latOffset, 224, 608, 218, "M. interm. e lateral", "#fb7185", hits, "mesoderma-lateral");
     drawCallout(ctx, cx - 40, 304, 146, 358, "Intestino primitivo (endoderma)", "#fbbf24", hits, "intestino-primitivo");
   }
+  ctx.restore();
 }
 
 export function EmbryoTimelapse({
   day,
   onDayChange,
+  scenarioId,
+  onScenarioChange,
   onStageSync,
   onStructurePick,
 }: EmbryoTimelapseProps) {
@@ -907,7 +940,6 @@ export function EmbryoTimelapse({
   const [speed, setSpeed] = useState<0.5 | 1 | 2>(1);
   const [showLabels, setShowLabels] = useState(true);
   const [showFlows, setShowFlows] = useState(true);
-  const [scenarioId, setScenarioId] = useState<ClinicalScenarioId>("normal");
   const [hoverClickable, setHoverClickable] = useState(false);
 
   const milestone = milestoneAtDay(day);
@@ -984,7 +1016,7 @@ export function EmbryoTimelapse({
   }
 
   function selectScenario(id: ClinicalScenarioId) {
-    setScenarioId(id);
+    onScenarioChange(id);
     if (id !== "normal") {
       setPlaying(false);
       onDayChange(scenarioById(id).day);

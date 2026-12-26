@@ -20,6 +20,7 @@ import {
 import { Embryo3DViewer } from "@/components/embriologia/embryo-3d-viewer";
 import { EmbryoTimelapse } from "@/components/embriologia/embryo-timelapse";
 import { StageDiagram } from "@/components/embriologia/stage-diagram";
+import type { ClinicalScenarioId } from "@/lib/data/embriologia/timelapse";
 import {
   filterDerivatives,
   pickLayerQuiz,
@@ -63,6 +64,7 @@ export function EmbryologyExplorer({
   const [tab, setTab] = useState<Tab>("linha");
   const [viewMode, setViewMode] = useState<"timelapse" | "3d" | "2d">("timelapse");
   const [timelapseDay, setTimelapseDay] = useState<number>(STAGE_DEFAULT_DAY[firstStage.id]);
+  const [scenarioId, setScenarioId] = useState<ClinicalScenarioId>("normal");
   const [stageId, setStageId] = useState<EmbryoStageId>(firstStage.id);
   const [activeStructureId, setActiveStructureId] = useState<string>(
     firstStage.structures[0]?.id ?? "",
@@ -270,7 +272,7 @@ export function EmbryologyExplorer({
                     )}
                   >
                     <Film className="size-3.5" aria-hidden="true" />
-                    Timelapse Dia 1–28
+                    Progressão 2D (Dia 1–28)
                   </button>
                   <button
                     type="button"
@@ -282,7 +284,7 @@ export function EmbryologyExplorer({
                     )}
                   >
                     <Box className="size-3.5" aria-hidden="true" />
-                    3D interativo
+                    Progressão 3D (Dia 1–28)
                   </button>
                   <button
                     type="button"
@@ -303,17 +305,23 @@ export function EmbryologyExplorer({
                 <EmbryoTimelapse
                   day={timelapseDay}
                   onDayChange={setTimelapseDay}
+                  scenarioId={scenarioId}
+                  onScenarioChange={setScenarioId}
                   onStageSync={handleTimelapseSync}
                   onStructurePick={setActiveStructureId}
                 />
               ) : viewMode === "3d" ? (
                 <Embryo3DViewer
-                  stageId={stage.id}
+                  day={timelapseDay}
+                  onDayChange={setTimelapseDay}
+                  scenarioId={scenarioId}
+                  onScenarioChange={setScenarioId}
                   structures={stage.structures}
                   activeId={activeStructureId}
                   hoveredId={hoveredStructureId}
                   onSelect={setActiveStructureId}
                   onHover={setHoveredStructureId}
+                  onStageSync={handleTimelapseSync}
                 />
               ) : (
                 <StageDiagram

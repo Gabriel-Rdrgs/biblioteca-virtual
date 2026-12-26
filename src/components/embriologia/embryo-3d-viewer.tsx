@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
+  AlertTriangle,
   ChevronLeft,
   ChevronRight,
+  Compass,
   Layers,
   Pause,
   Play,
@@ -11,22 +13,29 @@ import {
   Tag,
 } from "lucide-react";
 import type * as ThreeNS from "three";
-import { STAGE_CHAPTERS, chapterAt } from "@/lib/data/embriologia/animation-steps";
+import {
+  CLINICAL_SCENARIOS,
+  TIMELAPSE_MILESTONES,
+  WEEK_MARKS,
+  gestationalWeekLabel,
+  milestoneAtDay,
+  scenarioById,
+  type ClinicalScenarioId,
+} from "@/lib/data/embriologia/timelapse";
 import type { EmbryoStageId } from "@/lib/domain/embryology";
 import { cn } from "@/lib/utils";
 
 /**
- * Visualizador 3D orgânico e narrado de Embriologia (Three.js sob demanda).
+ * Progressão Contínua em 3D (Dia 1 → Dia 28 pós-fecundação, Three.js sob demanda).
  *
- * Diferenciais didáticos:
- * - Superfícies orgânicas contínuas com textura celular procedural (bumpMap)
- *   e iluminação de estúdio — nada de caixas retas;
- * - Morphing real-time de vértices (placa neural → sulco → tubo neural fechado,
- *   fluxo de células migrando na gastrulação, pulsos de β-hCG e progesterona);
- * - Animação longa (~16s em 1×, ~32s em 0,5×) dividida em 4 capítulos narrados
- *   passo a passo;
- * - Rótulos 3D flutuantes projetados em tempo real sobre cada estrutura,
- *   clicáveis para focar a ficha correspondente.
+ * Espelha integralmente a progressão contínua do 2D em uma única cena 3D
+ * girável e com zoom:
+ * - Dias 1 → 9,2: clivagem (blastômeros 3D) → blastocisto em corte → implantação + β-hCG;
+ * - Dias 7,8 → 15,4: transição suave para disco bilaminar, âmnio, saco vitelino e córion;
+ * - Dias 14,0 → 21,6: gastrulação 3D com fluxo contínuo de células invaginando pela linha primitiva;
+ * - Dias 20,4 → 28,0: neurulação 3D com malha deformável contínua, crista neural migrando,
+ *   notocorda indutora, somitos e dobramento do intestino primitivo;
+ * - Inclui simulador clínico ("E se der errado?"), rótulos 3D flutuantes, fluxos e vista explodida.
  */
 
 export interface StageLabelItem {
@@ -35,15 +44,20 @@ export interface StageLabelItem {
 }
 
 interface Embryo3DViewerProps {
-  readonly stageId: EmbryoStageId;
+  readonly day: number;
+  readonly onDayChange: (day: number) => void;
+  readonly scenarioId: ClinicalScenarioId;
+  readonly onScenarioChange: (id: ClinicalScenarioId) => void;
   readonly structures: readonly StageLabelItem[];
   readonly activeId: string | null;
   readonly hoveredId: string | null;
   readonly onSelect: (id: string) => void;
   readonly onHover: (id: string | null) => void;
+  readonly onStageSync?: (stageId: EmbryoStageId, structureId: string) => void;
 }
 
 interface TaggedMesh {
+  readonly phase: "A" | "B" | "C" | "D";
   readonly structureId: string;
   readonly mesh: ThreeNS.Mesh;
   readonly baseColor: number;
@@ -51,15 +65,26 @@ interface TaggedMesh {
   readonly transparent: boolean;
 }
 
-interface StageRig {
+interface ContinuousRig {
   readonly root: ThreeNS.Group;
   readonly tagged: TaggedMesh[];
-  readonly anchors: Record<string, ThreeNS.Object3D>;
-  readonly update: (progress: number, exploded: boolean, elapsed: number) => void;
-  readonly disposeExtra?: () => void;
+  readonly anchors: Record<string, { phase: "A" | "B" | "C" | "D"; obj: ThreeNS.Object3D }>;
+  readonly update: (
+    day: number,
+    exploded: boolean,
+    showFlows: boolean,
+    scenario: ClinicalScenarioId,
+    elapsed: number,
+  ) => { wA: number; wB: number; wC: number; wD: number };
 }
 
-/** Gera textura celular orgânica em Canvas para dar relevo biológico às malhas. */
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+const smooth = (t: number) => {
+  const c = clamp01(t);
+  return c * c * (3 - 2 * c);
+};
+const range = (v: number, a: number, b: number) => smooth((v - a) / (b - a));
+
 function createCellBumpTexture(THREE: typeof ThreeNS): ThreeNS.CanvasTexture | null {
   if (typeof document === "undefined") return null;
   const size = 256;
@@ -72,7 +97,6 @@ function createCellBumpTexture(THREE: typeof ThreeNS): ThreeNS.CanvasTexture | n
   ctx.fillStyle = "#808080";
   ctx.fillRect(0, 0, size, size);
 
-  // Células orgânicas determinísticas para relevo sutil de tecido vivo.
   let seed = 1337;
   const rand = () => {
     seed = (seed * 16807) % 2147483647;
@@ -120,25 +144,6 @@ function makeBioMat(
   });
 }
 
-function addTagged(
-  tagged: TaggedMesh[],
-  parent: ThreeNS.Object3D,
-  mesh: ThreeNS.Mesh,
-  structureId: string,
-  baseColor: number,
-  baseOpacity = 1,
-) {
-  mesh.userData.structureId = structureId;
-  parent.add(mesh);
-  tagged.push({
-    structureId,
-    mesh,
-    baseColor,
-    baseOpacity,
-    transparent: baseOpacity < 1,
-  });
-}
-
 function makeAnchor(THREE: typeof ThreeNS, parent: ThreeNS.Object3D, x: number, y: number, z: number) {
   const a = new THREE.Object3D();
   a.position.set(x, y, z);
@@ -146,423 +151,280 @@ function makeAnchor(THREE: typeof ThreeNS, parent: ThreeNS.Object3D, x: number, 
   return a;
 }
 
-function buildStageRig(
-  THREE: typeof ThreeNS,
-  stageId: EmbryoStageId,
-  bump: ThreeNS.Texture | null,
-): StageRig {
+function buildContinuousRig(THREE: typeof ThreeNS, bump: ThreeNS.Texture | null): ContinuousRig {
   const root = new THREE.Group();
   const tagged: TaggedMesh[] = [];
-  const anchors: Record<string, ThreeNS.Object3D> = {};
+  const anchors: Record<string, { phase: "A" | "B" | "C" | "D"; obj: ThreeNS.Object3D }> = {};
 
-  if (stageId === "ovario") {
-    // Leito curvo do córtex ovariano
-    const stroma = new THREE.Mesh(
-      new THREE.CylinderGeometry(4.6, 4.9, 0.35, 48, 1, false, 0, Math.PI * 2),
-      makeBioMat(THREE, 0x3b2638, bump, 0.65, 0.7),
-    );
-    stroma.position.set(0, -1.25, 0);
-    root.add(stroma);
+  const tag = (
+    phase: "A" | "B" | "C" | "D",
+    parent: ThreeNS.Object3D,
+    mesh: ThreeNS.Mesh,
+    structureId: string,
+    baseColor: number,
+    baseOpacity = 1,
+  ) => {
+    mesh.userData.structureId = structureId;
+    parent.add(mesh);
+    tagged.push({ phase, structureId, mesh, baseColor, baseOpacity, transparent: baseOpacity < 1 });
+  };
 
-    const configs = [
-      { id: "primordial", x: -3.2, z: 0.4, r: 0.36, color: 0xe2b552, cells: 8 },
-      { id: "primario", x: -1.85, z: -0.2, r: 0.52, color: 0x60a5fa, cells: 12 },
-      { id: "secundario", x: -0.25, z: 0.35, r: 0.72, color: 0xf472b6, cells: 18 },
-      { id: "antral", x: 1.5, z: -0.15, r: 0.9, color: 0xa78bfa, cells: 22 },
-      { id: "graaf", x: 3.35, z: 0.1, r: 1.15, color: 0xe2b552, cells: 26 },
-    ] as const;
+  // =========================================================================
+  // FASE A (Dias 1 → 9,2): Clivagem → Blastocisto → Implantação e β-hCG
+  // =========================================================================
+  const groupA = new THREE.Group();
+  root.add(groupA);
 
-    const groups: ThreeNS.Group[] = [];
-    for (const cfg of configs) {
-      const g = new THREE.Group();
-      g.position.set(cfg.x, -0.1, cfg.z);
-
-      // Cápsula / teca em corte translúcido
-      const shell = new THREE.Mesh(
-        new THREE.SphereGeometry(cfg.r, 32, 24, 0, Math.PI * 1.45),
-        makeBioMat(THREE, cfg.color, bump, 0.42, 0.35),
-      );
-      addTagged(tagged, g, shell, cfg.id, cfg.color, 0.42);
-
-      // Coroa de células foliculares/granulosa em torno do folículo
-      const ringR = cfg.r * 0.76;
-      for (let i = 0; i < cfg.cells; i++) {
-        const ang = (i / cfg.cells) * Math.PI * 1.65;
-        const cell = new THREE.Mesh(
-          new THREE.SphereGeometry(cfg.r * 0.14, 12, 10),
-          makeBioMat(THREE, cfg.color, bump, 0.92, 0.4),
-        );
-        cell.position.set(Math.cos(ang) * ringR, Math.sin(ang) * ringR * 0.65, Math.sin(ang) * 0.15);
-        addTagged(tagged, g, cell, cfg.id, cfg.color, 0.92);
-      }
-
-      // Antro líquido translúcido nos estágios antral e maduro
-      if (cfg.id === "antral" || cfg.id === "graaf") {
-        const antrumR = cfg.id === "graaf" ? cfg.r * 0.68 : cfg.r * 0.44;
-        const antrum = new THREE.Mesh(
-          new THREE.SphereGeometry(antrumR, 24, 18),
-          makeBioMat(THREE, 0x38bdf8, null, 0.55, 0.15),
-        );
-        antrum.position.set(cfg.r * 0.16, cfg.r * 0.14, 0.05);
-        addTagged(tagged, g, antrum, cfg.id, 0x38bdf8, 0.55);
-      }
-
-      // Ovócito com zona pelúcida
-      const oocyte = new THREE.Mesh(
-        new THREE.SphereGeometry(cfg.r * 0.28, 22, 16),
-        makeBioMat(THREE, 0xfef08a, bump, 1, 0.25),
-      );
-      if (cfg.id === "graaf" || cfg.id === "antral") {
-        oocyte.position.set(-cfg.r * 0.34, -cfg.r * 0.24, 0.14);
-      }
-      addTagged(tagged, g, oocyte, cfg.id, 0xfef08a, 1);
-
-      anchors[cfg.id] = makeAnchor(THREE, g, 0, cfg.r + 0.32, 0);
-      root.add(g);
-      groups.push(g);
-    }
-
-    return {
-      root,
-      tagged,
-      anchors,
-      update: (progress, exploded, elapsed) => {
-        groups.forEach((g, idx) => {
-          const threshold = idx * 0.2;
-          const local = Math.max(0, Math.min(1, (progress - threshold + 0.25) / 0.35));
-          const pulse = 1 + Math.sin(elapsed * 2 + idx) * 0.025;
-          g.scale.setScalar((0.55 + local * 0.48) * pulse);
-          g.position.y = -0.1 + (exploded ? (idx % 2 === 0 ? 0.55 : -0.25) : 0);
-        });
-      },
-    };
-  }
-
-  if (stageId === "luteo") {
-    const blastocyst = new THREE.Group();
-    blastocyst.position.set(-2.0, 0.25, 0);
-
-    // Membrana translúcida do trofoblasto + anel de células trofoblásticas
-    const shell = new THREE.Mesh(
-      new THREE.SphereGeometry(1.38, 36, 26, 0, Math.PI * 1.38),
-      makeBioMat(THREE, 0xf472b6, bump, 0.38, 0.3),
-    );
-    addTagged(tagged, blastocyst, shell, "trofoblasto", 0xf472b6, 0.38);
-
-    for (let i = 0; i < 18; i++) {
-      const a = (i / 18) * Math.PI * 2;
-      const cell = new THREE.Mesh(
-        new THREE.SphereGeometry(0.18, 12, 10),
-        makeBioMat(THREE, 0xf472b6, bump, 0.9, 0.38),
-      );
-      cell.position.set(Math.cos(a) * 1.32, Math.sin(a) * 1.32, Math.sin(a * 2) * 0.25);
-      addTagged(tagged, blastocyst, cell, "trofoblasto", 0xf472b6, 0.9);
-    }
-
-    // Massa celular interna (embrioblasto) agrupada no polo superior
-    const icm = new THREE.Group();
-    const pts: readonly [number, number, number][] = [
-      [0, 0.62, 0],
-      [-0.32, 0.52, 0.16],
-      [0.32, 0.52, -0.12],
-      [0.14, 0.34, 0.24],
-      [-0.2, 0.34, -0.2],
-      [0.02, 0.78, -0.12],
-      [-0.18, 0.68, 0.22],
-    ];
-    for (const [x, y, z] of pts) {
-      const c = new THREE.Mesh(
-        new THREE.SphereGeometry(0.24, 18, 14),
-        makeBioMat(THREE, 0x60a5fa, bump, 1, 0.28),
-      );
-      c.position.set(x, y, z);
-      addTagged(tagged, icm, c, "embrioblasto", 0x60a5fa, 1);
-    }
-    blastocyst.add(icm);
-    anchors.embrioblasto = makeAnchor(THREE, blastocyst, 0, 1.15, 0.3);
-    anchors.trofoblasto = makeAnchor(THREE, blastocyst, -1.25, -0.95, 0.3);
-    root.add(blastocyst);
-
-    // Corpo lúteo lobulado orgânico (aglomerado de lóbulos dourados)
-    const luteum = new THREE.Group();
-    luteum.position.set(2.1, 0.75, 0);
-    const core = new THREE.Mesh(
-      new THREE.TorusKnotGeometry(0.56, 0.24, 72, 16, 2, 3),
-      makeBioMat(THREE, 0xe2b552, bump, 1, 0.38),
-    );
-    addTagged(tagged, luteum, core, "corpo-luteo", 0xe2b552, 1);
-    anchors["corpo-luteo"] = makeAnchor(THREE, luteum, 0, 1.1, 0);
-    root.add(luteum);
-
-    // Endométrio decidualizado ondulado com vasos
-    const endoGeo = new THREE.PlaneGeometry(2.8, 1.8, 24, 16);
-    const pos = endoGeo.attributes.position as ThreeNS.BufferAttribute;
-    for (let i = 0; i < pos.count; i++) {
-      const x = pos.getX(i);
-      const y = pos.getY(i);
-      pos.setZ(i, Math.sin(x * 2.2) * 0.1 + Math.cos(y * 2.5) * 0.08);
-    }
-    endoGeo.computeVertexNormals();
-    const endo = new THREE.Mesh(endoGeo, makeBioMat(THREE, 0xfb7185, bump, 0.94, 0.5));
-    endo.rotation.x = -Math.PI / 2;
-    endo.position.set(2.1, -1.15, 0);
-    addTagged(tagged, root, endo, "endometrio", 0xfb7185, 0.94);
-    anchors.endometrio = makeAnchor(THREE, root, 2.1, -0.65, 0.4);
-
-    // Fluxo animado de β-hCG (dourado) e Progesterona (verde)
-    const hcgParticles: ThreeNS.Mesh[] = [];
-    for (let i = 0; i < 7; i++) {
-      const p = new THREE.Mesh(
-        new THREE.SphereGeometry(0.095, 12, 10),
-        makeBioMat(THREE, 0xfacc15, null, 0.95, 0.2),
-      );
-      root.add(p);
-      hcgParticles.push(p);
-    }
-    const progParticles: ThreeNS.Mesh[] = [];
-    for (let i = 0; i < 5; i++) {
-      const p = new THREE.Mesh(
-        new THREE.SphereGeometry(0.09, 12, 10),
-        makeBioMat(THREE, 0x4ade80, null, 0.95, 0.2),
-      );
-      root.add(p);
-      progParticles.push(p);
-    }
-
-    return {
-      root,
-      tagged,
-      anchors,
-      update: (progress, exploded, elapsed) => {
-        const spread = exploded ? 0.55 : 0;
-        blastocyst.position.x = -2.0 - spread;
-        luteum.position.set(2.1 + spread, 0.75 + spread * 0.35, 0);
-        luteum.rotation.y = elapsed * 0.35;
-        luteum.scale.setScalar(0.75 + progress * 0.32);
-        endo.position.set(2.1 + spread, -1.15 - spread * 0.35, 0);
-        endo.scale.set(1, 1, 0.7 + progress * 0.8);
-
-        hcgParticles.forEach((p, i) => {
-          const u = ((elapsed * 0.45 + i / hcgParticles.length) % 1) * Math.min(1, progress * 1.8);
-          p.position.set(-0.55 + u * 2.1, 0.4 + Math.sin(u * Math.PI) * 0.55, Math.sin(i) * 0.18);
-          p.visible = progress > 0.15;
-        });
-        progParticles.forEach((p, i) => {
-          const u = (elapsed * 0.5 + i / progParticles.length) % 1;
-          p.position.set(2.1 + spread + Math.sin(u * 4 + i) * 0.2, 0.2 - u * 1.2, 0.2);
-          p.visible = progress > 0.45;
-        });
-      },
-    };
-  }
-
-  if (stageId === "extra") {
-    // Córion translúcido com vilosidades coriônicas orgânicas na borda
-    const chorionGroup = new THREE.Group();
-    const chorion = new THREE.Mesh(
-      new THREE.SphereGeometry(2.45, 40, 28, 0, Math.PI * 1.35),
-      makeBioMat(THREE, 0xf472b6, bump, 0.22, 0.35),
-    );
-    addTagged(tagged, chorionGroup, chorion, "corion", 0xf472b6, 0.22);
-    for (let i = 0; i < 20; i++) {
-      const a = (i / 20) * Math.PI * 1.35;
-      const villus = new THREE.Mesh(
-        new THREE.CapsuleGeometry(0.08, 0.38, 6, 10),
-        makeBioMat(THREE, 0xf472b6, bump, 0.65, 0.4),
-      );
-      const vx = Math.cos(a) * 2.55;
-      const vz = Math.sin(a) * 2.55;
-      villus.position.set(vx, Math.sin(i * 1.7) * 0.7, vz);
-      villus.lookAt(vx * 2, villus.position.y * 1.5, vz * 2);
-      addTagged(tagged, chorionGroup, villus, "corion", 0xf472b6, 0.65);
-    }
-    anchors.corion = makeAnchor(THREE, chorionGroup, -2.0, -1.65, 0.4);
-    root.add(chorionGroup);
-
-    const amnio = new THREE.Mesh(
-      new THREE.SphereGeometry(1.22, 32, 20, 0, Math.PI * 2, 0, Math.PI * 0.5),
-      makeBioMat(THREE, 0x38bdf8, null, 0.42, 0.18),
-    );
-    addTagged(tagged, root, amnio, "amnio", 0x38bdf8, 0.42);
-    anchors.amnio = makeAnchor(THREE, amnio, 0, 1.25, 0);
-
-    const yolkGroup = new THREE.Group();
-    const yolk = new THREE.Mesh(
-      new THREE.SphereGeometry(1.22, 32, 20, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5),
-      makeBioMat(THREE, 0xfbbf24, bump, 0.44, 0.3),
-    );
-    addTagged(tagged, yolkGroup, yolk, "saco-vitelino", 0xfbbf24, 0.44);
-    // Ilhotas sanguíneas (hematopoiese primitiva) na parede do saco vitelino
-    for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2;
-      const island = new THREE.Mesh(
-        new THREE.SphereGeometry(0.11, 10, 8),
-        makeBioMat(THREE, 0xef4444, null, 0.9, 0.3),
-      );
-      island.position.set(Math.cos(a) * 1.05, -0.58 - (i % 2) * 0.22, Math.sin(a) * 1.05);
-      addTagged(tagged, yolkGroup, island, "saco-vitelino", 0xef4444, 0.9);
-    }
-    anchors["saco-vitelino"] = makeAnchor(THREE, yolkGroup, 0, -1.35, 0);
-    root.add(yolkGroup);
-
-    const epi = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.2, 1.2, 0.2, 36),
-      makeBioMat(THREE, 0x60a5fa, bump, 1, 0.35),
-    );
-    addTagged(tagged, root, epi, "epiblasto", 0x60a5fa, 1);
-    anchors.epiblasto = makeAnchor(THREE, epi, 1.35, 0.2, 0);
-
-    const hipo = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.2, 1.2, 0.17, 36),
-      makeBioMat(THREE, 0xfbbf24, bump, 1, 0.38),
-    );
-    addTagged(tagged, root, hipo, "hipoblasto", 0xfbbf24, 1);
-    anchors.hipoblasto = makeAnchor(THREE, hipo, -1.35, -0.15, 0);
-
-    return {
-      root,
-      tagged,
-      anchors,
-      update: (progress, exploded, elapsed) => {
-        const gap = (exploded ? 0.72 : 0.08) + progress * 0.25;
-        amnio.position.y = 0.18 + gap;
-        epi.position.y = 0.11 + gap * 0.32;
-        hipo.position.y = -0.11 - gap * 0.32;
-        yolkGroup.position.y = -0.18 - gap;
-        chorionGroup.rotation.y = progress * 0.7 + Math.sin(elapsed * 0.4) * 0.06;
-      },
-    };
-  }
-
-  if (stageId === "gastr") {
-    // Disco oval orgânico (escala elíptica em cilindro suave)
-    const makeDisc = (color: number, h: number, op = 0.96) => {
-      const m = new THREE.Mesh(
-        new THREE.CylinderGeometry(2.15, 2.2, h, 48, 1),
-        makeBioMat(THREE, color, bump, op, 0.38),
-      );
-      m.scale.set(1.18, 1, 0.82);
-      return m;
-    };
-
-    const ecto = makeDisc(0x60a5fa, 0.28, 0.92);
-    addTagged(tagged, root, ecto, "ectoderma", 0x60a5fa, 0.92);
-    anchors.ectoderma = makeAnchor(THREE, ecto, -1.5, 0.35, 0);
-
-    const streakGroup = new THREE.Group();
-    const streak = new THREE.Mesh(
-      new THREE.CapsuleGeometry(0.13, 1.45, 10, 18),
-      makeBioMat(THREE, 0xe2b552, bump, 1, 0.25),
-    );
-    streak.rotation.x = Math.PI / 2;
-    streak.position.set(0, 0, 0.35);
-    addTagged(tagged, streakGroup, streak, "linha-primitiva", 0xe2b552, 1);
-
-    const node = new THREE.Mesh(
-      new THREE.SphereGeometry(0.22, 18, 14),
-      makeBioMat(THREE, 0xfde047, bump, 1, 0.22),
-    );
-    node.position.set(0, 0.04, -0.45);
-    addTagged(tagged, streakGroup, node, "linha-primitiva", 0xfde047, 1);
-    anchors["linha-primitiva"] = makeAnchor(THREE, streakGroup, 0, 0.45, 0);
-    root.add(streakGroup);
-
-    const meso = makeDisc(0xf87171, 0.3, 0.94);
-    addTagged(tagged, root, meso, "mesoderma", 0xf87171, 0.94);
-    anchors.mesoderma = makeAnchor(THREE, meso, 1.75, 0, 0);
-
-    const endo = makeDisc(0xfbbf24, 0.26, 0.96);
-    addTagged(tagged, root, endo, "endoderma", 0xfbbf24, 0.96);
-    anchors.endoderma = makeAnchor(THREE, endo, 0, -0.45, 1.35);
-
-    // Fluxo contínuo de 24 células do epiblasto invaginando pela linha primitiva!
-    const migratingCells: { mesh: ThreeNS.Mesh; side: number; phase: number; z: number }[] = [];
-    for (let i = 0; i < 24; i++) {
-      const side = i % 2 === 0 ? 1 : -1;
-      const cell = new THREE.Mesh(
-        new THREE.SphereGeometry(0.09, 10, 8),
-        makeBioMat(THREE, i < 12 ? 0xfbbf24 : 0xf87171, null, 0.95, 0.25),
-      );
-      root.add(cell);
-      migratingCells.push({
-        mesh: cell,
-        side,
-        phase: (i % 12) / 12,
-        z: -0.3 + ((i * 37) % 100) / 85,
-      });
-    }
-
-    return {
-      root,
-      tagged,
-      anchors,
-      update: (progress, exploded, elapsed) => {
-        const gap = exploded ? 0.68 : 0.14;
-        ecto.position.y = 0.36 + gap;
-        streakGroup.position.y = ecto.position.y + 0.17;
-        streakGroup.scale.setScalar(0.45 + Math.min(1, progress * 1.4) * 0.58);
-
-        const mesoGrow = Math.max(0.06, Math.min(1, (progress - 0.35) / 0.55));
-        meso.scale.set(1.18 * mesoGrow, 1, 0.82 * (0.35 + mesoGrow * 0.65));
-        meso.position.y = 0;
-        meso.visible = progress > 0.28;
-
-        endo.position.y = -0.36 - gap;
-
-        migratingCells.forEach(({ mesh, side, phase, z }, idx) => {
-          const isEndoWave = idx < 12;
-          const u = (elapsed * 0.35 + phase) % 1;
-          const targetY = isEndoWave ? endo.position.y + 0.14 : 0;
-          if (u < 0.35) {
-            // Desliza na superfície do epiblasto em direção à linha primitiva
-            const k = u / 0.35;
-            mesh.position.set(side * (1.25 * (1 - k)), ecto.position.y + 0.18, z);
-          } else if (u < 0.55) {
-            // Mergulha (invagina) pela linha primitiva
-            const k = (u - 0.35) / 0.2;
-            mesh.position.set(0, ecto.position.y + 0.18 + (targetY - (ecto.position.y + 0.18)) * k, z);
-          } else {
-            // Espalha-se lateralmente na nova camada
-            const k = (u - 0.55) / 0.45;
-            mesh.position.set(side * k * 1.75, targetY, z);
-          }
-          mesh.visible = isEndoWave ? progress > 0.2 : progress > 0.48;
-        });
-      },
-    };
-  }
-
-  // stageId === "neuro" (4ª semana: SUPERFÍCIE ORGÂNICA DEFORMÁVEL EM TEMPO REAL!)
-  const neuralGeo = new THREE.PlaneGeometry(3.2, 3.2, 40, 14);
-  const neuralMesh = new THREE.Mesh(
-    neuralGeo,
-    makeBioMat(THREE, 0x60a5fa, bump, 0.98, 0.32),
+  const zp = new THREE.Mesh(
+    new THREE.SphereGeometry(1.75, 32, 24),
+    makeBioMat(THREE, 0xe2b552, null, 0.2, 0.2),
   );
-  addTagged(tagged, root, neuralMesh, "tubo-neural", 0x60a5fa, 0.98);
-  anchors["tubo-neural"] = makeAnchor(THREE, root, 0, 1.95, 0);
+  groupA.add(zp);
 
-  // Células individuais da crista neural migrando das bordas das pregas
+  const blastocyst = new THREE.Group();
+  groupA.add(blastocyst);
+
+  const trophoShell = new THREE.Mesh(
+    new THREE.SphereGeometry(1.45, 34, 24, 0, Math.PI * 1.38),
+    makeBioMat(THREE, 0xf472b6, bump, 0.42, 0.3),
+  );
+  tag("A", blastocyst, trophoShell, "trofoblasto", 0xf472b6, 0.42);
+
+  // 16 células que começam agrupadas como clivagem/mórula e migram para o polo (embrioblasto)
+  const blastomeres: { mesh: ThreeNS.Mesh; morulaPos: [number, number, number]; icmPos: [number, number, number] }[] = [];
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    const ring = i < 6 ? 0.52 : 0.9;
+    const my = i < 6 ? 0.25 * (i % 2 === 0 ? 1 : -1) : 0;
+    const m = new THREE.Mesh(
+      new THREE.SphereGeometry(0.32, 18, 14),
+      makeBioMat(THREE, 0x60a5fa, bump, 1, 0.28),
+    );
+    tag("A", blastocyst, m, "embrioblasto", 0x60a5fa, 1);
+    blastomeres.push({
+      mesh: m,
+      morulaPos: [Math.cos(a) * ring, my, Math.sin(a) * ring * 0.7],
+      icmPos: [Math.cos(a) * (i < 6 ? 0.28 : 0.56), i < 6 ? 0.68 : 0.46, Math.sin(a) * 0.32],
+    });
+  }
+
+  // Endométrio curvo abaixo do blastocisto
+  const endoGeo = new THREE.PlaneGeometry(5.6, 3.2, 24, 16);
+  const ePos = endoGeo.attributes.position as ThreeNS.BufferAttribute;
+  for (let i = 0; i < ePos.count; i++) {
+    const x = ePos.getX(i);
+    const y = ePos.getY(i);
+    ePos.setZ(i, Math.sin(x * 1.4) * 0.12 - Math.exp(-(x * x + y * y) * 0.25) * 0.35);
+  }
+  endoGeo.computeVertexNormals();
+  const endoMesh = new THREE.Mesh(endoGeo, makeBioMat(THREE, 0xfb7185, bump, 0.92, 0.52));
+  endoMesh.rotation.x = -Math.PI / 2;
+  endoMesh.position.set(0, -1.75, 0);
+  tag("A", groupA, endoMesh, "endometrio", 0xfb7185, 0.92);
+
+  // Pulsos dourados de β-hCG + alerta clínico se hcg-baixo
+  const hcgDots: ThreeNS.Mesh[] = [];
+  for (let i = 0; i < 8; i++) {
+    const d = new THREE.Mesh(
+      new THREE.SphereGeometry(0.1, 10, 8),
+      makeBioMat(THREE, 0xfacc15, null, 0.95, 0.2),
+    );
+    groupA.add(d);
+    hcgDots.push(d);
+  }
+  const hcgAlert = new THREE.Mesh(
+    new THREE.TorusGeometry(0.95, 0.06, 12, 32),
+    makeBioMat(THREE, 0xef4444, null, 0.85, 0.2),
+  );
+  hcgAlert.rotation.x = Math.PI / 2;
+  hcgAlert.position.set(0, -1.2, 0);
+  groupA.add(hcgAlert);
+
+  anchors.embrioblasto = { phase: "A", obj: makeAnchor(THREE, blastocyst, 0, 1.2, 0.3) };
+  anchors.trofoblasto = { phase: "A", obj: makeAnchor(THREE, blastocyst, -1.55, 0.1, 0.2) };
+  anchors.endometrio = { phase: "A", obj: makeAnchor(THREE, groupA, 1.7, -1.35, 0.4) };
+
+  // =========================================================================
+  // FASE B (Dias 7,8 → 15,4): 2ª semana — Disco Bilaminar, Âmnio, Vitelino, Córion
+  // =========================================================================
+  const groupB = new THREE.Group();
+  root.add(groupB);
+
+  const chorionGroup = new THREE.Group();
+  const chorion = new THREE.Mesh(
+    new THREE.SphereGeometry(2.4, 38, 26, 0, Math.PI * 1.35),
+    makeBioMat(THREE, 0xf472b6, bump, 0.22, 0.35),
+  );
+  tag("B", chorionGroup, chorion, "corion", 0xf472b6, 0.22);
+  for (let i = 0; i < 18; i++) {
+    const a = (i / 18) * Math.PI * 1.35;
+    const v = new THREE.Mesh(
+      new THREE.CapsuleGeometry(0.08, 0.36, 6, 10),
+      makeBioMat(THREE, 0xf472b6, bump, 0.65, 0.4),
+    );
+    v.position.set(Math.cos(a) * 2.5, Math.sin(i * 1.6) * 0.7, Math.sin(a) * 2.5);
+    v.lookAt(v.position.x * 2, v.position.y * 1.5, v.position.z * 2);
+    tag("B", chorionGroup, v, "corion", 0xf472b6, 0.65);
+  }
+  groupB.add(chorionGroup);
+
+  const amnio = new THREE.Mesh(
+    new THREE.SphereGeometry(1.22, 32, 20, 0, Math.PI * 2, 0, Math.PI * 0.5),
+    makeBioMat(THREE, 0x38bdf8, null, 0.42, 0.18),
+  );
+  tag("B", groupB, amnio, "amnio", 0x38bdf8, 0.42);
+
+  const yolkGroup = new THREE.Group();
+  const yolk = new THREE.Mesh(
+    new THREE.SphereGeometry(1.22, 32, 20, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5),
+    makeBioMat(THREE, 0xfbbf24, bump, 0.44, 0.3),
+  );
+  tag("B", yolkGroup, yolk, "saco-vitelino", 0xfbbf24, 0.44);
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    const isl = new THREE.Mesh(
+      new THREE.SphereGeometry(0.11, 10, 8),
+      makeBioMat(THREE, 0xef4444, null, 0.9, 0.3),
+    );
+    isl.position.set(Math.cos(a) * 1.05, -0.58 - (i % 2) * 0.22, Math.sin(a) * 1.05);
+    tag("B", yolkGroup, isl, "saco-vitelino", 0xef4444, 0.9);
+  }
+  groupB.add(yolkGroup);
+
+  const epi = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.2, 1.2, 0.2, 36),
+    makeBioMat(THREE, 0x60a5fa, bump, 1, 0.34),
+  );
+  tag("B", groupB, epi, "epiblasto", 0x60a5fa, 1);
+
+  const hipo = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.2, 1.2, 0.17, 36),
+    makeBioMat(THREE, 0xfbbf24, bump, 1, 0.38),
+  );
+  tag("B", groupB, hipo, "hipoblasto", 0xfbbf24, 1);
+
+  anchors.corion = { phase: "B", obj: makeAnchor(THREE, chorionGroup, -2.0, -1.6, 0.4) };
+  anchors.amnio = { phase: "B", obj: makeAnchor(THREE, amnio, 0, 1.25, 0) };
+  anchors["saco-vitelino"] = { phase: "B", obj: makeAnchor(THREE, yolkGroup, 0, -1.35, 0) };
+  anchors.epiblasto = { phase: "B", obj: makeAnchor(THREE, epi, 1.4, 0.2, 0) };
+  anchors.hipoblasto = { phase: "B", obj: makeAnchor(THREE, hipo, -1.4, -0.15, 0) };
+
+  // =========================================================================
+  // FASE C (Dias 14,0 → 21,6): 3ª semana — Gastrulação com fluxo celular 3D
+  // =========================================================================
+  const groupC = new THREE.Group();
+  root.add(groupC);
+
+  const mkDisc = (color: number, h: number, op = 0.95) => {
+    const m = new THREE.Mesh(
+      new THREE.CylinderGeometry(2.15, 2.2, h, 48, 1),
+      makeBioMat(THREE, color, bump, op, 0.38),
+    );
+    m.scale.set(1.18, 1, 0.82);
+    return m;
+  };
+
+  const ectoC = mkDisc(0x60a5fa, 0.28, 0.92);
+  tag("C", groupC, ectoC, "ectoderma", 0x60a5fa, 0.92);
+
+  const streakGroup = new THREE.Group();
+  const streak = new THREE.Mesh(
+    new THREE.CapsuleGeometry(0.13, 1.45, 10, 18),
+    makeBioMat(THREE, 0xe2b552, bump, 1, 0.25),
+  );
+  streak.rotation.x = Math.PI / 2;
+  streak.position.set(0, 0, 0.35);
+  tag("C", streakGroup, streak, "linha-primitiva", 0xe2b552, 1);
+
+  const node = new THREE.Mesh(
+    new THREE.SphereGeometry(0.22, 18, 14),
+    makeBioMat(THREE, 0xfde047, bump, 1, 0.22),
+  );
+  node.position.set(0, 0.04, -0.45);
+  tag("C", streakGroup, node, "linha-primitiva", 0xfde047, 1);
+  groupC.add(streakGroup);
+
+  const mesoC = mkDisc(0xf87171, 0.3, 0.94);
+  tag("C", groupC, mesoC, "mesoderma", 0xf87171, 0.94);
+
+  const endoC = mkDisc(0xfbbf24, 0.26, 0.96);
+  tag("C", groupC, endoC, "endoderma", 0xfbbf24, 0.96);
+
+  // 20 células migrando pela linha primitiva em 3D
+  const migCells: { mesh: ThreeNS.Mesh; side: number; phase: number; z: number }[] = [];
+  for (let i = 0; i < 20; i++) {
+    const c = new THREE.Mesh(
+      new THREE.SphereGeometry(0.095, 10, 8),
+      makeBioMat(THREE, i < 10 ? 0xfbbf24 : 0xf87171, null, 0.95, 0.25),
+    );
+    groupC.add(c);
+    migCells.push({
+      mesh: c,
+      side: i % 2 === 0 ? 1 : -1,
+      phase: (i % 10) / 10,
+      z: -0.3 + ((i * 37) % 100) / 85,
+    });
+  }
+
+  // Massa teratoma (cenário clínico "teratoma")
+  const teratomaCluster = new THREE.Group();
+  for (let i = 0; i < 7; i++) {
+    const a = (i / 7) * Math.PI * 2;
+    const col = i % 3 === 0 ? 0x60a5fa : i % 3 === 1 ? 0xf87171 : 0xfbbf24;
+    const cell = new THREE.Mesh(
+      new THREE.SphereGeometry(0.19, 14, 12),
+      makeBioMat(THREE, col, bump, 0.95, 0.3),
+    );
+    cell.position.set(Math.cos(a) * 0.28, 0.16 + (i % 2) * 0.14, 0.85 + Math.sin(a) * 0.28);
+    teratomaCluster.add(cell);
+  }
+  const teratomaRing = new THREE.Mesh(
+    new THREE.TorusGeometry(0.55, 0.045, 10, 28),
+    makeBioMat(THREE, 0xef4444, null, 0.9, 0.2),
+  );
+  teratomaRing.rotation.x = Math.PI / 2;
+  teratomaRing.position.set(0, 0.2, 0.85);
+  teratomaCluster.add(teratomaRing);
+  groupC.add(teratomaCluster);
+
+  anchors["linha-primitiva"] = { phase: "C", obj: makeAnchor(THREE, streakGroup, 0, 0.55, 0) };
+  anchors.ectoderma = { phase: "C", obj: makeAnchor(THREE, ectoC, -1.6, 0.4, 0) };
+  anchors.mesoderma = { phase: "C", obj: makeAnchor(THREE, mesoC, 1.85, 0, 0) };
+  anchors.endoderma = { phase: "C", obj: makeAnchor(THREE, endoC, 0, -0.5, 1.4) };
+
+  // =========================================================================
+  // FASE D (Dias 20,4 → 28,0): 4ª semana — Neurulação contínua, Somitos, Dobramento
+  // =========================================================================
+  const groupD = new THREE.Group();
+  root.add(groupD);
+
+  const neuralGeo = new THREE.PlaneGeometry(3.2, 3.2, 40, 14);
+  const neuralMesh = new THREE.Mesh(neuralGeo, makeBioMat(THREE, 0x60a5fa, bump, 0.98, 0.32));
+  tag("D", groupD, neuralMesh, "tubo-neural", 0x60a5fa, 0.98);
+
+  const openAlertRing = new THREE.Mesh(
+    new THREE.TorusGeometry(0.68, 0.05, 10, 32),
+    makeBioMat(THREE, 0xef4444, null, 0.9, 0.2),
+  );
+  openAlertRing.position.set(0, 1.35, 0);
+  groupD.add(openAlertRing);
+
   const crestCells: { mesh: ThreeNS.Mesh; side: number; z: number; idx: number }[] = [];
   for (let i = 0; i < 16; i++) {
-    const side = i % 2 === 0 ? -1 : 1;
-    const z = -1.25 + Math.floor(i / 2) * 0.36;
-    const cell = new THREE.Mesh(
+    const c = new THREE.Mesh(
       new THREE.SphereGeometry(0.13, 14, 12),
       makeBioMat(THREE, 0xc084fc, bump, 1, 0.26),
     );
-    addTagged(tagged, root, cell, "crista-neural", 0xc084fc, 1);
-    crestCells.push({ mesh: cell, side, z, idx: i });
+    tag("D", groupD, c, "crista-neural", 0xc084fc, 1);
+    crestCells.push({ mesh: c, side: i % 2 === 0 ? -1 : 1, z: -1.25 + Math.floor(i / 2) * 0.36, idx: i });
   }
-  anchors["crista-neural"] = makeAnchor(THREE, root, 1.05, 1.65, 0.3);
 
-  // Notocorda orgânica + pulsos indutores subindo para a placa neural
   const notochord = new THREE.Mesh(
     new THREE.CapsuleGeometry(0.24, 2.85, 12, 20),
     makeBioMat(THREE, 0xe2b552, bump, 1, 0.26),
   );
   notochord.rotation.x = Math.PI / 2;
-  addTagged(tagged, root, notochord, "notocorda", 0xe2b552, 1);
-  anchors.notocorda = makeAnchor(THREE, notochord, 0, 0, 1.65);
+  tag("D", groupD, notochord, "notocorda", 0xe2b552, 1);
 
   const signalDots: ThreeNS.Mesh[] = [];
   for (let i = 0; i < 6; i++) {
@@ -570,15 +432,14 @@ function buildStageRig(
       new THREE.SphereGeometry(0.075, 10, 8),
       makeBioMat(THREE, 0xfde047, null, 0.95, 0.2),
     );
-    root.add(d);
+    groupD.add(d);
     signalDots.push(d);
   }
 
-  // 4 pares de somitos arredondados (elipsoides orgânicos)
   const somites: { left: ThreeNS.Mesh; right: ThreeNS.Mesh; z: number; i: number }[] = [];
   for (let i = 0; i < 4; i++) {
     const z = -1.15 + i * 0.76;
-    const mkSomite = () => {
+    const mk = () => {
       const m = new THREE.Mesh(
         new THREE.SphereGeometry(0.42, 20, 16),
         makeBioMat(THREE, 0xf87171, bump, 0.96, 0.38),
@@ -586,15 +447,13 @@ function buildStageRig(
       m.scale.set(1.15, 0.85, 0.82);
       return m;
     };
-    const left = mkSomite();
-    const right = mkSomite();
-    addTagged(tagged, root, left, "somitos", 0xf87171, 0.96);
-    addTagged(tagged, root, right, "somitos", 0xf87171, 0.96);
+    const left = mk();
+    const right = mk();
+    tag("D", groupD, left, "somitos", 0xf87171, 0.96);
+    tag("D", groupD, right, "somitos", 0xf87171, 0.96);
     somites.push({ left, right, z, i });
   }
-  anchors.somitos = makeAnchor(THREE, root, -1.25, 0.55, 0.6);
 
-  // Mesoderma intermediário e lateral como lâminas orgânicas arredondadas
   const latLeft = new THREE.Mesh(
     new THREE.CapsuleGeometry(0.24, 2.7, 10, 16),
     makeBioMat(THREE, 0xfb7185, bump, 0.82, 0.42),
@@ -602,162 +461,266 @@ function buildStageRig(
   latLeft.rotation.x = Math.PI / 2;
   latLeft.scale.set(2.1, 1, 0.75);
   const latRight = latLeft.clone();
-  addTagged(tagged, root, latLeft, "mesoderma-lateral", 0xfb7185, 0.82);
-  addTagged(tagged, root, latRight, "mesoderma-lateral", 0xfb7185, 0.82);
-  anchors["mesoderma-lateral"] = makeAnchor(THREE, root, 2.35, 0.35, 0.3);
+  tag("D", groupD, latLeft, "mesoderma-lateral", 0xfb7185, 0.82);
+  tag("D", groupD, latRight, "mesoderma-lateral", 0xfb7185, 0.82);
 
-  // Intestino primitivo (endoderma) como superfície deformável encurvando-se em calha!
   const gutGeo = new THREE.PlaneGeometry(4.2, 3.1, 32, 10);
-  const gutMesh = new THREE.Mesh(
-    gutGeo,
-    makeBioMat(THREE, 0xfbbf24, bump, 0.94, 0.38),
-  );
-  addTagged(tagged, root, gutMesh, "intestino-primitivo", 0xfbbf24, 0.94);
-  anchors["intestino-primitivo"] = makeAnchor(THREE, root, 0, -1.25, 1.35);
+  const gutMesh = new THREE.Mesh(gutGeo, makeBioMat(THREE, 0xfbbf24, bump, 0.94, 0.38));
+  tag("D", groupD, gutMesh, "intestino-primitivo", 0xfbbf24, 0.94);
+
+  anchors["tubo-neural"] = { phase: "D", obj: makeAnchor(THREE, groupD, 0, 1.95, 0) };
+  anchors["crista-neural"] = { phase: "D", obj: makeAnchor(THREE, groupD, 1.08, 1.62, 0.3) };
+  anchors.notocorda = { phase: "D", obj: makeAnchor(THREE, notochord, 0, 0, 1.65) };
+  anchors.somitos = { phase: "D", obj: makeAnchor(THREE, groupD, -1.25, 0.55, 0.6) };
+  anchors["mesoderma-lateral"] = { phase: "D", obj: makeAnchor(THREE, groupD, 2.35, 0.35, 0.3) };
+  anchors["intestino-primitivo"] = { phase: "D", obj: makeAnchor(THREE, groupD, 0, -1.25, 1.35) };
 
   return {
     root,
     tagged,
     anchors,
-    update: (progress, exploded, elapsed) => {
-      const gap = exploded ? 0.58 : 0;
-      const t = Math.max(0, Math.min(1, progress));
+    update: (day, exploded, showFlows, scenario, elapsed) => {
+      const wA = 1 - range(day, 7.8, 9.2);
+      const wB = range(day, 7.8, 9.2) * (1 - range(day, 14.0, 15.4));
+      const wC = range(day, 14.0, 15.4) * (1 - range(day, 20.4, 21.6));
+      const wD = range(day, 20.4, 21.6);
 
-      // 1. Deforma continuamente a placa neural → sulco → tubo neural fechado!
-      const nPos = neuralGeo.attributes.position as ThreeNS.BufferAttribute;
-      const radius = 0.54;
-      const baseY = 0.88 + gap;
-      for (let i = 0; i < nPos.count; i++) {
-        // PlaneGeometry original: x em [-1.6, 1.6], y em [-1.6, 1.6] (usaremos y como eixo Z)
-        const col = i % 41;
-        const row = Math.floor(i / 41);
-        const u = col / 40 - 0.5; // -0.5 .. 0.5
-        const z = (row / 14 - 0.5) * 3.1;
+      groupA.visible = wA > 0.01;
+      groupB.visible = wB > 0.01;
+      groupC.visible = wC > 0.01;
+      groupD.visible = wD > 0.01;
 
-        const flatX = u * 2.9;
-        const flatY = baseY + Math.cos(u * Math.PI) * 0.08;
+      // Escalas suaves nas transições para evitar cortes secos
+      groupA.scale.setScalar(0.92 + 0.08 * wA);
+      groupB.scale.setScalar(0.88 + 0.12 * wB + range(day, 13.6, 15.2) * 0.25);
+      groupC.scale.setScalar(0.9 + 0.1 * wC);
+      groupD.scale.setScalar(0.9 + 0.1 * wD);
 
-        // Curva fechada do tubo neural (círculo contínuo suave)
-        const angle = -Math.PI / 2 + u * Math.PI * 1.98;
-        const tubeX = Math.cos(angle) * radius;
-        const tubeY = baseY + 0.22 + Math.sin(angle) * radius;
+      // ---- Fase A: Clivagem → Blastocisto → Implantação ----
+      if (groupA.visible) {
+        const cavitT = range(day, 3.5, 6.0);
+        const implantT = range(day, 5.5, 8.2);
+        const zpFade = 1 - range(day, 5.0, 6.4);
+        zp.visible = zpFade > 0.02;
+        (zp.material as ThreeNS.MeshPhysicalMaterial).opacity = 0.2 * zpFade * wA;
+        blastocyst.position.y = 0.35 - implantT * 0.45;
+        trophoShell.scale.setScalar(0.7 + cavitT * 0.32);
 
-        // Curva intermediária de sulco neural (t em 0..0.5) + fechamento (0.5..1)
-        const fold = t * t * (3 - 2 * t);
-        const grooveDip = Math.sin(t * Math.PI) * Math.cos(u * Math.PI * 2) * 0.14;
-        nPos.setXYZ(
-          i,
-          flatX * (1 - fold) + tubeX * fold,
-          flatY * (1 - fold) + tubeY * fold - grooveDip,
-          z,
-        );
+        const d1 = range(day, 1.15, 1.75);
+        const d2 = range(day, 1.8, 2.35);
+        const d3 = range(day, 2.4, 3.15);
+        blastomeres.forEach(({ mesh, morulaPos, icmPos }, i) => {
+          mesh.visible = true;
+          const s1 = i < 6 ? -1 : 1;
+          const s2 = i % 6 < 3 ? -1 : 1;
+          const splitX = s1 * 0.42 * d1;
+          const splitY = s2 * 0.32 * d2;
+          const mx = splitX * (1 - d3) + morulaPos[0] * d3;
+          const my = splitY * (1 - d3) + morulaPos[1] * d3;
+          const mz = morulaPos[2] * d3;
+          const x = mx * (1 - cavitT) + icmPos[0] * cavitT;
+          const y = my * (1 - cavitT) + icmPos[1] * cavitT;
+          const z = mz * (1 - cavitT) + icmPos[2] * cavitT;
+          mesh.position.set(x, y, z);
+          const rScale = 1.95 * (1 - d1) + (1.25 * (1 - d3) + 0.92 * d3) * d1;
+          mesh.scale.setScalar(rScale * (1 - cavitT * 0.2));
+        });
+
+        endoMesh.position.y = -2.6 + implantT * 1.0 - (exploded ? 0.4 : 0);
+        const showHcg = showFlows && implantT > 0.3 && scenario !== "hcg-baixo";
+        hcgDots.forEach((d, i) => {
+          const u = (elapsed * 0.55 + i / hcgDots.length) % 1;
+          d.position.set(Math.sin(i * 1.9) * 0.9, -0.95 - u * 0.75, Math.cos(i * 1.3) * 0.6);
+          d.visible = showHcg;
+        });
+        hcgAlert.visible = scenario === "hcg-baixo" && implantT > 0.2;
+        hcgAlert.scale.setScalar(1 + Math.sin(elapsed * 4) * 0.08);
       }
-      nPos.needsUpdate = true;
-      neuralGeo.computeVertexNormals();
 
-      // 2. Migração da crista neural a partir das bordas das pregas
-      const migrate = Math.max(0, (t - 0.65) / 0.35);
-      crestCells.forEach(({ mesh, side, z, idx }) => {
-        const bx = 1.38 * (1 - t) + (0.42 + migrate * 0.52) * t;
-        const by = baseY + 0.18 + 0.58 * t - migrate * 0.25;
-        mesh.position.set(side * bx, by + Math.sin(elapsed * 2.5 + idx) * 0.03, z);
-        mesh.scale.setScalar(0.65 + t * 0.45);
-      });
-
-      // 3. Notocorda e sinais indutores subindo para a placa neural
-      notochord.position.set(0, -0.08, 0);
-      signalDots.forEach((dot, i) => {
-        const u = (elapsed * 0.65 + i / signalDots.length) % 1;
-        dot.position.set(
-          Math.sin(i * 2.1) * 0.12,
-          0.08 + u * (baseY - 0.15),
-          -1.0 + (i / 5) * 2.0,
-        );
-        dot.visible = t < 0.55;
-      });
-
-      // 4. Somitos surgindo sequencialmente (craniocaudal)
-      somites.forEach(({ left, right, z, i }) => {
-        const appear = Math.max(0.25, Math.min(1, (t - i * 0.1) / 0.45));
-        left.position.set(-1.18 - gap * 0.45, 0.02, z);
-        right.position.set(1.18 + gap * 0.45, 0.02, z);
-        left.scale.set(1.15 * appear, 0.85 * appear, 0.82 * appear);
-        right.scale.set(1.15 * appear, 0.85 * appear, 0.82 * appear);
-      });
-
-      latLeft.position.set(-2.35 - gap * 0.8, -0.1, 0);
-      latRight.position.set(2.35 + gap * 0.8, -0.1, 0);
-
-      // 5. Dobramento ventral do intestino primitivo (endoderma)
-      const gPos = gutGeo.attributes.position as ThreeNS.BufferAttribute;
-      for (let i = 0; i < gPos.count; i++) {
-        const col = i % 33;
-        const row = Math.floor(i / 33);
-        const u = col / 32 - 0.5;
-        const z = (row / 10 - 0.5) * 3.0;
-        const x = u * (4.1 - t * 1.1);
-        const arch = -0.82 - gap - Math.pow(u * 2, 2) * (0.15 + t * 0.55);
-        gPos.setXYZ(i, x, arch, z);
+      // ---- Fase B: Disco Bilaminar e Anexos ----
+      if (groupB.visible) {
+        const openT = range(day, 8.0, 12.2);
+        const gap = (exploded ? 0.72 : 0.08) + openT * 0.22;
+        amnio.position.y = 0.16 + gap;
+        epi.position.y = 0.1 + gap * 0.32;
+        hipo.position.y = -0.1 - gap * 0.32;
+        yolkGroup.position.y = -0.16 - gap;
+        chorionGroup.rotation.y = openT * 0.6 + Math.sin(elapsed * 0.35) * 0.06;
       }
-      gPos.needsUpdate = true;
-      gutGeo.computeVertexNormals();
+
+      // ---- Fase C: Gastrulação ----
+      if (groupC.visible) {
+        const streakT = range(day, 14.5, 16.5);
+        const endoWave = range(day, 16.2, 18.6);
+        const mesoWave = range(day, 18.2, 20.8);
+        const gap = exploded ? 0.68 : 0.14;
+
+        ectoC.position.y = 0.36 + gap;
+        streakGroup.position.y = ectoC.position.y + 0.17;
+        streakGroup.scale.setScalar(0.45 + streakT * 0.58);
+        mesoC.scale.set(1.18 * Math.max(0.06, mesoWave), 1, 0.82 * (0.35 + mesoWave * 0.65));
+        mesoC.visible = mesoWave > 0.04;
+        endoC.position.y = -0.36 - gap;
+
+        migCells.forEach(({ mesh, side, phase, z }, idx) => {
+          const isEndo = idx < 10;
+          const u = (elapsed * 0.38 + phase) % 1;
+          const targetY = isEndo ? endoC.position.y + 0.14 : 0;
+          if (u < 0.35) {
+            const k = u / 0.35;
+            mesh.position.set(side * (1.25 * (1 - k)), ectoC.position.y + 0.18, z);
+          } else if (u < 0.55) {
+            const k = (u - 0.35) / 0.2;
+            mesh.position.set(0, ectoC.position.y + 0.18 + (targetY - (ectoC.position.y + 0.18)) * k, z);
+          } else {
+            const k = (u - 0.55) / 0.45;
+            mesh.position.set(side * k * 1.75, targetY, z);
+          }
+          mesh.visible = showFlows && (isEndo ? endoWave > 0.08 : mesoWave > 0.08);
+        });
+
+        teratomaCluster.visible = scenario === "teratoma";
+        teratomaCluster.position.y = ectoC.position.y;
+        teratomaRing.scale.setScalar(1 + Math.sin(elapsed * 4) * 0.1);
+      }
+
+      // ---- Fase D: Neurulação, Somitos e Dobramento ----
+      if (groupD.visible) {
+        const rawNeuroT = range(day, 21.5, 26.8);
+        const neuroT = scenario === "tubo-aberto" ? Math.min(rawNeuroT, 0.55) : rawNeuroT;
+        const somiteT = range(day, 22.8, 26.2);
+        const crestT = range(day, 25.8, 28.0);
+        const foldT = range(day, 23.5, 28.0);
+        const gap = exploded ? 0.58 : 0;
+        const baseY = 0.88 + gap;
+        const radius = 0.54;
+
+        const nPos = neuralGeo.attributes.position as ThreeNS.BufferAttribute;
+        for (let i = 0; i < nPos.count; i++) {
+          const col = i % 41;
+          const row = Math.floor(i / 41);
+          const u = col / 40 - 0.5;
+          const z = (row / 14 - 0.5) * 3.1;
+          const flatX = u * 2.9;
+          const flatY = baseY + Math.cos(u * Math.PI) * 0.08;
+          const angle = -Math.PI / 2 + u * Math.PI * 1.98;
+          const tubeX = Math.cos(angle) * radius;
+          const tubeY = baseY + 0.22 + Math.sin(angle) * radius;
+          const grooveDip = Math.sin(neuroT * Math.PI) * Math.cos(u * Math.PI * 2) * 0.14;
+          nPos.setXYZ(
+            i,
+            flatX * (1 - neuroT) + tubeX * neuroT,
+            flatY * (1 - neuroT) + tubeY * neuroT - grooveDip,
+            z,
+          );
+        }
+        nPos.needsUpdate = true;
+        neuralGeo.computeVertexNormals();
+
+        openAlertRing.visible = scenario === "tubo-aberto";
+        openAlertRing.position.y = baseY + 0.4;
+        openAlertRing.scale.setScalar(1 + Math.sin(elapsed * 4.5) * 0.1);
+
+        crestCells.forEach(({ mesh, side, z, idx }) => {
+          const bx = 1.38 * (1 - neuroT) + (0.42 + crestT * 0.52) * neuroT;
+          const by = baseY + 0.18 + 0.58 * neuroT - crestT * 0.25;
+          mesh.position.set(side * bx, by + Math.sin(elapsed * 2.5 + idx) * 0.03, z);
+          mesh.scale.setScalar(0.65 + neuroT * 0.45);
+        });
+
+        notochord.position.set(0, -0.08, 0);
+        signalDots.forEach((dot, i) => {
+          const u = (elapsed * 0.65 + i / signalDots.length) % 1;
+          dot.position.set(Math.sin(i * 2.1) * 0.12, 0.08 + u * (baseY - 0.15), -1.0 + (i / 5) * 2.0);
+          dot.visible = showFlows && neuroT < 0.6;
+        });
+
+        somites.forEach(({ left, right, z, i }) => {
+          const appear = Math.max(0.25, Math.min(1, somiteT * 1.3 - i * 0.12));
+          left.position.set(-1.18 - gap * 0.45, 0.02, z);
+          right.position.set(1.18 + gap * 0.45, 0.02, z);
+          left.scale.set(1.15 * appear, 0.85 * appear, 0.82 * appear);
+          right.scale.set(1.15 * appear, 0.85 * appear, 0.82 * appear);
+        });
+
+        latLeft.position.set(-2.35 - gap * 0.8, -0.1, 0);
+        latRight.position.set(2.35 + gap * 0.8, -0.1, 0);
+
+        const gPos = gutGeo.attributes.position as ThreeNS.BufferAttribute;
+        for (let i = 0; i < gPos.count; i++) {
+          const col = i % 33;
+          const row = Math.floor(i / 33);
+          const u = col / 32 - 0.5;
+          const z = (row / 10 - 0.5) * 3.0;
+          const x = u * (4.1 - foldT * 1.1);
+          const arch = -0.82 - gap - Math.pow(u * 2, 2) * (0.15 + foldT * 0.55);
+          gPos.setXYZ(i, x, arch, z);
+        }
+        gPos.needsUpdate = true;
+        gutGeo.computeVertexNormals();
+      }
+
+      return { wA, wB, wC, wD };
     },
   };
 }
 
 export function Embryo3DViewer({
-  stageId,
+  day,
+  onDayChange,
+  scenarioId,
+  onScenarioChange,
   structures,
   activeId,
   hoveredId,
   onSelect,
   onHover,
+  onStageSync,
 }: Embryo3DViewerProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const labelElsRef = useRef<Record<string, HTMLButtonElement | null>>({});
-  const [progress, setProgress] = useState(0.85);
   const [exploded, setExploded] = useState(false);
   const [playing, setPlaying] = useState(false);
-  const [speed, setSpeed] = useState<0.5 | 1>(1);
+  const [speed, setSpeed] = useState<0.5 | 1 | 2>(1);
   const [showLabels, setShowLabels] = useState(true);
+  const [showFlows, setShowFlows] = useState(true);
   const [webglError, setWebglError] = useState(false);
   const [resetTick, setResetTick] = useState(0);
 
-  const chapters = STAGE_CHAPTERS[stageId];
-  const currentChapter = chapterAt(stageId, progress);
+  const milestone = milestoneAtDay(day);
+  const milestoneIdx = TIMELAPSE_MILESTONES.findIndex((m) => m.id === milestone.id);
+  const scenario = scenarioById(scenarioId);
 
   const stateRef = useRef({
+    day,
     activeId,
     hoveredId,
-    progress,
     exploded,
     showLabels,
+    showFlows,
+    scenarioId,
     onSelect,
     onHover,
   });
   stateRef.current = {
+    day,
     activeId,
     hoveredId,
-    progress,
     exploded,
     showLabels,
+    showFlows,
+    scenarioId,
     onSelect,
     onHover,
   };
 
   useEffect(() => {
-    setProgress(0.85);
-    setExploded(false);
-    setPlaying(false);
-  }, [stageId]);
+    onStageSync?.(milestone.stageId, milestone.focusStructureId);
+  }, [milestone.stageId, milestone.focusStructureId, onStageSync]);
 
-  // Enquanto anima, acompanha o capítulo destacando a estrutura protagonista.
-  useEffect(() => {
-    if (!playing) return;
-    onSelect(currentChapter.focusStructureId);
-  }, [playing, currentChapter.focusStructureId, onSelect]);
-
-  // Ciclo confortável (~16s em 1×, ~32s em 0,5×) para acompanhar a explicação.
+  // Avança o dia continuamente (Dia 1 → Dia 28)
+  const dayRef = useRef(day);
+  dayRef.current = day;
   useEffect(() => {
     if (!playing) return;
     let raf = 0;
@@ -765,15 +728,18 @@ export function Embryo3DViewer({
     const tick = (now: number) => {
       const dt = (now - last) / 1000;
       last = now;
-      setProgress((prev) => {
-        const next = prev + dt * 0.0625 * speed;
-        return next > 1 ? 0 : next;
-      });
+      const next = dayRef.current + dt * 0.95 * speed;
+      if (next >= 28) {
+        onDayChange(28);
+        setPlaying(false);
+        return;
+      }
+      onDayChange(next);
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [playing, speed]);
+  }, [playing, speed, onDayChange]);
 
   useEffect(() => {
     const container = hostRef.current;
@@ -790,18 +756,18 @@ export function Embryo3DViewer({
         if (disposed) return;
 
         const width = container.clientWidth || 640;
-        const height = container.clientHeight || 400;
+        const height = container.clientHeight || 410;
 
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(width, height);
-        renderer.setClearColor(0x0b0f19, 1);
+        renderer.setClearColor(0x0b101b, 1);
         container.innerHTML = "";
         container.appendChild(renderer.domElement);
 
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
-        camera.position.set(0.4, 2.8, 7.6);
+        camera.position.set(0.4, 2.8, 7.8);
 
         const controls = new OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
@@ -822,7 +788,7 @@ export function Embryo3DViewer({
         scene.add(fill);
 
         const bump = createCellBumpTexture(THREE);
-        const rig = buildStageRig(THREE, stageId, bump);
+        const rig = buildContinuousRig(THREE, bump);
         scene.add(rig.root);
 
         const raycaster = new THREE.Raycaster();
@@ -837,10 +803,8 @@ export function Embryo3DViewer({
           pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
           pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
           raycaster.setFromCamera(pointer, camera);
-          const hits = raycaster.intersectObjects(
-            rig.tagged.map((t) => t.mesh),
-            false,
-          );
+          const visibleMeshes = rig.tagged.filter((t) => t.mesh.parent?.visible).map((t) => t.mesh);
+          const hits = raycaster.intersectObjects(visibleMeshes, false);
           const id = hits[0]?.object.userData.structureId;
           return typeof id === "string" ? id : null;
         };
@@ -870,7 +834,7 @@ export function Embryo3DViewer({
 
         const onResize = () => {
           const w = container.clientWidth || 640;
-          const h = container.clientHeight || 400;
+          const h = container.clientHeight || 410;
           camera.aspect = w / h;
           camera.updateProjectionMatrix();
           renderer.setSize(w, h);
@@ -880,39 +844,50 @@ export function Embryo3DViewer({
         const renderLoop = (now: number) => {
           if (disposed) return;
           const {
+            day: d,
             activeId: act,
             hoveredId: hov,
-            progress: prog,
             exploded: exp,
             showLabels: labelsOn,
+            showFlows: flowsOn,
+            scenarioId: sc,
           } = stateRef.current;
           const elapsed = (now - t0) / 1000;
-          rig.update(prog, exp, elapsed);
+          const weights = rig.update(d, exp, flowsOn, sc, elapsed);
+          const weightOf = { A: weights.wA, B: weights.wB, C: weights.wC, D: weights.wD };
 
           const focus = hov ?? act;
           for (const item of rig.tagged) {
+            const pw = weightOf[item.phase];
+            if (pw <= 0.01) continue;
             const mat = item.mesh.material as ThreeNS.MeshPhysicalMaterial;
             const isLit = focus === item.structureId;
             const isDim = Boolean(focus && !isLit);
             mat.color.setHex(item.baseColor);
             mat.emissive.setHex(isLit ? 0xe2b552 : 0x000000);
             mat.emissiveIntensity = isLit ? 0.34 : 0;
-            const targetOpacity = isDim ? Math.min(item.baseOpacity, 0.24) : item.baseOpacity;
-            mat.transparent = item.transparent || targetOpacity < 1;
-            mat.opacity = targetOpacity;
+            const baseOp = isDim ? Math.min(item.baseOpacity, 0.28) : item.baseOpacity;
+            const finalOp = baseOp * pw;
+            mat.transparent = item.transparent || finalOp < 0.99;
+            mat.opacity = finalOp;
           }
 
           controls.update();
           renderer.render(scene, camera);
 
-          // Projeta rótulos 3D flutuantes para coordenadas da tela
           if (labelsOn) {
             const w = container.clientWidth || 640;
-            const h = container.clientHeight || 400;
-            for (const [id, anchor] of Object.entries(rig.anchors)) {
+            const h = container.clientHeight || 410;
+            for (const [id, entry] of Object.entries(rig.anchors)) {
               const el = labelElsRef.current[id];
               if (!el) continue;
-              anchor.getWorldPosition(proj);
+              const pw = weightOf[entry.phase];
+              if (pw < 0.5) {
+                el.style.opacity = "0";
+                el.style.pointerEvents = "none";
+                continue;
+              }
+              entry.obj.getWorldPosition(proj);
               proj.project(camera);
               if (proj.z > 1) {
                 el.style.opacity = "0";
@@ -940,7 +915,6 @@ export function Embryo3DViewer({
           renderer.domElement.removeEventListener("pointerleave", onPointerLeave);
           controls.dispose();
           bump?.dispose();
-          rig.disposeExtra?.();
           rig.tagged.forEach((t) => {
             t.mesh.geometry.dispose();
             (t.mesh.material as ThreeNS.Material).dispose();
@@ -956,33 +930,72 @@ export function Embryo3DViewer({
       disposed = true;
       cleanup?.();
     };
-  }, [stageId, resetTick]);
+  }, [resetTick]);
 
-  function goToChapter(index: number) {
-    const ch = chapters[Math.max(0, Math.min(chapters.length - 1, index))];
-    if (!ch) return;
+  function jumpToMilestone(index: number) {
+    const target = TIMELAPSE_MILESTONES[Math.max(0, Math.min(TIMELAPSE_MILESTONES.length - 1, index))];
+    if (!target) return;
     setPlaying(false);
-    setProgress(Math.min(1, ch.start + (ch.end - ch.start) * 0.65));
-    onSelect(ch.focusStructureId);
+    onDayChange(target.dayStart + (target.dayEnd - target.dayStart) * 0.55);
+  }
+
+  function selectScenario(id: ClinicalScenarioId) {
+    onScenarioChange(id);
+    if (id !== "normal") {
+      setPlaying(false);
+      onDayChange(scenarioById(id).day);
+    }
   }
 
   return (
     <div className="bg-night rounded-panel overflow-hidden text-white">
-      {/* Palco 3D + rótulos flutuantes projetados */}
-      <div className="relative h-[360px] w-full overflow-hidden sm:h-[430px]">
+      {/* Cabeçalho do dia atual (idêntico ao 2D!) */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-2.5 text-xs">
+        <div className="flex items-center gap-2">
+          <span className="bg-gold rounded-full px-2.5 py-0.5 font-mono font-semibold text-[#241703]">
+            Dia {Math.round(day)}
+          </span>
+          <span className="font-mono text-white/75">{gestationalWeekLabel(day)}</span>
+          <span className="text-white/40">·</span>
+          <span className="font-medium text-white/90">{milestone.week}ª semana embrionária</span>
+        </div>
+        <div className="flex flex-wrap gap-1">
+          {WEEK_MARKS.map((w) => (
+            <button
+              key={w.week}
+              type="button"
+              onClick={() => {
+                setPlaying(false);
+                onDayChange(w.day);
+              }}
+              aria-pressed={milestone.week === w.week}
+              className={cn(
+                "rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors",
+                milestone.week === w.week
+                  ? "bg-white text-[#0b101b]"
+                  : "bg-white/10 text-white/75 hover:bg-white/20",
+              )}
+            >
+              {w.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Palco 3D contínuo + rótulos flutuantes */}
+      <div className="relative h-[360px] w-full overflow-hidden sm:h-[420px]">
         {webglError ? (
           <div className="grid h-full place-items-center p-6 text-center text-sm text-white/75">
-            Visualizador 3D indisponível neste navegador — alterne para o modo Esquema 2D acima.
+            Visualizador 3D indisponível neste navegador — alterne para Progressão 2D acima.
           </div>
         ) : (
           <div
             ref={hostRef}
             className="size-full"
-            aria-label={`Modelo 3D interativo da etapa ${stageId}`}
+            aria-label={`Progressão 3D contínua — Dia ${Math.round(day)}`}
           />
         )}
 
-        {/* Etiquetas 3D flutuantes */}
         {!webglError && showLabels ? (
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
             {structures.map((s) => {
@@ -1017,130 +1030,207 @@ export function Embryo3DViewer({
         </div>
       </div>
 
-      {/* Narração passo a passo ao vivo */}
-      <div className="border-t border-white/10 bg-white/[0.03] px-4 py-3.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {chapters.map((ch) => {
-              const active = ch.index === currentChapter.index;
-              return (
-                <button
-                  key={ch.index}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => goToChapter(ch.index)}
-                  className={cn(
-                    "inline-flex min-h-7 items-center rounded-full px-2.5 text-xs font-medium transition-colors",
-                    active
-                      ? "bg-gold text-[#241703]"
-                      : "bg-white/10 text-white/75 hover:bg-white/20",
-                  )}
-                >
-                  Passo {ch.index + 1}
-                </button>
-              );
-            })}
+      {/* Legenda universal de cores */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-black/25 px-4 py-2 text-[11px] text-white/75">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="size-2.5 rounded-full bg-[#60a5fa]" aria-hidden="true" />
+            Epiblasto / Ectoderma
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="size-2.5 rounded-full bg-[#f87171]" aria-hidden="true" />
+            Mesoderma
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="size-2.5 rounded-full bg-[#fbbf24]" aria-hidden="true" />
+            Hipoblasto / Endoderma
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="size-2.5 rounded-full bg-[#c084fc]" aria-hidden="true" />
+            Crista neural
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="size-2.5 rounded-full bg-[#f472b6]" aria-hidden="true" />
+            Trofoblasto / Córion
+          </span>
+        </div>
+      </div>
+
+      {/* Barra contínua de desenvolvimento (Dia 1 → Dia 28) + controles 3D */}
+      <div className="space-y-3 border-t border-white/10 px-4 py-3.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              if (!playing && day >= 27.8) onDayChange(1);
+              setPlaying((p) => !p);
+            }}
+            aria-label={playing ? "Pausar progressão 3D" : "Assistir progressão 3D"}
+            className="bg-gold inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold text-[#241703]"
+          >
+            {playing ? <Pause className="size-3.5" aria-hidden="true" /> : <Play className="size-3.5" aria-hidden="true" />}
+            {playing ? "Pausar" : "Assistir 3D"}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setSpeed((s) => (s === 1 ? 0.5 : s === 0.5 ? 2 : 1))}
+            aria-label="Velocidade da progressão 3D"
+            className="min-h-9 rounded-full bg-white/10 px-2.5 font-mono text-xs text-white/85 hover:bg-white/20"
+          >
+            {speed === 0.5 ? "0,5×" : `${speed}×`}
+          </button>
+
+          <div className="flex min-w-[160px] flex-1 flex-col gap-1">
+            <input
+              type="range"
+              min={1}
+              max={28}
+              step={0.05}
+              value={day}
+              onChange={(e) => {
+                setPlaying(false);
+                onDayChange(Number(e.target.value));
+              }}
+              aria-label="Barra de desenvolvimento 3D (Dia 1 a Dia 28)"
+              className="accent-gold h-2 w-full cursor-pointer"
+            />
+            <div className="flex justify-between font-mono text-[10px] text-white/55">
+              <span>Dia 1</span>
+              <span>Dia 8</span>
+              <span>Dia 15</span>
+              <span>Dia 21</span>
+              <span>Dia 28</span>
+            </div>
           </div>
-          <div className="flex items-center gap-1">
+
+          <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
-              onClick={() => goToChapter(currentChapter.index - 1)}
-              disabled={currentChapter.index === 0}
-              aria-label="Passo anterior"
-              className="grid size-8 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 disabled:opacity-35"
+              aria-pressed={showLabels}
+              onClick={() => setShowLabels((v) => !v)}
+              className={cn(
+                "inline-flex min-h-9 items-center gap-1 rounded-full px-2.5 text-xs font-medium",
+                showLabels ? "bg-white/20 text-white" : "bg-white/10 text-white/60",
+              )}
             >
-              <ChevronLeft className="size-4" aria-hidden="true" />
+              <Tag className="size-3.5" aria-hidden="true" />
+              Rótulos
             </button>
             <button
               type="button"
-              onClick={() => goToChapter(currentChapter.index + 1)}
-              disabled={currentChapter.index === chapters.length - 1}
-              aria-label="Próximo passo"
-              className="grid size-8 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 disabled:opacity-35"
+              aria-pressed={showFlows}
+              onClick={() => setShowFlows((v) => !v)}
+              className={cn(
+                "inline-flex min-h-9 items-center gap-1 rounded-full px-2.5 text-xs font-medium",
+                showFlows ? "bg-white/20 text-white" : "bg-white/10 text-white/60",
+              )}
             >
-              <ChevronRight className="size-4" aria-hidden="true" />
+              <Compass className="size-3.5" aria-hidden="true" />
+              Fluxos
+            </button>
+            <button
+              type="button"
+              aria-pressed={exploded}
+              onClick={() => setExploded((v) => !v)}
+              className={cn(
+                "inline-flex min-h-9 items-center gap-1 rounded-full px-2.5 text-xs font-medium",
+                exploded ? "bg-white text-[#0b101b]" : "bg-white/10 text-white hover:bg-white/20",
+              )}
+            >
+              <Layers className="size-3.5" aria-hidden="true" />
+              Separar camadas
+            </button>
+            <button
+              type="button"
+              onClick={() => setResetTick((n) => n + 1)}
+              aria-label="Recentralizar câmera 3D"
+              title="Recentralizar câmera"
+              className="grid size-9 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20"
+            >
+              <RotateCcw className="size-3.5" aria-hidden="true" />
             </button>
           </div>
         </div>
-        <p className="text-gold mt-2 text-sm font-semibold">{currentChapter.title}</p>
-        <p className="mt-0.5 text-xs leading-relaxed text-white/80">{currentChapter.description}</p>
-      </div>
 
-      {/* Barra de controles de animação e visualização */}
-      <div className="flex flex-wrap items-center gap-2.5 border-t border-white/10 px-4 py-3 text-xs">
-        <button
-          type="button"
-          onClick={() => {
-            if (!playing && progress >= 0.98) setProgress(0);
-            setPlaying((p) => !p);
-          }}
-          aria-label={playing ? "Pausar animação 3D" : "Animar passo a passo"}
-          className="bg-gold inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 font-semibold text-[#241703]"
-        >
-          {playing ? (
-            <Pause className="size-3.5" aria-hidden="true" />
-          ) : (
-            <Play className="size-3.5" aria-hidden="true" />
-          )}
-          {playing ? "Pausar" : "Animar"}
-        </button>
+        {/* Narração detalhada do marco atual */}
+        <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="font-mono text-[11px] text-white/60">
+                Marco {milestoneIdx + 1} de {TIMELAPSE_MILESTONES.length} · {milestone.process}
+              </p>
+              <h3 className="text-gold mt-0.5 text-sm font-semibold">{milestone.title}</h3>
+            </div>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => jumpToMilestone(milestoneIdx - 1)}
+                disabled={milestoneIdx <= 0}
+                aria-label="Marco anterior"
+                className="grid size-8 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 disabled:opacity-35"
+              >
+                <ChevronLeft className="size-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => jumpToMilestone(milestoneIdx + 1)}
+                disabled={milestoneIdx >= TIMELAPSE_MILESTONES.length - 1}
+                aria-label="Próximo marco"
+                className="grid size-8 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 disabled:opacity-35"
+              >
+                <ChevronRight className="size-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+          <p className="mt-1.5 text-xs leading-relaxed text-white/85">{milestone.explanation}</p>
+          {milestone.clinical ? (
+            <p className="mt-2 border-t border-white/10 pt-2 text-xs text-white/75">
+              <strong className="text-white">Correlação clínica:</strong> {milestone.clinical}
+            </p>
+          ) : null}
+        </div>
 
-        <button
-          type="button"
-          onClick={() => setSpeed((s) => (s === 1 ? 0.5 : 1))}
-          aria-label="Velocidade da animação"
-          className="min-h-9 rounded-full bg-white/10 px-2.5 font-mono text-white/85 hover:bg-white/20"
-        >
-          {speed === 1 ? "1×" : "0,5×"}
-        </button>
-
-        <input
-          type="range"
-          min={0}
-          max={100}
-          value={Math.round(progress * 100)}
-          onChange={(e) => {
-            setPlaying(false);
-            setProgress(Number(e.target.value) / 100);
-          }}
-          aria-label="Linha do tempo da animação 3D"
-          className="accent-gold h-1.5 min-w-[120px] flex-1 cursor-pointer"
-        />
-
-        <div className="flex flex-wrap items-center gap-1.5">
-          <button
-            type="button"
-            aria-pressed={showLabels}
-            onClick={() => setShowLabels((v) => !v)}
-            className={cn(
-              "inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 font-medium transition-colors",
-              showLabels ? "bg-white/20 text-white" : "bg-white/10 text-white/65 hover:bg-white/20",
-            )}
-          >
-            <Tag className="size-3.5" aria-hidden="true" />
-            Rótulos
-          </button>
-          <button
-            type="button"
-            aria-pressed={exploded}
-            onClick={() => setExploded((v) => !v)}
-            className={cn(
-              "inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 font-medium transition-colors",
-              exploded ? "bg-white text-[#0d111a]" : "bg-white/10 text-white hover:bg-white/20",
-            )}
-          >
-            <Layers className="size-3.5" aria-hidden="true" />
-            Separar camadas
-          </button>
-          <button
-            type="button"
-            onClick={() => setResetTick((n) => n + 1)}
-            aria-label="Recentralizar câmera 3D"
-            title="Recentralizar câmera"
-            className="grid size-9 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20"
-          >
-            <RotateCcw className="size-3.5" aria-hidden="true" />
-          </button>
+        {/* Simulador clínico: "E se der errado?" também no 3D! */}
+        <div className="rounded-xl border border-white/10 bg-black/25 p-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/90">
+              <AlertTriangle className="text-gold size-3.5" aria-hidden="true" />
+              E se der errado? (Simulador clínico 3D)
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {CLINICAL_SCENARIOS.map((sc) => (
+                <button
+                  key={sc.id}
+                  type="button"
+                  aria-pressed={scenarioId === sc.id}
+                  onClick={() => selectScenario(sc.id)}
+                  className={cn(
+                    "rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors",
+                    scenarioId === sc.id
+                      ? sc.id === "normal"
+                        ? "bg-white text-[#0b101b]"
+                        : "bg-[#ef4444] text-white"
+                      : "bg-white/10 text-white/75 hover:bg-white/20",
+                  )}
+                >
+                  {sc.shortLabel}
+                </button>
+              ))}
+            </div>
+          </div>
+          {scenarioId !== "normal" ? (
+            <div className="mt-2.5 space-y-1 text-xs leading-relaxed text-white/85">
+              <p className="font-semibold text-[#fca5a5]">{scenario.label}</p>
+              <p>
+                {scenario.summary} {scenario.mechanism}
+              </p>
+              <p className="text-white/70">
+                <strong className="text-white">Na prática:</strong> {scenario.preventionOrNote}{" "}
+                <span className="text-white/50">({scenario.source})</span>
+              </p>
+            </div>
+          ) : null}
         </div>
       </div>
     </div>

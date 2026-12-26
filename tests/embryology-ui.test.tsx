@@ -17,8 +17,8 @@ describe("EmbryologyExplorer", () => {
     );
 
     expect(screen.getByRole("heading", { name: /Gastrulação e folhetos/i })).toBeInTheDocument();
-    // Começa no modo Timelapse contínuo (Dia 1–28) com barra de desenvolvimento e narração.
-    expect(screen.getByRole("button", { name: /Timelapse Dia 1–28/i })).toHaveAttribute(
+    // Começa na Progressão 2D contínua (Dia 1–28) com barra de desenvolvimento e narração.
+    expect(screen.getByRole("button", { name: /Progressão 2D/i })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
@@ -34,10 +34,11 @@ describe("EmbryologyExplorer", () => {
     expect(screen.getByText(/Toque em:/i)).toBeInTheDocument();
     await user.click(screen.getByRole("tab", { name: /Linha do tempo/i }));
 
-    // Alterna para o modo 3D interativo e confirma os controles.
-    await user.click(screen.getByRole("button", { name: /3D interativo/i }));
-    expect(screen.getByRole("button", { name: /Passo 1/i })).toBeInTheDocument();
+    // Alterna para a Progressão 3D (Dia 1–28) mantendo o mesmo dia e cenário clínico!
+    await user.click(screen.getByRole("button", { name: /Progressão 3D/i }));
+    expect(screen.getByRole("slider", { name: /Barra de desenvolvimento 3D/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Separar camadas/i })).toBeInTheDocument();
+    expect(screen.getByText(/Falha no fechamento do tubo neural/i)).toBeInTheDocument();
 
     // Alterna para o Esquema 2D, troca para a 4ª semana e seleciona Notocorda.
     await user.click(screen.getByRole("button", { name: /Esquema 2D/i }));
