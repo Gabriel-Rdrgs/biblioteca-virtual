@@ -198,7 +198,7 @@ export function gestationalWeekLabel(day: number): string {
   return `≈ ${igWeeks.toFixed(1).replace(".", ",")} sem de IG`;
 }
 
-export type ClinicalScenarioId = "normal" | "tubo-aberto" | "hcg-baixo" | "teratoma";
+export type ClinicalScenarioId = "normal" | "ectopica" | "hcg-baixo" | "teratoma" | "tubo-aberto";
 
 export interface ClinicalScenario {
   readonly id: ClinicalScenarioId;
@@ -221,6 +221,19 @@ export const CLINICAL_SCENARIOS: readonly ClinicalScenario[] = [
     mechanism: "Clivagem, implantação, gastrulação e neurulação sem desvios.",
     preventionOrNote: "Use os outros botões para comparar o que acontece quando uma etapa falha.",
     source: "Moore, Embriologia Clínica, cap. 2 a 5.",
+  },
+  {
+    id: "ectopica",
+    label: "Gestação ectópica tubária (1ª semana)",
+    shortLabel: "Gestação ectópica",
+    day: 6.4,
+    summary:
+      "O blastocisto eclode da zona pelúcida e implanta-se antes de chegar à cavidade uterina (95% na tuba uterina, principalmente na ampola).",
+    mechanism:
+      "Atrasos no transporte tubário (ex.: aderências ou doença inflamatória pélvica) fazem o sinciciotrofoblasto invadir a parede da tuba, que não suporta o crescimento do concepto.",
+    preventionOrNote:
+      "Emergência obstétrica: dor pélvica, sangramento e β-hCG positivo sem saco gestacional intrauterino na ultrassonografia.",
+    source: "Moore, Embriologia Clínica, cap. 3; Langman, cap. 3.",
   },
   {
     id: "hcg-baixo",

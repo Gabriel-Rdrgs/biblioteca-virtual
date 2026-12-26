@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { EMBRYO_STAGES, GERM_DERIVATIVES, GERM_LAYERS } from "@/lib/data/embriologia";
 import { STAGE_CHAPTERS, chapterAt } from "@/lib/data/embriologia/animation-steps";
+import { MORULA_BLASTOCYST_STEPS, morulaStepAt } from "@/lib/data/embriologia/morula-blastocisto";
 import {
+  CLINICAL_SCENARIOS,
   TIMELAPSE_MILESTONES,
   gestationalWeekLabel,
   milestoneAtDay,
@@ -94,5 +96,25 @@ describe("embriologia: domínio puro", () => {
     expect(milestoneAtDay(17).id).toBe("invaginacao-endoderma");
     expect(milestoneAtDay(26).id).toBe("fechamento-tubo");
     expect(gestationalWeekLabel(21)).toBe("≈ 5,0 sem de IG");
+  });
+
+  it("Mórula → Blastocisto tem as 7 etapas obrigatórias, fontes e nota clínica de ectópica", () => {
+    expect(MORULA_BLASTOCYST_STEPS).toHaveLength(7);
+    expect(MORULA_BLASTOCYST_STEPS.map((s) => s.id)).toEqual([
+      "morula",
+      "compactacao",
+      "entrada-fluido",
+      "blastocele",
+      "trofoblasto",
+      "embrioblasto",
+      "blastocisto",
+    ]);
+    for (const step of MORULA_BLASTOCYST_STEPS) {
+      expect(step.source).toMatch(/Moore/i);
+      expect(step.mechanism.length).toBeGreaterThan(30);
+    }
+    expect(morulaStepAt(0).id).toBe("morula");
+    expect(morulaStepAt(6).id).toBe("blastocisto");
+    expect(CLINICAL_SCENARIOS.some((c) => c.id === "ectopica")).toBe(true);
   });
 });

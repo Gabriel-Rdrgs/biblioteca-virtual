@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   AlertTriangle,
+  Camera,
   ChevronLeft,
   ChevronRight,
   Compass,
@@ -10,6 +11,7 @@ import {
   Pause,
   Play,
   RotateCcw,
+  Scissors,
   Tag,
 } from "lucide-react";
 import type * as ThreeNS from "three";
@@ -680,6 +682,7 @@ export function Embryo3DViewer({
   const hostRef = useRef<HTMLDivElement>(null);
   const labelElsRef = useRef<Record<string, HTMLButtonElement | null>>({});
   const [exploded, setExploded] = useState(false);
+  const [sliceOn, setSliceOn] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState<0.5 | 1 | 2>(1);
   const [showLabels, setShowLabels] = useState(true);
@@ -696,6 +699,7 @@ export function Embryo3DViewer({
     activeId,
     hoveredId,
     exploded,
+    sliceOn,
     showLabels,
     showFlows,
     scenarioId,
@@ -707,6 +711,7 @@ export function Embryo3DViewer({
     activeId,
     hoveredId,
     exploded,
+    sliceOn,
     showLabels,
     showFlows,
     scenarioId,
@@ -758,16 +763,26 @@ export function Embryo3DViewer({
         const width = container.clientWidth || 640;
         const height = container.clientHeight || 410;
 
-        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+        const renderer = new THREE.WebGLRenderer({
+          antialias: true,
+          alpha: false,
+          preserveDrawingBuffer: true,
+        });
+        renderer.localClippingEnabled = true;
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(width, height);
         renderer.setClearColor(0x0b101b, 1);
         container.innerHTML = "";
         container.appendChild(renderer.domElement);
 
+        const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.15);
+        let userOrbited = false;
+        let lastCamDay = -1;
+        const desiredCamPos = new THREE.Vector3(0.4, 2.8, 7.8);
+
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
-        camera.position.set(0.4, 2.8, 7.8);
+        camera.position.copy(desiredCamPos);
 
         const controls = new OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
@@ -775,6 +790,9 @@ export function Embryo3DViewer({
         controls.minDistance = 3.2;
         controls.maxDistance = 15;
         controls.target.set(0, 0.1, 0);
+        controls.addEventListener("start", () => {
+          userOrbited = true;
+        });
 
         scene.add(new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 1.1));
         const key = new THREE.DirectionalLight(0xfffbeb, 1.45);
@@ -848,6 +866,7 @@ export function Embryo3DViewer({
             activeId: act,
             hoveredId: hov,
             exploded: exp,
+            sliceOn: slc,
             showLabels: labelsOn,
             showFlows: flowsOn,
             scenarioId: sc,
@@ -855,6 +874,18 @@ export function Embryo3DViewer({
           const elapsed = (now - t0) / 1000;
           const weights = rig.update(d, exp, flowsOn, sc, elapsed);
           const weightOf = { A: weights.wA, B: weights.wB, C: weights.wC, D: weights.wD };
+
+          // Câmera guiada por semana (desliza suavemente enquanto o aluno não assumiu o orbit)
+          if (!userOrbited && Math.abs(d - lastCamDay) > 0.02) {
+            lastCamDay = d;
+            if (d < 8.5) desiredCamPos.set(0.2, 1.5, 6.8);
+            else if (d < 14.8) desiredCamPos.set(0.7, 2.1, 8.0);
+            else if (d < 21.0) desiredCamPos.set(0.5, 3.1, 7.0);
+            else desiredCamPos.set(0.4, 2.6, 7.4);
+          }
+          if (!userOrbited) camera.position.lerp(desiredCamPos, 0.04);
+
+          renderer.clippingPlanes = slc ? [clipPlane] : [];
 
           const focus = hov ?? act;
           for (const item of rig.tagged) {
@@ -1131,6 +1162,18 @@ export function Embryo3DViewer({
             </button>
             <button
               type="button"
+              aria-pressed={sliceOn}
+              onClick={() => setSliceOn((v) => !v)}
+              className={cn(
+                "inline-flex min-h-9 items-center gap-1 rounded-full px-2.5 text-xs font-medium",
+                sliceOn ? "bg-white text-[#0b101b]" : "bg-white/10 text-white hover:bg-white/20",
+              )}
+            >
+              <Scissors className="size-3.5" aria-hidden="true" />
+              Corte
+            </button>
+            <button
+              type="button"
               aria-pressed={exploded}
               onClick={() => setExploded((v) => !v)}
               className={cn(
@@ -1140,6 +1183,22 @@ export function Embryo3DViewer({
             >
               <Layers className="size-3.5" aria-hidden="true" />
               Separar camadas
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const c = hostRef.current?.querySelector("canvas");
+                if (!c) return;
+                const a = document.createElement("a");
+                a.href = c.toDataURL("image/png");
+                a.download = `atlas-embriologia-3d-dia-${Math.round(day)}.png`;
+                a.click();
+              }}
+              aria-label="Exportar captura 3D para seminário"
+              title="Exportar captura 3D (PNG)"
+              className="grid size-9 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20"
+            >
+              <Camera className="size-3.5" aria-hidden="true" />
             </button>
             <button
               type="button"

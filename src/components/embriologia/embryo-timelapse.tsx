@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   AlertTriangle,
+  Camera,
   ChevronLeft,
   ChevronRight,
   Compass,
@@ -1217,6 +1218,22 @@ export function EmbryoTimelapse({
             >
               <Compass className="size-3.5" aria-hidden="true" />
               Fluxos
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const c = canvasRef.current;
+                if (!c) return;
+                const a = document.createElement("a");
+                a.href = c.toDataURL("image/png");
+                a.download = `atlas-embriologia-2d-dia-${Math.round(day)}.png`;
+                a.click();
+              }}
+              aria-label="Exportar captura 2D para seminário"
+              title="Exportar captura 2D (PNG)"
+              className="grid size-9 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20"
+            >
+              <Camera className="size-3.5" aria-hidden="true" />
             </button>
             <button
               type="button"

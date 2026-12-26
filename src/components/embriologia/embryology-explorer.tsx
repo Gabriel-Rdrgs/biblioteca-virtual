@@ -6,10 +6,12 @@ import {
   ArrowRight,
   Box,
   CheckCircle2,
+  Columns2,
   Crosshair,
   Film,
   Layers,
   Lightbulb,
+  Microscope,
   RotateCcw,
   Route,
   Search,
@@ -19,6 +21,7 @@ import {
 } from "lucide-react";
 import { Embryo3DViewer } from "@/components/embriologia/embryo-3d-viewer";
 import { EmbryoTimelapse } from "@/components/embriologia/embryo-timelapse";
+import { MorulaBlastocystLab } from "@/components/embriologia/morula-blastocyst-lab";
 import { StageDiagram } from "@/components/embriologia/stage-diagram";
 import type { ClinicalScenarioId } from "@/lib/data/embriologia/timelapse";
 import {
@@ -34,7 +37,7 @@ import {
 import { recordAnswer } from "@/lib/study-log";
 import { cn } from "@/lib/utils";
 
-type Tab = "linha" | "folhetos" | "prova" | "treinar";
+type Tab = "linha" | "morula" | "folhetos" | "prova" | "treinar";
 
 const LAYER_LABELS: Record<GermLayerId, string> = {
   ectoderma: "Ectoderma",
@@ -62,7 +65,7 @@ export function EmbryologyExplorer({
   };
   const firstStage = stageById(stages, initialStage) ?? stages[0]!;
   const [tab, setTab] = useState<Tab>("linha");
-  const [viewMode, setViewMode] = useState<"timelapse" | "3d" | "2d">("timelapse");
+  const [viewMode, setViewMode] = useState<"timelapse" | "3d" | "comparar" | "2d">("timelapse");
   const [timelapseDay, setTimelapseDay] = useState<number>(STAGE_DEFAULT_DAY[firstStage.id]);
   const [scenarioId, setScenarioId] = useState<ClinicalScenarioId>("normal");
   const [stageId, setStageId] = useState<EmbryoStageId>(firstStage.id);
@@ -192,6 +195,7 @@ export function EmbryologyExplorer({
         {(
           [
             ["linha", "Linha do tempo", Sparkles],
+            ["morula", "Mórula → Blastocisto", Microscope],
             ["folhetos", "Folhetos e derivados", Layers],
             ["prova", "Prova no esquema", Crosshair],
             ["treinar", "Treinar folhetos", CheckCircle2],
@@ -288,6 +292,18 @@ export function EmbryologyExplorer({
                   </button>
                   <button
                     type="button"
+                    aria-pressed={viewMode === "comparar"}
+                    onClick={() => setViewMode("comparar")}
+                    className={cn(
+                      "inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 font-medium transition-colors",
+                      viewMode === "comparar" ? "seg-on" : "text-ink-muted hover:text-ink",
+                    )}
+                  >
+                    <Columns2 className="size-3.5" aria-hidden="true" />
+                    2D × 3D
+                  </button>
+                  <button
+                    type="button"
                     aria-pressed={viewMode === "2d"}
                     onClick={() => setViewMode("2d")}
                     className={cn(
@@ -323,6 +339,29 @@ export function EmbryologyExplorer({
                   onHover={setHoveredStructureId}
                   onStageSync={handleTimelapseSync}
                 />
+              ) : viewMode === "comparar" ? (
+                <div className="grid gap-4 xl:grid-cols-2">
+                  <EmbryoTimelapse
+                    day={timelapseDay}
+                    onDayChange={setTimelapseDay}
+                    scenarioId={scenarioId}
+                    onScenarioChange={setScenarioId}
+                    onStageSync={handleTimelapseSync}
+                    onStructurePick={setActiveStructureId}
+                  />
+                  <Embryo3DViewer
+                    day={timelapseDay}
+                    onDayChange={setTimelapseDay}
+                    scenarioId={scenarioId}
+                    onScenarioChange={setScenarioId}
+                    structures={stage.structures}
+                    activeId={activeStructureId}
+                    hoveredId={hoveredStructureId}
+                    onSelect={setActiveStructureId}
+                    onHover={setHoveredStructureId}
+                    onStageSync={handleTimelapseSync}
+                  />
+                </div>
               ) : (
                 <StageDiagram
                   stageId={stage.id}
@@ -441,6 +480,9 @@ export function EmbryologyExplorer({
           </div>
         </div>
       ) : null}
+
+      {/* ABA MÓRULA → BLASTOCISTO (7 ETAPAS) */}
+      {tab === "morula" ? <MorulaBlastocystLab /> : null}
 
       {/* ABA 2: FOLHETOS E DERIVADOS */}
       {tab === "folhetos" ? (
