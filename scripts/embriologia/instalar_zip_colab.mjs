@@ -15,9 +15,18 @@ import path from "node:path";
 const root = process.cwd();
 const targetDir = path.join(root, "public", "assets", "embriologia");
 
+const dlDir = path.join(os.homedir(), "Downloads");
+const dlZips = fs.existsSync(dlDir)
+  ? fs
+      .readdirSync(dlDir)
+      .filter((f) => /^embriologia_gpu_assets.*\.zip$/i.test(f))
+      .map((f) => path.join(dlDir, f))
+      .sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs)
+  : [];
+
 const candidates = [
   process.argv[2],
-  path.join(os.homedir(), "Downloads", "embriologia_gpu_assets.zip"),
+  ...dlZips,
   path.join(os.homedir(), "Desktop", "embriologia_gpu_assets.zip"),
   path.join(root, "embriologia_gpu_assets.zip"),
 ].filter(Boolean);
@@ -45,8 +54,7 @@ execFileSync(
   { stdio: "inherit" },
 );
 
-// Também instala sprite sheets 2D do Notebook 04 caso estejam em Downloads!
-const dlDir = path.join(os.homedir(), "Downloads");
+// Também instala sprite sheets 2D do Notebook 04 caso estejam soltos em Downloads!
 const spriteFiles = ["sprites_morula_blastocisto.webp", "sprites_meta.json"];
 const spritesOut = path.join(targetDir, "sprites");
 let installedSprites = 0;
