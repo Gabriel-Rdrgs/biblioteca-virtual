@@ -10,7 +10,14 @@ import {
   Play,
   RotateCcw,
 } from "lucide-react";
+import { AnatomicalLocationMap } from "@/components/embriologia/anatomical-location-map";
+import { journeyStateForMorulaStep } from "@/lib/data/embriologia/anatomical-journey";
 import { MORULA_BLASTOCYST_STEPS, morulaStepAt } from "@/lib/data/embriologia/morula-blastocisto";
+import {
+  PLAYBACK_SPEEDS,
+  formatSpeedLabel,
+  type PlaybackSpeed,
+} from "@/lib/data/embriologia/timelapse";
 import { cn } from "@/lib/utils";
 
 /**
@@ -411,24 +418,33 @@ export function MorulaBlastocystLab() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [progress, setProgress] = useState(0); // 0..6 contínuo
   const [playing, setPlaying] = useState(false);
-  const [speed, setSpeed] = useState<0.5 | 1 | 2>(1);
+  const [speed, setSpeed] = useState<PlaybackSpeed>(0.75);
+  const [autoPause, setAutoPause] = useState(false);
   const [showExplain, setShowExplain] = useState(false);
 
   const step = morulaStepAt(progress);
   const progRef = useRef(progress);
   progRef.current = progress;
+  const autoPauseRef = useRef(autoPause);
+  autoPauseRef.current = autoPause;
 
-  // Avança suavemente pelas 7 etapas (~24s completo em 1×)
+  // Avança suavemente pelas 7 etapas (~42s completo em 1× = 7s por etapa!)
   useEffect(() => {
     if (!playing) return;
     let raf = 0;
     let last = performance.now();
     const tick = (now: number) => {
-      const dt = (now - last) / 1000;
+      const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
-      const next = progRef.current + dt * 0.28 * speed;
+      const cur = progRef.current;
+      const next = cur + (dt / 7) * speed;
       if (next >= 6) {
         setProgress(6);
+        setPlaying(false);
+        return;
+      }
+      if (autoPauseRef.current && Math.floor(next) > Math.floor(cur)) {
+        setProgress(Math.floor(next));
         setPlaying(false);
         return;
       }
@@ -522,6 +538,9 @@ export function MorulaBlastocystLab() {
         />
       </div>
 
+      {/* Mini-mapa anatômico: Istmo da tuba -> Cavidade uterina */}
+      <AnatomicalLocationMap state={journeyStateForMorulaStep(progress)} compact />
+
       {/* Controles + Legenda curta + Botão "O que está acontecendo?" */}
       <div className="space-y-3 border-t border-white/10 px-4 py-3.5">
         <div className="flex flex-wrap items-center gap-2.5">
@@ -540,11 +559,27 @@ export function MorulaBlastocystLab() {
 
           <button
             type="button"
-            onClick={() => setSpeed((s) => (s === 1 ? 0.5 : s === 0.5 ? 2 : 1))}
+            onClick={() => {
+              const idx = PLAYBACK_SPEEDS.indexOf(speed);
+              setSpeed(PLAYBACK_SPEEDS[(idx + 1) % PLAYBACK_SPEEDS.length]!);
+            }}
             aria-label="Velocidade da animação"
+            title="Alternar velocidade (0,25× a 2×)"
             className="min-h-9 rounded-full bg-white/10 px-2.5 font-mono text-xs text-white/85 hover:bg-white/20"
           >
-            {speed === 0.5 ? "0,5×" : `${speed}×`}
+            {formatSpeedLabel(speed)}
+          </button>
+
+          <button
+            type="button"
+            aria-pressed={autoPause}
+            onClick={() => setAutoPause((v) => !v)}
+            className={cn(
+              "inline-flex min-h-9 items-center rounded-full px-2.5 text-xs font-medium",
+              autoPause ? "bg-gold/25 text-gold ring-1 ring-gold/50" : "bg-white/10 text-white/70 hover:bg-white/20",
+            )}
+          >
+            Pausar por etapa
           </button>
 
           <input

@@ -23,6 +23,7 @@ describe("EmbryologyExplorer", () => {
       "true",
     );
     expect(screen.getByRole("slider", { name: /Barra de desenvolvimento/i })).toBeInTheDocument();
+    expect(screen.getByLabelText(/Mapa anatômico de localização/i)).toBeInTheDocument();
     expect(screen.getByText(/1ª onda de invaginação/i)).toBeInTheDocument();
 
     // Simulador clínico "E se der errado?" abre a explicação de defeito do tubo neural.

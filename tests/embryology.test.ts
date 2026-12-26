@@ -1,10 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { EMBRYO_STAGES, GERM_DERIVATIVES, GERM_LAYERS } from "@/lib/data/embriologia";
+import {
+  ANATOMICAL_ZONES,
+  journeyStateAtDay,
+  journeyStateForMorulaStep,
+} from "@/lib/data/embriologia/anatomical-journey";
 import { STAGE_CHAPTERS, chapterAt } from "@/lib/data/embriologia/animation-steps";
 import { MORULA_BLASTOCYST_STEPS, morulaStepAt } from "@/lib/data/embriologia/morula-blastocisto";
 import {
   CLINICAL_SCENARIOS,
+  PLAYBACK_SPEEDS,
   TIMELAPSE_MILESTONES,
+  advanceDayByPace,
   gestationalWeekLabel,
   milestoneAtDay,
 } from "@/lib/data/embriologia/timelapse";
@@ -119,5 +126,52 @@ describe("embriologia: domínio puro", () => {
     expect(morulaStepAt(0).id).toBe("morula");
     expect(morulaStepAt(6).id).toBe("blastocisto");
     expect(CLINICAL_SCENARIOS.some((c) => c.id === "ectopica")).toBe(true);
+  });
+
+  it("o mapa anatômico localiza corretamente ovulação, fecundação na ampola, implantação no endométrio e ectópica", () => {
+    expect(ANATOMICAL_ZONES.map((z) => z.id)).toEqual([
+      "ovario",
+      "fimbrias",
+      "infundibulo",
+      "ampola",
+      "istmo",
+      "cavidade-uterina",
+      "endometrio",
+    ]);
+    expect(journeyStateAtDay(0).zoneId).toBe("ovario");
+    expect(journeyStateAtDay(1.0).zoneId).toBe("ampola");
+    expect(journeyStateAtDay(1.0).where).toMatch(/ampola/i);
+    expect(journeyStateAtDay(2.5).zoneId).toBe("istmo");
+    expect(journeyStateAtDay(5.0).zoneId).toBe("cavidade-uterina");
+    expect(journeyStateAtDay(6.8).zoneId).toBe("endometrio");
+
+    const ectopic = journeyStateAtDay(6.4, "ectopica");
+    expect(ectopic.zoneId).toBe("ampola");
+    expect(ectopic.isEctopicAlert).toBe(true);
+
+    expect(journeyStateForMorulaStep(0).zoneId).toBe("istmo");
+    expect(journeyStateForMorulaStep(6).zoneId).toMatch(/cavidade-uterina|endometrio/);
+  });
+
+  it("o ritmo didático (Fase 2) garante duração mínima >= 6s por etapa, 0,25×–2× e pausa automática", () => {
+    expect(PLAYBACK_SPEEDS[0]).toBe(0.25);
+    expect(PLAYBACK_SPEEDS[PLAYBACK_SPEEDS.length - 1]).toBe(2);
+    for (const m of TIMELAPSE_MILESTONES) {
+      expect(m.minDurationSec, m.id).toBeGreaterThanOrEqual(6);
+      expect(m.mechanismDetail.length, m.id).toBeGreaterThan(40);
+      expect(m.source, m.id).toMatch(/Moore|Langman/i);
+    }
+
+    // Ovulação (Dia 0 -> 0,7 em 6s): 1 segundo em 1× avança ~0,1167 dias; em 0,25× avança 4× menos
+    const step1x = advanceDayByPace(0, 1, 1);
+    const step025x = advanceDayByPace(0, 1, 0.25);
+    expect(step1x.nextDay).toBeCloseTo(0.7 / 6, 4);
+    expect(step025x.nextDay).toBeCloseTo(step1x.nextDay / 4, 4);
+    expect(step1x.crossedMilestone).toBe(false);
+
+    // Cruzar o fim da Ovulação (0,65 + 1s em 1×) dispara crossedMilestone para pausa automática
+    const cross = advanceDayByPace(0.65, 1, 1);
+    expect(cross.nextDay).toBe(0.7);
+    expect(cross.crossedMilestone).toBe(true);
   });
 });

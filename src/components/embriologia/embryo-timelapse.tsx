@@ -7,19 +7,26 @@ import {
   ChevronLeft,
   ChevronRight,
   Compass,
+  HelpCircle,
   Pause,
   Play,
   RotateCcw,
   Tag,
 } from "lucide-react";
+import { AnatomicalLocationMap } from "@/components/embriologia/anatomical-location-map";
+import { journeyStateAtDay } from "@/lib/data/embriologia/anatomical-journey";
 import {
   CLINICAL_SCENARIOS,
+  PLAYBACK_SPEEDS,
   TIMELAPSE_MILESTONES,
   WEEK_MARKS,
+  advanceDayByPace,
+  formatSpeedLabel,
   gestationalWeekLabel,
   milestoneAtDay,
   scenarioById,
   type ClinicalScenarioId,
+  type PlaybackSpeed,
 } from "@/lib/data/embriologia/timelapse";
 import type { EmbryoStageId } from "@/lib/domain/embryology";
 import { cn } from "@/lib/utils";
@@ -652,12 +659,13 @@ function renderEmbryoFrame(
     const im0 = gpuFrames.images.get(i0);
     const im1 = gpuFrames.images.get(i1);
     if (im0 && im0.complete && im0.naturalWidth > 0) {
+      const locZoom = journeyStateAtDay(day, scenario).zoom2d;
       if (wEarly > 0.01) {
         drawEarlyGameteAtlasScene(ctx, day, elapsed, wEarly, showFlows);
       }
-      drawWarpedPlate(ctx, im0, morphWeight * (1 - frac * 0.5), 1, 0, { breathe });
+      drawWarpedPlate(ctx, im0, morphWeight * (1 - frac * 0.5), locZoom, 0, { breathe });
       if (im1 && im1.complete && im1.naturalWidth > 0 && frac > 0.01) {
-        drawWarpedPlate(ctx, im1, morphWeight * frac, 1, 0, { breathe });
+        drawWarpedPlate(ctx, im1, morphWeight * frac, locZoom, 0, { breathe });
       }
       drewMorphSequence = true;
     }
@@ -778,6 +786,24 @@ function renderEmbryoFrame(
           ctx.stroke();
         }
       }
+
+      // Destaque visual (glow pulsante) no elemento principal da etapa atual
+      const [fx, fy] = milestoneAtDay(day).focusPoint2D;
+      const glowR = 26 + Math.sin(elapsed * 2.6) * 6;
+      const glowGrad = ctx.createRadialGradient(fx, fy, 4, fx, fy, glowR * 1.5);
+      glowGrad.addColorStop(0, "rgba(250, 204, 21, 0.24)");
+      glowGrad.addColorStop(1, "rgba(250, 204, 21, 0)");
+      ctx.beginPath();
+      ctx.arc(fx, fy, glowR * 1.5, 0, Math.PI * 2);
+      ctx.fillStyle = glowGrad;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(fx, fy, glowR, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(250, 204, 21, ${0.42 + Math.sin(elapsed * 2.6) * 0.22})`;
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([4, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
     }
 
     // 3. Alertas visuais do simulador clínico ("E se der errado?")
@@ -1654,7 +1680,10 @@ export function EmbryoTimelapse({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const hitsRef = useRef<CalloutHit[]>([]);
   const [playing, setPlaying] = useState(false);
-  const [speed, setSpeed] = useState<0.5 | 1 | 2>(1);
+  const [speed, setSpeed] = useState<PlaybackSpeed>(0.75);
+  const [autoPause, setAutoPause] = useState(false);
+  const [pausedAtStepEnd, setPausedAtStepEnd] = useState(false);
+  const [showWhatHappens, setShowWhatHappens] = useState(false);
   const [showLabels, setShowLabels] = useState(true);
   const [showFlows, setShowFlows] = useState(true);
   const [hoverClickable, setHoverClickable] = useState(false);
@@ -1662,29 +1691,36 @@ export function EmbryoTimelapse({
   const milestone = milestoneAtDay(day);
   const milestoneIdx = TIMELAPSE_MILESTONES.findIndex((m) => m.id === milestone.id);
   const scenario = scenarioById(scenarioId);
+  const journey = journeyStateAtDay(day, scenarioId);
 
   // Mantém a etapa e estrutura sincronizadas com o painel lateral
   useEffect(() => {
     onStageSync?.(milestone.stageId, milestone.focusStructureId);
   }, [milestone.stageId, milestone.focusStructureId, onStageSync]);
 
-  // Avança o dia continuamente quando Play está ligado (1 dia por segundo em 1× → 28s completo)
+  // Avança respeitando a duração mínima didática (6–10s por etapa em 1×) + pausa automática opcional
   const dayRef = useRef(day);
   dayRef.current = day;
+  const autoPauseRef = useRef(autoPause);
+  autoPauseRef.current = autoPause;
   useEffect(() => {
     if (!playing) return;
     let raf = 0;
     let last = performance.now();
     const tick = (now: number) => {
-      const dt = (now - last) / 1000;
+      const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
-      const next = dayRef.current + dt * 0.95 * speed;
-      if (next >= 28) {
-        onDayChange(28);
+      const res = advanceDayByPace(dayRef.current, dt, speed);
+      onDayChange(res.nextDay);
+      if (res.ended) {
         setPlaying(false);
         return;
       }
-      onDayChange(next);
+      if (res.crossedMilestone && autoPauseRef.current) {
+        setPlaying(false);
+        setPausedAtStepEnd(true);
+        return;
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -1773,11 +1809,34 @@ export function EmbryoTimelapse({
     const target = TIMELAPSE_MILESTONES[Math.max(0, Math.min(TIMELAPSE_MILESTONES.length - 1, index))];
     if (!target) return;
     setPlaying(false);
-    onDayChange(target.dayStart + (target.dayEnd - target.dayStart) * 0.55);
+    setPausedAtStepEnd(false);
+    onDayChange(target.dayStart + (target.dayEnd - target.dayStart) * 0.35);
+  }
+
+  function cycleSpeed() {
+    const idx = PLAYBACK_SPEEDS.indexOf(speed);
+    setSpeed(PLAYBACK_SPEEDS[(idx + 1) % PLAYBACK_SPEEDS.length]!);
   }
 
   return (
-    <div className="bg-night rounded-panel overflow-hidden text-white">
+    <div
+      className="bg-night rounded-panel overflow-hidden text-white"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+        if (e.code === "Space") {
+          e.preventDefault();
+          setPausedAtStepEnd(false);
+          setPlaying((p) => !p);
+        } else if (e.code === "ArrowRight") {
+          e.preventDefault();
+          jumpToMilestone(milestoneIdx + 1);
+        } else if (e.code === "ArrowLeft") {
+          e.preventDefault();
+          jumpToMilestone(milestoneIdx - 1);
+        }
+      }}
+    >
       {/* Cabeçalho do dia atual no timelapse */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-2.5 text-xs">
         <div className="flex items-center gap-2">
@@ -1828,6 +1887,15 @@ export function EmbryoTimelapse({
         />
       </div>
 
+      {/* Mini-mapa anatômico de localização (Onde | Quando | O que acontece) */}
+      <AnatomicalLocationMap
+        state={journey}
+        onJumpDay={(targetDay) => {
+          setPlaying(false);
+          onDayChange(targetDay);
+        }}
+      />
+
       {/* Legenda universal de cores dos folhetos */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-black/25 px-4 py-2 text-[11px] text-white/75">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -1861,23 +1929,41 @@ export function EmbryoTimelapse({
           <button
             type="button"
             onClick={() => {
+              setPausedAtStepEnd(false);
               if (!playing && day >= 27.8) onDayChange(0);
+              else if (!playing && pausedAtStepEnd) onDayChange(Math.min(28, day + 0.02));
               setPlaying((p) => !p);
             }}
             aria-label={playing ? "Pausar timelapse" : "Reproduzir timelapse contínuo"}
             className="bg-gold inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold text-[#241703]"
           >
             {playing ? <Pause className="size-3.5" aria-hidden="true" /> : <Play className="size-3.5" aria-hidden="true" />}
-            {playing ? "Pausar" : "Assistir timelapse"}
+            {playing ? "Pausar" : pausedAtStepEnd ? "Continuar" : "Assistir timelapse"}
           </button>
 
           <button
             type="button"
-            onClick={() => setSpeed((s) => (s === 1 ? 0.5 : s === 0.5 ? 2 : 1))}
+            onClick={cycleSpeed}
             aria-label="Velocidade do timelapse"
+            title="Alternar velocidade (0,25× a 2×)"
             className="min-h-9 rounded-full bg-white/10 px-2.5 font-mono text-xs text-white/85 hover:bg-white/20"
           >
-            {speed === 0.5 ? "0,5×" : `${speed}×`}
+            {formatSpeedLabel(speed)}
+          </button>
+
+          <button
+            type="button"
+            aria-pressed={autoPause}
+            onClick={() => {
+              setAutoPause((v) => !v);
+              setPausedAtStepEnd(false);
+            }}
+            className={cn(
+              "inline-flex min-h-9 items-center gap-1 rounded-full px-2.5 text-xs font-medium",
+              autoPause ? "bg-gold/25 text-gold ring-1 ring-gold/50" : "bg-white/10 text-white/70 hover:bg-white/20",
+            )}
+          >
+            Pausar por etapa
           </button>
 
           <div className="flex min-w-[180px] flex-1 flex-col gap-1">
@@ -1964,11 +2050,25 @@ export function EmbryoTimelapse({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="font-mono text-[11px] text-white/60">
-                Marco {milestoneIdx + 1} de {TIMELAPSE_MILESTONES.length} · {milestone.process}
+                Marco {milestoneIdx + 1} de {TIMELAPSE_MILESTONES.length} · ~{milestone.minDurationSec}s · {milestone.process}
               </p>
               <h3 className="text-gold mt-0.5 text-sm font-semibold">{milestone.title}</h3>
             </div>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                aria-expanded={showWhatHappens}
+                onClick={() => setShowWhatHappens((v) => !v)}
+                className={cn(
+                  "inline-flex min-h-8 items-center gap-1 rounded-full px-3 text-xs font-medium transition-colors",
+                  showWhatHappens
+                    ? "bg-white text-[#0b101b]"
+                    : "bg-white/10 text-white/85 hover:bg-white/20",
+                )}
+              >
+                <HelpCircle className="size-3.5" aria-hidden="true" />
+                O que está acontecendo?
+              </button>
               <button
                 type="button"
                 onClick={() => jumpToMilestone(milestoneIdx - 1)}
@@ -1989,7 +2089,18 @@ export function EmbryoTimelapse({
               </button>
             </div>
           </div>
+          {pausedAtStepEnd ? (
+            <p className="mt-2 rounded-lg bg-gold/15 px-3 py-1.5 text-xs font-medium text-gold">
+              Etapa concluída (pausa automática) — clique em &ldquo;Continuar&rdquo; ou na seta &ldquo;Próximo&rdquo;.
+            </p>
+          ) : null}
           <p className="mt-1.5 text-xs leading-relaxed text-white/85">{milestone.explanation}</p>
+          {showWhatHappens ? (
+            <div className="mt-2.5 rounded-lg border border-white/10 bg-black/30 p-3 text-xs leading-relaxed text-white/85">
+              <p>{milestone.mechanismDetail}</p>
+              <p className="mt-1.5 font-mono text-[11px] text-white/55">Fonte: {milestone.source}</p>
+            </div>
+          ) : null}
           {milestone.clinical ? (
             <p className="mt-2 border-t border-white/10 pt-2 text-xs text-white/75">
               <strong className="text-white">Correlação clínica:</strong> {milestone.clinical}
