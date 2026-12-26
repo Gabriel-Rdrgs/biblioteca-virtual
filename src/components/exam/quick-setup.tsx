@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Zap } from "lucide-react";
 import { Button, ToggleChip } from "@/components/ui/primitives";
+import { DIFFICULTY_LEVELS, type DifficultyLevel } from "@/lib/domain/difficulty";
 
 /**
  * Montar uma rodada do modo rápido: áreas, e — para quem já sabe onde está
@@ -24,6 +25,7 @@ export function QuickSetup({ areas }: { areas: readonly QuickArea[] }) {
   const router = useRouter();
   const [selected, setSelected] = useState<string[]>(areas[0] ? [areas[0].id] : []);
   const [axes, setAxes] = useState<string[]>([]);
+  const [difficulties, setDifficulties] = useState<DifficultyLevel[]>([]);
   const [count, setCount] = useState<number>(20);
 
   const chosen = areas.filter((a) => selected.includes(a.id));
@@ -46,6 +48,7 @@ export function QuickSetup({ areas }: { areas: readonly QuickArea[] }) {
   const start = () => {
     const query = new URLSearchParams({ areas: selected.join(","), n: String(count) });
     if (axes.length) query.set("eixos", axes.join(","));
+    if (difficulties.length) query.set("dificuldade", difficulties.join(","));
     router.push(`/estudar/rapido?${query.toString()}`);
   };
 
@@ -103,6 +106,30 @@ export function QuickSetup({ areas }: { areas: readonly QuickArea[] }) {
           </ul>
         </fieldset>
       ) : null}
+
+      <fieldset>
+        <legend className="text-sm font-semibold">
+          Dificuldade <span className="text-ink-faint font-normal">— opcional; sem nenhuma, vale todas</span>
+        </legend>
+        <ul className="mt-2 flex flex-wrap gap-2">
+          {DIFFICULTY_LEVELS.map((level) => (
+            <li key={level.id}>
+              <ToggleChip
+                pressed={difficulties.includes(level.id)}
+                onClick={() =>
+                  setDifficulties((current) =>
+                    current.includes(level.id)
+                      ? current.filter((x) => x !== level.id)
+                      : [...current, level.id].sort((a, b) => a - b),
+                  )
+                }
+              >
+                {level.label}
+              </ToggleChip>
+            </li>
+          ))}
+        </ul>
+      </fieldset>
 
       <fieldset>
         <legend className="text-sm font-semibold">Quantas questões</legend>

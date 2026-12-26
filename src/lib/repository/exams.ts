@@ -13,6 +13,7 @@ import type {
   QuestionArea,
   QuestionId,
 } from "@/lib/domain/exam-types";
+import type { DifficultyLevel } from "@/lib/domain/difficulty";
 import type { DisciplineId } from "@/lib/domain/types";
 
 /**
@@ -251,6 +252,7 @@ export interface QuickPick {
 export function pickQuickQuestions(options: {
   readonly areaIds?: readonly AreaId[];
   readonly axisIds?: readonly string[];
+  readonly difficulties?: readonly DifficultyLevel[];
   readonly ids?: readonly QuestionId[];
   readonly count: number;
   readonly seed?: number;
@@ -266,7 +268,9 @@ export function pickQuickQuestions(options: {
     pool = objective.filter(
       (q) =>
         (!options.areaIds?.length || options.areaIds.includes(q.areaId)) &&
-        (!options.axisIds?.length || options.axisIds.includes(q.axisId)),
+        (!options.axisIds?.length || options.axisIds.includes(q.axisId)) &&
+        (!options.difficulties?.length ||
+          (q.difficulty !== undefined && options.difficulties.includes(q.difficulty))),
     );
   }
 

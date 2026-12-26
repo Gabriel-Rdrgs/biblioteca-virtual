@@ -581,8 +581,8 @@ export function Microscope({
       </div>
 
       {ready && !scaleKnown(mpp) ? (
-        <p className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-black/70 px-3 py-2 font-mono text-xs text-white backdrop-blur">
-          Imagem estática · sem escala
+        <p className="pointer-events-none absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] rounded-lg bg-black/70 px-3 py-2 text-xs text-white backdrop-blur">
+          Foto sem escala registrada — sem objetivas, mas o zoom continua livre.
         </p>
       ) : ready ? (
         <div className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-black/70 px-3 py-2 text-white backdrop-blur">

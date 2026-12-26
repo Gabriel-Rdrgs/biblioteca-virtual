@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { TissueQuiz } from "@/components/histologia/tissue-quiz";
 import { Breadcrumbs } from "@/components/ui/primitives";
-import { SLIDES_CREDIT, histologySlides } from "@/lib/data/histologia";
+import {
+  SLIDES_CREDIT,
+  histologyCatalog as histologySlides,
+} from "@/lib/data/histologia/catalog";
 
 export const metadata: Metadata = {
   title: "Que tecido é esse? · Histologia",

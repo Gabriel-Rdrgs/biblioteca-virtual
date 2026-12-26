@@ -13,6 +13,7 @@ import {
   WalletCards,
   type LucideIcon,
 } from "lucide-react";
+import { DIFFICULTY_LEVELS, type DifficultyLevel } from "@/lib/domain/difficulty";
 import { cn } from "@/lib/utils";
 
 /**
@@ -72,16 +73,26 @@ export function PracticeLauncher({ subjects }: { subjects: readonly LauncherSubj
   const [subjectId, setSubjectId] = useState(subjects[0]?.id ?? "");
   const [mode, setMode] = useState<Mode>("questoes");
   const [axis, setAxis] = useState("");
+  const [difficulties, setDifficulties] = useState<DifficultyLevel[]>([]);
   const [count, setCount] = useState<(typeof COUNTS)[number]>(10);
   const subject = subjects.find((s) => s.id === subjectId);
   const current = available(subject, mode) ? mode : "cartoes";
+
+  const toggleDifficulty = (level: DifficultyLevel) => {
+    setDifficulties((list) =>
+      list.includes(level)
+        ? list.filter((x) => x !== level)
+        : [...list, level].sort((a, b) => a - b),
+    );
+  };
 
   const href = useMemo(() => {
     const areaOf = subject?.areas.find((a) => a.axes.some((x) => x.id === axis));
     switch (current) {
       case "questoes": {
         const areas = areaOf ? [areaOf.id] : (subject?.areas.map((a) => a.id) ?? []);
-        return `/estudar/rapido?areas=${areas.join(",")}${axis ? `&eixos=${axis}` : ""}&n=${count}`;
+        const diff = difficulties.length ? `&dificuldade=${difficulties.join(",")}` : "";
+        return `/estudar/rapido?areas=${areas.join(",")}${axis ? `&eixos=${axis}` : ""}${diff}&n=${count}`;
       }
       case "cartoes":
         return `/flashcards?materia=${subjectId}`;
@@ -96,7 +107,7 @@ export function PracticeLauncher({ subjects }: { subjects: readonly LauncherSubj
       case "estacoes":
         return "/estudar/pratica";
     }
-  }, [current, subject, subjectId, axis, count]);
+  }, [current, subject, subjectId, axis, difficulties, count]);
 
   const chip = (on: boolean) =>
     cn(
@@ -158,7 +169,8 @@ export function PracticeLauncher({ subjects }: { subjects: readonly LauncherSubj
       </fieldset>
 
       {current === "questoes" && subject ? (
-        <div className="mt-5 grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto]">
+        <>
+          <div className="mt-5 grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto]">
           <label className="block">
             <span className="text-ink-faint text-micro font-semibold tracking-[0.14em] uppercase">Assunto</span>
             <select
@@ -197,8 +209,34 @@ export function PracticeLauncher({ subjects }: { subjects: readonly LauncherSubj
                 </button>
               ))}
             </div>
+            </fieldset>
+          </div>
+          <fieldset className="mt-4">
+            <legend className="text-ink-faint text-micro font-semibold tracking-[0.14em] uppercase">
+              Dificuldade <span className="font-normal tracking-normal normal-case">— opcional</span>
+            </legend>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {DIFFICULTY_LEVELS.map((level) => (
+                <button
+                  key={level.id}
+                  type="button"
+                  aria-label={level.label}
+                  aria-pressed={difficulties.includes(level.id)}
+                  title={level.description}
+                  onClick={() => toggleDifficulty(level.id)}
+                  className={chip(difficulties.includes(level.id))}
+                >
+                  <span aria-hidden="true" className="sm:hidden">
+                    {level.short}
+                  </span>
+                  <span aria-hidden="true" className="hidden sm:inline">
+                    {level.label}
+                  </span>
+                </button>
+              ))}
+            </div>
           </fieldset>
-        </div>
+        </>
       ) : null}
 
       <Link

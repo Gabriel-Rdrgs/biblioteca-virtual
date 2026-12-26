@@ -3,10 +3,14 @@ import { readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import {
   REGISTERED_CONTOURS,
+  REGISTERED_CONTOUR_LOADERS,
   REGISTERED_SLUGS,
   SYSTEM_LABELS,
   getSlide,
+  getSlideMeta,
+  histologyCatalog,
   histologySlides,
+  loadSlide,
 } from "@/lib/data/histologia";
 import generated from "@/lib/data/histologia/medidas.json";
 import {
@@ -143,6 +147,7 @@ describe("as estruturas marcadas", () => {
         .sort();
     expect([...REGISTERED_SLUGS].sort()).toEqual(files("laminas"));
     expect([...REGISTERED_CONTOURS].sort()).toEqual(files("contornos"));
+    expect([...REGISTERED_CONTOUR_LOADERS].sort()).toEqual(files("contornos"));
   });
 
   it("toda lâmina diz de onde vem a imagem, com licença e crédito", () => {
@@ -342,5 +347,19 @@ describe("o acervo", () => {
       { ref: "histologia:pele", ok: true },
     ];
     expect([...masteredStructures(events, "pele")].sort()).toEqual(["camada-basal", "foliculo"]);
+  });
+
+  it("o catálogo leve não inclui contornos e loadSlide carrega os mesmos polígonos sob demanda", async () => {
+    expect(histologyCatalog.length).toBe(histologySlides.length);
+    for (const meta of histologyCatalog) {
+      for (const s of meta.structures) {
+        expect(s.pieces, `${meta.slug}/${s.id}`).toEqual([]);
+      }
+    }
+    expect(getSlideMeta("inexistente")).toBeUndefined();
+    expect(await loadSlide("inexistente")).toBeUndefined();
+
+    const loaded = await loadSlide("nervo-periferico");
+    expect(loaded).toEqual(getSlide("nervo-periferico"));
   });
 });

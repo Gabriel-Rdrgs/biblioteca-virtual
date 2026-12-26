@@ -5,7 +5,9 @@ import {
   difficultyLabel,
   isDifficultyLevel,
   levelFromRubricSum,
+  parseDifficultyParam,
 } from "@/lib/domain/difficulty";
+import { pickQuickQuestions } from "@/lib/repository/exams";
 
 describe("escala de dificuldade", () => {
   it("tem cinco níveis, em ordem, com rótulos fixos", () => {
@@ -46,5 +48,20 @@ describe("escala de dificuldade", () => {
     expect(() => levelFromRubricSum(11)).toThrow(RangeError);
     expect(() => levelFromRubricSum(-1)).toThrow(RangeError);
     expect(() => levelFromRubricSum(4.5)).toThrow(RangeError);
+  });
+
+  it("interpreta o parâmetro de dificuldade da URL ignorando lixo e repetição", () => {
+    expect(parseDifficultyParam(undefined)).toEqual([]);
+    expect(parseDifficultyParam("")).toEqual([]);
+    expect(parseDifficultyParam("4, 2, 4, 9, abc, 0, 1")).toEqual([1, 2, 4]);
+    expect(parseDifficultyParam("5")).toEqual([5]);
+  });
+
+  it("pickQuickQuestions filtra apenas questões dos níveis pedidos", () => {
+    const pick = pickQuickQuestions({ difficulties: [4, 5], count: 15, seed: 42 });
+    expect(pick.questions.length).toBeGreaterThan(0);
+    for (const q of pick.questions) {
+      expect([4, 5]).toContain(q.difficulty);
+    }
   });
 });

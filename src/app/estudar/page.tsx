@@ -20,7 +20,7 @@ import {
 import { PageHeader } from "@/components/ui/primitives";
 import { TodayCard } from "@/components/exam/today-card";
 import { anatomyData, landmarkCount } from "@/lib/data/anatomia";
-import { histologySlides } from "@/lib/data/histologia";
+import { histologyCatalog as histologySlides } from "@/lib/data/histologia/catalog";
 import { practiceData } from "@/lib/data/pratica";
 import { bankQuestions } from "@/lib/data/questions";
 import {

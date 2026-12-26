@@ -1,7 +1,7 @@
 import { seedDecks } from "@/lib/data/flashcards";
 import { anatomyLandmarks, getRegion, getStructure } from "@/lib/data/anatomia";
 import { getNerve } from "@/lib/data/anatomia/nervos";
-import { histologySlides } from "@/lib/data/histologia";
+import { histologyCatalog as histologySlides } from "@/lib/data/histologia/catalog";
 import { practiceData } from "@/lib/data/pratica";
 import { bankQuestions, questionAreas } from "@/lib/data/questions";
 import { JOINT_LABELS, movementById, planeById } from "@/lib/domain/body-frames";

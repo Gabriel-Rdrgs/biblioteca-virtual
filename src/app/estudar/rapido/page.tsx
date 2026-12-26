@@ -3,6 +3,7 @@ import { Breadcrumbs, PageHeader } from "@/components/ui/primitives";
 import { QuickRunner } from "@/components/exam/quick-runner";
 import { QuickSetup, type QuickArea } from "@/components/exam/quick-setup";
 import { bankQuestions } from "@/lib/data/questions";
+import { parseDifficultyParam } from "@/lib/domain/difficulty";
 import { getDisciplines } from "@/lib/repository";
 import { getQuestionAreas, pickQuickQuestions } from "@/lib/repository/exams";
 
@@ -17,13 +18,22 @@ const list = (value?: string) => value?.split(",").map((s) => s.trim()).filter(B
 export default async function RapidoPage({
   searchParams,
 }: {
-  searchParams: Promise<{ areas?: string; eixos?: string; n?: string; questoes?: string; origem?: string }>;
+  searchParams: Promise<{
+    areas?: string;
+    eixos?: string;
+    dificuldade?: string;
+    n?: string;
+    questoes?: string;
+    origem?: string;
+  }>;
 }) {
   const params = await searchParams;
   const areaIds = list(params.areas);
   const axisIds = list(params.eixos);
+  const difficulties = parseDifficultyParam(params.dificuldade);
   const ids = list(params.questoes).slice(0, 200);
-  const running = areaIds.length > 0 || axisIds.length > 0 || ids.length > 0;
+  const running =
+    areaIds.length > 0 || axisIds.length > 0 || difficulties.length > 0 || ids.length > 0;
   const fromQueue = params.origem === "erros";
 
   const trail = [
@@ -37,6 +47,7 @@ export default async function RapidoPage({
     const pick = pickQuickQuestions({
       ...(areaIds.length ? { areaIds } : {}),
       ...(axisIds.length ? { axisIds } : {}),
+      ...(difficulties.length ? { difficulties } : {}),
       ...(ids.length ? { ids } : {}),
       count,
     });

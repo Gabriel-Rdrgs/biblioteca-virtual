@@ -5,7 +5,8 @@ import { ArrowRight, PersonStanding, Route, TriangleAlert } from "lucide-react";
 import { RichText } from "@/components/flashcards/rich-text";
 import { SlideExplorer } from "@/components/histologia/slide-explorer";
 import { Breadcrumbs } from "@/components/ui/primitives";
-import { CATEGORY_LABELS, getSlide } from "@/lib/data/histologia";
+import { CATEGORY_LABELS, getSlideMeta } from "@/lib/data/histologia/catalog";
+import { loadSlide } from "@/lib/data/histologia/contours";
 import { getTopic } from "@/lib/repository/topics";
 
 export async function generateMetadata({
@@ -14,7 +15,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const slide = getSlide(slug);
+  const slide = getSlideMeta(slug);
   if (!slide) return { title: "Lâmina não encontrada" };
   return { title: `${slide.title} · Histologia`, description: slide.lead };
 }
@@ -26,7 +27,7 @@ export async function generateMetadata({
  */
 export default async function SlidePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const slide = getSlide(slug);
+  const slide = await loadSlide(slug);
   if (!slide) notFound();
   const topic = slide.topic ? getTopic(slide.topic) : undefined;
 

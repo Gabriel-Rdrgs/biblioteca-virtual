@@ -13,7 +13,7 @@ import { LinkCard, SummaryView } from "@/components/topics/summary-view";
 import { TopicTrail, type TrailContext } from "@/components/topics/topic-trail";
 import { PrintButton, ReadSentinel } from "@/components/topics/topic-tools";
 import { seedDecks } from "@/lib/data/flashcards";
-import { getSlide } from "@/lib/data/histologia";
+import { loadSlide } from "@/lib/data/histologia/contours";
 import { bankQuestions } from "@/lib/data/questions";
 import { trailTargets, type TrailScope } from "@/lib/domain/topic-trail";
 import { getDisciplines } from "@/lib/repository";
@@ -88,7 +88,7 @@ export default async function TopicPage({
   const slideRef = topic.links.find((l) => l.kind === "ferramenta" && l.tool === "histologia");
   const slideHref = slideRef ? resolveLink(slideRef)?.href : null;
   const slide = slideHref?.startsWith("/histologia/")
-    ? getSlide(slideHref.slice("/histologia/".length))
+    ? await loadSlide(slideHref.slice("/histologia/".length))
     : undefined;
   const slideStructures = slide ? slide.structures.filter((s) => s.pieces.length).length : 0;
   const scope: TrailScope = {

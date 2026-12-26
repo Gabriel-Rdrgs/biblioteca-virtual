@@ -126,7 +126,7 @@ Cada item: status · quem · descrição. A ordem dentro de cada frente é a sug
 | 4   | 📋     | CC   | Prova prática de histologia em **estações de lâmina** (campo sorteado, pergunta, tempo), dentro do lançador de Praticar                                                                                                       |
 | 5   | 📋     | CC   | Contornos dos **condrócitos** na lâmina de cartilagem (a segmentação por cor falhou)                                                                                                                                          |
 | 6   | 📋     | CC   | Lâmina de **osso esponjoso** (o tema da prova prática ainda não tem lâmina)                                                                                                                                                   |
-| 7   | 📋     | CC   | **Carregar contornos sob demanda**, por lâmina (hoje ~3 MB de JSON entram no bundle)                                                                                                                                          |
+| 7   | ✅     | CC   | **Carregar contornos sob demanda**, por lâmina (hoje ~3 MB de JSON entram no bundle)                                                                                                                                          |
 | 8   | 💡     | CC   | Lâminas dos próximos períodos: rim, fígado, estômago, intestino delgado, linfonodo, baço, timo, gônadas (GTEx tem quase todos)                                                                                                |
 | 9   | 💡     | CC   | Colorações especiais (tricrômico, PAS, elástica) quando houver fonte aberta                                                                                                                                                   |
 
@@ -159,7 +159,7 @@ Cada item: status · quem · descrição. A ordem dentro de cada frente é a sug
 | --- | ------ | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | ✅     | CC     | Lançador, modo rápido, simulados, Meus erros, cartão a partir de trecho, digitar resposta                                                                |
 | 2   | 📋     | CC + G | Questões para as matérias que ainda não têm banco: HA I, IESCG I, HM I, AES 1 e AES 3 (com fonte; o material vem do Gabriel ou dos livros da biblioteca) |
-| 3   | 📋     | DS     | Filtro por dificuldade (1–3) no lançador (o campo `difficulty` já existe nas questões de histologia)                                                     |
+| 3   | ✅     | DS     | Filtro por dificuldade (1–5) no lançador e no modo rápido (`?dificuldade=`)                                                                            |
 | 4   | 📋     | DS     | Estatística por questão (quantas vezes errei, tempo) no Desempenho                                                                                       |
 | 5   | 💡     | CC     | Simulado adaptativo: mais questões do eixo mais fraco                                                                                                    |
 | 6   | 💡     | DS     | Atalhos de teclado e gestos de deslizar nos cartões no celular                                                                                           |
@@ -183,7 +183,7 @@ Cada item: status · quem · descrição. A ordem dentro de cada frente é a sug
 | 3   | 📋     | CC + DS | **Fronteira de dados**: ~31 arquivos importam `@/lib/data` direto; migrar para `src/lib/repository` (Claude faz o padrão, DeepSeek repete) |
 | 4   | 📋     | CC      | **Contas individuais** (Supabase Auth): progresso, favoritos e histórico na nuvem, entre aparelhos; importar o que está no aparelho        |
 | 5   | 📋     | CC      | Migração dos dados do catálogo para Supabase (a histologia fica em JSON por decisão)                                                       |
-| 6   | 📋     | DS      | CI no GitHub Actions: `npm run check` em cada PR                                                                                           |
+| 6   | ✅     | DS      | CI no GitHub Actions: `npm run check` em cada PR                                                                                           |
 | 7   | 💡     | CC      | PWA e **modo offline** (cartões, questões e resumos sem internet)                                                                          |
 | 8   | 💡     | DS      | Acessibilidade: auditoria com axe/Lighthouse nas páginas principais                                                                        |
 | 9   | 💡     | CC      | Desempenho no celular: peso do GLB do 3D, imagens, bundle de dados                                                                         |
@@ -221,7 +221,7 @@ Cada item: status · quem · descrição. A ordem dentro de cada frente é a sug
 | ------ | ---- | --------------------------------------------------------------------------------------------- |
 | 📋     | DS   | Aviso de React "key" em dev na página da lâmina (não aparece em produção)                     |
 | 📋     | DS   | Cards de matéria mais compactos em `/disciplinas` no celular (hoje cada um ocupa meia tela)   |
-| 📋     | DS   | Microscópio: nas fotos sem escala, explicar em uma linha por que não há objetivas             |
+| ✅     | DS   | Microscópio: nas fotos sem escala, explicar em uma linha por que não há objetivas             |
 | 📋     | DS   | Microscópio no celular: área de toque e legenda das estruturas pequenas (revisar com o dedo)  |
 | 💡     | DS   | Lâmina dentro do painel de ficha (abrir a lâmina por cima, sem sair do tópico)                |
 | 💡     | DS   | Estados vazios e de carregamento uniformes (skeletons) nas telas de estudo                    |

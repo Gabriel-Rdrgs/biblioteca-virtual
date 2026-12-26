@@ -3,7 +3,12 @@ import Link from "next/link";
 import { ArrowRight, Microscope as MicroscopeIcon, PenLine } from "lucide-react";
 import { SlideLibrary } from "@/components/histologia/slide-library";
 import { PageHeader } from "@/components/ui/primitives";
-import { CATEGORY_LABELS, GTEX_CREDIT, SYSTEM_LABELS, histologySlides } from "@/lib/data/histologia";
+import {
+  CATEGORY_LABELS,
+  GTEX_CREDIT,
+  SYSTEM_LABELS,
+  histologyCatalog as histologySlides,
+} from "@/lib/data/histologia/catalog";
 import { thumbnailUrl } from "@/lib/domain/histology";
 
 export const metadata: Metadata = {

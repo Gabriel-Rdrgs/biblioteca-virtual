@@ -84,3 +84,17 @@ export function levelFromRubricSum(sum: number): DifficultyLevel {
   if (sum <= 7) return 4;
   return 5;
 }
+
+/**
+ * Converte o parâmetro `?dificuldade=2,3,4` da URL em níveis válidos,
+ * únicos e ordenados. Ignora entradas inválidas sem lançar erro.
+ */
+export function parseDifficultyParam(value?: string): DifficultyLevel[] {
+  if (!value) return [];
+  const levels = new Set<DifficultyLevel>();
+  for (const part of value.split(",")) {
+    const num = Number(part.trim());
+    if (isDifficultyLevel(num)) levels.add(num);
+  }
+  return [...levels].sort((a, b) => a - b);
+}
