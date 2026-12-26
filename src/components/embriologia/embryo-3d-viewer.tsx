@@ -1278,7 +1278,11 @@ export function Embryo3DViewer({
               .then(async (res) => {
                 if (!res.ok || disposed) return;
                 const { GLTFLoader } = await import("three/examples/jsm/loaders/GLTFLoader.js");
+                const { DRACOLoader } = await import("three/examples/jsm/loaders/DRACOLoader.js");
                 const loader = new GLTFLoader();
+                const draco = new DRACOLoader();
+                draco.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.7/");
+                loader.setDRACOLoader(draco);
                 loader.load(spec.glbUrl, (gltf) => {
                   if (disposed) return;
                   const model = gltf.scene;
