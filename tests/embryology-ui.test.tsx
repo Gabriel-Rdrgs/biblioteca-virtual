@@ -1,0 +1,44 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it } from "vitest";
+import { EmbryologyExplorer } from "@/components/embriologia/embryology-explorer";
+import { EMBRYO_STAGES, GERM_DERIVATIVES, GERM_LAYERS } from "@/lib/data/embriologia";
+
+describe("EmbryologyExplorer", () => {
+  it("troca de etapa, acende estrutura no esquema e permite buscar derivados e treinar", async () => {
+    const user = userEvent.setup();
+    render(
+      <EmbryologyExplorer
+        stages={EMBRYO_STAGES}
+        layers={GERM_LAYERS}
+        derivatives={GERM_DERIVATIVES}
+        initialStage="gastr"
+      />,
+    );
+
+    expect(screen.getByRole("heading", { name: /Gastrulação e folhetos/i })).toBeInTheDocument();
+    // Começa no modo 3D interativo com os controles de evolução e separação de camadas.
+    expect(screen.getByRole("button", { name: /3D interativo/i })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByRole("button", { name: /Separar camadas/i })).toBeInTheDocument();
+
+    // Alterna para o Esquema 2D, troca para a 4ª semana e seleciona Notocorda.
+    await user.click(screen.getByRole("button", { name: /Esquema 2D/i }));
+    await user.click(screen.getByRole("button", { name: /4ª semana/i }));
+    expect(screen.getByRole("heading", { name: /Notocorda, neurulação e somitos/i })).toBeInTheDocument();
+    await user.click(screen.getAllByRole("button", { name: "Notocorda" })[0]!);
+    expect(screen.getByText(/núcleo pulposo/i)).toBeInTheDocument();
+
+    // Aba Folhetos e derivados: busca sem acento.
+    await user.click(screen.getByRole("tab", { name: /Folhetos e derivados/i }));
+    await user.type(screen.getByRole("searchbox"), "melanocito");
+    expect(screen.getByText(/Melanócitos e medula da suprarrenal/i)).toBeInTheDocument();
+
+    // Aba Treinar: responde uma pergunta e vê o feedback imediato.
+    await user.click(screen.getByRole("tab", { name: /Treinar folhetos/i }));
+    await user.click(screen.getByRole("button", { name: "Ectoderma" }));
+    expect(screen.getByRole("button", { name: /Próximo/i })).toBeInTheDocument();
+  });
+});

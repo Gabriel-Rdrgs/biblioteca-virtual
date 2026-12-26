@@ -1,6 +1,7 @@
 import { seedDecks } from "@/lib/data/flashcards";
 import { anatomyLandmarks, getRegion, getStructure } from "@/lib/data/anatomia";
 import { getNerve } from "@/lib/data/anatomia/nervos";
+import { EMBRYO_STAGES } from "@/lib/data/embriologia";
 import { histologyCatalog as histologySlides } from "@/lib/data/histologia/catalog";
 import { practiceData } from "@/lib/data/pratica";
 import { bankQuestions, questionAreas } from "@/lib/data/questions";
@@ -114,8 +115,9 @@ export const TOOLS: Record<string, Tool> = {
   },
   embriologia: {
     title: "Linha do tempo do desenvolvimento",
-    hint: "Embriologia interativa — em construção",
-    href: () => null,
+    hint: "Esquemas interativos, folhetos e derivados",
+    href: (ref) =>
+      EMBRYO_STAGES.some((s) => s.id === ref) ? `/embriologia?etapa=${ref}` : "/embriologia",
   },
   ha: {
     title: "Roteiro de habilidades",

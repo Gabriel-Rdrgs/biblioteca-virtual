@@ -20,6 +20,7 @@ import {
 import { PageHeader } from "@/components/ui/primitives";
 import { TodayCard } from "@/components/exam/today-card";
 import { anatomyData, landmarkCount } from "@/lib/data/anatomia";
+import { EMBRYO_STAGES, GERM_DERIVATIVES } from "@/lib/data/embriologia";
 import { histologyCatalog as histologySlides } from "@/lib/data/histologia/catalog";
 import { practiceData } from "@/lib/data/pratica";
 import { bankQuestions } from "@/lib/data/questions";
@@ -346,13 +347,18 @@ export default async function EstudarPage() {
           Lâminas inteiras com zoom contínuo e cada estrutura acesa no lugar.
         </Tile>
 
-        <ComingTile
+        <Tile
+          href="/embriologia"
           icon={Baby}
           eyebrow="Embriologia"
           title="Linha do tempo do desenvolvimento"
+          stat={{
+            value: String(EMBRYO_STAGES.length),
+            label: `etapas · ${GERM_DERIVATIVES.length} derivados dos folhetos`,
+          }}
         >
-          Da fecundação às primeiras semanas, com os folhetos e o que cada um forma.
-        </ComingTile>
+          Da foliculogênese à 4ª semana, com esquemas que acendem, folhetos e treino rápido.
+        </Tile>
         <ComingTile icon={HeartPulse} eyebrow="HA" title="Sons de ausculta">
           Ausculta cardíaca e pulmonar, com o treino de reconhecer cada som.
         </ComingTile>
