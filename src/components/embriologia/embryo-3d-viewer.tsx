@@ -924,8 +924,8 @@ export function Embryo3DViewer({
   const [webglError, setWebglError] = useState(false);
   const [resetTick, setResetTick] = useState(0);
   const [cameraPreset, setCameraPreset] = useState<"auto" | "frontal" | "lateral" | "superior">("auto");
-  // Padrão: peças 3D volumétricas reais em 360° (com carregamento automático de modelos .glb do Colab!)
-  const [renderMode, setRenderMode] = useState<Viewer3DMode>("volumetric");
+  // Padrão: carrega os modelos 3D .glb 360° reais do Colab automaticamente!
+  const [renderMode, setRenderMode] = useState<Viewer3DMode>("relief");
   const [hasColabGlb, setHasColabGlb] = useState(false);
 
   const milestone = milestoneAtDay(day);
@@ -1178,6 +1178,16 @@ export function Embryo3DViewer({
                   model.scale.setScalar(scale);
                   const center = box.getCenter(new THREE.Vector3()).multiplyScalar(scale);
                   model.position.sub(center);
+                  model.traverse((obj) => {
+                    if (obj instanceof THREE.Mesh && obj.material) {
+                      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+                      mats.forEach((m) => {
+                        if ("roughness" in m) (m as ThreeNS.MeshStandardMaterial).roughness = 0.42;
+                        if ("metalness" in m) (m as ThreeNS.MeshStandardMaterial).metalness = 0.06;
+                        m.side = THREE.DoubleSide;
+                      });
+                    }
+                  });
                   glbCache.set(spec.id, model);
                   setHasColabGlb(true);
                   if (reliefStageIndexAtDay(stateRef.current.day) === idx) {
