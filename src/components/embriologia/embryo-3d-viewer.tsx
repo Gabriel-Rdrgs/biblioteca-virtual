@@ -166,10 +166,10 @@ function buildReliefDepthFromImage(THREE: typeof ThreeNS, img: HTMLImageElement)
     const r = px[i] ?? 245;
     const g = px[i + 1] ?? 240;
     const b = px[i + 2] ?? 230;
-    // Fundo claro (#FAF8F2) fica em Z = 0; estruturas pigmentadas sobem em relevo 3D!
+    // Fundo escuro (#0b101b) fica em Z = 0; estruturas biológicas iluminadas sobem em relevo 3D!
     const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-    const chroma = Math.max(r, g, b) - Math.min(r, g, b);
-    const elevation = Math.max(0, Math.min(255, Math.round((1 - lum) * 235 + chroma * 0.45)));
+    const chroma = (Math.max(r, g, b) - Math.min(r, g, b)) / 255;
+    const elevation = lum < 0.12 && chroma < 0.12 ? 0 : Math.max(0, Math.min(255, Math.round(lum * 210 + chroma * 75)));
     px[i] = elevation;
     px[i + 1] = elevation;
     px[i + 2] = elevation;
@@ -790,7 +790,8 @@ export function Embryo3DViewer({
   const [showFlows, setShowFlows] = useState(true);
   const [webglError, setWebglError] = useState(false);
   const [resetTick, setResetTick] = useState(0);
-  const [renderMode, setRenderMode] = useState<Viewer3DMode>("relief");
+  // Padrão: peças 3D volumétricas reais em 360° (com carregamento automático de modelos .glb do Colab!)
+  const [renderMode, setRenderMode] = useState<Viewer3DMode>("volumetric");
   const [hasColabGlb, setHasColabGlb] = useState(false);
 
   const milestone = milestoneAtDay(day);
@@ -1331,35 +1332,35 @@ export function Embryo3DViewer({
         ) : null}
 
         <div className="pointer-events-none absolute top-3 left-3 rounded-full bg-black/60 px-3 py-1 text-[11px] text-white/80 backdrop-blur">
-          {renderMode === "relief"
-            ? hasColabGlb
+          {renderMode === "volumetric"
+            ? "Peças 3D reais em 360° · arraste para girar · role para zoom · Corte para fatiar"
+            : hasColabGlb
               ? "Modelo 3D GLB (Colab GPU) · arraste para girar em 360°"
-              : "Relevo 3D das pranchas médicas · arraste para girar · Corte para fatiar"
-            : "Arraste para girar · role para zoom · toque numa peça ou rótulo"}
+              : "Prancha em relevo 3D (aguardando .glb do Colab) · arraste para girar"}
         </div>
 
         <div className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-black/70 p-1 backdrop-blur">
-          <button
-            type="button"
-            aria-pressed={renderMode === "relief"}
-            onClick={() => setRenderMode("relief")}
-            className={cn(
-              "rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors",
-              renderMode === "relief" ? "bg-gold text-[#241703]" : "text-white/80 hover:text-white",
-            )}
-          >
-            {hasColabGlb ? "Modelo 3D (GLB)" : "Relevo 3D das pranchas"}
-          </button>
           <button
             type="button"
             aria-pressed={renderMode === "volumetric"}
             onClick={() => setRenderMode("volumetric")}
             className={cn(
               "rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors",
-              renderMode === "volumetric" ? "bg-white text-[#0b101b]" : "text-white/80 hover:text-white",
+              renderMode === "volumetric" ? "bg-gold text-[#241703]" : "text-white/80 hover:text-white",
             )}
           >
-            Esquema volumétrico
+            Peças 3D (360°)
+          </button>
+          <button
+            type="button"
+            aria-pressed={renderMode === "relief"}
+            onClick={() => setRenderMode("relief")}
+            className={cn(
+              "rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors",
+              renderMode === "relief" ? "bg-white text-[#0b101b]" : "text-white/80 hover:text-white",
+            )}
+          >
+            {hasColabGlb ? "Modelos GLB (Colab)" : "GLB / Prancha 3D"}
           </button>
         </div>
       </div>

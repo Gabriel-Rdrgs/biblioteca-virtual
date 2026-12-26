@@ -240,6 +240,7 @@ type PlateMap = Partial<Record<PlateKey, HTMLImageElement>>;
 interface GpuFrameManifest {
   readonly minDay: number;
   readonly maxDay: number;
+  readonly days?: readonly number[];
   readonly frames: readonly string[];
 }
 
@@ -395,10 +396,10 @@ function drawEarlyGameteAtlasScene(
   ctx.save();
   ctx.globalAlpha = clamp01(alpha);
 
-  // Fundo pergaminho de atlas médico idêntico às pranchas reais
+  // Fundo azul-noite idêntico às pranchas médicas reais (#0b101b) para emenda invisível!
   const bg = ctx.createRadialGradient(W * 0.5, H * 0.5, 30, W * 0.5, H * 0.5, W * 0.62);
-  bg.addColorStop(0, "#fdfbf5");
-  bg.addColorStop(1, "#f2ebd9");
+  bg.addColorStop(0, "#131c2e");
+  bg.addColorStop(1, "#0b101b");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
@@ -606,17 +607,6 @@ function renderEmbryoFrame(
   ctx.fillStyle = "#0b101b";
   ctx.fillRect(0, 0, W, H);
 
-  // Caminho prioritário: se o pacote de quadros intermediários da GPU do Colab estiver presente!
-  const manifest = gpuFrames.manifest;
-  if (manifest && manifest.frames.length > 1) {
-    const t = clamp01((day - manifest.minDay) / Math.max(0.01, manifest.maxDay - manifest.minDay));
-    const idx = Math.min(manifest.frames.length - 1, Math.round(t * (manifest.frames.length - 1)));
-    const img = gpuFrames.images.get(idx);
-    if (img && img.complete && img.naturalWidth > 0) {
-      drawWarpedPlate(ctx, img, 1, 1, 0, { breathe: Math.sin(elapsed * 1.6) });
-    }
-  }
-
   // Pesos contínuos com sobreposição suave desde o Dia 0 (Ovulação) até o Dia 28 (Neurulação)
   const wEarly = 1 - range(day, 2.75, 3.65); // Dia 0 → 3,65 (Ovulação → Fecundação → Clivagem)
   const w1 = range(day, 2.75, 3.65) * (1 - range(day, 3.85, 4.95)); // Mórula
@@ -628,62 +618,109 @@ function renderEmbryoFrame(
 
   const breathe = Math.sin(elapsed * 1.5);
   const hasPlates = Boolean(plates.morula?.complete && plates.neurulacao?.complete);
-  if (hasPlates) {
-    // 0. Ovulação → Fecundação → Clivagem (pranchas dedicadas se presentes, senão cena atlas viva)
-    if (wEarly > 0.01) {
-      const hasOvuPlate = Boolean(plates.ovulacao?.complete && plates.ovulacao.naturalWidth > 0);
-      const hasFertPlate = Boolean(plates.fecundacao?.complete && plates.fecundacao.naturalWidth > 0);
-      const hasCleavPlate = Boolean(plates.clivagem?.complete && plates.clivagem.naturalWidth > 0);
-      if (hasOvuPlate && hasFertPlate && hasCleavPlate) {
-        const wOvu = wEarly * (1 - range(day, 0.55, 0.95));
-        const wFert = wEarly * range(day, 0.55, 0.95) * (1 - range(day, 1.45, 1.95));
-        const wCleav = wEarly * range(day, 1.45, 1.95);
-        drawWarpedPlate(ctx, plates.ovulacao, wOvu, lerp(0.96, 1.06, range(day, 0, 0.7)), 0, { breathe });
-        drawWarpedPlate(ctx, plates.fecundacao, wFert, lerp(0.95, 1.05, range(day, 0.7, 1.6)), 0, {
-          bulge: Math.sin(range(day, 0.7, 1.6) * Math.PI) * 0.25,
-          breathe,
-        });
-        drawWarpedPlate(ctx, plates.clivagem, wCleav, lerp(0.95, 1.04, range(day, 1.6, 3.0)), 0, {
-          bulge: -range(day, 2.4, 3.2) * 0.3,
-          breathe,
-        });
+
+  // Caminho prioritário: usa os 81+ quadros intermediários reais (Optical Flow DIS / GPU Colab)
+  const manifest = gpuFrames.manifest;
+  let drewMorphSequence = false;
+  if (manifest && manifest.frames.length > 1 && day >= manifest.minDay - 0.35) {
+    const morphWeight = range(day, manifest.minDay - 0.35, manifest.minDay + 0.15);
+    let exactIdx = 0;
+    if (manifest.days && manifest.days.length === manifest.frames.length) {
+      const days = manifest.days;
+      if (day <= days[0]!) {
+        exactIdx = 0;
+      } else if (day >= days[days.length - 1]!) {
+        exactIdx = days.length - 1;
       } else {
-        drawEarlyGameteAtlasScene(ctx, day, elapsed, wEarly, showFlows);
+        for (let i = 0; i < days.length - 1; i++) {
+          const d0 = days[i]!;
+          const d1 = days[i + 1]!;
+          if (day >= d0 && day <= d1) {
+            exactIdx = i + (day - d0) / Math.max(0.001, d1 - d0);
+            break;
+          }
+        }
       }
+    } else {
+      const t = clamp01((day - manifest.minDay) / Math.max(0.01, manifest.maxDay - manifest.minDay));
+      exactIdx = t * (manifest.frames.length - 1);
     }
 
-    // 1. Pranchas médicas reais com deformação biomecânica contínua (mesh-warp, sem cortes secos!)
-    const cavitationBulge = range(day, 3.85, 5.1); // expansão osmótica da blastocele
-    const implantStretch = range(day, 5.7, 7.6); // invasão do sinciciotrofoblasto
-    const gastrPinch = Math.sin(range(day, 14.5, 20.5) * Math.PI); // invaginação na linha primitiva
-    const neuroFold = range(day, 21.0, 27.5); // dobramento das pregas neurais
+    const i0 = Math.floor(exactIdx);
+    const i1 = Math.min(manifest.frames.length - 1, i0 + 1);
+    const frac = exactIdx - i0;
+    const im0 = gpuFrames.images.get(i0);
+    const im1 = gpuFrames.images.get(i1);
+    if (im0 && im0.complete && im0.naturalWidth > 0) {
+      if (wEarly > 0.01) {
+        drawEarlyGameteAtlasScene(ctx, day, elapsed, wEarly, showFlows);
+      }
+      drawWarpedPlate(ctx, im0, morphWeight * (1 - frac * 0.5), 1, 0, { breathe });
+      if (im1 && im1.complete && im1.naturalWidth > 0 && frac > 0.01) {
+        drawWarpedPlate(ctx, im1, morphWeight * frac, 1, 0, { breathe });
+      }
+      drewMorphSequence = true;
+    }
+  }
 
-    drawWarpedPlate(ctx, plates.morula, w1, lerp(0.92, 1.06, range(day, 3.0, 4.3)), 0, {
-      bulge: cavitationBulge * 0.65 - (1 - range(day, 3.0, 3.6)) * 0.25,
-      breathe,
-    });
-    drawWarpedPlate(ctx, plates.blastocisto, w2, lerp(0.92, 1.08, range(day, 4.0, 6.2)), 0, {
-      bulge: (1 - cavitationBulge) * -0.45 + range(day, 5.4, 6.8) * 0.35,
-      stretchY: implantStretch * 0.35,
-      breathe,
-    });
-    drawWarpedPlate(ctx, plates.implantacao, w3, lerp(0.95, 1.08, range(day, 6.0, 8.6)), 0, {
-      stretchY: (1 - implantStretch) * -0.3 + range(day, 7.2, 9.2) * 0.25,
-      breathe,
-    });
-    drawWarpedPlate(ctx, plates.bilaminar, w4, lerp(0.94, 1.24, range(day, 9.0, 15.0)), 0, {
-      pinchX: range(day, 13.5, 15.5) * 0.4,
-      breathe,
-    });
-    drawWarpedPlate(ctx, plates.gastrulacao, w5, lerp(0.96, 1.08, range(day, 15.0, 21.0)), 0, {
-      pinchX: gastrPinch * 0.55,
-      breathe,
-    });
-    drawWarpedPlate(ctx, plates.neurulacao, w6, lerp(0.95, 1.06, range(day, 21.0, 28.0)), 0, {
-      pinchX: neuroFold * 0.35,
-      stretchY: -neuroFold * 0.22,
-      breathe,
-    });
+  if (hasPlates) {
+    if (!drewMorphSequence) {
+      // 0. Ovulação → Fecundação → Clivagem (pranchas dedicadas se presentes, senão cena atlas viva)
+      if (wEarly > 0.01) {
+        const hasOvuPlate = Boolean(plates.ovulacao?.complete && plates.ovulacao.naturalWidth > 0);
+        const hasFertPlate = Boolean(plates.fecundacao?.complete && plates.fecundacao.naturalWidth > 0);
+        const hasCleavPlate = Boolean(plates.clivagem?.complete && plates.clivagem.naturalWidth > 0);
+        if (hasOvuPlate && hasFertPlate && hasCleavPlate) {
+          const wOvu = wEarly * (1 - range(day, 0.55, 0.95));
+          const wFert = wEarly * range(day, 0.55, 0.95) * (1 - range(day, 1.45, 1.95));
+          const wCleav = wEarly * range(day, 1.45, 1.95);
+          drawWarpedPlate(ctx, plates.ovulacao, wOvu, lerp(0.96, 1.06, range(day, 0, 0.7)), 0, { breathe });
+          drawWarpedPlate(ctx, plates.fecundacao, wFert, lerp(0.95, 1.05, range(day, 0.7, 1.6)), 0, {
+            bulge: Math.sin(range(day, 0.7, 1.6) * Math.PI) * 0.25,
+            breathe,
+          });
+          drawWarpedPlate(ctx, plates.clivagem, wCleav, lerp(0.95, 1.04, range(day, 1.6, 3.0)), 0, {
+            bulge: -range(day, 2.4, 3.2) * 0.3,
+            breathe,
+          });
+        } else {
+          drawEarlyGameteAtlasScene(ctx, day, elapsed, wEarly, showFlows);
+        }
+      }
+
+      // 1. Pranchas médicas reais com deformação biomecânica contínua (mesh-warp, sem cortes secos!)
+      const cavitationBulge = range(day, 3.85, 5.1); // expansão osmótica da blastocele
+      const implantStretch = range(day, 5.7, 7.6); // invasão do sinciciotrofoblasto
+      const gastrPinch = Math.sin(range(day, 14.5, 20.5) * Math.PI); // invaginação na linha primitiva
+      const neuroFold = range(day, 21.0, 27.5); // dobramento das pregas neurais
+
+      drawWarpedPlate(ctx, plates.morula, w1, lerp(0.92, 1.06, range(day, 3.0, 4.3)), 0, {
+        bulge: cavitationBulge * 0.65 - (1 - range(day, 3.0, 3.6)) * 0.25,
+        breathe,
+      });
+      drawWarpedPlate(ctx, plates.blastocisto, w2, lerp(0.92, 1.08, range(day, 4.0, 6.2)), 0, {
+        bulge: (1 - cavitationBulge) * -0.45 + range(day, 5.4, 6.8) * 0.35,
+        stretchY: implantStretch * 0.35,
+        breathe,
+      });
+      drawWarpedPlate(ctx, plates.implantacao, w3, lerp(0.95, 1.08, range(day, 6.0, 8.6)), 0, {
+        stretchY: (1 - implantStretch) * -0.3 + range(day, 7.2, 9.2) * 0.25,
+        breathe,
+      });
+      drawWarpedPlate(ctx, plates.bilaminar, w4, lerp(0.94, 1.24, range(day, 9.0, 15.0)), 0, {
+        pinchX: range(day, 13.5, 15.5) * 0.4,
+        breathe,
+      });
+      drawWarpedPlate(ctx, plates.gastrulacao, w5, lerp(0.96, 1.08, range(day, 15.0, 21.0)), 0, {
+        pinchX: gastrPinch * 0.55,
+        breathe,
+      });
+      drawWarpedPlate(ctx, plates.neurulacao, w6, lerp(0.95, 1.06, range(day, 21.0, 28.0)), 0, {
+        pinchX: neuroFold * 0.35,
+        stretchY: -neuroFold * 0.22,
+        breathe,
+      });
+    }
 
     // 2. Fluxos celulares animados sutis sobre as ilustrações reais
     if (showFlows) {
