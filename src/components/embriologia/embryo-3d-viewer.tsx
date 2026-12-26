@@ -80,6 +80,107 @@ interface ContinuousRig {
   ) => { wA: number; wB: number; wC: number; wD: number };
 }
 
+type Viewer3DMode = "relief" | "volumetric";
+
+interface ReliefStageSpec {
+  readonly id: string;
+  readonly minDay: number;
+  readonly maxDay: number;
+  readonly plateUrl: string;
+  readonly depthUrl: string;
+  readonly glbUrl: string;
+}
+
+const RELIEF_STAGES: readonly ReliefStageSpec[] = [
+  {
+    id: "morula",
+    minDay: 0,
+    maxDay: 4.4,
+    plateUrl: "/assets/embriologia/pranchas/01-morula.jpg",
+    depthUrl: "/assets/embriologia/depth/01-morula-depth.png",
+    glbUrl: "/assets/embriologia/models/01-morula.glb",
+  },
+  {
+    id: "blastocisto",
+    minDay: 4.4,
+    maxDay: 6.4,
+    plateUrl: "/assets/embriologia/pranchas/02-blastocisto.jpg",
+    depthUrl: "/assets/embriologia/depth/02-blastocisto-depth.png",
+    glbUrl: "/assets/embriologia/models/02-blastocisto.glb",
+  },
+  {
+    id: "implantacao",
+    minDay: 6.4,
+    maxDay: 9.0,
+    plateUrl: "/assets/embriologia/pranchas/03-implantacao.jpg",
+    depthUrl: "/assets/embriologia/depth/03-implantacao-depth.png",
+    glbUrl: "/assets/embriologia/models/03-implantacao.glb",
+  },
+  {
+    id: "bilaminar",
+    minDay: 9.0,
+    maxDay: 14.8,
+    plateUrl: "/assets/embriologia/pranchas/04-disco-bilaminar.jpg",
+    depthUrl: "/assets/embriologia/depth/04-disco-bilaminar-depth.png",
+    glbUrl: "/assets/embriologia/models/04-disco-bilaminar.glb",
+  },
+  {
+    id: "gastrulacao",
+    minDay: 14.8,
+    maxDay: 21.0,
+    plateUrl: "/assets/embriologia/pranchas/05-gastrulacao.jpg",
+    depthUrl: "/assets/embriologia/depth/05-gastrulacao-depth.png",
+    glbUrl: "/assets/embriologia/models/05-gastrulacao.glb",
+  },
+  {
+    id: "neurulacao",
+    minDay: 21.0,
+    maxDay: 28.1,
+    plateUrl: "/assets/embriologia/pranchas/06-neurulacao.jpg",
+    depthUrl: "/assets/embriologia/depth/06-neurulacao-depth.png",
+    glbUrl: "/assets/embriologia/models/06-neurulacao.glb",
+  },
+];
+
+function reliefStageIndexAtDay(day: number): number {
+  const idx = RELIEF_STAGES.findIndex((s) => day >= s.minDay && day < s.maxDay);
+  return idx >= 0 ? idx : RELIEF_STAGES.length - 1;
+}
+
+/** Gera um mapa de relevo anatômico suave diretamente da prancha médica (fallback imediato
+ *  enquanto o mapa de profundidade do Depth-Anything-V2 do Colab não foi baixado). */
+function buildReliefDepthFromImage(THREE: typeof ThreeNS, img: HTMLImageElement): ThreeNS.CanvasTexture | null {
+  if (typeof document === "undefined" || !img.naturalWidth) return null;
+  const size = 256;
+  const c = document.createElement("canvas");
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext("2d");
+  if (!ctx) return null;
+  ctx.filter = "blur(2.5px)";
+  ctx.drawImage(img, 0, 0, size, size);
+  ctx.filter = "none";
+  const data = ctx.getImageData(0, 0, size, size);
+  const px = data.data;
+  for (let i = 0; i < px.length; i += 4) {
+    const r = px[i] ?? 245;
+    const g = px[i + 1] ?? 240;
+    const b = px[i + 2] ?? 230;
+    // Fundo claro (#FAF8F2) fica em Z = 0; estruturas pigmentadas sobem em relevo 3D!
+    const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    const chroma = Math.max(r, g, b) - Math.min(r, g, b);
+    const elevation = Math.max(0, Math.min(255, Math.round((1 - lum) * 235 + chroma * 0.45)));
+    px[i] = elevation;
+    px[i + 1] = elevation;
+    px[i + 2] = elevation;
+    px[i + 3] = 255;
+  }
+  ctx.putImageData(data, 0, 0);
+  const tex = new THREE.CanvasTexture(c);
+  tex.needsUpdate = true;
+  return tex;
+}
+
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const smooth = (t: number) => {
   const c = clamp01(t);
@@ -689,6 +790,8 @@ export function Embryo3DViewer({
   const [showFlows, setShowFlows] = useState(true);
   const [webglError, setWebglError] = useState(false);
   const [resetTick, setResetTick] = useState(0);
+  const [renderMode, setRenderMode] = useState<Viewer3DMode>("relief");
+  const [hasColabGlb, setHasColabGlb] = useState(false);
 
   const milestone = milestoneAtDay(day);
   const milestoneIdx = TIMELAPSE_MILESTONES.findIndex((m) => m.id === milestone.id);
@@ -703,6 +806,7 @@ export function Embryo3DViewer({
     showLabels,
     showFlows,
     scenarioId,
+    renderMode,
     onSelect,
     onHover,
   });
@@ -715,6 +819,7 @@ export function Embryo3DViewer({
     showLabels,
     showFlows,
     scenarioId,
+    renderMode,
     onSelect,
     onHover,
   };
@@ -809,6 +914,149 @@ export function Embryo3DViewer({
         const rig = buildContinuousRig(THREE, bump);
         scene.add(rig.root);
 
+        // =====================================================================
+        // MODO RELEVO 3D + MODELOS GLB GERADOS PELO COLAB A PARTIR DAS PRANCHAS
+        // =====================================================================
+        const reliefRoot = new THREE.Group();
+        scene.add(reliefRoot);
+
+        const reliefGeo = new THREE.PlaneGeometry(6.6, 4.6, 96, 96);
+        const reliefMat = new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          roughness: 0.48,
+          metalness: 0.05,
+          displacementScale: 0.85,
+          displacementBias: -0.15,
+          side: THREE.DoubleSide,
+        });
+        const reliefMesh = new THREE.Mesh(reliefGeo, reliefMat);
+        reliefRoot.add(reliefMesh);
+
+        // Moldura discreta de lâmina anatômica em 3D
+        const frameGeo = new THREE.BoxGeometry(6.85, 4.85, 0.16);
+        const frameMat = new THREE.MeshStandardMaterial({
+          color: 0x161f33,
+          roughness: 0.65,
+          metalness: 0.2,
+        });
+        const frameMesh = new THREE.Mesh(frameGeo, frameMat);
+        frameMesh.position.z = -0.22;
+        reliefRoot.add(frameMesh);
+
+        const glbContainer = new THREE.Group();
+        reliefRoot.add(glbContainer);
+
+        const texLoader = new THREE.TextureLoader();
+        const plateTexCache = new Map<string, ThreeNS.Texture>();
+        const depthTexCache = new Map<string, ThreeNS.Texture>();
+        const glbCache = new Map<string, ThreeNS.Object3D | null>();
+        let activeReliefIdx = -1;
+
+        const applyReliefStage = (idx: number) => {
+          const spec = RELIEF_STAGES[idx];
+          if (!spec) return;
+
+          // 1) Carrega textura da prancha médica
+          const cachedPlate = plateTexCache.get(spec.id);
+          if (cachedPlate) {
+            reliefMat.map = cachedPlate;
+            reliefMat.needsUpdate = true;
+          } else {
+            texLoader.load(spec.plateUrl, (tex) => {
+              if (disposed) {
+                tex.dispose();
+                return;
+              }
+              tex.colorSpace = THREE.SRGBColorSpace;
+              plateTexCache.set(spec.id, tex);
+              if (reliefStageIndexAtDay(stateRef.current.day) === idx) {
+                reliefMat.map = tex;
+                reliefMat.needsUpdate = true;
+              }
+              // Fallback imediato de relevo 3D caso o Depth-Anything-V2 ainda não tenha sido baixado
+              if (!depthTexCache.has(spec.id) && tex.image instanceof HTMLImageElement) {
+                const autoDepth = buildReliefDepthFromImage(THREE, tex.image);
+                if (autoDepth) {
+                  depthTexCache.set(spec.id, autoDepth);
+                  if (reliefStageIndexAtDay(stateRef.current.day) === idx) {
+                    reliefMat.displacementMap = autoDepth;
+                    reliefMat.needsUpdate = true;
+                  }
+                }
+              }
+            });
+          }
+
+          // 2) Tenta carregar mapa de profundidade real do Depth-Anything-V2 (Colab GPU)
+          const cachedDepth = depthTexCache.get(spec.id);
+          if (cachedDepth) {
+            reliefMat.displacementMap = cachedDepth;
+            reliefMat.needsUpdate = true;
+          }
+          fetch(spec.depthUrl, { method: "HEAD" })
+            .then((res) => {
+              if (!res.ok || disposed) return;
+              texLoader.load(spec.depthUrl, (dTex) => {
+                if (disposed) {
+                  dTex.dispose();
+                  return;
+                }
+                depthTexCache.set(spec.id, dTex);
+                if (reliefStageIndexAtDay(stateRef.current.day) === idx) {
+                  reliefMat.displacementMap = dTex;
+                  reliefMat.displacementScale = 1.05;
+                  reliefMat.needsUpdate = true;
+                }
+              });
+            })
+            .catch(() => {
+              // Sem depth map do Colab ainda — mantém relevo automático
+            });
+
+          // 3) Tenta carregar modelo 3D .glb real gerado pelo TripoSR na GPU do Colab!
+          glbContainer.clear();
+          const cachedGlb = glbCache.get(spec.id);
+          if (cachedGlb) {
+            glbContainer.add(cachedGlb);
+            reliefMesh.visible = false;
+            frameMesh.visible = false;
+            return;
+          }
+          reliefMesh.visible = true;
+          frameMesh.visible = true;
+          if (!glbCache.has(spec.id)) {
+            glbCache.set(spec.id, null);
+            fetch(spec.glbUrl, { method: "HEAD" })
+              .then(async (res) => {
+                if (!res.ok || disposed) return;
+                const { GLTFLoader } = await import("three/examples/jsm/loaders/GLTFLoader.js");
+                const loader = new GLTFLoader();
+                loader.load(spec.glbUrl, (gltf) => {
+                  if (disposed) return;
+                  const model = gltf.scene;
+                  const box = new THREE.Box3().setFromObject(model);
+                  const size = box.getSize(new THREE.Vector3());
+                  const maxDim = Math.max(size.x, size.y, size.z) || 1;
+                  const scale = 3.8 / maxDim;
+                  model.scale.setScalar(scale);
+                  const center = box.getCenter(new THREE.Vector3()).multiplyScalar(scale);
+                  model.position.sub(center);
+                  glbCache.set(spec.id, model);
+                  setHasColabGlb(true);
+                  if (reliefStageIndexAtDay(stateRef.current.day) === idx) {
+                    glbContainer.clear();
+                    glbContainer.add(model);
+                    reliefMesh.visible = false;
+                    frameMesh.visible = false;
+                  }
+                });
+              })
+              .catch(() => {
+                // Sem GLB do Colab ainda — mantém relevo 3D da prancha
+              });
+          }
+        };
+
         const raycaster = new THREE.Raycaster();
         const pointer = new THREE.Vector2();
         const proj = new THREE.Vector3();
@@ -870,15 +1118,33 @@ export function Embryo3DViewer({
             showLabels: labelsOn,
             showFlows: flowsOn,
             scenarioId: sc,
+            renderMode: mode,
           } = stateRef.current;
           const elapsed = (now - t0) / 1000;
+          const isRelief = mode === "relief";
+          reliefRoot.visible = isRelief;
+          rig.root.visible = !isRelief;
+
+          if (isRelief) {
+            const idx = reliefStageIndexAtDay(d);
+            if (idx !== activeReliefIdx) {
+              activeReliefIdx = idx;
+              applyReliefStage(idx);
+            }
+            // Respiração orgânica e inclinação suave para destacar o relevo 3D
+            reliefRoot.rotation.y = Math.sin(elapsed * 0.45) * 0.14;
+            reliefRoot.rotation.x = Math.cos(elapsed * 0.35) * 0.05;
+            reliefMat.displacementScale = (exp ? 1.35 : 0.85) * (1 + Math.sin(elapsed * 1.4) * 0.06);
+          }
+
           const weights = rig.update(d, exp, flowsOn, sc, elapsed);
           const weightOf = { A: weights.wA, B: weights.wB, C: weights.wC, D: weights.wD };
 
           // Câmera guiada por semana (desliza suavemente enquanto o aluno não assumiu o orbit)
           if (!userOrbited && Math.abs(d - lastCamDay) > 0.02) {
             lastCamDay = d;
-            if (d < 8.5) desiredCamPos.set(0.2, 1.5, 6.8);
+            if (isRelief) desiredCamPos.set(0.35, 0.45, 7.6);
+            else if (d < 8.5) desiredCamPos.set(0.2, 1.5, 6.8);
             else if (d < 14.8) desiredCamPos.set(0.7, 2.1, 8.0);
             else if (d < 21.0) desiredCamPos.set(0.5, 3.1, 7.0);
             else desiredCamPos.set(0.4, 2.6, 7.4);
@@ -946,6 +1212,12 @@ export function Embryo3DViewer({
           renderer.domElement.removeEventListener("pointerleave", onPointerLeave);
           controls.dispose();
           bump?.dispose();
+          reliefGeo.dispose();
+          reliefMat.dispose();
+          frameGeo.dispose();
+          frameMat.dispose();
+          plateTexCache.forEach((t) => t.dispose());
+          depthTexCache.forEach((t) => t.dispose());
           rig.tagged.forEach((t) => {
             t.mesh.geometry.dispose();
             (t.mesh.material as ThreeNS.Material).dispose();
@@ -984,11 +1256,13 @@ export function Embryo3DViewer({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-2.5 text-xs">
         <div className="flex items-center gap-2">
           <span className="bg-gold rounded-full px-2.5 py-0.5 font-mono font-semibold text-[#241703]">
-            Dia {Math.round(day)}
+            {day < 0.5 ? "Dia 0 · Ovulação" : `Dia ${Math.round(day)}`}
           </span>
           <span className="font-mono text-white/75">{gestationalWeekLabel(day)}</span>
           <span className="text-white/40">·</span>
-          <span className="font-medium text-white/90">{milestone.week}ª semana embrionária</span>
+          <span className="font-medium text-white/90">
+            {milestone.week === 0 ? "Ovulação e gametas" : `${milestone.week}ª semana embrionária`}
+          </span>
         </div>
         <div className="flex flex-wrap gap-1">
           {WEEK_MARKS.map((w) => (
@@ -1057,7 +1331,36 @@ export function Embryo3DViewer({
         ) : null}
 
         <div className="pointer-events-none absolute top-3 left-3 rounded-full bg-black/60 px-3 py-1 text-[11px] text-white/80 backdrop-blur">
-          Arraste para girar · role para zoom · toque numa peça ou rótulo
+          {renderMode === "relief"
+            ? hasColabGlb
+              ? "Modelo 3D GLB (Colab GPU) · arraste para girar em 360°"
+              : "Relevo 3D das pranchas médicas · arraste para girar · Corte para fatiar"
+            : "Arraste para girar · role para zoom · toque numa peça ou rótulo"}
+        </div>
+
+        <div className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-black/70 p-1 backdrop-blur">
+          <button
+            type="button"
+            aria-pressed={renderMode === "relief"}
+            onClick={() => setRenderMode("relief")}
+            className={cn(
+              "rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors",
+              renderMode === "relief" ? "bg-gold text-[#241703]" : "text-white/80 hover:text-white",
+            )}
+          >
+            {hasColabGlb ? "Modelo 3D (GLB)" : "Relevo 3D das pranchas"}
+          </button>
+          <button
+            type="button"
+            aria-pressed={renderMode === "volumetric"}
+            onClick={() => setRenderMode("volumetric")}
+            className={cn(
+              "rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors",
+              renderMode === "volumetric" ? "bg-white text-[#0b101b]" : "text-white/80 hover:text-white",
+            )}
+          >
+            Esquema volumétrico
+          </button>
         </div>
       </div>
 
@@ -1093,7 +1396,7 @@ export function Embryo3DViewer({
           <button
             type="button"
             onClick={() => {
-              if (!playing && day >= 27.8) onDayChange(1);
+              if (!playing && day >= 27.8) onDayChange(0);
               setPlaying((p) => !p);
             }}
             aria-label={playing ? "Pausar progressão 3D" : "Assistir progressão 3D"}
@@ -1115,7 +1418,7 @@ export function Embryo3DViewer({
           <div className="flex min-w-[160px] flex-1 flex-col gap-1">
             <input
               type="range"
-              min={1}
+              min={0}
               max={28}
               step={0.05}
               value={day}
@@ -1123,14 +1426,14 @@ export function Embryo3DViewer({
                 setPlaying(false);
                 onDayChange(Number(e.target.value));
               }}
-              aria-label="Barra de desenvolvimento 3D (Dia 1 a Dia 28)"
+              aria-label="Barra de desenvolvimento 3D (Dia 0 a Dia 28)"
               className="accent-gold h-2 w-full cursor-pointer"
             />
             <div className="flex justify-between font-mono text-[10px] text-white/55">
-              <span>Dia 1</span>
-              <span>Dia 8</span>
-              <span>Dia 15</span>
-              <span>Dia 21</span>
+              <span>Dia 0</span>
+              <span>Dia 5</span>
+              <span>Dia 11</span>
+              <span>Dia 17</span>
               <span>Dia 28</span>
             </div>
           </div>

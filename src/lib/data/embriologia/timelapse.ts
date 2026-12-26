@@ -13,10 +13,10 @@ import type { EmbryoStageId } from "@/lib/domain/embryology";
 
 export interface TimelapseMilestone {
   readonly id: string;
-  /** Dia inicial e final dentro da escala contínua 1..28. */
+  /** Dia inicial e final dentro da escala contínua 0..28 (0 = ovulação/gametas). */
   readonly dayStart: number;
   readonly dayEnd: number;
-  readonly week: 1 | 2 | 3 | 4;
+  readonly week: 0 | 1 | 2 | 3 | 4;
   readonly stageId: EmbryoStageId;
   readonly title: string;
   readonly process: string;
@@ -27,20 +27,60 @@ export interface TimelapseMilestone {
 
 export const TIMELAPSE_MILESTONES: readonly TimelapseMilestone[] = [
   {
-    id: "zigoto-clivagem",
-    dayStart: 1,
-    dayEnd: 3.5,
+    id: "ovulacao-gametas",
+    dayStart: 0,
+    dayEnd: 0.7,
+    week: 0,
+    stageId: "ovario",
+    title: "Ovulação e encontro dos gametas (oócito II + espermatozoides)",
+    process: "Folículo de Graaf rompe → oócito II (corona radiata) encontra espermatozoides capacitados",
+    explanation:
+      "Sob o pico de LH, o folículo maduro (de Graaf) rompe-se e libera o oócito secundário em metáfase II, envolto pela zona pelúcida e pela corona radiata. Na ampola da tuba uterina, espermatozoides capacitados (cabeça com acrossoma, peça intermediária com mitocôndrias e flagelo ondulante) nadam ativamente em direção ao oócito.",
+    clinical:
+      "O oócito secundário permanece viável por ~12–24 h após a ovulação; espermatozoides sobrevivem 24–72 h no trato genital feminino (Moore, cap. 2).",
+    focusStructureId: "graaf",
+  },
+  {
+    id: "fecundacao-zigoto",
+    dayStart: 0.7,
+    dayEnd: 1.6,
+    week: 1,
+    stageId: "ovario",
+    title: "Fecundação, reação cortical e fusão dos pró-núcleos",
+    process: "Reação acrossômica → bloqueio da poliespermia → zigoto diploide (46 cromossomos)",
+    explanation:
+      "Enzimas acrossômicas (hialuronidase e acrosina) abrem passagem pela corona radiata e zona pelúcida. Ao tocar a membrana do oócito, grânulos corticais endurecem a zona pelúcida (reação cortical, bloqueando outros espermatozoides). O oócito conclui a meiose II e os pró-núcleos masculino e feminino convergem e fundem-se (anfimixia), formando o zigoto.",
+    clinical:
+      "O sexo cromossômico (46,XX ou 46,XY) é definido exatamente na fecundação, conforme o espermatozoide carregue X ou Y (Langman, cap. 3).",
+    focusStructureId: "graaf",
+  },
+  {
+    id: "clivagem-inicial",
+    dayStart: 1.6,
+    dayEnd: 3.0,
     week: 1,
     stageId: "luteo",
-    title: "Clivagem, compactação e polarização celular",
-    process: "Mitose sem aumento de volume → mórula compacta (16 células)",
+    title: "Clivagem inicial (2 → 4 → 8 blastômeros)",
+    process: "Divisões mitóticas rápidas dentro da zona pelúcida intacta",
     explanation:
-      "Dentro da zona pelúcida, os blastômeros dividem-se e sofrem compactação (mediada por E-caderina). Surge a polarização: células externas polarizadas darão origem ao trofoblasto, enquanto as internas apolares formarão o embrioblasto (massa celular interna).",
+      "Enquanto é transportado pela tuba uterina rumo ao útero, o zigoto sofre clivagens mitóticas sucessivas (2, 4 e 8 blastômeros). Como a zona pelúcida permanece íntegra, o volume total do concepto não aumenta — cada blastômero torna-se progressivamente menor.",
+    focusStructureId: "embrioblasto",
+  },
+  {
+    id: "zigoto-clivagem",
+    dayStart: 3.0,
+    dayEnd: 4.0,
+    week: 1,
+    stageId: "luteo",
+    title: "Mórula: compactação e polarização celular",
+    process: "E-caderina e junções estreitas → mórula compacta (16 células)",
+    explanation:
+      "Por volta de 16 blastômeros, as células sofrem compactação (mediada por E-caderina) e polarização: as células externas polarizadas darão origem ao trofoblasto, enquanto as internas apolares formarão o embrioblasto (massa celular interna).",
     focusStructureId: "embrioblasto",
   },
   {
     id: "blastocisto",
-    dayStart: 3.5,
+    dayStart: 4.0,
     dayEnd: 6,
     week: 1,
     stageId: "luteo",
@@ -178,14 +218,15 @@ export const TIMELAPSE_MILESTONES: readonly TimelapseMilestone[] = [
 ];
 
 export const WEEK_MARKS = [
-  { week: 1 as const, label: "1ª semana", subtitle: "Clivagem e blastocisto", day: 1 },
-  { week: 2 as const, label: "2ª semana", subtitle: "Disco bilaminar e anexos", day: 8 },
-  { week: 3 as const, label: "3ª semana", subtitle: "Gastrulação e folhetos", day: 15 },
-  { week: 4 as const, label: "4ª semana", subtitle: "Neurulação e dobramento", day: 21.5 },
+  { week: 0 as const, label: "Ovulação", subtitle: "Gametas e fecundação", day: 0 },
+  { week: 1 as const, label: "1ª semana", subtitle: "Clivagem e blastocisto", day: 2.2 },
+  { week: 2 as const, label: "2ª semana", subtitle: "Disco bilaminar e anexos", day: 9 },
+  { week: 3 as const, label: "3ª semana", subtitle: "Gastrulação e folhetos", day: 15.5 },
+  { week: 4 as const, label: "4ª semana", subtitle: "Neurulação e dobramento", day: 22 },
 ] as const;
 
 export function milestoneAtDay(day: number): TimelapseMilestone {
-  const clamped = Math.max(1, Math.min(28, day));
+  const clamped = Math.max(0, Math.min(28, day));
   return (
     TIMELAPSE_MILESTONES.find((m) => clamped >= m.dayStart && clamped <= m.dayEnd) ??
     TIMELAPSE_MILESTONES[TIMELAPSE_MILESTONES.length - 1]!

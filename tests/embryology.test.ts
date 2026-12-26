@@ -86,13 +86,16 @@ describe("embriologia: domínio puro", () => {
     }
   });
 
-  it("o timelapse cobre continuamente do Dia 1 ao Dia 28 sem lacunas", () => {
-    expect(TIMELAPSE_MILESTONES[0]?.dayStart).toBe(1);
+  it("o timelapse cobre continuamente do Dia 0 (Ovulação) ao Dia 28 sem lacunas", () => {
+    expect(TIMELAPSE_MILESTONES[0]?.dayStart).toBe(0);
     expect(TIMELAPSE_MILESTONES[TIMELAPSE_MILESTONES.length - 1]?.dayEnd).toBe(28);
     for (let i = 1; i < TIMELAPSE_MILESTONES.length; i++) {
       expect(TIMELAPSE_MILESTONES[i]!.dayStart).toBe(TIMELAPSE_MILESTONES[i - 1]!.dayEnd);
     }
-    expect(milestoneAtDay(1).id).toBe("zigoto-clivagem");
+    expect(milestoneAtDay(0).id).toBe("ovulacao-gametas");
+    expect(milestoneAtDay(1).id).toBe("fecundacao-zigoto");
+    expect(milestoneAtDay(2).id).toBe("clivagem-inicial");
+    expect(milestoneAtDay(3.4).id).toBe("zigoto-clivagem");
     expect(milestoneAtDay(17).id).toBe("invaginacao-endoderma");
     expect(milestoneAtDay(26).id).toBe("fechamento-tubo");
     expect(gestationalWeekLabel(21)).toBe("≈ 5,0 sem de IG");

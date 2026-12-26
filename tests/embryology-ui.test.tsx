@@ -43,7 +43,7 @@ describe("EmbryologyExplorer", () => {
 
     // Modo comparação 2D × 3D lado a lado
     await user.click(screen.getByRole("button", { name: /2D × 3D/i }));
-    expect(screen.getByRole("slider", { name: /Barra de desenvolvimento \(Dia 1 a Dia 28\)/i })).toBeInTheDocument();
+    expect(screen.getByRole("slider", { name: /Barra de desenvolvimento \(Dia 0 a Dia 28\)/i })).toBeInTheDocument();
     expect(screen.getByRole("slider", { name: /Barra de desenvolvimento 3D/i })).toBeInTheDocument();
 
     // Modo Mórula → Blastocisto (7 etapas + botão "O que está acontecendo?") dentro da aba principal!

@@ -57,7 +57,7 @@ export function EmbryologyExplorer({
   readonly initialStage?: string;
 }) {
   const STAGE_DEFAULT_DAY: Record<EmbryoStageId, number> = {
-    ovario: 1,
+    ovario: 0,
     luteo: 5,
     extra: 12,
     gastr: 17.5,

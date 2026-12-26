@@ -223,6 +223,9 @@ function drawFlowArrow(
 }
 
 const PLATE_URLS = {
+  ovulacao: "/assets/embriologia/pranchas/00a-ovulacao.jpg",
+  fecundacao: "/assets/embriologia/pranchas/00b-fecundacao.jpg",
+  clivagem: "/assets/embriologia/pranchas/00c-clivagem.jpg",
   morula: "/assets/embriologia/pranchas/01-morula.jpg",
   blastocisto: "/assets/embriologia/pranchas/02-blastocisto.jpg",
   implantacao: "/assets/embriologia/pranchas/03-implantacao.jpg",
@@ -234,33 +237,357 @@ const PLATE_URLS = {
 type PlateKey = keyof typeof PLATE_URLS;
 type PlateMap = Partial<Record<PlateKey, HTMLImageElement>>;
 
-/** Desenha uma prancha médica centralizada (contain) com zoom suave e alpha. */
-function drawPlate(
+interface GpuFrameManifest {
+  readonly minDay: number;
+  readonly maxDay: number;
+  readonly frames: readonly string[];
+}
+
+interface GpuFrameCache {
+  manifest: GpuFrameManifest | null;
+  images: Map<number, HTMLImageElement>;
+}
+
+interface WarpParams {
+  /** Expansão radial positiva (cavitação) ou compressão negativa (compactação). */
+  readonly bulge?: number;
+  /** Estiramento vertical assimétrico (ex.: invasão trofoblástica / dobramento). */
+  readonly stretchY?: number;
+  /** Pinçamento central (ex.: invaginação na linha primitiva). */
+  readonly pinchX?: number;
+  /** Respiração orgânica contínua em tempo real. */
+  readonly breathe?: number;
+}
+
+/**
+ * Desenha uma prancha médica com deformação biomecânica por faixas (mesh-warp 2D)
+ * em vez de um simples fade estático: expande na cavitação, alonga na implantação,
+ * invagina na gastrulação e dobra nas pregas neurais.
+ */
+function drawWarpedPlate(
   ctx: CanvasRenderingContext2D,
   img: HTMLImageElement | undefined,
   alpha: number,
   zoom = 1,
   offsetY = 0,
+  warp: WarpParams = {},
 ) {
   if (!img || !img.complete || img.naturalWidth === 0 || alpha < 0.01) return false;
   const W = 720;
   const H = 410;
-  const scale = Math.min(W / img.naturalWidth, H / img.naturalHeight) * zoom;
+  const breathe = warp.breathe ?? 0;
+  const effZoom = zoom * (1 + breathe * 0.012);
+  const scale = Math.min(W / img.naturalWidth, H / img.naturalHeight) * effZoom;
   const dw = img.naturalWidth * scale;
   const dh = img.naturalHeight * scale;
   const dx = (W - dw) / 2;
   const dy = (H - dh) / 2 + offsetY;
+
+  const bulge = warp.bulge ?? 0;
+  const stretchY = warp.stretchY ?? 0;
+  const pinchX = warp.pinchX ?? 0;
+
   ctx.save();
   ctx.globalAlpha = clamp01(alpha);
-  ctx.drawImage(img, dx, dy, dw, dh);
+
+  // Sem deformação ativa → caminho rápido
+  if (Math.abs(bulge) < 0.005 && Math.abs(stretchY) < 0.005 && Math.abs(pinchX) < 0.005) {
+    ctx.drawImage(img, dx, dy, dw, dh);
+    ctx.restore();
+    return true;
+  }
+
+  // Deformação contínua em 16 faixas horizontais (60fps garantidos)
+  const strips = 16;
+  const sw = img.naturalWidth;
+  const sh = img.naturalHeight / strips;
+  for (let i = 0; i < strips; i++) {
+    const v = (i + 0.5) / strips; // 0..1 topo→base
+    const distFromCenter = Math.abs(v - 0.5) * 2; // 0 no centro, 1 nas bordas
+    const radialFactor = Math.cos((distFromCenter * Math.PI) / 2); // pico no centro
+
+    const stripScaleX = 1 + bulge * 0.18 * radialFactor - pinchX * 0.14 * radialFactor;
+    const stripW = dw * stripScaleX;
+    const stripX = (W - stripW) / 2;
+
+    const yShift =
+      stretchY * 22 * (v - 0.35) +
+      bulge * 10 * (v - 0.5) * radialFactor;
+    const stripH = (dh / strips) * (1 + stretchY * 0.12 * v) + 0.8;
+    const stripY = dy + (i / strips) * dh + yShift;
+
+    ctx.drawImage(img, 0, i * sh, sw, sh, stripX, stripY, stripW, stripH);
+  }
   ctx.restore();
   return true;
 }
 
-/** Renderiza o quadro exato da progressão contínua para qualquer `day` em [1..28].
- *  Usa pranchas de ilustração médica reais com cross-fade suave entre todos os
- *  estágios (sem polígonos artificiais), sobrepondo setas de fluxo, rótulos
- *  clicáveis e alertas clínicos. */
+/** Desenha um espermatozoide anatômico com flagelo senoidal vivo. */
+function drawSperm(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  angle: number,
+  elapsed: number,
+  phase: number,
+  scale = 1,
+  alpha = 1,
+) {
+  ctx.save();
+  ctx.globalAlpha = clamp01(alpha);
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  ctx.scale(scale, scale);
+
+  // Flagelo senoidal contínuo
+  ctx.beginPath();
+  ctx.moveTo(-12, 0);
+  for (let t = 0; t <= 1; t += 0.1) {
+    const fx = -12 - t * 38;
+    const fy = Math.sin(elapsed * 9 + phase - t * 6.5) * (2.5 + t * 5.2);
+    ctx.lineTo(fx, fy);
+  }
+  ctx.strokeStyle = "#475569";
+  ctx.lineWidth = 1.6;
+  ctx.lineCap = "round";
+  ctx.stroke();
+
+  // Peça intermediária (mitocôndrias)
+  ctx.beginPath();
+  ctx.roundRect(-12, -2.1, 7.5, 4.2, 2);
+  ctx.fillStyle = "#b45309";
+  ctx.fill();
+
+  // Cabeça oval + capuz acrossômico
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 7.5, 4.4, 0, 0, Math.PI * 2);
+  ctx.fillStyle = "#334155";
+  ctx.fill();
+  ctx.strokeStyle = "#0f172a";
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.ellipse(3.6, 0, 3.6, 3.3, 0, -Math.PI * 0.65, Math.PI * 0.65);
+  ctx.fillStyle = "#fde68a";
+  ctx.fill();
+
+  ctx.restore();
+}
+
+/**
+ * Ilustração viva em estilo atlas (fundo pergaminho #FAF8F2) para:
+ * - Dia 0,0 → 0,7: Ovulação (folículo de Graaf rompendo + oócito II + corona radiata + espermatozoides)
+ * - Dia 0,7 → 1,6: Fecundação (reação acrossômica + bloqueio da poliespermia + pró-núcleos fundindo)
+ * - Dia 1,6 → 3,2: Clivagem (2 → 4 → 8 blastômeros dentro da zona pelúcida intacta)
+ * Combina perfeitamente com a paleta das pranchas médicas reais!
+ */
+function drawEarlyGameteAtlasScene(
+  ctx: CanvasRenderingContext2D,
+  day: number,
+  elapsed: number,
+  alpha: number,
+  showFlows: boolean,
+) {
+  if (alpha < 0.01) return;
+  const W = 720;
+  const H = 410;
+  ctx.save();
+  ctx.globalAlpha = clamp01(alpha);
+
+  // Fundo pergaminho de atlas médico idêntico às pranchas reais
+  const bg = ctx.createRadialGradient(W * 0.5, H * 0.5, 30, W * 0.5, H * 0.5, W * 0.62);
+  bg.addColorStop(0, "#fdfbf5");
+  bg.addColorStop(1, "#f2ebd9");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const ovuToFert = range(day, 0.55, 1.05); // 0 = ovulação, 1 = fecundação
+  const fertToCleav = range(day, 1.45, 2.05); // 0 = fecundação, 1 = clivagem
+  const cx = lerp(330, 360, ovuToFert);
+  const cy = 205;
+
+  // 1. Folículo de Graaf rompendo à esquerda (visível na ovulação, recua na fecundação)
+  const folAlpha = 1 - ovuToFert;
+  if (folAlpha > 0.02) {
+    ctx.save();
+    ctx.globalAlpha = clamp01(alpha * folAlpha);
+    // Estroma ovariano
+    const ovGrad = ctx.createRadialGradient(90, 210, 20, 90, 210, 175);
+    ovGrad.addColorStop(0, "#f5c2b8");
+    ovGrad.addColorStop(1, "#d98276");
+    ctx.beginPath();
+    ctx.arc(72, 210, 148, -Math.PI * 0.62, Math.PI * 0.62);
+    ctx.lineTo(-10, 360);
+    ctx.lineTo(-10, 60);
+    ctx.closePath();
+    ctx.fillStyle = ovGrad;
+    ctx.fill();
+    ctx.strokeStyle = "#8c3b32";
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+
+    // Antro folicular rompido e jato de líquido folicular
+    const antrumGrad = ctx.createRadialGradient(135, 205, 8, 135, 205, 88);
+    antrumGrad.addColorStop(0, "#fef3c7");
+    antrumGrad.addColorStop(1, "#fde68a");
+    ctx.beginPath();
+    ctx.ellipse(128, 205, 68, 86, 0, 0.35, Math.PI * 2 - 0.35);
+    ctx.fillStyle = antrumGrad;
+    ctx.fill();
+    ctx.strokeStyle = "#b45309";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Ondas de líquido folicular empurrando o oócito
+    if (showFlows) {
+      for (let i = 0; i < 4; i++) {
+        const u = (elapsed * 0.6 + i / 4) % 1;
+        ctx.beginPath();
+        ctx.arc(178 + u * 65, 205 + Math.sin(i * 2.1) * 18, 4 + (1 - u) * 3, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(245, 158, 11, ${(1 - u) * 0.65})`;
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  // 2. Corona radiata (coroa radial de células foliculares, dispersa-se na clivagem)
+  const coronaAlpha = 1 - fertToCleav * 0.92;
+  if (coronaAlpha > 0.02) {
+    ctx.save();
+    ctx.globalAlpha = clamp01(alpha * coronaAlpha);
+    const coronaCount = 24;
+    const coronaR = lerp(118, 134, fertToCleav);
+    for (let i = 0; i < coronaCount; i++) {
+      const a = (i / coronaCount) * Math.PI * 2 + Math.sin(elapsed * 0.8 + i) * 0.03;
+      const rx = cx + Math.cos(a) * coronaR;
+      const ry = cy + Math.sin(a) * coronaR;
+      drawCell(ctx, rx, ry, 14.5, "#f3e8ff", "#c084fc", "#7e22ce", "#581c87");
+    }
+    ctx.restore();
+  }
+
+  // 3. Zona pelúcida translúcida (presente da ovulação até a mórula!)
+  const zpR = 98 + Math.sin(elapsed * 1.4) * 1.2;
+  const zpGrad = ctx.createRadialGradient(cx, cy, zpR - 14, cx, cy, zpR + 4);
+  zpGrad.addColorStop(0, "rgba(254, 243, 199, 0.3)");
+  zpGrad.addColorStop(0.5, "rgba(251, 191, 36, 0.45)");
+  zpGrad.addColorStop(1, "rgba(217, 119, 6, 0.72)");
+  ctx.beginPath();
+  ctx.arc(cx, cy, zpR, 0, Math.PI * 2);
+  ctx.fillStyle = zpGrad;
+  ctx.fill();
+  ctx.lineWidth = 2.4;
+  ctx.strokeStyle = "#b45309";
+  ctx.stroke();
+
+  // Espaço perivitelino + ooplasma (ou blastômeros na clivagem)
+  ctx.beginPath();
+  ctx.arc(cx, cy, zpR - 12, 0, Math.PI * 2);
+  ctx.fillStyle = "#fef9ec";
+  ctx.fill();
+
+  if (fertToCleav < 0.85) {
+    // Oócito secundário / Zigoto
+    const ooAlpha = 1 - fertToCleav;
+    ctx.save();
+    ctx.globalAlpha = clamp01(alpha * ooAlpha);
+    const ooGrad = ctx.createRadialGradient(cx - 22, cy - 22, 10, cx, cy, 80);
+    ooGrad.addColorStop(0, "#ffedd5");
+    ooGrad.addColorStop(0.7, "#fed7aa");
+    ooGrad.addColorStop(1, "#ea580c");
+    ctx.beginPath();
+    ctx.arc(cx, cy, 78, 0, Math.PI * 2);
+    ctx.fillStyle = ooGrad;
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#9a3412";
+    ctx.stroke();
+
+    // Corpúsculos polares no espaço perivitelino
+    drawCell(ctx, cx, cy - 82, 7.5, "#fde68a", "#f59e0b", "#92400e", "#451a03");
+    if (ovuToFert > 0.3) {
+      drawCell(ctx, cx + 16, cy - 80, 6.5, "#fde68a", "#f59e0b", "#92400e", "#451a03");
+    }
+
+    // Pró-núcleos masculino e feminino convergindo na fecundação!
+    const converge = range(day, 0.85, 1.5);
+    const pnDist = lerp(42, 6, converge);
+    if (ovuToFert > 0.15) {
+      // Pró-núcleo feminino (rosa-coral)
+      drawCell(ctx, cx - pnDist, cy, 19, "#fecdd3", "#e11d48", "#881337", "#4c0519");
+      // Pró-núcleo masculino (azul-ardósia)
+      drawCell(ctx, cx + pnDist, cy, 19, "#bfdbfe", "#2563eb", "#1e3a8a", "#172554");
+    } else {
+      // Placa metafásica II do oócito
+      drawCell(ctx, cx - 14, cy - 10, 16, "#fecdd3", "#e11d48", "#881337", "#4c0519");
+    }
+
+    // Onda de cálcio / reação cortical bloqueando poliespermia
+    if (showFlows && ovuToFert > 0.25 && ovuToFert < 0.95) {
+      const wave = (elapsed * 0.75) % 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, lerp(78, 102, wave), 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(14, 165, 233, ${(1 - wave) * 0.85})`;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // 4. Espermatozoides nadando (ovulação) → 1 penetra e os demais são bloqueados (fecundação)
+  if (fertToCleav < 0.5) {
+    const spermFade = 1 - fertToCleav * 2;
+    const spermSeeds = [
+      { baseAngle: -0.32, yOff: -48, speed: 1.0 },
+      { baseAngle: -0.1, yOff: -12, speed: 1.15 },
+      { baseAngle: 0.08, yOff: 22, speed: 0.95 },
+      { baseAngle: 0.28, yOff: 56, speed: 1.05 },
+      { baseAngle: -0.5, yOff: -82, speed: 0.85 },
+      { baseAngle: 0.45, yOff: 84, speed: 0.9 },
+    ];
+    spermSeeds.forEach((s, idx) => {
+      const isWinner = idx === 1;
+      const swimOffset = Math.sin(elapsed * 1.4 * s.speed + idx) * 8;
+      const dist = isWinner
+        ? lerp(225, 86, ovuToFert)
+        : lerp(255 - idx * 14, 114 + idx * 6, ovuToFert) + swimOffset;
+      const sx = cx + dist;
+      const sy = cy + s.yOff * lerp(1, 0.72, ovuToFert);
+      drawSperm(ctx, sx, sy, Math.PI + s.baseAngle * 0.35, elapsed, idx * 1.3, 1.15, alpha * spermFade);
+    });
+  }
+
+  // 5. Clivagem (Dia 1,6 → 3,2): 2 → 4 → 8 blastômeros reais pulsando dentro da zona pelúcida
+  if (fertToCleav > 0.08) {
+    ctx.save();
+    ctx.globalAlpha = clamp01(alpha * fertToCleav);
+    const stageCleav = range(day, 1.7, 2.85); // 0 = 2 células, 0.5 = 4 células, 1 = 8 células
+    const count = stageCleav < 0.33 ? 2 : stageCleav < 0.68 ? 4 : 8;
+    const cellR = count === 2 ? 41 : count === 4 ? 33 : 24.5;
+    const ringR = count === 2 ? 34 : count === 4 ? 36 : 44;
+    const pulse = 1 + Math.sin(elapsed * 2.4) * 0.025;
+
+    for (let i = 0; i < count; i++) {
+      const a = (i / count) * Math.PI * 2 + 0.35 + stageCleav * 0.5;
+      const layerR = count === 8 && i % 2 === 0 ? ringR * 0.48 : ringR;
+      const bx = cx + Math.cos(a) * layerR * pulse;
+      const by = cy + Math.sin(a) * layerR * pulse;
+      drawCell(ctx, bx, by, cellR, "#ffedd5", "#fb923c", "#9a3412", "#431407");
+    }
+    ctx.restore();
+  }
+
+  ctx.restore();
+}
+
+/** Renderiza o quadro exato da progressão contínua para qualquer `day` em [0..28].
+ *  Combina:
+ *  1) Quadros intermediários renderizados na GPU do Colab (se presentes em /assets/embriologia/frames/);
+ *  2) Pranchas médicas reais com deformação biomecânica (mesh-warp 2D, não apenas fade);
+ *  3) Cena viva de atlas para Ovulação → Fecundação → Clivagem (Dia 0 → 3);
+ *  4) Fluxos celulares animados, rótulos clicáveis e alertas clínicos. */
 function renderEmbryoFrame(
   ctx: CanvasRenderingContext2D,
   day: number,
@@ -270,6 +597,7 @@ function renderEmbryoFrame(
   scenario: ClinicalScenarioId,
   hits: CalloutHit[],
   plates: PlateMap,
+  gpuFrames: GpuFrameCache,
 ) {
   hits.length = 0;
   const W = 720;
@@ -278,23 +606,84 @@ function renderEmbryoFrame(
   ctx.fillStyle = "#0b101b";
   ctx.fillRect(0, 0, W, H);
 
-  // Pesos contínuos com sobreposição suave (zero cortes bruscos entre os 6 estágios!)
-  const w1 = 1 - range(day, 3.3, 4.7); // Mórula (Dia 1 → 4,7)
-  const w2 = range(day, 3.3, 4.7) * (1 - range(day, 5.7, 7.1)); // Blastocisto (Dia 3,3 → 7,1)
-  const w3 = range(day, 5.7, 7.1) * (1 - range(day, 8.2, 9.8)); // Implantação (Dia 5,7 → 9,8)
-  const w4 = range(day, 8.2, 9.8) * (1 - range(day, 14.0, 15.6)); // Disco bilaminar (Dia 8,2 → 15,6)
-  const w5 = range(day, 14.0, 15.6) * (1 - range(day, 20.2, 21.8)); // Gastrulação (Dia 14,0 → 21,8)
-  const w6 = range(day, 20.2, 21.8); // Neurulação (Dia 20,2 → 28,0)
+  // Caminho prioritário: se o pacote de quadros intermediários da GPU do Colab estiver presente!
+  const manifest = gpuFrames.manifest;
+  if (manifest && manifest.frames.length > 1) {
+    const t = clamp01((day - manifest.minDay) / Math.max(0.01, manifest.maxDay - manifest.minDay));
+    const idx = Math.min(manifest.frames.length - 1, Math.round(t * (manifest.frames.length - 1)));
+    const img = gpuFrames.images.get(idx);
+    if (img && img.complete && img.naturalWidth > 0) {
+      drawWarpedPlate(ctx, img, 1, 1, 0, { breathe: Math.sin(elapsed * 1.6) });
+    }
+  }
 
+  // Pesos contínuos com sobreposição suave desde o Dia 0 (Ovulação) até o Dia 28 (Neurulação)
+  const wEarly = 1 - range(day, 2.75, 3.65); // Dia 0 → 3,65 (Ovulação → Fecundação → Clivagem)
+  const w1 = range(day, 2.75, 3.65) * (1 - range(day, 3.85, 4.95)); // Mórula
+  const w2 = range(day, 3.85, 4.95) * (1 - range(day, 5.7, 7.1)); // Blastocisto
+  const w3 = range(day, 5.7, 7.1) * (1 - range(day, 8.2, 9.8)); // Implantação
+  const w4 = range(day, 8.2, 9.8) * (1 - range(day, 14.0, 15.6)); // Disco bilaminar
+  const w5 = range(day, 14.0, 15.6) * (1 - range(day, 20.2, 21.8)); // Gastrulação
+  const w6 = range(day, 20.2, 21.8); // Neurulação
+
+  const breathe = Math.sin(elapsed * 1.5);
   const hasPlates = Boolean(plates.morula?.complete && plates.neurulacao?.complete);
   if (hasPlates) {
-    // 1. Pranchas médicas com zoom/enquadramento suave
-    drawPlate(ctx, plates.morula, w1, lerp(0.9, 1.04, range(day, 1, 3.8)));
-    drawPlate(ctx, plates.blastocisto, w2, lerp(0.95, 1.05, range(day, 3.8, 6.2)));
-    drawPlate(ctx, plates.implantacao, w3, lerp(0.96, 1.06, range(day, 6.0, 8.6)));
-    drawPlate(ctx, plates.bilaminar, w4, lerp(0.94, 1.28, range(day, 9.0, 15.0)));
-    drawPlate(ctx, plates.gastrulacao, w5, lerp(0.96, 1.06, range(day, 15.0, 21.0)));
-    drawPlate(ctx, plates.neurulacao, w6, lerp(0.96, 1.05, range(day, 21.0, 28.0)));
+    // 0. Ovulação → Fecundação → Clivagem (pranchas dedicadas se presentes, senão cena atlas viva)
+    if (wEarly > 0.01) {
+      const hasOvuPlate = Boolean(plates.ovulacao?.complete && plates.ovulacao.naturalWidth > 0);
+      const hasFertPlate = Boolean(plates.fecundacao?.complete && plates.fecundacao.naturalWidth > 0);
+      const hasCleavPlate = Boolean(plates.clivagem?.complete && plates.clivagem.naturalWidth > 0);
+      if (hasOvuPlate && hasFertPlate && hasCleavPlate) {
+        const wOvu = wEarly * (1 - range(day, 0.55, 0.95));
+        const wFert = wEarly * range(day, 0.55, 0.95) * (1 - range(day, 1.45, 1.95));
+        const wCleav = wEarly * range(day, 1.45, 1.95);
+        drawWarpedPlate(ctx, plates.ovulacao, wOvu, lerp(0.96, 1.06, range(day, 0, 0.7)), 0, { breathe });
+        drawWarpedPlate(ctx, plates.fecundacao, wFert, lerp(0.95, 1.05, range(day, 0.7, 1.6)), 0, {
+          bulge: Math.sin(range(day, 0.7, 1.6) * Math.PI) * 0.25,
+          breathe,
+        });
+        drawWarpedPlate(ctx, plates.clivagem, wCleav, lerp(0.95, 1.04, range(day, 1.6, 3.0)), 0, {
+          bulge: -range(day, 2.4, 3.2) * 0.3,
+          breathe,
+        });
+      } else {
+        drawEarlyGameteAtlasScene(ctx, day, elapsed, wEarly, showFlows);
+      }
+    }
+
+    // 1. Pranchas médicas reais com deformação biomecânica contínua (mesh-warp, sem cortes secos!)
+    const cavitationBulge = range(day, 3.85, 5.1); // expansão osmótica da blastocele
+    const implantStretch = range(day, 5.7, 7.6); // invasão do sinciciotrofoblasto
+    const gastrPinch = Math.sin(range(day, 14.5, 20.5) * Math.PI); // invaginação na linha primitiva
+    const neuroFold = range(day, 21.0, 27.5); // dobramento das pregas neurais
+
+    drawWarpedPlate(ctx, plates.morula, w1, lerp(0.92, 1.06, range(day, 3.0, 4.3)), 0, {
+      bulge: cavitationBulge * 0.65 - (1 - range(day, 3.0, 3.6)) * 0.25,
+      breathe,
+    });
+    drawWarpedPlate(ctx, plates.blastocisto, w2, lerp(0.92, 1.08, range(day, 4.0, 6.2)), 0, {
+      bulge: (1 - cavitationBulge) * -0.45 + range(day, 5.4, 6.8) * 0.35,
+      stretchY: implantStretch * 0.35,
+      breathe,
+    });
+    drawWarpedPlate(ctx, plates.implantacao, w3, lerp(0.95, 1.08, range(day, 6.0, 8.6)), 0, {
+      stretchY: (1 - implantStretch) * -0.3 + range(day, 7.2, 9.2) * 0.25,
+      breathe,
+    });
+    drawWarpedPlate(ctx, plates.bilaminar, w4, lerp(0.94, 1.24, range(day, 9.0, 15.0)), 0, {
+      pinchX: range(day, 13.5, 15.5) * 0.4,
+      breathe,
+    });
+    drawWarpedPlate(ctx, plates.gastrulacao, w5, lerp(0.96, 1.08, range(day, 15.0, 21.0)), 0, {
+      pinchX: gastrPinch * 0.55,
+      breathe,
+    });
+    drawWarpedPlate(ctx, plates.neurulacao, w6, lerp(0.95, 1.06, range(day, 21.0, 28.0)), 0, {
+      pinchX: neuroFold * 0.35,
+      stretchY: -neuroFold * 0.22,
+      breathe,
+    });
 
     // 2. Fluxos celulares animados sutis sobre as ilustrações reais
     if (showFlows) {
@@ -324,11 +713,22 @@ function renderEmbryoFrame(
         }
       }
       if (w5 > 0.35) {
-        // Setas de invaginação pela linha primitiva
+        // Setas de invaginação pela linha primitiva + partículas migrando
         drawFlowArrow(ctx, 250, 145, 340, 155, 355, 222, "#e2b552", w5 * 0.9);
         drawFlowArrow(ctx, 470, 145, 380, 155, 365, 222, "#e2b552", w5 * 0.9);
         drawFlowArrow(ctx, 342, 240, 260, 244, 195, 244, "#fca5a5", w5 * 0.85);
         drawFlowArrow(ctx, 378, 240, 460, 244, 525, 244, "#fca5a5", w5 * 0.85);
+        for (let i = 0; i < 6; i++) {
+          const u = (elapsed * 0.55 + i / 6) % 1;
+          const side = i % 2 === 0 ? -1 : 1;
+          const px = W / 2 + side * lerp(110, 6, Math.min(1, u * 1.4));
+          const py = u < 0.6 ? lerp(148, 228, u / 0.6) : 238;
+          const mx = u >= 0.6 ? W / 2 + side * lerp(12, 160, (u - 0.6) / 0.4) : px;
+          ctx.beginPath();
+          ctx.arc(mx, py, 3.8, 0, Math.PI * 2);
+          ctx.fillStyle = u < 0.6 ? `rgba(96, 165, 250, ${w5})` : `rgba(248, 113, 113, ${w5})`;
+          ctx.fill();
+        }
       }
       if (w6 > 0.35) {
         // Ondas indutoras da notocorda para o tubo neural
@@ -367,7 +767,31 @@ function renderEmbryoFrame(
     }
 
     // 4. Bússola de orientação e rótulos clicáveis sobre as ilustrações reais
-    if (w1 >= 0.5) {
+    if (wEarly >= 0.5) {
+      if (day < 0.7) {
+        drawOrientationCompass(ctx, "Ovário (Graaf)", "Ampola tubária");
+        if (showLabels) {
+          drawCallout(ctx, 130, 170, 118, 72, "Folículo de Graaf", "#fb7185", hits, "graaf");
+          drawCallout(ctx, 330, 205, 345, 56, "Oócito II + zona pelúcida", "#e2b552", hits, "graaf");
+          drawCallout(ctx, 446, 145, 588, 92, "Corona radiata", "#c084fc", hits, "graaf");
+          drawCallout(ctx, 565, 220, 594, 334, "Espermatozoides capacitados", "#60a5fa", hits, "graaf");
+        }
+      } else if (day < 1.6) {
+        drawOrientationCompass(ctx, "Polo polar", "Reação cortical");
+        if (showLabels) {
+          drawCallout(ctx, 330, 205, 138, 112, "Pró-núcleo feminino", "#fb7185", hits, "graaf");
+          drawCallout(ctx, 390, 205, 588, 112, "Pró-núcleo masculino", "#60a5fa", hits, "graaf");
+          drawCallout(ctx, 456, 205, 596, 278, "Reação acrossômica / cortical", "#38bdf8", hits, "graaf");
+          drawCallout(ctx, 360, 122, 360, 48, "Corpúsculos polares", "#e2b552");
+        }
+      } else {
+        drawOrientationCompass(ctx, "Mitose rápida", "Volume constante");
+        if (showLabels) {
+          drawCallout(ctx, 360, 185, 136, 98, "Blastômeros (2 → 4 → 8)", "#fb923c", hits, "embrioblasto");
+          drawCallout(ctx, 456, 225, 596, 286, "Zona pelúcida intacta", "#e2b552");
+        }
+      }
+    } else if (w1 >= 0.5) {
       drawOrientationCompass(ctx, "Compactação", "Zona pelúcida");
       if (showLabels) {
         drawCallout(ctx, 275, 130, 128, 92, "Células externas (futuro trofoblasto)", "#f472b6", hits, "trofoblasto");
@@ -1249,7 +1673,7 @@ export function EmbryoTimelapse({
     canvas.height = 410 * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // Carrega as 6 pranchas médicas reais uma única vez em memória
+    // Carrega as pranchas médicas reais uma única vez em memória
     const plates: PlateMap = {};
     for (const [key, url] of Object.entries(PLATE_URLS) as [PlateKey, string][]) {
       const img = new window.Image();
@@ -1257,15 +1681,36 @@ export function EmbryoTimelapse({
       plates[key] = img;
     }
 
+    // Detecta opcionalmente a sequência de quadros intermediários gerada pela GPU do Colab
+    const gpuFrames: GpuFrameCache = { manifest: null, images: new Map() };
+    let aborted = false;
+    fetch("/assets/embriologia/frames/manifest.json")
+      .then((res) => (res.ok ? (res.json() as Promise<GpuFrameManifest>) : null))
+      .then((data) => {
+        if (aborted || !data || !Array.isArray(data.frames) || data.frames.length < 2) return;
+        gpuFrames.manifest = data;
+        data.frames.forEach((src, i) => {
+          const im = new window.Image();
+          im.src = src;
+          gpuFrames.images.set(i, im);
+        });
+      })
+      .catch(() => {
+        // Sem pacote de frames da GPU instalado ainda — usa mesh-warp 2D em tempo real
+      });
+
     let raf = 0;
     const t0 = performance.now();
     const draw = (now: number) => {
       const { day: d, showLabels: lbl, showFlows: flw, scenarioId: sc } = renderOpts.current;
-      renderEmbryoFrame(ctx, d, (now - t0) / 1000, lbl, flw, sc, hitsRef.current, plates);
+      renderEmbryoFrame(ctx, d, (now - t0) / 1000, lbl, flw, sc, hitsRef.current, plates, gpuFrames);
       raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      aborted = true;
+      cancelAnimationFrame(raf);
+    };
   }, []);
 
   function findHit(clientX: number, clientY: number): CalloutHit | undefined {
@@ -1300,11 +1745,13 @@ export function EmbryoTimelapse({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-2.5 text-xs">
         <div className="flex items-center gap-2">
           <span className="bg-gold rounded-full px-2.5 py-0.5 font-mono font-semibold text-[#241703]">
-            Dia {Math.round(day)}
+            {day < 0.5 ? "Dia 0 · Ovulação" : `Dia ${Math.round(day)}`}
           </span>
           <span className="font-mono text-white/75">{gestationalWeekLabel(day)}</span>
           <span className="text-white/40">·</span>
-          <span className="font-medium text-white/90">{milestone.week}ª semana embrionária</span>
+          <span className="font-medium text-white/90">
+            {milestone.week === 0 ? "Ovulação e gametas" : `${milestone.week}ª semana embrionária`}
+          </span>
         </div>
         <div className="flex flex-wrap gap-1">
           {WEEK_MARKS.map((w) => (
@@ -1377,7 +1824,7 @@ export function EmbryoTimelapse({
           <button
             type="button"
             onClick={() => {
-              if (!playing && day >= 27.8) onDayChange(1);
+              if (!playing && day >= 27.8) onDayChange(0);
               setPlaying((p) => !p);
             }}
             aria-label={playing ? "Pausar timelapse" : "Reproduzir timelapse contínuo"}
@@ -1399,7 +1846,7 @@ export function EmbryoTimelapse({
           <div className="flex min-w-[180px] flex-1 flex-col gap-1">
             <input
               type="range"
-              min={1}
+              min={0}
               max={28}
               step={0.05}
               value={day}
@@ -1407,14 +1854,14 @@ export function EmbryoTimelapse({
                 setPlaying(false);
                 onDayChange(Number(e.target.value));
               }}
-              aria-label="Barra de desenvolvimento (Dia 1 a Dia 28)"
+              aria-label="Barra de desenvolvimento (Dia 0 a Dia 28)"
               className="accent-gold h-2 w-full cursor-pointer"
             />
             <div className="flex justify-between font-mono text-[10px] text-white/55">
-              <span>Dia 1 · Zigoto</span>
-              <span>Dia 8 · Bilaminar</span>
-              <span>Dia 15 · Gastrulação</span>
-              <span>Dia 21 · Neurulação</span>
+              <span>Dia 0 · Ovulação</span>
+              <span>Dia 5 · Blastocisto</span>
+              <span>Dia 11 · Bilaminar</span>
+              <span>Dia 17 · Gastrulação</span>
               <span>Dia 28</span>
             </div>
           </div>
@@ -1464,10 +1911,10 @@ export function EmbryoTimelapse({
               type="button"
               onClick={() => {
                 setPlaying(false);
-                onDayChange(1);
+                onDayChange(0);
               }}
-              aria-label="Voltar ao Dia 1"
-              title="Voltar ao Dia 1"
+              aria-label="Voltar ao Dia 0 (Ovulação)"
+              title="Voltar ao Dia 0 (Ovulação)"
               className="grid size-9 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20"
             >
               <RotateCcw className="size-3.5" aria-hidden="true" />
