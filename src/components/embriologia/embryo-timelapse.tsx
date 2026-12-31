@@ -8,6 +8,7 @@ import {
   ChevronRight,
   Compass,
   HelpCircle,
+  MapPin,
   Maximize2,
   Minimize2,
   Pause,
@@ -267,6 +268,53 @@ interface SpriteSequenceManifest {
 interface SpriteSequenceCache {
   manifest: SpriteSequenceManifest | null;
   sheets: Map<string, HTMLImageElement>;
+}
+
+interface VideoSequenceSpec {
+  readonly id: string;
+  readonly dayStart: number;
+  readonly dayEnd: number;
+  readonly videoUrl: string;
+  readonly fps: number;
+  readonly durationSec: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+interface VideoSequenceManifest {
+  readonly version: number;
+  readonly fps: number;
+  readonly sequences: readonly VideoSequenceSpec[];
+}
+
+interface VideoSequenceCache {
+  manifest: VideoSequenceManifest | null;
+  videos: Map<string, HTMLVideoElement>;
+}
+
+function drawVideoFrame(
+  ctx: CanvasRenderingContext2D,
+  video: HTMLVideoElement,
+  alpha: number,
+  zoom = 1,
+) {
+  if (alpha < 0.01 || video.readyState < 2 || video.videoWidth === 0) return false;
+  const W = 720;
+  const H = 410;
+  const aspect = video.videoWidth / Math.max(1, video.videoHeight);
+  let drawH = H * 0.98 * zoom;
+  let drawW = drawH * aspect;
+  if (drawW > W * 0.98 * zoom) {
+    drawW = W * 0.98 * zoom;
+    drawH = drawW / aspect;
+  }
+  ctx.save();
+  ctx.globalAlpha = clamp01(alpha);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(video, (W - drawW) / 2, (H - drawH) / 2, drawW, drawH);
+  ctx.restore();
+  return true;
 }
 
 interface GpuFrameManifest {
@@ -664,6 +712,9 @@ function renderEmbryoFrame(
   plates: PlateMap,
   gpuFrames: GpuFrameCache,
   spriteSeqs: SpriteSequenceCache,
+  videoSeqs: VideoSequenceCache,
+  playing: boolean,
+  speed: PlaybackSpeed,
 ) {
   hits.length = 0;
   const W = 720;
@@ -684,10 +735,76 @@ function renderEmbryoFrame(
   const breathe = Math.sin(elapsed * 1.5);
   const hasPlates = Boolean(plates.morula?.complete && plates.neurulacao?.complete);
 
-  // Caminho prioritário 1: Sequências de Sprite Sheets 60fps pintadas na GPU do Colab (Dia 0 → Dia 28!)
-  // Inclui cross-blend suave entre sequências vizinhas (janela de ±0,28 dia) para zero cortes secos!
+  // Caminho prioritário 0: Vídeos HD 60 FPS (H.264, 768×768) gerados na GPU do Colab!
+  // Decodificação por hardware a 60fps reais e nitidez máxima em Tela Cheia.
   let drewMorphSequence = false;
-  if (spriteSeqs.manifest && spriteSeqs.manifest.sequences.length > 0) {
+  if (videoSeqs.manifest && videoSeqs.manifest.sequences.length > 0) {
+    const seqs = videoSeqs.manifest.sequences;
+    const foundIdx = seqs.findIndex((s) => day >= s.dayStart && day < s.dayEnd);
+    const activeIdx = foundIdx >= 0 ? foundIdx : seqs.length - 1;
+    const activeSeq = seqs[activeIdx]!;
+    const activeVideo = videoSeqs.videos.get(activeSeq.id);
+
+    // Pausa vídeos inativos para poupar decodificação
+    for (const [id, vid] of videoSeqs.videos.entries()) {
+      if (id !== activeSeq.id && !vid.paused) {
+        vid.pause();
+      }
+    }
+
+    if (activeVideo && activeVideo.readyState >= 2) {
+      const span = Math.max(0.01, activeSeq.dayEnd - activeSeq.dayStart);
+      const t = clamp01((day - activeSeq.dayStart) / span);
+      const dur = Number.isFinite(activeVideo.duration) && activeVideo.duration > 0
+        ? activeVideo.duration
+        : activeSeq.durationSec;
+      const targetTime = Math.min(Math.max(0, t * dur), Math.max(0, dur - 0.016));
+
+      if (playing) {
+        const m = milestoneAtDay(day);
+        const daysPerSec = (Math.max(0.05, m.dayEnd - m.dayStart) / m.minDurationSec) * speed;
+        const desiredRate = Math.max(0.25, Math.min(4, (daysPerSec / span) * dur));
+        if (Math.abs(activeVideo.playbackRate - desiredRate) > 0.05) {
+          activeVideo.playbackRate = desiredRate;
+        }
+        if (Math.abs(activeVideo.currentTime - targetTime) > 0.16) {
+          activeVideo.currentTime = targetTime;
+        }
+        if (activeVideo.paused) {
+          void activeVideo.play().catch(() => {
+            // Autoplay bloqueado em ambiente headless; continua por seek
+          });
+        }
+      } else {
+        if (!activeVideo.paused) activeVideo.pause();
+        if (Math.abs(activeVideo.currentTime - targetTime) > 0.015) {
+          activeVideo.currentTime = targetTime;
+        }
+      }
+
+      const zoom = journeyStateAtDay(day, scenario).zoom2d * (1 + breathe * 0.006);
+      const nextSeq = seqs[activeIdx + 1];
+      const nextVideo = nextSeq ? videoSeqs.videos.get(nextSeq.id) : undefined;
+      const blendWindow = Math.min(0.26, span * 0.14);
+      const distToEnd = activeSeq.dayEnd - day;
+      const nextBlend =
+        nextSeq && nextVideo && nextVideo.readyState >= 2 && distToEnd < blendWindow
+          ? smooth(1 - distToEnd / blendWindow) * 0.55
+          : 0;
+
+      if (nextBlend > 0.01 && nextVideo && nextVideo.currentTime > 0.03) {
+        nextVideo.currentTime = 0;
+      }
+
+      drewMorphSequence = drawVideoFrame(ctx, activeVideo, 1 - nextBlend * 0.35, zoom);
+      if (nextBlend > 0.01 && nextVideo) {
+        drawVideoFrame(ctx, nextVideo, nextBlend, zoom);
+      }
+    }
+  }
+
+  // Caminho prioritário 1: Sequências de Sprite Sheets 60fps pintadas na GPU do Colab (fallback)
+  if (!drewMorphSequence && spriteSeqs.manifest && spriteSeqs.manifest.sequences.length > 0) {
     const seqs = spriteSeqs.manifest.sequences;
     const activeIdx = Math.max(
       0,
@@ -1776,10 +1893,13 @@ export function EmbryoTimelapse({
   onStructurePick,
 }: EmbryoTimelapseProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const hitsRef = useRef<CalloutHit[]>([]);
+  const transformRef = useRef({ scale: 1, offsetX: 0, offsetY: 0, dpr: 1 });
   const [playing, setPlaying] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [showFsMap, setShowFsMap] = useState(false);
   const [speed, setSpeed] = useState<PlaybackSpeed>(0.75);
   const [autoPause, setAutoPause] = useState(false);
   const [pausedAtStepEnd, setPausedAtStepEnd] = useState(false);
@@ -1787,6 +1907,7 @@ export function EmbryoTimelapse({
   const [showLabels, setShowLabels] = useState(true);
   const [showFlows, setShowFlows] = useState(true);
   const [hoverClickable, setHoverClickable] = useState(false);
+  const [hasHdVideo, setHasHdVideo] = useState(false);
 
   useEffect(() => {
     const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
@@ -1826,7 +1947,8 @@ export function EmbryoTimelapse({
     const tick = (now: number) => {
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
-      const res = advanceDayByPace(dayRef.current, dt, speed);
+      const res = advanceDayByPace(dayRef.current, dt, speed, autoPauseRef.current);
+      dayRef.current = res.nextDay;
       onDayChange(res.nextDay);
       if (res.ended) {
         setPlaying(false);
@@ -1843,11 +1965,12 @@ export function EmbryoTimelapse({
     return () => cancelAnimationFrame(raf);
   }, [playing, speed, onDayChange]);
 
-  // Loop de renderização em 60fps para manter as células e fluxos vivos mesmo pausado!
-  const renderOpts = useRef({ day, showLabels, showFlows, scenarioId });
-  renderOpts.current = { day, showLabels, showFlows, scenarioId };
+  // Loop de renderização em 60fps com redimensionamento dinâmico em DPI nativo (nítido em Tela Cheia!)
+  const renderOpts = useRef({ day, showLabels, showFlows, scenarioId, playing, speed });
+  renderOpts.current = { day, showLabels, showFlows, scenarioId, playing, speed };
   useEffect(() => {
     const canvas = canvasRef.current;
+    const stage = stageRef.current;
     if (!canvas) return;
     let ctx: CanvasRenderingContext2D | null = null;
     try {
@@ -1857,10 +1980,27 @@ export function EmbryoTimelapse({
     }
     if (!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = 720 * dpr;
-    canvas.height = 410 * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const syncCanvasSize = () => {
+      const rect = stage?.getBoundingClientRect();
+      const cssW = Math.max(320, rect?.width || 720);
+      const cssH = Math.max(200, rect?.height || 410);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const targetW = Math.round(cssW * dpr);
+      const targetH = Math.round(cssH * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+      const scale = Math.min(targetW / 720, targetH / 410);
+      const offsetX = (targetW - 720 * scale) / 2;
+      const offsetY = (targetH - 410 * scale) / 2;
+      transformRef.current = { scale, offsetX, offsetY, dpr };
+    };
+
+    syncCanvasSize();
+    const ro = typeof ResizeObserver !== "undefined" && stage ? new ResizeObserver(syncCanvasSize) : null;
+    if (ro && stage) ro.observe(stage);
+    window.addEventListener("resize", syncCanvasSize);
 
     // Carrega as pranchas médicas reais uma única vez em memória
     const plates: PlateMap = {};
@@ -1870,10 +2010,32 @@ export function EmbryoTimelapse({
       plates[key] = img;
     }
 
-    // Carrega sequências de Sprite Sheets 60fps pintadas na GPU do Colab (/assets/embriologia/sprites/manifest.json)
+    // Carrega vídeos HD 60 FPS (prioridade 0), Sprite Sheets (prioridade 1) e frames (fallback)
+    const videoSeqs: VideoSequenceCache = { manifest: null, videos: new Map() };
     const spriteSeqs: SpriteSequenceCache = { manifest: null, sheets: new Map() };
     const gpuFrames: GpuFrameCache = { manifest: null, images: new Map() };
     let aborted = false;
+
+    fetch("/assets/embriologia/videos/manifest.json")
+      .then((res) => (res.ok ? (res.json() as Promise<VideoSequenceManifest>) : null))
+      .then((data) => {
+        if (aborted || !data || !Array.isArray(data.sequences) || data.sequences.length === 0) return;
+        videoSeqs.manifest = data;
+        setHasHdVideo(true);
+        data.sequences.forEach((seq) => {
+          const vid = document.createElement("video");
+          vid.src = seq.videoUrl;
+          vid.muted = true;
+          vid.playsInline = true;
+          vid.preload = "auto";
+          vid.crossOrigin = "anonymous";
+          vid.load();
+          videoSeqs.videos.set(seq.id, vid);
+        });
+      })
+      .catch(() => {
+        // Sem pacote de vídeos HD 60 FPS ainda — usa sprite sheets
+      });
 
     fetch("/assets/embriologia/sprites/manifest.json")
       .then((res) => (res.ok ? (res.json() as Promise<SpriteSequenceManifest>) : null))
@@ -1909,17 +2071,48 @@ export function EmbryoTimelapse({
     let smoothDay = renderOpts.current.day;
     const t0 = performance.now();
     const draw = (now: number) => {
-      const { day: d, showLabels: lbl, showFlows: flw, scenarioId: sc } = renderOpts.current;
-      // Suavização exponencial a 60fps para o scrubber e saltos deslizarem sem trancos!
+      const { day: d, showLabels: lbl, showFlows: flw, scenarioId: sc, playing: isPlaying, speed: spd } =
+        renderOpts.current;
+      // Quando está tocando, usa o dia exato para sincronia perfeita com o decodificador 60fps;
+      // quando o aluno arrasta o scrubber, aplica suavização exponencial sem trancos!
       const diff = d - smoothDay;
-      smoothDay = Math.abs(diff) > 3.5 || Math.abs(diff) < 0.0005 ? d : smoothDay + diff * 0.24;
-      renderEmbryoFrame(ctx, smoothDay, (now - t0) / 1000, lbl, flw, sc, hitsRef.current, plates, gpuFrames, spriteSeqs);
+      smoothDay =
+        isPlaying || Math.abs(diff) > 3.5 || Math.abs(diff) < 0.0005 ? d : smoothDay + diff * 0.24;
+
+      const { scale, offsetX, offsetY } = transformRef.current;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = "#0b101b";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.setTransform(scale, 0, 0, scale, offsetX, offsetY);
+
+      renderEmbryoFrame(
+        ctx,
+        smoothDay,
+        (now - t0) / 1000,
+        lbl,
+        flw,
+        sc,
+        hitsRef.current,
+        plates,
+        gpuFrames,
+        spriteSeqs,
+        videoSeqs,
+        isPlaying,
+        spd,
+      );
       raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw);
     return () => {
       aborted = true;
       cancelAnimationFrame(raf);
+      ro?.disconnect();
+      window.removeEventListener("resize", syncCanvasSize);
+      for (const vid of videoSeqs.videos.values()) {
+        vid.pause();
+        vid.removeAttribute("src");
+        vid.load();
+      }
     };
   }, []);
 
@@ -1927,27 +2120,53 @@ export function EmbryoTimelapse({
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
     const rect = canvas.getBoundingClientRect();
-    const x = ((clientX - rect.left) / rect.width) * 720;
-    const y = ((clientY - rect.top) / rect.height) * 410;
+    if (rect.width <= 0 || rect.height <= 0) return undefined;
+    const { scale, offsetX, offsetY } = transformRef.current;
+    const px = ((clientX - rect.left) / rect.width) * canvas.width;
+    const py = ((clientY - rect.top) / rect.height) * canvas.height;
+    const x = (px - offsetX) / Math.max(0.001, scale);
+    const y = (py - offsetY) / Math.max(0.001, scale);
     return hitsRef.current.find(
       (h) => x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h,
     );
+  }
+
+  function handlePlayToggle() {
+    if (playing) {
+      setPlaying(false);
+      return;
+    }
+    if (day >= 27.85) {
+      dayRef.current = 0;
+      onDayChange(0);
+    } else if (pausedAtStepEnd) {
+      const nextStart = Math.min(28, milestone.dayEnd + 0.001);
+      dayRef.current = nextStart;
+      onDayChange(nextStart);
+    }
+    setPausedAtStepEnd(false);
+    setPlaying(true);
   }
 
   function selectScenario(id: ClinicalScenarioId) {
     onScenarioChange(id);
     if (id !== "normal") {
       setPlaying(false);
-      onDayChange(scenarioById(id).day);
+      setPausedAtStepEnd(false);
+      const targetDay = scenarioById(id).day;
+      dayRef.current = targetDay;
+      onDayChange(targetDay);
     }
   }
 
   function jumpToMilestone(index: number) {
     const target = TIMELAPSE_MILESTONES[Math.max(0, Math.min(TIMELAPSE_MILESTONES.length - 1, index))];
     if (!target) return;
+    const targetDay = target.dayStart + Math.min(0.02, (target.dayEnd - target.dayStart) * 0.05);
     setPlaying(false);
     setPausedAtStepEnd(false);
-    onDayChange(target.dayStart + (target.dayEnd - target.dayStart) * 0.35);
+    dayRef.current = targetDay;
+    onDayChange(targetDay);
   }
 
   function cycleSpeed() {
@@ -1955,20 +2174,23 @@ export function EmbryoTimelapse({
     setSpeed(PLAYBACK_SPEEDS[(idx + 1) % PLAYBACK_SPEEDS.length]!);
   }
 
+  const stageProgressPct = Math.round(
+    clamp01((day - milestone.dayStart) / Math.max(0.05, milestone.dayEnd - milestone.dayStart)) * 100,
+  );
+
   return (
     <div
       ref={containerRef}
       className={cn(
         "bg-night rounded-panel overflow-hidden text-white",
-        isFullscreen && "flex flex-col justify-between rounded-none overflow-y-auto",
+        isFullscreen && "flex h-screen w-screen flex-col justify-between rounded-none overflow-hidden",
       )}
       tabIndex={0}
       onKeyDown={(e) => {
         if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
         if (e.code === "Space") {
           e.preventDefault();
-          setPausedAtStepEnd(false);
-          setPlaying((p) => !p);
+          handlePlayToggle();
         } else if (e.code === "ArrowRight") {
           e.preventDefault();
           jumpToMilestone(milestoneIdx + 1);
@@ -1982,24 +2204,31 @@ export function EmbryoTimelapse({
       }}
     >
       {/* Cabeçalho do dia atual no timelapse */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-2.5 text-xs">
-        <div className="flex items-center gap-2">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-2.5 text-xs">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="bg-gold rounded-full px-2.5 py-0.5 font-mono font-semibold text-[#241703]">
             {day < 0.5 ? "Dia 0 · Ovulação" : `Dia ${Math.round(day)}`}
           </span>
           <span className="font-mono text-white/75">{gestationalWeekLabel(day)}</span>
           <span className="text-white/40">·</span>
-          <span className="font-medium text-white/90">
-            {milestone.week === 0 ? "Ovulação e gametas" : `${milestone.week}ª semana embrionária`}
+          <span className="font-medium text-white/95">
+            {isFullscreen ? milestone.title : milestone.week === 0 ? "Ovulação e gametas" : `${milestone.week}ª semana embrionária`}
           </span>
+          {hasHdVideo ? (
+            <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">
+              HD 60 FPS
+            </span>
+          ) : null}
         </div>
-        <div className="flex flex-wrap gap-1">
+        <div className="flex flex-wrap items-center gap-1">
           {WEEK_MARKS.map((w) => (
             <button
               key={w.week}
               type="button"
               onClick={() => {
                 setPlaying(false);
+                setPausedAtStepEnd(false);
+                dayRef.current = w.day;
                 onDayChange(w.day);
               }}
               aria-pressed={milestone.week === w.week}
@@ -2013,11 +2242,29 @@ export function EmbryoTimelapse({
               {w.label}
             </button>
           ))}
+          {isFullscreen ? (
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              aria-label="Sair da tela cheia"
+              title="Sair da tela cheia (Esc ou F)"
+              className="ml-1 inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-white hover:bg-white/25"
+            >
+              <Minimize2 className="size-3.5" aria-hidden="true" />
+              Sair
+            </button>
+          ) : null}
         </div>
       </div>
 
-      {/* Palco do Timelapse contínuo */}
-      <div className={cn("relative aspect-[720/410] w-full bg-[#0b101b]", isFullscreen && "max-h-[68vh] mx-auto")}>
+      {/* Palco do Timelapse contínuo — redimensiona em DPI nativo para nitidez total em Tela Cheia */}
+      <div
+        ref={stageRef}
+        className={cn(
+          "relative w-full bg-[#0b101b]",
+          isFullscreen ? "min-h-0 flex-1" : "aspect-[720/410]",
+        )}
+      >
         <canvas
           ref={canvasRef}
           onPointerMove={(e) => setHoverClickable(Boolean(findHit(e.clientX, e.clientY)))}
@@ -2029,71 +2276,143 @@ export function EmbryoTimelapse({
           className={cn("block size-full", hoverClickable && "cursor-pointer")}
           aria-label={`Timelapse contínuo do desenvolvimento embrionário — Dia ${Math.round(day)}`}
         />
-        <button
-          type="button"
-          onClick={toggleFullscreen}
-          aria-label={isFullscreen ? "Sair da tela cheia" : "Abrir animação 2D em tela cheia"}
-          title={isFullscreen ? "Sair da tela cheia (F)" : "Tela cheia (F)"}
-          className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-3 py-1.5 text-[11px] font-medium text-white/90 backdrop-blur hover:bg-black/85"
-        >
-          {isFullscreen ? <Minimize2 className="size-3.5" aria-hidden="true" /> : <Maximize2 className="size-3.5" aria-hidden="true" />}
-          {isFullscreen ? "Sair" : "Tela cheia"}
-        </button>
-      </div>
 
-      {/* Mini-mapa anatômico de localização (Onde | Quando | O que acontece) */}
-      <AnatomicalLocationMap
-        state={journey}
-        onJumpDay={(targetDay) => {
-          setPlaying(false);
-          onDayChange(targetDay);
-        }}
-      />
-
-      {/* Legenda universal de cores dos folhetos */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-black/25 px-4 py-2 text-[11px] text-white/75">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="size-2.5 rounded-full bg-[#60a5fa]" aria-hidden="true" />
-            Epiblasto / Ectoderma
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="size-2.5 rounded-full bg-[#f87171]" aria-hidden="true" />
-            Mesoderma
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="size-2.5 rounded-full bg-[#fbbf24]" aria-hidden="true" />
-            Hipoblasto / Endoderma
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="size-2.5 rounded-full bg-[#c084fc]" aria-hidden="true" />
-            Crista neural
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="size-2.5 rounded-full bg-[#f472b6]" aria-hidden="true" />
-            Trofoblasto / Córion
-          </span>
-        </div>
-        <span className="text-white/50">Toque em qualquer rótulo para abrir a ficha</span>
-      </div>
-
-      {/* Barra contínua de desenvolvimento (Dia 1 → Dia 28) */}
-      <div className="space-y-3 border-t border-white/10 px-4 py-3.5">
-        <div className="flex flex-wrap items-center gap-2.5">
+        {!isFullscreen ? (
           <button
             type="button"
-            onClick={() => {
-              setPausedAtStepEnd(false);
-              if (!playing && day >= 27.8) onDayChange(0);
-              else if (!playing && pausedAtStepEnd) onDayChange(Math.min(28, day + 0.02));
-              setPlaying((p) => !p);
-            }}
-            aria-label={playing ? "Pausar timelapse" : "Reproduzir timelapse contínuo"}
-            className="bg-gold inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold text-[#241703]"
+            onClick={toggleFullscreen}
+            aria-label="Abrir animação 2D em tela cheia"
+            title="Tela cheia (F)"
+            className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-3 py-1.5 text-[11px] font-medium text-white/90 backdrop-blur hover:bg-black/85"
           >
-            {playing ? <Pause className="size-3.5" aria-hidden="true" /> : <Play className="size-3.5" aria-hidden="true" />}
-            {playing ? "Pausar" : pausedAtStepEnd ? "Continuar" : "Assistir timelapse"}
+            <Maximize2 className="size-3.5" aria-hidden="true" />
+            Tela cheia
           </button>
+        ) : null}
+
+        {/* Aviso flutuante discreto quando pausa automática conclui uma etapa */}
+        {pausedAtStepEnd ? (
+          <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-3 rounded-full border border-gold/40 bg-[#0b101b]/90 px-4 py-2 text-xs shadow-xl backdrop-blur">
+            <span className="font-medium text-gold">
+              Etapa {milestoneIdx + 1}/{TIMELAPSE_MILESTONES.length} concluída
+            </span>
+            <button
+              type="button"
+              onClick={handlePlayToggle}
+              className="bg-gold inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold text-[#241703]"
+            >
+              <Play className="size-3" aria-hidden="true" />
+              Continuar
+            </button>
+          </div>
+        ) : null}
+
+        {/* Painel flutuante opcional em Tela Cheia: "O que está acontecendo?" */}
+        {isFullscreen && showWhatHappens ? (
+          <div className="absolute right-4 bottom-4 max-w-md rounded-2xl border border-white/15 bg-[#0b101b]/92 p-4 text-xs leading-relaxed text-white/90 shadow-2xl backdrop-blur">
+            <p className="font-mono text-[10px] text-gold">
+              Marco {milestoneIdx + 1}/{TIMELAPSE_MILESTONES.length} · {journey.where}
+            </p>
+            <h3 className="mt-0.5 text-sm font-semibold text-white">{milestone.title}</h3>
+            <p className="mt-1.5 text-white/85">{milestone.explanation}</p>
+            <p className="mt-2 border-t border-white/10 pt-2 text-white/80">{milestone.mechanismDetail}</p>
+            <p className="mt-1.5 font-mono text-[10px] text-white/55">Fonte: {milestone.source}</p>
+          </div>
+        ) : null}
+
+        {/* Mini-mapa anatômico flutuante opcional em Tela Cheia */}
+        {isFullscreen && showFsMap ? (
+          <div className="absolute bottom-4 left-4 w-[min(460px,90vw)] overflow-hidden rounded-2xl border border-white/15 bg-[#0b101b]/92 shadow-2xl backdrop-blur">
+            <AnatomicalLocationMap
+              state={journey}
+              onJumpDay={(targetDay) => {
+                setPlaying(false);
+                setPausedAtStepEnd(false);
+                dayRef.current = targetDay;
+                onDayChange(targetDay);
+              }}
+            />
+          </div>
+        ) : null}
+      </div>
+
+      {/* Mini-mapa anatômico (modo normal) */}
+      {!isFullscreen ? (
+        <AnatomicalLocationMap
+          state={journey}
+          onJumpDay={(targetDay) => {
+            setPlaying(false);
+            setPausedAtStepEnd(false);
+            dayRef.current = targetDay;
+            onDayChange(targetDay);
+          }}
+        />
+      ) : null}
+
+      {/* Legenda universal de cores dos folhetos (modo normal) */}
+      {!isFullscreen ? (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-black/25 px-4 py-2 text-[11px] text-white/75">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="size-2.5 rounded-full bg-[#60a5fa]" aria-hidden="true" />
+              Epiblasto / Ectoderma
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="size-2.5 rounded-full bg-[#f87171]" aria-hidden="true" />
+              Mesoderma
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="size-2.5 rounded-full bg-[#fbbf24]" aria-hidden="true" />
+              Hipoblasto / Endoderma
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="size-2.5 rounded-full bg-[#c084fc]" aria-hidden="true" />
+              Crista neural
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="size-2.5 rounded-full bg-[#f472b6]" aria-hidden="true" />
+              Trofoblasto / Córion
+            </span>
+          </div>
+          <span className="text-white/50">Toque em qualquer rótulo para abrir a ficha</span>
+        </div>
+      ) : null}
+
+      {/* Barra contínua de desenvolvimento (Dia 0 → Dia 28) — funciona limpa em modo normal e Tela Cheia */}
+      <div className={cn("shrink-0 space-y-3 border-t border-white/10 px-4", isFullscreen ? "bg-[#0d1322] py-3" : "py-3.5")}>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => jumpToMilestone(milestoneIdx - 1)}
+              disabled={milestoneIdx <= 0}
+              aria-label="Marco anterior"
+              title="Etapa anterior (←)"
+              className="grid size-9 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 disabled:opacity-35"
+            >
+              <ChevronLeft className="size-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={handlePlayToggle}
+              aria-label={playing ? "Pausar timelapse" : "Reproduzir timelapse contínuo"}
+              title="Reproduzir / Pausar (Espaço)"
+              className="bg-gold inline-flex min-h-9 items-center gap-1.5 rounded-full px-4 text-xs font-semibold text-[#241703]"
+            >
+              {playing ? <Pause className="size-3.5" aria-hidden="true" /> : <Play className="size-3.5" aria-hidden="true" />}
+              {playing ? "Pausar" : pausedAtStepEnd ? "Continuar" : "Assistir"}
+            </button>
+            <button
+              type="button"
+              onClick={() => jumpToMilestone(milestoneIdx + 1)}
+              disabled={milestoneIdx >= TIMELAPSE_MILESTONES.length - 1}
+              aria-label="Próximo marco"
+              title="Próxima etapa (→)"
+              className="grid size-9 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 disabled:opacity-35"
+            >
+              <ChevronRight className="size-4" aria-hidden="true" />
+            </button>
+          </div>
 
           <button
             type="button"
@@ -2112,9 +2431,14 @@ export function EmbryoTimelapse({
               setAutoPause((v) => !v);
               setPausedAtStepEnd(false);
             }}
+            title={
+              autoPause
+                ? "Ativo: pausa automaticamente ao concluir cada etapa"
+                : "Desligado: reprodução contínua do Dia 0 ao Dia 28"
+            }
             className={cn(
-              "inline-flex min-h-9 items-center gap-1 rounded-full px-2.5 text-xs font-medium",
-              autoPause ? "bg-gold/25 text-gold ring-1 ring-gold/50" : "bg-white/10 text-white/70 hover:bg-white/20",
+              "inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors",
+              autoPause ? "bg-gold/25 text-gold ring-1 ring-gold/50" : "bg-white/10 text-white/75 hover:bg-white/20",
             )}
           >
             Pausar por etapa
@@ -2125,11 +2449,14 @@ export function EmbryoTimelapse({
               type="range"
               min={0}
               max={28}
-              step={0.05}
+              step={0.02}
               value={day}
               onChange={(e) => {
+                const next = Number(e.target.value);
                 setPlaying(false);
-                onDayChange(Number(e.target.value));
+                setPausedAtStepEnd(false);
+                dayRef.current = next;
+                onDayChange(next);
               }}
               aria-label="Barra de desenvolvimento (Dia 0 a Dia 28)"
               className="accent-gold h-2 w-full cursor-pointer"
@@ -2139,11 +2466,39 @@ export function EmbryoTimelapse({
               <span>Dia 5 · Blastocisto</span>
               <span>Dia 11 · Bilaminar</span>
               <span>Dia 17 · Gastrulação</span>
-              <span>Dia 28</span>
+              <span>Dia 28 ({stageProgressPct}%)</span>
             </div>
           </div>
 
           <div className="flex items-center gap-1.5">
+            {isFullscreen ? (
+              <>
+                <button
+                  type="button"
+                  aria-pressed={showFsMap}
+                  onClick={() => setShowFsMap((v) => !v)}
+                  className={cn(
+                    "inline-flex min-h-9 items-center gap-1 rounded-full px-2.5 text-xs font-medium",
+                    showFsMap ? "bg-white/20 text-white" : "bg-white/10 text-white/65 hover:bg-white/20",
+                  )}
+                >
+                  <MapPin className="size-3.5" aria-hidden="true" />
+                  Mapa
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={showWhatHappens}
+                  onClick={() => setShowWhatHappens((v) => !v)}
+                  className={cn(
+                    "inline-flex min-h-9 items-center gap-1 rounded-full px-2.5 text-xs font-medium",
+                    showWhatHappens ? "bg-white text-[#0b101b]" : "bg-white/10 text-white/80 hover:bg-white/20",
+                  )}
+                >
+                  <HelpCircle className="size-3.5" aria-hidden="true" />
+                  Explicação
+                </button>
+              </>
+            ) : null}
             <button
               type="button"
               aria-pressed={showLabels}
@@ -2188,6 +2543,8 @@ export function EmbryoTimelapse({
               type="button"
               onClick={() => {
                 setPlaying(false);
+                setPausedAtStepEnd(false);
+                dayRef.current = 0;
                 onDayChange(0);
               }}
               aria-label="Voltar ao Dia 0 (Ovulação)"
@@ -2199,108 +2556,87 @@ export function EmbryoTimelapse({
           </div>
         </div>
 
-        {/* Narração detalhada do marco atual */}
-        <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p className="font-mono text-[11px] text-white/60">
-                Marco {milestoneIdx + 1} de {TIMELAPSE_MILESTONES.length} · ~{milestone.minDurationSec}s · {milestone.process}
-              </p>
-              <h3 className="text-gold mt-0.5 text-sm font-semibold">{milestone.title}</h3>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                aria-expanded={showWhatHappens}
-                onClick={() => setShowWhatHappens((v) => !v)}
-                className={cn(
-                  "inline-flex min-h-8 items-center gap-1 rounded-full px-3 text-xs font-medium transition-colors",
-                  showWhatHappens
-                    ? "bg-white text-[#0b101b]"
-                    : "bg-white/10 text-white/85 hover:bg-white/20",
-                )}
-              >
-                <HelpCircle className="size-3.5" aria-hidden="true" />
-                O que está acontecendo?
-              </button>
-              <button
-                type="button"
-                onClick={() => jumpToMilestone(milestoneIdx - 1)}
-                disabled={milestoneIdx <= 0}
-                aria-label="Marco anterior"
-                className="grid size-8 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 disabled:opacity-35"
-              >
-                <ChevronLeft className="size-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => jumpToMilestone(milestoneIdx + 1)}
-                disabled={milestoneIdx >= TIMELAPSE_MILESTONES.length - 1}
-                aria-label="Próximo marco"
-                className="grid size-8 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 disabled:opacity-35"
-              >
-                <ChevronRight className="size-4" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-          {pausedAtStepEnd ? (
-            <p className="mt-2 rounded-lg bg-gold/15 px-3 py-1.5 text-xs font-medium text-gold">
-              Etapa concluída (pausa automática) — clique em &ldquo;Continuar&rdquo; ou na seta &ldquo;Próximo&rdquo;.
-            </p>
-          ) : null}
-          <p className="mt-1.5 text-xs leading-relaxed text-white/85">{milestone.explanation}</p>
-          {showWhatHappens ? (
-            <div className="mt-2.5 rounded-lg border border-white/10 bg-black/30 p-3 text-xs leading-relaxed text-white/85">
-              <p>{milestone.mechanismDetail}</p>
-              <p className="mt-1.5 font-mono text-[11px] text-white/55">Fonte: {milestone.source}</p>
-            </div>
-          ) : null}
-          {milestone.clinical ? (
-            <p className="mt-2 border-t border-white/10 pt-2 text-xs text-white/75">
-              <strong className="text-white">Correlação clínica:</strong> {milestone.clinical}
-            </p>
-          ) : null}
-        </div>
-
-        {/* Simulador clínico: "E se der errado?" */}
-        <div className="rounded-xl border border-white/10 bg-black/25 p-3.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/90">
-              <AlertTriangle className="text-gold size-3.5" aria-hidden="true" />
-              E se der errado? (Simulador clínico)
-            </span>
-            <div className="flex flex-wrap gap-1.5">
-              {CLINICAL_SCENARIOS.map((sc) => (
+        {/* Narração detalhada do marco atual (modo normal; em tela cheia aparece pelo botão "Explicação") */}
+        {!isFullscreen ? (
+          <>
+            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="font-mono text-[11px] text-white/60">
+                    Marco {milestoneIdx + 1} de {TIMELAPSE_MILESTONES.length} · ~{milestone.minDurationSec}s · {milestone.process}
+                  </p>
+                  <h3 className="text-gold mt-0.5 text-sm font-semibold">{milestone.title}</h3>
+                </div>
                 <button
-                  key={sc.id}
                   type="button"
-                  aria-pressed={scenarioId === sc.id}
-                  onClick={() => selectScenario(sc.id)}
+                  aria-expanded={showWhatHappens}
+                  onClick={() => setShowWhatHappens((v) => !v)}
                   className={cn(
-                    "rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors",
-                    scenarioId === sc.id
-                      ? sc.id === "normal"
-                        ? "bg-white text-[#0b101b]"
-                        : "bg-[#ef4444] text-white"
-                      : "bg-white/10 text-white/75 hover:bg-white/20",
+                    "inline-flex min-h-8 items-center gap-1 rounded-full px-3 text-xs font-medium transition-colors",
+                    showWhatHappens
+                      ? "bg-white text-[#0b101b]"
+                      : "bg-white/10 text-white/85 hover:bg-white/20",
                   )}
                 >
-                  {sc.shortLabel}
+                  <HelpCircle className="size-3.5" aria-hidden="true" />
+                  O que está acontecendo?
                 </button>
-              ))}
+              </div>
+              <p className="mt-1.5 text-xs leading-relaxed text-white/85">{milestone.explanation}</p>
+              {showWhatHappens ? (
+                <div className="mt-2.5 rounded-lg border border-white/10 bg-black/30 p-3 text-xs leading-relaxed text-white/85">
+                  <p>{milestone.mechanismDetail}</p>
+                  <p className="mt-1.5 font-mono text-[11px] text-white/55">Fonte: {milestone.source}</p>
+                </div>
+              ) : null}
+              {milestone.clinical ? (
+                <p className="mt-2 border-t border-white/10 pt-2 text-xs text-white/75">
+                  <strong className="text-white">Correlação clínica:</strong> {milestone.clinical}
+                </p>
+              ) : null}
             </div>
-          </div>
-          {scenarioId !== "normal" ? (
-            <div className="mt-2.5 space-y-1 text-xs leading-relaxed text-white/85">
-              <p className="font-semibold text-[#fca5a5]">{scenario.label}</p>
-              <p>{scenario.summary} {scenario.mechanism}</p>
-              <p className="text-white/70">
-                <strong className="text-white">Na prática:</strong> {scenario.preventionOrNote}{" "}
-                <span className="text-white/50">({scenario.source})</span>
-              </p>
+
+            {/* Simulador clínico: "E se der errado?" */}
+            <div className="rounded-xl border border-white/10 bg-black/25 p-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/90">
+                  <AlertTriangle className="text-gold size-3.5" aria-hidden="true" />
+                  E se der errado? (Simulador clínico)
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {CLINICAL_SCENARIOS.map((sc) => (
+                    <button
+                      key={sc.id}
+                      type="button"
+                      aria-pressed={scenarioId === sc.id}
+                      onClick={() => selectScenario(sc.id)}
+                      className={cn(
+                        "rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors",
+                        scenarioId === sc.id
+                          ? sc.id === "normal"
+                            ? "bg-white text-[#0b101b]"
+                            : "bg-[#ef4444] text-white"
+                          : "bg-white/10 text-white/75 hover:bg-white/20",
+                      )}
+                    >
+                      {sc.shortLabel}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              {scenarioId !== "normal" ? (
+                <div className="mt-2.5 space-y-1 text-xs leading-relaxed text-white/85">
+                  <p className="font-semibold text-[#fca5a5]">{scenario.label}</p>
+                  <p>{scenario.summary} {scenario.mechanism}</p>
+                  <p className="text-white/70">
+                    <strong className="text-white">Na prática:</strong> {scenario.preventionOrNote}{" "}
+                    <span className="text-white/50">({scenario.source})</span>
+                  </p>
+                </div>
+              ) : null}
             </div>
-          ) : null}
-        </div>
+          </>
+        ) : null}
       </div>
     </div>
   );

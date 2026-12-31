@@ -1082,7 +1082,8 @@ export function Embryo3DViewer({
     const tick = (now: number) => {
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
-      const res = advanceDayByPace(dayRef.current, dt, speed);
+      const res = advanceDayByPace(dayRef.current, dt, speed, autoPauseRef.current);
+      dayRef.current = res.nextDay;
       onDayChange(res.nextDay);
       if (res.ended) {
         setPlaying(false);
@@ -1652,9 +1653,15 @@ export function Embryo3DViewer({
           <button
             type="button"
             onClick={() => {
+              if (!playing && day >= 27.8) {
+                dayRef.current = 0;
+                onDayChange(0);
+              } else if (!playing && pausedAtStepEnd) {
+                const nextStart = Math.min(28, milestone.dayEnd + 0.001);
+                dayRef.current = nextStart;
+                onDayChange(nextStart);
+              }
               setPausedAtStepEnd(false);
-              if (!playing && day >= 27.8) onDayChange(0);
-              else if (!playing && pausedAtStepEnd) onDayChange(Math.min(28, day + 0.02));
               setPlaying((p) => !p);
             }}
             aria-label={playing ? "Pausar progressão 3D" : "Assistir progressão 3D"}

@@ -307,17 +307,20 @@ export const TIMELAPSE_MILESTONES: readonly TimelapseMilestone[] = [
 ];
 
 /**
- * Avança o `day` respeitando a duração mínima didática (`minDurationSec`) de cada etapa!
+ * Avança o `day` respeitando a duração mínima didática (`minDurationSec`) de cada etapa.
  * Em vez de um avanço linear em dias/s (onde ovulação/fecundação duravam <1s), cada marco
  * biológico recebe 6s a 10s completos em 1×, escalados por `speed` (0,25× a 2×).
  *
- * Também informa `crossedMilestone` quando o passo atravessa o fim de uma etapa,
- * permitindo a pausa automática opcional entre marcos.
+ * Quando `autoPause` é `false` (padrão contínuo), atravessa o limite da etapa sem parar
+ * e continua suavemente na etapa seguinte. Quando `autoPause` é `true`, para exatamente
+ * no final da etapa atual (`m.dayEnd - 1e-4`) para o aluno ler com calma antes de clicar
+ * em "Continuar".
  */
 export function advanceDayByPace(
   currentDay: number,
   dtSec: number,
   speed: PlaybackSpeed,
+  autoPause = false,
 ): { readonly nextDay: number; readonly crossedMilestone: boolean; readonly ended: boolean } {
   const m = milestoneAtDay(currentDay);
   const spanDays = Math.max(0.05, m.dayEnd - m.dayStart);
@@ -328,7 +331,14 @@ export function advanceDayByPace(
     return { nextDay: 28, crossedMilestone: true, ended: true };
   }
   if (candidate >= m.dayEnd && m.dayEnd < 28) {
-    return { nextDay: m.dayEnd, crossedMilestone: true, ended: false };
+    if (autoPause) {
+      return {
+        nextDay: Math.max(currentDay, m.dayEnd - 0.0005),
+        crossedMilestone: true,
+        ended: false,
+      };
+    }
+    return { nextDay: candidate, crossedMilestone: true, ended: false };
   }
   return { nextDay: candidate, crossedMilestone: false, ended: false };
 }
@@ -343,8 +353,11 @@ export const WEEK_MARKS = [
 
 export function milestoneAtDay(day: number): TimelapseMilestone {
   const clamped = Math.max(0, Math.min(28, day));
+  if (clamped >= 28) {
+    return TIMELAPSE_MILESTONES[TIMELAPSE_MILESTONES.length - 1]!;
+  }
   return (
-    TIMELAPSE_MILESTONES.find((m) => clamped >= m.dayStart && clamped <= m.dayEnd) ??
+    TIMELAPSE_MILESTONES.find((m) => clamped >= m.dayStart && clamped < m.dayEnd) ??
     TIMELAPSE_MILESTONES[TIMELAPSE_MILESTONES.length - 1]!
   );
 }

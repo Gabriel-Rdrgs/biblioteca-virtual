@@ -169,9 +169,21 @@ describe("embriologia: domínio puro", () => {
     expect(step025x.nextDay).toBeCloseTo(step1x.nextDay / 4, 4);
     expect(step1x.crossedMilestone).toBe(false);
 
-    // Cruzar o fim da Ovulação (0,65 + 1s em 1×) dispara crossedMilestone para pausa automática
-    const cross = advanceDayByPace(0.65, 1, 1);
-    expect(cross.nextDay).toBe(0.7);
-    expect(cross.crossedMilestone).toBe(true);
+    // Modo contínuo (autoPause = false): atravessa 0,7 sem travar e segue para fecundacao-zigoto!
+    const cont1 = advanceDayByPace(0.65, 1, 1, false);
+    expect(cont1.nextDay).toBeGreaterThan(0.7);
+    expect(cont1.crossedMilestone).toBe(true);
+    expect(milestoneAtDay(cont1.nextDay).id).toBe("fecundacao-zigoto");
+    const cont2 = advanceDayByPace(cont1.nextDay, 1, 1, false);
+    expect(cont2.nextDay).toBeGreaterThan(cont1.nextDay);
+
+    // Modo pausar por etapa (autoPause = true): para exatamente no fim da Ovulação e retoma ao avançar para dayEnd
+    const paused = advanceDayByPace(0.65, 1, 1, true);
+    expect(paused.nextDay).toBeLessThan(0.7);
+    expect(paused.crossedMilestone).toBe(true);
+    expect(milestoneAtDay(paused.nextDay).id).toBe("ovulacao-gametas");
+    const resumed = advanceDayByPace(0.701, 1, 1, true);
+    expect(milestoneAtDay(resumed.nextDay).id).toBe("fecundacao-zigoto");
+    expect(resumed.nextDay).toBeGreaterThan(0.701);
   });
 });
