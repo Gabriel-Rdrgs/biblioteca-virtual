@@ -8,8 +8,8 @@
       "dayEnd": 1.6,
       "videoUrl": "/assets/embriologia/videos/ovulacao-fecundacao.mp4",
       "fps": 60,
-      "frames": 313,
-      "durationSec": 5.217,
+      "frames": 249,
+      "durationSec": 4.15,
       "width": 768,
       "height": 768
     },
@@ -19,8 +19,8 @@
       "dayEnd": 3.0,
       "videoUrl": "/assets/embriologia/videos/clivagem.mp4",
       "fps": 60,
-      "frames": 313,
-      "durationSec": 5.217,
+      "frames": 249,
+      "durationSec": 4.15,
       "width": 768,
       "height": 768
     },
@@ -30,8 +30,8 @@
       "dayEnd": 6.0,
       "videoUrl": "/assets/embriologia/videos/morula-blastocisto.mp4",
       "fps": 60,
-      "frames": 313,
-      "durationSec": 5.217,
+      "frames": 249,
+      "durationSec": 4.15,
       "width": 768,
       "height": 768
     },
@@ -41,8 +41,8 @@
       "dayEnd": 8.0,
       "videoUrl": "/assets/embriologia/videos/implantacao.mp4",
       "fps": 60,
-      "frames": 313,
-      "durationSec": 5.217,
+      "frames": 249,
+      "durationSec": 4.15,
       "width": 768,
       "height": 768
     },
@@ -52,8 +52,8 @@
       "dayEnd": 14.5,
       "videoUrl": "/assets/embriologia/videos/disco-bilaminar.mp4",
       "fps": 60,
-      "frames": 313,
-      "durationSec": 5.217,
+      "frames": 249,
+      "durationSec": 4.15,
       "width": 768,
       "height": 768
     },
@@ -63,8 +63,8 @@
       "dayEnd": 21.0,
       "videoUrl": "/assets/embriologia/videos/gastrulacao.mp4",
       "fps": 60,
-      "frames": 313,
-      "durationSec": 5.217,
+      "frames": 249,
+      "durationSec": 4.15,
       "width": 768,
       "height": 768
     },
@@ -74,8 +74,8 @@
       "dayEnd": 28.0,
       "videoUrl": "/assets/embriologia/videos/neurulacao.mp4",
       "fps": 60,
-      "frames": 313,
-      "durationSec": 5.217,
+      "frames": 249,
+      "durationSec": 4.15,
       "width": 768,
       "height": 768
     }
