@@ -221,7 +221,7 @@ describe("duas áreas na mesma unidade curricular", () => {
     // da aula de referenciais anatômicos + as 18 da osteologia + as 115 da
     // Citologia de AES 1 + as de IESCG I, que crescem eixo a eixo.
     const iescg = countAreaQuestions("sus-aps");
-    const total = 554 + iescg.discursivas + iescg.objetivas;
+    const total = 604 + iescg.discursivas + iescg.objetivas;
     expect(bankQuestions).toHaveLength(total);
     expect(new Set(bankQuestions.map((q) => q.id)).size).toBe(total);
   });

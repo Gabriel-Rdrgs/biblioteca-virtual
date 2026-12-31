@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Download, FileText } from "lucide-react";
 import { PdfReader } from "@/components/book/pdf-reader";
 import { SummaryView } from "@/components/topics/summary-view";
+import { PrintButton } from "@/components/topics/topic-tools";
 import { getNativeSummary } from "@/lib/data/resumos/nativos";
 import { isLesson, lessonDayLabel, lessonLabel, summaryLabel } from "@/lib/domain/summary-types";
 import { getDisciplines } from "@/lib/repository";
@@ -59,23 +60,28 @@ export default async function ResumoPage({
           Resumos
         </Link>
         <header
-          className="rounded-hero mt-3 p-6 text-white sm:p-7"
+          className="print-editorial-header rounded-hero mt-3 p-6 text-white sm:p-7"
           style={{
             background: `linear-gradient(135deg, ${color}, color-mix(in oklab, ${color} 62%, #0b1020))`,
           }}
         >
-          <p className="text-xs font-semibold tracking-[0.16em] text-white/80 uppercase">
+          <p className="print-eyebrow text-xs font-semibold tracking-[0.16em] text-white/80 uppercase">
             {discipline?.name ?? summary.disciplineId} · {summaryLabel(summary)}
           </p>
           <h1 className="mt-1.5 text-2xl font-semibold text-white sm:text-3xl">{summary.title}</h1>
           <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
             {isLesson(summary) ? (
-              <span className="rounded-full bg-white/15 px-2.5 py-1">{lessonDayLabel(summary.date)}</span>
+              <span className="print-meta-pill rounded-full bg-white/15 px-2.5 py-1">
+                {lessonDayLabel(summary.date)}
+              </span>
             ) : null}
             {isLesson(summary) && summary.meeting ? (
-              <span className="rounded-full bg-white/15 px-2.5 py-1">Encontro {summary.meeting}</span>
+              <span className="print-meta-pill rounded-full bg-white/15 px-2.5 py-1">
+                Encontro {summary.meeting}
+              </span>
             ) : null}
-            <span className="flex-1" />
+            <span className="flex-1 print:hidden" />
+            <PrintButton mode="direct" variant="hero" />
             <Link
               href={`/resumos/${summary.slug}?pdf=1`}
               className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 font-medium hover:bg-white/25 print:hidden"

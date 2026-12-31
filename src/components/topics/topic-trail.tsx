@@ -320,7 +320,7 @@ export function TopicTrail({
             </div>
           </div>
         ) : view === "resumo" ? (
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] print:block">
             <div className="min-w-0">{resumo}</div>
             <div className="print:hidden">{side}</div>
           </div>

@@ -1,4 +1,5 @@
 import type { BankQuestion, QuestionArea } from "@/lib/domain/exam-types";
+import { histologiaConjuntivoObjetivas } from "./histologia-conjuntivo";
 import { histologiaObjetivas } from "./histologia-objetivas";
 
 /**
@@ -69,10 +70,32 @@ export const histologiaArea: QuestionArea = {
       remedy: "Uma média enorme de membranas elásticas fenestradas: revise as três túnicas e o que cada uma tem.",
     },
     {
-      id: "tecido-adiposo",
-      label: "Tecido adiposo unilocular",
+      id: "conjuntivo-geral",
+      label: "Matriz extracelular, fibras e células do conjuntivo",
       group: "tecido conjuntivo",
-      remedy: "Uma gota, núcleo em sinete, septos: e a diferença para o pulmão.",
+      remedy:
+        "Siga a cadeia causal: GAGs/proteoglicanos (compressão e gel), membrana basal (lúcida + densa + reticular), fibras (colágeno I–VII, reticulares argirófilas, elastina/desmosina) e células residentes vs. transitórias.",
+    },
+    {
+      id: "tcpd",
+      label: "Tecido conjuntivo propriamente dito e variedades especiais",
+      group: "tecido conjuntivo",
+      remedy:
+        "Compare proporção de SFA, células e orientação das fibras: frouxo (trocas/defesa), denso não modelado (tração multidirecional), denso modelado (tendão, reparo lento) e especiais (elástico, reticular e mucoso).",
+    },
+    {
+      id: "tecido-adiposo",
+      label: "Tecido adiposo unilocular e multilocular",
+      group: "tecido conjuntivo",
+      remedy:
+        "Compare unilocular (anel de sinete, LPL, LHS, leptina) com multilocular (múltiplas gotas, núcleo central, termogenina) — e não confunda com o pulmão.",
+    },
+    {
+      id: "tecido-osseo",
+      label: "Tecido ósseo, ossificação e placa epifisária",
+      group: "tecido conjuntivo",
+      remedy:
+        "Revise a matriz (65% hidroxiapatita / 35% colágeno I), o eixo indireto PTH → osteoblasto → OPGL → osteoclasto, ósteons vs. trabéculas e as 5 zonas da placa epifisária.",
     },
     {
       id: "pulmao",
@@ -138,4 +161,7 @@ export const histologiaArea: QuestionArea = {
   figures: [],
 };
 
-export const histologiaQuestions: readonly BankQuestion[] = histologiaObjetivas;
+export const histologiaQuestions: readonly BankQuestion[] = [
+  ...histologiaObjetivas,
+  ...histologiaConjuntivoObjetivas,
+];

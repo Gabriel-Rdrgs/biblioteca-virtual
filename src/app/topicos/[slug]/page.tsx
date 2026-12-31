@@ -241,9 +241,9 @@ export default async function TopicPage({
         />
       </div>
 
-      <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <header className="print-editorial-header mb-6 flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-3xl min-w-0">
-          <p className="text-ink-faint text-sm">
+          <p className="print-eyebrow text-ink-faint text-sm">
             {discipline ? `${discipline.shortName} · ` : ""}
             {topic.area}
             {place ? ` · ${place.number}` : ""}
@@ -251,7 +251,7 @@ export default async function TopicPage({
           <h1 className="text-3xl font-medium tracking-[-0.03em] sm:text-[2.4rem]">
             {topic.title}
           </h1>
-          <p className="text-ink-muted mt-2 leading-relaxed text-pretty">{topic.lead}</p>
+          <p className="print-lead text-ink-muted mt-2 leading-relaxed text-pretty">{topic.lead}</p>
         </div>
         <PrintButton />
       </header>

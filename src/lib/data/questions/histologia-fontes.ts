@@ -27,11 +27,45 @@ const EPITELIO = "5 — Epitélio e glândulas";
 const SANGUE = "10 — Sangue e hematopoese";
 const CARTILAGEM = "7 — Cartilagem e osso";
 const RESPIRATORIO = "15 — Sistema respiratório";
+const MEC = "4 — Matriz extracelular";
+const CONJUNTIVO = "6 — Tecido conjuntivo";
 
 export const GARTNER = {
+  // Cap. 4 — Matriz extracelular
+  mecVisaoGeral: gartner(MEC, "Matriz extracelular — visão geral, origem mesenquimal e líquido tissular", 56, 55),
+  mecSfaGags: gartner(MEC, "Substância fundamental amorfa — glicosaminoglicanos (GAGs)", 57, 56, "Quadro 4.1"),
+  mecProteoglicanos: gartner(MEC, "Proteoglicanos e agregados de agrecano em escova de garrafa", 58, 57, "Fig. 4.3"),
+  mecGlicoproteinas: gartner(MEC, "Glicoproteínas multiadesivas, integrinas e distroglicanos", 60, 59),
+  mecMembranaBasal: gartner(MEC, "Membrana basal — lâmina lúcida, lâmina densa e lâmina reticular", 61, 60),
+  mecColageno: gartner(MEC, "Fibras colágenas — tropocolágeno, biossíntese e estrias de 67 nm", 63, 62),
+  mecColagenoTipos: gartner(MEC, "Tipos de colágeno (I, II, III, IV, V e VII)", 65, 64, "Quadro 4.2"),
+  mecReticularesElastinas: gartner(MEC, "Fibras reticulares (colágeno III) e fibras elásticas (elastina e desmosina)", 67, 66),
+  // Cap. 6 — Tecido conjuntivo
+  conjuntivoCelulasFixas: gartner(CONJUNTIVO, "Células fixas — fibroblastos, pericitos, mastócitos e macrófagos", 91, 90),
+  conjuntivoMastocitos: gartner(CONJUNTIVO, "Mastócitos — mediadores primários e secundários", 96, 95, "Fig. 6.11 e Quadro 6.1"),
+  conjuntivoCelulasTransitorias: gartner(CONJUNTIVO, "Células transitórias — plasmócitos, neutrófilos, eosinófilos, basófilos, monócitos e linfócitos", 98, 97),
+  conjuntivoFrouxoDenso: gartner(CONJUNTIVO, "TCPD — conjuntivo frouxo, denso não modelado e denso modelado", 101, 100),
+  conjuntivoEspeciais: gartner(CONJUNTIVO, "Variedades especiais — tecidos elástico, reticular e mucoso", 104, 103),
+  adiposoBioquimica: gartner(CONJUNTIVO, "Tecido adiposo — lipogênese (LPL), lipólise (LHS) e regulação endócrina (leptina)", 95, 94),
+  adiposoPardo: gartner(CONJUNTIVO, "Tecido adiposo multilocular (pardo) e termogenina", 95, 94),
+  // Cap. 7 — Cartilagem e osso
   cartilagem: gartner(CARTILAGEM, "Cartilagem — condrócitos em lacunas, sem vasos; pericôndrio", 106, 105),
   cartilagemCrescimento: gartner(CARTILAGEM, "Grupos isógenos; as duas camadas do pericôndrio; crescimento", 107, 106, "Fig. 7.1"),
   cartilagemTipos: gartner(CARTILAGEM, "Tipos de cartilagem; matriz territorial e interterritorial", 108, 107, "Quadro 7.1"),
+  cartilagemRegulacao: gartner(CARTILAGEM, "Regulação hormonal e vitamínica da cartilagem; disco intervertebral e reparo", 110, 109, "Quadro 7.2"),
+  ossoMatriz: gartner(CARTILAGEM, "Matriz óssea — componente inorgânico (hidroxiapatita) e orgânico (colágeno I); métodos de preparo", 112, 111),
+  ossoCelulas: gartner(CARTILAGEM, "Células ósseas — osteoprogenitoras, osteoblastos, osteócitos e osteoclastos", 113, 112),
+  ossoControleHormonal: gartner(CARTILAGEM, "Acoplamento PTH/OPGL/OPG/calcitonina e 4 regiões do osteoclasto", 115, 114),
+  ossoTipos: gartner(CARTILAGEM, "Osso compacto (cortical) vs. osso esponjoso (trabecular)", 116, 115),
+  ossoOssificacao: gartner(CARTILAGEM, "Ossificação intramembranosa e endocondral; 5 zonas da placa epifisária", 120, 119, "Quadro 7.3"),
+  ossoRemodelacaoFraturas: gartner(CARTILAGEM, "Remodelação óssea, consolidação de fraturas (calo externo) e vitaminas A, C e D", 124, 123, "Quadro 7.4"),
+  // Cap. 10 — Sangue e hematopoese
+  sanguePlasmaProteinas: gartner(SANGUE, "Plasma vs. soro, hematócrito e proteínas plasmáticas", 181, 180, "Quadro 10.1"),
+  plaquetasUltraestrutura: gartner(SANGUE, "Plaquetas — túbulo aberto, túbulo denso e grânulos α, δ e λ", 192, 191, "Quadro 10.4"),
+  medulaOssea: gartner(SANGUE, "Medula óssea vermelha e amarela; fases pré-natais da hematopoese", 194, 193),
+  hematopoeseFatores: gartner(SANGUE, "Hematopoese pós-natal, fator steel e fatores de crescimento hematopoéticos", 196, 195, "Quadro 10.6"),
+  eritropoese: gartner(SANGUE, "Eritropoese — estágios de maturação do pró-eritroblasto ao eritrócito", 199, 198, "Quadro 10.7"),
+  granulocitopoese: gartner(SANGUE, "Granulocitopoese, monocitopoese, trombocitopoese (endomitose) e linfopoese", 201, 200, "Quadro 10.8"),
   bronquiolo: gartner(RESPIRATORIO, "Bronquíolos — sem cartilagem, com células de Clara", 288, 290),
   bronquioloParede: gartner(RESPIRATORIO, "Bronquíolos — epitélio, lâmina própria sem glândulas, músculo liso", 289, 291),
   prata: gartner("9 — Tecido nervoso", "Neurofibrilas na impregnação pela prata", 154, 153),

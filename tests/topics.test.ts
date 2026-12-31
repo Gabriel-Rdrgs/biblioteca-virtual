@@ -156,7 +156,15 @@ describe("do texto da agenda para a trilha", () => {
   it("uma linha ampla do plano vira a sequência dos tópicos dela", () => {
     expect(
       matchTopics("Estudar: Histologia: epitelial, conjuntivo, ósseo e cartilaginoso, muscular e nervoso.", all),
-    ).toEqual(["histologia-compacto", "histologia-esponjoso", "histologia-denso", "histologia-nervo-periferico"]);
+    ).toEqual([
+      "histologia-compacto",
+      "histologia-esponjoso",
+      "histologia-denso",
+      "histologia-nervo-periferico",
+      "histologia-conjuntivo-geral",
+      "histologia-tcpd",
+      "histologia-tecido-osseo",
+    ]);
     expect(
       matchTopics("Estudar: Embriologia: gametogênese e as quatro primeiras semanas do desenvolvimento.", all),
     ).toHaveLength(5);

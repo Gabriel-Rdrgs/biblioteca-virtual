@@ -17,7 +17,10 @@ import {
 } from "./histologia-orgaos";
 import { histologiaEsfregacoSangue } from "./histologia-sangue";
 import { histologiaCartilagem } from "./histologia-cartilagem";
+import { histologiaConjuntivoGeral } from "./histologia-conjuntivo-geral";
 import { histologiaMedulaEspinal } from "./histologia-medula";
+import { histologiaOsso } from "./histologia-osso";
+import { histologiaTcpd } from "./histologia-tcpd";
 import {
   histologiaAorta,
   histologiaBexiga,
@@ -71,7 +74,10 @@ export const lessons: readonly Lesson[] = [
   histologiaPele,
   histologiaBexiga,
   histologiaAorta,
+  histologiaConjuntivoGeral,
+  histologiaTcpd,
   histologiaTecidoAdiposo,
+  histologiaOsso,
   histologiaPulmao,
   histologiaCortexCerebral,
   histologiaCerebelo,

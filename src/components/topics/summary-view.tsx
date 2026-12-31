@@ -219,10 +219,13 @@ function Block({ block, path }: { block: SummaryBlock; path: string }) {
       return (
         <div
           style={accent(block.color)}
-          className={cn("mt-10 mb-3 first:mt-0 print:mt-6", block.eyebrow && "accent-x-border border-b-2 pb-2")}
+          className={cn(
+            "print-secao mt-10 mb-3 first:mt-0 print:mt-6",
+            block.eyebrow && "accent-x-border border-b-2 pb-2",
+          )}
         >
           {block.eyebrow ? (
-            <span className="accent-x-bg mb-1.5 inline-block rounded-md px-2 py-0.5 text-[0.65rem] font-semibold tracking-[0.12em] text-white uppercase">
+            <span className="print-secao-eyebrow accent-x-bg mb-1.5 inline-block rounded-md px-2 py-0.5 text-[0.65rem] font-semibold tracking-[0.12em] text-white uppercase">
               {block.eyebrow}
             </span>
           ) : null}
@@ -235,7 +238,7 @@ function Block({ block, path }: { block: SummaryBlock; path: string }) {
       return (
         <h3
           style={accent(block.color)}
-          className="accent-x-text mt-6 flex items-center gap-2 text-base font-semibold"
+          className="print-subsecao accent-x-text mt-6 flex items-center gap-2 text-base font-semibold"
         >
           <span aria-hidden="true" className="accent-x-bg size-2 shrink-0 rounded-[2px]" />
           <Inline line={block.title} k="s" />
@@ -243,7 +246,7 @@ function Block({ block, path }: { block: SummaryBlock; path: string }) {
       );
     case "panorama":
       return (
-        <ul className="grid gap-2 sm:grid-cols-2">
+        <ul className="print-panorama grid gap-2 sm:grid-cols-2">
           {block.items.map((item, i) => (
             <li key={i} style={accent(item.color)} className="bg-surface-sunken rounded-xl px-4 py-3">
               <span className="accent-x-text block text-[0.65rem] font-semibold tracking-[0.12em] uppercase">
@@ -260,8 +263,12 @@ function Block({ block, path }: { block: SummaryBlock; path: string }) {
       return (
         <div
           className={cn(
-            "grid gap-3",
-            block.items.length >= 3 ? "md:grid-cols-3" : block.items.length === 2 ? "md:grid-cols-2" : "",
+            "print-cartoes grid gap-3",
+            block.items.length >= 3
+              ? "md:grid-cols-3 print:grid-cols-3"
+              : block.items.length === 2
+                ? "md:grid-cols-2 print:grid-cols-2"
+                : "",
           )}
         >
           {block.items.map((item, i) => (
@@ -298,10 +305,10 @@ function Block({ block, path }: { block: SummaryBlock; path: string }) {
       );
     case "etapas":
       return (
-        <ol className="flex flex-col gap-2 lg:flex-row lg:items-stretch">
+        <ol className="print-etapas flex flex-col gap-2 lg:flex-row lg:items-stretch">
           {block.items.map((item, i) => (
             <li key={i} className="flex flex-col items-center gap-2 lg:flex-1 lg:flex-row">
-              <div className="bg-accent-soft w-full flex-1 rounded-xl px-3 py-2.5 text-sm lg:self-stretch">
+              <div className="print-etapa-box bg-accent-soft w-full flex-1 rounded-xl px-3 py-2.5 text-sm lg:self-stretch">
                 {item.title ? (
                   <p className="text-accent font-semibold">
                     <Inline line={item.title} k={`e${i}`} />
@@ -311,8 +318,8 @@ function Block({ block, path }: { block: SummaryBlock; path: string }) {
               </div>
               {i < block.items.length - 1 ? (
                 <>
-                  <ArrowRight className="text-ink-faint hidden size-4 shrink-0 lg:block" aria-hidden="true" />
-                  <ArrowDown className="text-ink-faint size-4 shrink-0 lg:hidden" aria-hidden="true" />
+                  <ArrowRight className="text-ink-faint hidden size-4 shrink-0 lg:block print:block" aria-hidden="true" />
+                  <ArrowDown className="text-ink-faint size-4 shrink-0 lg:hidden print:hidden" aria-hidden="true" />
                 </>
               ) : null}
             </li>
@@ -321,7 +328,7 @@ function Block({ block, path }: { block: SummaryBlock; path: string }) {
       );
     case "numeros":
       return (
-        <ul className="grid grid-cols-2 gap-2 md:grid-cols-4">
+        <ul className="print-numeros grid grid-cols-2 gap-2 md:grid-cols-4 print:grid-cols-4">
           {block.items.map((item, i) => (
             <li key={i} className="bg-surface-sunken rounded-xl px-3 py-3 text-center">
               <span className="block text-2xl font-semibold tabular-nums">{item.value}</span>
@@ -334,7 +341,7 @@ function Block({ block, path }: { block: SummaryBlock; path: string }) {
       return (
         <div
           className={cn(
-            "grid gap-4",
+            "print-colunas grid gap-4",
             block.columns.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2",
           )}
         >
@@ -349,7 +356,7 @@ function Block({ block, path }: { block: SummaryBlock; path: string }) {
       );
     case "figura":
       return (
-        <figure className="break-inside-avoid">
+        <figure className="print-figura break-inside-avoid">
           <a href={block.src} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-xl bg-white">
             {/* Figura atrás da senha, servida pela rota dos resumos: o otimizador não a alcança. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -406,9 +413,9 @@ function Block({ block, path }: { block: SummaryBlock; path: string }) {
     }
     case "ficha":
       return (
-        <dl className="border-line divide-line divide-y overflow-hidden rounded-panel border">
+        <dl className="print-ficha border-line divide-line divide-y overflow-hidden rounded-panel border">
           {block.rows.map((row) => (
-            <div key={row.label} className="grid gap-1 p-4 sm:grid-cols-[10rem_1fr] sm:gap-4">
+            <div key={row.label} className="grid gap-1 p-4 sm:grid-cols-[10rem_1fr] sm:gap-4 print:grid-cols-[11rem_1fr] print:gap-3">
               <dt className="text-ink-faint text-xs font-semibold tracking-[0.08em] uppercase sm:pt-0.5">
                 {row.label}
               </dt>
@@ -424,6 +431,7 @@ function Block({ block, path }: { block: SummaryBlock; path: string }) {
       const Icon = tone.icon;
       return (
         <aside
+          data-tone={block.tone}
           style={
             block.color
               ? {
@@ -434,7 +442,7 @@ function Block({ block, path }: { block: SummaryBlock; path: string }) {
               : undefined
           }
           className={cn(
-            "rounded-panel border p-4 break-inside-avoid",
+            "print-destaque rounded-panel border p-4 break-inside-avoid",
             block.color ? "accent-x-border border-l-4" : tone.box,
           )}
         >
@@ -455,12 +463,12 @@ function Block({ block, path }: { block: SummaryBlock; path: string }) {
     }
     case "fluxo":
       return (
-        <ol className="space-y-2">
+        <ol className="print-fluxo space-y-2">
           {block.steps.map((step, i) => (
             <li key={i} className="flex gap-3">
               <span
                 aria-hidden="true"
-                className="bg-night text-gold grid size-6 shrink-0 place-items-center rounded-full text-xs font-semibold"
+                className="print-step-badge bg-night text-gold grid size-6 shrink-0 place-items-center rounded-full text-xs font-semibold"
               >
                 {i + 1}
               </span>
@@ -471,7 +479,7 @@ function Block({ block, path }: { block: SummaryBlock; path: string }) {
       );
     case "perguntas":
       return (
-        <ul id="perguntas" className="space-y-2">
+        <ul id="perguntas" className="print-perguntas space-y-2">
           {block.items.map((item, i) => (
             <li key={i}>
               <details className="glass rounded-xl px-4 py-3 break-inside-avoid [&[open]_summary]:mb-2">
@@ -491,8 +499,8 @@ function Block({ block, path }: { block: SummaryBlock; path: string }) {
       return (
         <div
           className={cn(
-            "grid gap-3",
-            block.items.length === 1 ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2",
+            "print-figuras grid gap-3",
+            block.items.length === 1 ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2 print:grid-cols-2",
           )}
         >
           {block.items.map((figure) => (
@@ -521,7 +529,7 @@ function Block({ block, path }: { block: SummaryBlock; path: string }) {
       return <Topic3D structures={block.structures} />;
     case "tabela":
       return (
-        <figure className="border-line overflow-hidden rounded-panel border break-inside-avoid">
+        <figure className="print-tabela border-line overflow-hidden rounded-panel border break-inside-avoid print:break-inside-auto">
           {/* No celular, cada linha vira um cartão: a primeira célula é o título. */}
           <ul className="divide-line divide-y sm:hidden print:hidden">
             {block.rows.map((row, r) => (
@@ -602,7 +610,7 @@ function Block({ block, path }: { block: SummaryBlock; path: string }) {
       );
     case "caderno":
       return (
-        <aside className="bg-night rounded-panel p-5 text-white break-inside-avoid sm:p-6">
+        <aside className="print-caderno bg-night rounded-panel p-5 text-white break-inside-avoid sm:p-6">
           <p className="text-gold flex items-center gap-2 text-sm font-semibold">
             <NotebookPen className="size-4" aria-hidden="true" />
             {block.title}
@@ -613,7 +621,7 @@ function Block({ block, path }: { block: SummaryBlock; path: string }) {
         </aside>
       );
     case "fontes":
-      return <SourceList sources={block.sources} className="border-line/60 border-t pt-2" />;
+      return <SourceList sources={block.sources} className="print-fontes border-line/60 border-t pt-2" />;
     case "ligacao": {
       const link = resolveLink(block.link);
       if (!link) return null;
