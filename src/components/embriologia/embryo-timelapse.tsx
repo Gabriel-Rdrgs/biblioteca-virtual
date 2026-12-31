@@ -244,6 +244,29 @@ const PLATE_URLS = {
 type PlateKey = keyof typeof PLATE_URLS;
 type PlateMap = Partial<Record<PlateKey, HTMLImageElement>>;
 
+interface SpriteSequenceSpec {
+  readonly id: string;
+  readonly dayStart: number;
+  readonly dayEnd: number;
+  readonly sheetUrl: string;
+  readonly frames: number;
+  readonly cols: number;
+  readonly rows: number;
+  readonly cellWidth: number;
+  readonly cellHeight: number;
+}
+
+interface SpriteSequenceManifest {
+  readonly version: number;
+  readonly fps: number;
+  readonly sequences: readonly SpriteSequenceSpec[];
+}
+
+interface SpriteSequenceCache {
+  manifest: SpriteSequenceManifest | null;
+  sheets: Map<string, HTMLImageElement>;
+}
+
 interface GpuFrameManifest {
   readonly minDay: number;
   readonly maxDay: number;
@@ -254,6 +277,38 @@ interface GpuFrameManifest {
 interface GpuFrameCache {
   manifest: GpuFrameManifest | null;
   images: Map<number, HTMLImageElement>;
+}
+
+function drawSpriteCell(
+  ctx: CanvasRenderingContext2D,
+  sheet: HTMLImageElement,
+  seq: SpriteSequenceSpec,
+  frameIdx: number,
+  alpha: number,
+  zoom = 1,
+) {
+  if (alpha < 0.01) return;
+  const W = 720;
+  const H = 410;
+  const col = frameIdx % seq.cols;
+  const row = Math.floor(frameIdx / seq.cols);
+  const sx = col * seq.cellWidth;
+  const sy = row * seq.cellHeight;
+  const drawSize = Math.min(W, H) * 0.96 * zoom;
+  ctx.save();
+  ctx.globalAlpha = clamp01(alpha);
+  ctx.drawImage(
+    sheet,
+    sx,
+    sy,
+    seq.cellWidth,
+    seq.cellHeight,
+    (W - drawSize) / 2,
+    (H - drawSize) / 2,
+    drawSize,
+    drawSize,
+  );
+  ctx.restore();
 }
 
 interface WarpParams {
@@ -606,6 +661,7 @@ function renderEmbryoFrame(
   hits: CalloutHit[],
   plates: PlateMap,
   gpuFrames: GpuFrameCache,
+  spriteSeqs: SpriteSequenceCache,
 ) {
   hits.length = 0;
   const W = 720;
@@ -626,10 +682,33 @@ function renderEmbryoFrame(
   const breathe = Math.sin(elapsed * 1.5);
   const hasPlates = Boolean(plates.morula?.complete && plates.neurulacao?.complete);
 
-  // Caminho prioritário: usa os 81+ quadros intermediários reais (Optical Flow DIS / GPU Colab)
-  const manifest = gpuFrames.manifest;
+  // Caminho prioritário 1: Sequências de Sprite Sheets 60fps pintadas na GPU do Colab (Dia 0 → Dia 28!)
   let drewMorphSequence = false;
-  if (manifest && manifest.frames.length > 1 && day >= manifest.minDay - 0.35) {
+  if (spriteSeqs.manifest && spriteSeqs.manifest.sequences.length > 0) {
+    const seqs = spriteSeqs.manifest.sequences;
+    const activeSeq =
+      seqs.find((s) => day >= s.dayStart && day <= s.dayEnd) ??
+      (day < seqs[0]!.dayStart ? seqs[0]! : seqs[seqs.length - 1]!);
+    const sheet = spriteSeqs.sheets.get(activeSeq.id);
+    if (sheet && sheet.complete && sheet.naturalWidth > 0 && activeSeq.frames > 1) {
+      const span = Math.max(0.01, activeSeq.dayEnd - activeSeq.dayStart);
+      const t = clamp01((day - activeSeq.dayStart) / span);
+      const exactF = t * (activeSeq.frames - 1);
+      const f0 = Math.floor(exactF);
+      const f1 = Math.min(activeSeq.frames - 1, f0 + 1);
+      const frac = exactF - f0;
+      const zoom = journeyStateAtDay(day, scenario).zoom2d * (1 + breathe * 0.008);
+      drawSpriteCell(ctx, sheet, activeSeq, f0, 1, zoom);
+      if (frac > 0.01 && f1 !== f0) {
+        drawSpriteCell(ctx, sheet, activeSeq, f1, frac, zoom);
+      }
+      drewMorphSequence = true;
+    }
+  }
+
+  // Caminho prioritário 2: fallback para os quadros WebP intermediários (se ainda não houver sprites v2)
+  const manifest = gpuFrames.manifest;
+  if (!drewMorphSequence && manifest && manifest.frames.length > 1 && day >= manifest.minDay - 0.35) {
     const morphWeight = range(day, manifest.minDay - 0.35, manifest.minDay + 0.15);
     let exactIdx = 0;
     if (manifest.days && manifest.days.length === manifest.frames.length) {
@@ -1754,9 +1833,26 @@ export function EmbryoTimelapse({
       plates[key] = img;
     }
 
-    // Detecta opcionalmente a sequência de quadros intermediários gerada pela GPU do Colab
+    // Carrega sequências de Sprite Sheets 60fps pintadas na GPU do Colab (/assets/embriologia/sprites/manifest.json)
+    const spriteSeqs: SpriteSequenceCache = { manifest: null, sheets: new Map() };
     const gpuFrames: GpuFrameCache = { manifest: null, images: new Map() };
     let aborted = false;
+
+    fetch("/assets/embriologia/sprites/manifest.json")
+      .then((res) => (res.ok ? (res.json() as Promise<SpriteSequenceManifest>) : null))
+      .then((data) => {
+        if (aborted || !data || !Array.isArray(data.sequences) || data.sequences.length === 0) return;
+        spriteSeqs.manifest = data;
+        data.sequences.forEach((seq) => {
+          const im = new window.Image();
+          im.src = seq.sheetUrl;
+          spriteSeqs.sheets.set(seq.id, im);
+        });
+      })
+      .catch(() => {
+        // Sem pacote de sprite sheets v2 ainda — usa fallback
+      });
+
     fetch("/assets/embriologia/frames/manifest.json")
       .then((res) => (res.ok ? (res.json() as Promise<GpuFrameManifest>) : null))
       .then((data) => {
@@ -1776,7 +1872,7 @@ export function EmbryoTimelapse({
     const t0 = performance.now();
     const draw = (now: number) => {
       const { day: d, showLabels: lbl, showFlows: flw, scenarioId: sc } = renderOpts.current;
-      renderEmbryoFrame(ctx, d, (now - t0) / 1000, lbl, flw, sc, hitsRef.current, plates, gpuFrames);
+      renderEmbryoFrame(ctx, d, (now - t0) / 1000, lbl, flw, sc, hitsRef.current, plates, gpuFrames, spriteSeqs);
       raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw);

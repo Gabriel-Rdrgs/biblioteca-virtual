@@ -1,0 +1,83 @@
+{
+  "version": 2,
+  "fps": 60,
+  "sequences": [
+    {
+      "id": "ovulacao-fecundacao",
+      "dayStart": 0.0,
+      "dayEnd": 1.6,
+      "sheetUrl": "/assets/embriologia/sprites/ovulacao-fecundacao.webp",
+      "frames": 70,
+      "cols": 12,
+      "rows": 6,
+      "cellWidth": 320,
+      "cellHeight": 320
+    },
+    {
+      "id": "clivagem",
+      "dayStart": 1.6,
+      "dayEnd": 3.0,
+      "sheetUrl": "/assets/embriologia/sprites/clivagem.webp",
+      "frames": 70,
+      "cols": 12,
+      "rows": 6,
+      "cellWidth": 320,
+      "cellHeight": 320
+    },
+    {
+      "id": "morula-blastocisto",
+      "dayStart": 3.0,
+      "dayEnd": 6.0,
+      "sheetUrl": "/assets/embriologia/sprites/morula-blastocisto.webp",
+      "frames": 70,
+      "cols": 12,
+      "rows": 6,
+      "cellWidth": 320,
+      "cellHeight": 320
+    },
+    {
+      "id": "implantacao",
+      "dayStart": 6.0,
+      "dayEnd": 8.0,
+      "sheetUrl": "/assets/embriologia/sprites/implantacao.webp",
+      "frames": 70,
+      "cols": 12,
+      "rows": 6,
+      "cellWidth": 320,
+      "cellHeight": 320
+    },
+    {
+      "id": "disco-bilaminar",
+      "dayStart": 8.0,
+      "dayEnd": 14.5,
+      "sheetUrl": "/assets/embriologia/sprites/disco-bilaminar.webp",
+      "frames": 70,
+      "cols": 12,
+      "rows": 6,
+      "cellWidth": 320,
+      "cellHeight": 320
+    },
+    {
+      "id": "gastrulacao",
+      "dayStart": 14.5,
+      "dayEnd": 21.0,
+      "sheetUrl": "/assets/embriologia/sprites/gastrulacao.webp",
+      "frames": 70,
+      "cols": 12,
+      "rows": 6,
+      "cellWidth": 320,
+      "cellHeight": 320
+    },
+    {
+      "id": "neurulacao",
+      "dayStart": 21.0,
+      "dayEnd": 28.0,
+      "sheetUrl": "/assets/embriologia/sprites/neurulacao.webp",
+      "frames": 70,
+      "cols": 12,
+      "rows": 6,
+      "cellWidth": 320,
+      "cellHeight": 320
+    }
+  ]
+}

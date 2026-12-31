@@ -194,23 +194,33 @@ function renderMorulaFrame(
   ) {
     const m = spriteAsset.meta;
     const t = clamp01(progress / 6);
-    const frameIdx = Math.min(m.frames - 1, Math.round(t * (m.frames - 1)));
-    const col = frameIdx % m.cols;
-    const row = Math.floor(frameIdx / m.cols);
-    const sx = col * m.cellWidth;
-    const sy = row * m.cellHeight;
+    const exactF = t * (m.frames - 1);
+    const f0 = Math.floor(exactF);
+    const f1 = Math.min(m.frames - 1, f0 + 1);
+    const frac = exactF - f0;
     const drawSize = Math.min(W, H) * 0.96;
-    ctx.drawImage(
-      spriteAsset.image,
-      sx,
-      sy,
-      m.cellWidth,
-      m.cellHeight,
-      (W - drawSize) / 2,
-      (H - drawSize) / 2,
-      drawSize,
-      drawSize,
-    );
+    const dx = (W - drawSize) / 2;
+    const dy = (H - drawSize) / 2;
+    const drawAt = (idx: number, alpha: number) => {
+      const col = idx % m.cols;
+      const row = Math.floor(idx / m.cols);
+      ctx.save();
+      ctx.globalAlpha = clamp01(alpha);
+      ctx.drawImage(
+        spriteAsset.image!,
+        col * m.cellWidth,
+        row * m.cellHeight,
+        m.cellWidth,
+        m.cellHeight,
+        dx,
+        dy,
+        drawSize,
+        drawSize,
+      );
+      ctx.restore();
+    };
+    drawAt(f0, 1);
+    if (frac > 0.01 && f1 !== f0) drawAt(f1, frac);
 
     const compactT = seg(progress, 0.5, 1.5);
     const fluidInT = seg(progress, 1.5, 2.6);
@@ -547,11 +557,32 @@ export function MorulaBlastocystLab() {
     const blastImg = new window.Image();
     blastImg.src = "/assets/embriologia/pranchas/02-blastocisto.jpg";
 
-    // Detecta automaticamente o Sprite Sheet 2D gerado pelo Notebook 04 no Colab!
+    // Detecta automaticamente o Sprite Sheet 60fps (v2 manifest.json) ou o de 32 quadros (sprites_meta.json)
     const spriteAsset: SpriteSheetAsset = { meta: null, image: null };
     let aborted = false;
-    fetch("/assets/embriologia/sprites/sprites_meta.json")
-      .then((res) => (res.ok ? (res.json() as Promise<SpriteSheetMeta>) : null))
+    fetch("/assets/embriologia/sprites/manifest.json")
+      .then((res) =>
+        res.ok
+          ? (res.json() as Promise<{ sequences?: readonly (SpriteSheetMeta & { id: string })[] }>)
+          : null,
+      )
+      .then((v2) => {
+        const seq = v2?.sequences?.find((s) => s.id === "morula-blastocisto");
+        if (seq && !aborted) {
+          const img = new window.Image();
+          img.src = seq.sheetUrl;
+          spriteAsset.meta = seq;
+          spriteAsset.image = img;
+          return true;
+        }
+        return false;
+      })
+      .then((loadedV2) => {
+        if (loadedV2 || aborted) return null;
+        return fetch("/assets/embriologia/sprites/sprites_meta.json").then((res) =>
+          res.ok ? (res.json() as Promise<SpriteSheetMeta>) : null,
+        );
+      })
       .then((meta) => {
         if (aborted || !meta || !meta.sheetUrl) return;
         const img = new window.Image();

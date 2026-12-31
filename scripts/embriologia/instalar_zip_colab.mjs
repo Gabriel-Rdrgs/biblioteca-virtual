@@ -19,7 +19,7 @@ const dlDir = path.join(os.homedir(), "Downloads");
 const dlZips = fs.existsSync(dlDir)
   ? fs
       .readdirSync(dlDir)
-      .filter((f) => /^embriologia_gpu_assets.*\.zip$/i.test(f))
+      .filter((f) => /^(embriologia_gpu_assets|embriologia_sprites_60fps).*\.zip$/i.test(f))
       .map((f) => path.join(dlDir, f))
       .sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs)
   : [];
