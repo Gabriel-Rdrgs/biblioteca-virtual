@@ -9,6 +9,8 @@ import {
   Compass,
   HelpCircle,
   Layers,
+  Maximize2,
+  Minimize2,
   Pause,
   Play,
   RotateCcw,
@@ -994,11 +996,13 @@ export function Embryo3DViewer({
   onHover,
   onStageSync,
 }: Embryo3DViewerProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const labelElsRef = useRef<Record<string, HTMLButtonElement | null>>({});
   const [exploded, setExploded] = useState(false);
   const [sliceOn, setSliceOn] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [speed, setSpeed] = useState<PlaybackSpeed>(0.75);
   const [autoPause, setAutoPause] = useState(false);
   const [pausedAtStepEnd, setPausedAtStepEnd] = useState(false);
@@ -1008,9 +1012,25 @@ export function Embryo3DViewer({
   const [webglError, setWebglError] = useState(false);
   const [resetTick, setResetTick] = useState(0);
   const [cameraPreset, setCameraPreset] = useState<"auto" | "frontal" | "lateral" | "superior">("auto");
-  // Padrão Fase 3: 3D com animação real contínua (shaders GLSL, partículas 3D, citocinese e AnimationMixer)
-  const [renderMode, setRenderMode] = useState<Viewer3DMode>("volumetric");
+  // Foco 100% nos modelos 3D esculpidos e animados em .glb (sem peças geométricas primitivas!)
+  const [renderMode] = useState<Viewer3DMode>("relief");
   const [hasColabGlb, setHasColabGlb] = useState(false);
+
+  useEffect(() => {
+    const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", onFsChange);
+    return () => document.removeEventListener("fullscreenchange", onFsChange);
+  }, []);
+
+  function toggleFullscreen() {
+    const el = containerRef.current;
+    if (!el) return;
+    if (document.fullscreenElement) {
+      void document.exitFullscreen?.();
+    } else {
+      void el.requestFullscreen?.();
+    }
+  }
 
   const milestone = milestoneAtDay(day);
   const milestoneIdx = TIMELAPSE_MILESTONES.findIndex((m) => m.id === milestone.id);
@@ -1466,7 +1486,13 @@ export function Embryo3DViewer({
   }
 
   return (
-    <div className="bg-night rounded-panel overflow-hidden text-white">
+    <div
+      ref={containerRef}
+      className={cn(
+        "bg-night rounded-panel overflow-hidden text-white",
+        isFullscreen && "flex flex-col justify-between rounded-none overflow-y-auto",
+      )}
+    >
       {/* Cabeçalho do dia atual (idêntico ao 2D!) */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-2.5 text-xs">
         <div className="flex items-center gap-2">
@@ -1546,37 +1572,21 @@ export function Embryo3DViewer({
         ) : null}
 
         <div className="pointer-events-none absolute top-3 left-3 rounded-full bg-black/60 px-3 py-1 text-[11px] text-white/80 backdrop-blur">
-          {renderMode === "volumetric"
-            ? "Peças 3D reais em 360° · arraste para girar · role para zoom · Corte para fatiar"
-            : hasColabGlb
-              ? "Modelo 3D GLB (Colab GPU) · arraste para girar em 360°"
-              : "Prancha em relevo 3D (aguardando .glb do Colab) · arraste para girar"}
+          {hasColabGlb
+            ? "Modelo 3D (Blender/Colab) · arraste para girar 360° · role para zoom"
+            : "Carregando modelo 3D… arraste para girar em 360°"}
         </div>
 
-        <div className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-black/70 p-1 backdrop-blur">
-          <button
-            type="button"
-            aria-pressed={renderMode === "volumetric"}
-            onClick={() => setRenderMode("volumetric")}
-            className={cn(
-              "rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors",
-              renderMode === "volumetric" ? "bg-gold text-[#241703]" : "text-white/80 hover:text-white",
-            )}
-          >
-            Peças 3D (360°)
-          </button>
-          <button
-            type="button"
-            aria-pressed={renderMode === "relief"}
-            onClick={() => setRenderMode("relief")}
-            className={cn(
-              "rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors",
-              renderMode === "relief" ? "bg-white text-[#0b101b]" : "text-white/80 hover:text-white",
-            )}
-          >
-            {hasColabGlb ? "Modelos GLB (Colab)" : "GLB / Prancha 3D"}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={toggleFullscreen}
+          aria-label={isFullscreen ? "Sair da tela cheia" : "Abrir modelo 3D em tela cheia"}
+          title={isFullscreen ? "Sair da tela cheia" : "Tela cheia"}
+          className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-3 py-1.5 text-[11px] font-medium text-white/90 backdrop-blur hover:bg-black/85"
+        >
+          {isFullscreen ? <Minimize2 className="size-3.5" aria-hidden="true" /> : <Maximize2 className="size-3.5" aria-hidden="true" />}
+          {isFullscreen ? "Sair" : "Tela cheia"}
+        </button>
         <div className="absolute right-3 bottom-3 flex items-center gap-1 rounded-full bg-black/70 p-1 backdrop-blur">
           {(
             [

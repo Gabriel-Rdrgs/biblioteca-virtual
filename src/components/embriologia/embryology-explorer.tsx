@@ -11,7 +11,6 @@ import {
   Film,
   Layers,
   Lightbulb,
-  Microscope,
   RotateCcw,
   Route,
   Search,
@@ -21,7 +20,6 @@ import {
 } from "lucide-react";
 import { Embryo3DViewer } from "@/components/embriologia/embryo-3d-viewer";
 import { EmbryoTimelapse } from "@/components/embriologia/embryo-timelapse";
-import { MorulaBlastocystLab } from "@/components/embriologia/morula-blastocyst-lab";
 import { StageDiagram } from "@/components/embriologia/stage-diagram";
 import type { ClinicalScenarioId } from "@/lib/data/embriologia/timelapse";
 import {
@@ -65,7 +63,7 @@ export function EmbryologyExplorer({
   };
   const firstStage = stageById(stages, initialStage) ?? stages[0]!;
   const [tab, setTab] = useState<Tab>("linha");
-  const [viewMode, setViewMode] = useState<"timelapse" | "morula" | "3d" | "comparar" | "2d">("timelapse");
+  const [viewMode, setViewMode] = useState<"timelapse" | "3d" | "comparar" | "2d">("timelapse");
   const [timelapseDay, setTimelapseDay] = useState<number>(STAGE_DEFAULT_DAY[firstStage.id]);
   const [scenarioId, setScenarioId] = useState<ClinicalScenarioId>("normal");
   const [stageId, setStageId] = useState<EmbryoStageId>(firstStage.id);
@@ -275,19 +273,7 @@ export function EmbryologyExplorer({
                     )}
                   >
                     <Film className="size-3.5" aria-hidden="true" />
-                    Progressão 2D (Dia 1–28)
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={viewMode === "morula"}
-                    onClick={() => setViewMode("morula")}
-                    className={cn(
-                      "inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 font-medium transition-colors",
-                      viewMode === "morula" ? "seg-on" : "text-ink-muted hover:text-ink",
-                    )}
-                  >
-                    <Microscope className="size-3.5" aria-hidden="true" />
-                    Mórula → Blastocisto (7 etapas)
+                    Progressão 2D
                   </button>
                   <button
                     type="button"
@@ -299,7 +285,7 @@ export function EmbryologyExplorer({
                     )}
                   >
                     <Box className="size-3.5" aria-hidden="true" />
-                    Progressão 3D (Dia 1–28)
+                    Progressão 3D
                   </button>
                   <button
                     type="button"
@@ -337,8 +323,6 @@ export function EmbryologyExplorer({
                   onStageSync={handleTimelapseSync}
                   onStructurePick={setActiveStructureId}
                 />
-              ) : viewMode === "morula" ? (
-                <MorulaBlastocystLab />
               ) : viewMode === "3d" ? (
                 <Embryo3DViewer
                   day={timelapseDay}

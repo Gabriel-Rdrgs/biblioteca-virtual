@@ -8,6 +8,8 @@ import {
   ChevronRight,
   Compass,
   HelpCircle,
+  Maximize2,
+  Minimize2,
   Pause,
   Play,
   RotateCcw,
@@ -683,12 +685,15 @@ function renderEmbryoFrame(
   const hasPlates = Boolean(plates.morula?.complete && plates.neurulacao?.complete);
 
   // Caminho prioritário 1: Sequências de Sprite Sheets 60fps pintadas na GPU do Colab (Dia 0 → Dia 28!)
+  // Inclui cross-blend suave entre sequências vizinhas (janela de ±0,28 dia) para zero cortes secos!
   let drewMorphSequence = false;
   if (spriteSeqs.manifest && spriteSeqs.manifest.sequences.length > 0) {
     const seqs = spriteSeqs.manifest.sequences;
-    const activeSeq =
-      seqs.find((s) => day >= s.dayStart && day <= s.dayEnd) ??
-      (day < seqs[0]!.dayStart ? seqs[0]! : seqs[seqs.length - 1]!);
+    const activeIdx = Math.max(
+      0,
+      seqs.findIndex((s) => day >= s.dayStart && day <= s.dayEnd),
+    );
+    const activeSeq = seqs[activeIdx] ?? seqs[seqs.length - 1]!;
     const sheet = spriteSeqs.sheets.get(activeSeq.id);
     if (sheet && sheet.complete && sheet.naturalWidth > 0 && activeSeq.frames > 1) {
       const span = Math.max(0.01, activeSeq.dayEnd - activeSeq.dayStart);
@@ -698,9 +703,23 @@ function renderEmbryoFrame(
       const f1 = Math.min(activeSeq.frames - 1, f0 + 1);
       const frac = exactF - f0;
       const zoom = journeyStateAtDay(day, scenario).zoom2d * (1 + breathe * 0.008);
-      drawSpriteCell(ctx, sheet, activeSeq, f0, 1, zoom);
+
+      // Verifica se estamos próximos do final desta sequência para misturar suavemente com a próxima
+      const nextSeq = seqs[activeIdx + 1];
+      const nextSheet = nextSeq ? spriteSeqs.sheets.get(nextSeq.id) : undefined;
+      const blendWindow = Math.min(0.28, span * 0.16);
+      const distToEnd = activeSeq.dayEnd - day;
+      const nextBlend =
+        nextSeq && nextSheet?.complete && nextSheet.naturalWidth > 0 && distToEnd < blendWindow
+          ? smooth(1 - distToEnd / blendWindow) * 0.5
+          : 0;
+
+      drawSpriteCell(ctx, sheet, activeSeq, f0, 1 - nextBlend * 0.35, zoom);
       if (frac > 0.01 && f1 !== f0) {
-        drawSpriteCell(ctx, sheet, activeSeq, f1, frac, zoom);
+        drawSpriteCell(ctx, sheet, activeSeq, f1, frac * (1 - nextBlend * 0.35), zoom);
+      }
+      if (nextBlend > 0.01 && nextSeq && nextSheet) {
+        drawSpriteCell(ctx, nextSheet, nextSeq, 0, nextBlend, zoom);
       }
       drewMorphSequence = true;
     }
@@ -1756,9 +1775,11 @@ export function EmbryoTimelapse({
   onStageSync,
   onStructurePick,
 }: EmbryoTimelapseProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const hitsRef = useRef<CalloutHit[]>([]);
   const [playing, setPlaying] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [speed, setSpeed] = useState<PlaybackSpeed>(0.75);
   const [autoPause, setAutoPause] = useState(false);
   const [pausedAtStepEnd, setPausedAtStepEnd] = useState(false);
@@ -1766,6 +1787,22 @@ export function EmbryoTimelapse({
   const [showLabels, setShowLabels] = useState(true);
   const [showFlows, setShowFlows] = useState(true);
   const [hoverClickable, setHoverClickable] = useState(false);
+
+  useEffect(() => {
+    const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", onFsChange);
+    return () => document.removeEventListener("fullscreenchange", onFsChange);
+  }, []);
+
+  function toggleFullscreen() {
+    const el = containerRef.current;
+    if (!el) return;
+    if (document.fullscreenElement) {
+      void document.exitFullscreen?.();
+    } else {
+      void el.requestFullscreen?.();
+    }
+  }
 
   const milestone = milestoneAtDay(day);
   const milestoneIdx = TIMELAPSE_MILESTONES.findIndex((m) => m.id === milestone.id);
@@ -1869,10 +1906,14 @@ export function EmbryoTimelapse({
       });
 
     let raf = 0;
+    let smoothDay = renderOpts.current.day;
     const t0 = performance.now();
     const draw = (now: number) => {
       const { day: d, showLabels: lbl, showFlows: flw, scenarioId: sc } = renderOpts.current;
-      renderEmbryoFrame(ctx, d, (now - t0) / 1000, lbl, flw, sc, hitsRef.current, plates, gpuFrames, spriteSeqs);
+      // Suavização exponencial a 60fps para o scrubber e saltos deslizarem sem trancos!
+      const diff = d - smoothDay;
+      smoothDay = Math.abs(diff) > 3.5 || Math.abs(diff) < 0.0005 ? d : smoothDay + diff * 0.24;
+      renderEmbryoFrame(ctx, smoothDay, (now - t0) / 1000, lbl, flw, sc, hitsRef.current, plates, gpuFrames, spriteSeqs);
       raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw);
@@ -1916,7 +1957,11 @@ export function EmbryoTimelapse({
 
   return (
     <div
-      className="bg-night rounded-panel overflow-hidden text-white"
+      ref={containerRef}
+      className={cn(
+        "bg-night rounded-panel overflow-hidden text-white",
+        isFullscreen && "flex flex-col justify-between rounded-none overflow-y-auto",
+      )}
       tabIndex={0}
       onKeyDown={(e) => {
         if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
@@ -1930,6 +1975,9 @@ export function EmbryoTimelapse({
         } else if (e.code === "ArrowLeft") {
           e.preventDefault();
           jumpToMilestone(milestoneIdx - 1);
+        } else if (e.key.toLowerCase() === "f") {
+          e.preventDefault();
+          toggleFullscreen();
         }
       }}
     >
@@ -1969,7 +2017,7 @@ export function EmbryoTimelapse({
       </div>
 
       {/* Palco do Timelapse contínuo */}
-      <div className="relative aspect-[720/410] w-full bg-[#0b101b]">
+      <div className={cn("relative aspect-[720/410] w-full bg-[#0b101b]", isFullscreen && "max-h-[68vh] mx-auto")}>
         <canvas
           ref={canvasRef}
           onPointerMove={(e) => setHoverClickable(Boolean(findHit(e.clientX, e.clientY)))}
@@ -1981,6 +2029,16 @@ export function EmbryoTimelapse({
           className={cn("block size-full", hoverClickable && "cursor-pointer")}
           aria-label={`Timelapse contínuo do desenvolvimento embrionário — Dia ${Math.round(day)}`}
         />
+        <button
+          type="button"
+          onClick={toggleFullscreen}
+          aria-label={isFullscreen ? "Sair da tela cheia" : "Abrir animação 2D em tela cheia"}
+          title={isFullscreen ? "Sair da tela cheia (F)" : "Tela cheia (F)"}
+          className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-3 py-1.5 text-[11px] font-medium text-white/90 backdrop-blur hover:bg-black/85"
+        >
+          {isFullscreen ? <Minimize2 className="size-3.5" aria-hidden="true" /> : <Maximize2 className="size-3.5" aria-hidden="true" />}
+          {isFullscreen ? "Sair" : "Tela cheia"}
+        </button>
       </div>
 
       {/* Mini-mapa anatômico de localização (Onde | Quando | O que acontece) */}

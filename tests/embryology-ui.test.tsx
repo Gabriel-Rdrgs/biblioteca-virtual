@@ -42,16 +42,12 @@ describe("EmbryologyExplorer", () => {
     expect(screen.getByRole("button", { name: /Separar camadas/i })).toBeInTheDocument();
     expect(screen.getByText(/Falha no fechamento do tubo neural/i)).toBeInTheDocument();
 
-    // Modo comparação 2D × 3D lado a lado
+    // Modo comparação 2D × 3D lado a lado + botão Tela cheia presente
     await user.click(screen.getByRole("button", { name: /2D × 3D/i }));
     expect(screen.getByRole("slider", { name: /Barra de desenvolvimento \(Dia 0 a Dia 28\)/i })).toBeInTheDocument();
     expect(screen.getByRole("slider", { name: /Barra de desenvolvimento 3D/i })).toBeInTheDocument();
-
-    // Modo Mórula → Blastocisto (7 etapas + botão "O que está acontecendo?") dentro da aba principal!
-    await user.click(screen.getByRole("button", { name: /Mórula → Blastocisto/i }));
-    expect(screen.getByRole("button", { name: /3\. Fluido uterino/i })).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /O que está acontecendo\?/i }));
-    expect(screen.getByText(/sem aumento do volume total do concepto/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Abrir animação 2D em tela cheia/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Abrir modelo 3D em tela cheia/i })).toBeInTheDocument();
 
     // Alterna para o Esquema 2D, troca para a 4ª semana e seleciona Notocorda.
     await user.click(screen.getByRole("button", { name: /Esquema 2D/i }));
