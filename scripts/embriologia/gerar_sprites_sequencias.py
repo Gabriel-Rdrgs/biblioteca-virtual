@@ -109,9 +109,27 @@ def rot_ellipse(d, cx, cy, rx, ry, ang, fill, outline=None, width=2, n=30):
 
 def cell(d, x, y, r, fill, outline, nucleus, ry=None, ang=0.0, nuc=True):
     ry = r if ry is None else ry
-    rot_ellipse(d, x, y, r, ry, ang, fill, outline, 3)
+    rot_ellipse(d, x, y, r, ry, ang, fill, outline, 2)
+    # Brilho citoplasmático suave para dar volume orgânico à célula
+    hi = mix(fill, (255, 255, 255), 0.28)
+    rot_ellipse(d, x - r * 0.16, y - ry * 0.16, r * 0.56, ry * 0.56, ang, hi, None, 0)
     if nuc:
         nr = max(3.0, min(r, ry) * 0.34)
+        d.ellipse([x - nr, y - nr, x + nr, y + nr], fill=nucleus)
+
+
+def rounded_cell(d, x, y, rx, ry, fill, outline, nucleus, nuc=True):
+    """Célula cúbica/epitelial arredondada (sem cantos quadrados secos)."""
+    rad = max(2.0, min(rx, ry) * 0.65)
+    d.rounded_rectangle([x - rx, y - ry, x + rx, y + ry], radius=rad, fill=fill, outline=outline, width=2)
+    hi = mix(fill, (255, 255, 255), 0.24)
+    d.rounded_rectangle(
+        [x - rx * 0.65, y - ry * 0.68, x + rx * 0.35, y + ry * 0.15],
+        radius=max(1.5, rad * 0.5),
+        fill=hi,
+    )
+    if nuc:
+        nr = max(2.5, min(rx, ry) * 0.38)
         d.ellipse([x - nr, y - nr, x + nr, y + nr], fill=nucleus)
 
 
@@ -321,71 +339,92 @@ def _surface_y(x: float) -> float:
 def guide_implantacao(p: float) -> Image.Image:
     img, d = canvas()
     inv = seg(p, 0.14, 0.92)
-    cy = lerp(330, 258, seg(p, 0.0, 0.62))
-    R = 118
-    # Endométrio (estroma) com glândulas e vasos.
-    surf = [(x, _surface_y(x)) for x in range(SIZE, -1, -16)]
-    d.polygon([(0, 0), (SIZE, 0)] + surf, fill=(150, 45, 75))
-    for gx in (64, 150, 362, 448):
-        rot_ellipse(d, gx, 70, 52, 13, math.pi / 2, (110, 20, 50), (251, 207, 232), 3)
-    for vx, vy, vr in ((110, 40, 11), (205, 92, 9), (300, 34, 12), (410, 110, 10), (30, 118, 8), (480, 40, 9)):
-        circle(d, vx, vy, vr, fill=(220, 38, 38), outline=(254, 202, 202), width=2)
-    gap = 20 + inv * 112
-    for x in range(8, SIZE, 18):
+    cy = lerp(330, 260, seg(p, 0.0, 0.62))
+    R = 116
+    # Endométrio (estroma decidualizado) com glândulas tubulares orgânicas e capilares suaves.
+    surf = [(x, _surface_y(x)) for x in range(SIZE, -1, -12)]
+    d.polygon([(0, 0), (SIZE, 0)] + surf, fill=(142, 42, 70))
+    # Glândulas endometriais sinuosas (tom rosa-vinho suave, sem ovais brancos secos)
+    for gx in (66, 152, 360, 446):
+        pts_l = []
+        pts_r = []
+        for s in range(14):
+            gy = 18 + s * 8.2
+            wobble = 6.5 * math.sin(s * 0.65 + gx * 0.05)
+            w = 10 + 3 * math.sin(s * 0.5)
+            pts_l.append((gx + wobble - w, gy))
+            pts_r.append((gx + wobble + w, gy))
+        d.polygon(pts_l + list(reversed(pts_r)), fill=(104, 24, 52), outline=(212, 128, 158), width=2)
+    for vx, vy, vr in ((110, 42, 10), (205, 90, 9), (302, 36, 11), (408, 108, 10), (32, 114, 8), (478, 42, 9)):
+        circle(d, vx, vy, vr, fill=(198, 40, 52), outline=(244, 158, 168), width=2)
+    # Epitélio superficial endometrial com células cúbicas arredondadas
+    gap = 22 + inv * 114
+    for x in range(10, SIZE, 18):
         if abs(x - C) < gap:
             continue
         y = _surface_y(x)
-        d.rectangle([x - 8, y - 14, x + 8, y], fill=(251, 113, 133), outline=(255, 228, 230))
-    # Sinciciotrofoblasto: massa multinucleada com projeções digitiformes invadindo o endométrio.
+        rounded_cell(d, x, y - 7, 8, 7.5, (238, 118, 142), (251, 207, 218), (136, 19, 55))
+    # Sinciciotrofoblasto: massa multinucleada com projeções digitiformes ORGÂNICAS arredondadas!
     top = cy - R
     if inv > 0.01:
         base = []
-        for k in range(15):
-            a = math.radians(lerp(198, 342, k / 14))
+        for k in range(20):
+            a = math.radians(lerp(196, 344, k / 19))
             base.append((C + math.cos(a) * (R + 10), cy + math.sin(a) * (R + 10)))
-        fingers = []
-        for k in range(9, -1, -1):
-            x = C - 126 + k * 28
-            tip = top - inv * (46 + 34 * abs(math.sin(k * 1.7)))
-            valley = top - inv * 16
-            fingers.append((x + 14, valley))
-            fingers.append((x, tip))
-        d.polygon(base + fingers, fill=(190, 24, 93), outline=(251, 207, 232), width=3)
-        for k in range(10):
-            x = C - 112 + k * 25
-            circle(d, x, top - inv * 10, 3.5, fill=(80, 7, 36))
-            circle(d, x + 6, top - inv * (28 + 12 * abs(math.sin(k))), 3.5, fill=(80, 7, 36))
-        lac = seg(p, 0.5, 0.85)
+        # Contorno ondulado suave (senoide arredondada em vez de ziguezague triangular!)
+        lobe_pts = []
+        steps = 64
+        for s in range(steps, -1, -1):
+            u = s / steps  # 1 -> 0
+            x = C - 122 + u * 244
+            env = math.sin(u * math.pi) ** 0.55
+            wave = 0.5 + 0.5 * math.cos((u * 6.0 - 0.5) * TAU)
+            reach = inv * env * (26 + 52 * (wave ** 1.35))
+            lobe_pts.append((x, top - reach))
+        d.polygon(base + lobe_pts, fill=(190, 32, 98), outline=(244, 178, 206), width=2)
+        # Pontas digitiformes bulbosas arredondadas e núcleos multinucleados
+        for k in range(6):
+            u = (k + 0.5) / 6.0
+            lx = C - 116 + u * 232
+            env = math.sin(u * math.pi) ** 0.55
+            tip_y = top - inv * env * (68 + 10 * math.sin(k * 1.9))
+            rot_ellipse(d, lx, tip_y + 10, 14, 17, 0.12 * math.sin(k * 2.1), (190, 32, 98), (244, 178, 206), 2)
+            circle(d, lx - 3, tip_y + 12, 3.2, fill=(88, 12, 46))
+            circle(d, lx + 4, tip_y + 22, 3.2, fill=(88, 12, 46))
+            circle(d, lx, top - inv * 12, 3.2, fill=(88, 12, 46))
+        # Lacunas trofoblásticas preenchidas por sangue materno
+        lac = seg(p, 0.48, 0.86)
         if lac > 0.02:
-            for k in (1, 3, 5, 7):
-                lx = C - 126 + k * 28 + 14
-                ly = top - inv * 30
-                rot_ellipse(d, lx, ly, 10 * lac + 1, 7 * lac + 1, 0, (127, 29, 29), (254, 202, 202), 2)
-                if p > 0.72:
+            for k in range(5):
+                u = (k + 1) / 6.0
+                lx = C - 110 + u * 220
+                ly = top - inv * (28 + 12 * math.sin(k * 1.7))
+                rot_ellipse(d, lx, ly, 12 * lac + 2, 8 * lac + 2, 0.2 * math.sin(k), (145, 22, 38), (244, 168, 178), 2)
+                if p > 0.7:
                     circle(d, lx - 3, ly, 2.5, fill=(239, 68, 68))
                     circle(d, lx + 3, ly + 1, 2.5, fill=(239, 68, 68))
     # Zona pelúcida rompendo (eclosão) no começo.
     hatch = seg(p, 0.0, 0.16)
     if hatch < 0.98:
         g = lerp(24, 360, hatch)
-        d.arc([C - R - 18, cy - R - 18, C + R + 18, cy + R + 18], start=90 + g / 2, end=450 - g / 2, fill=GOLD, width=10)
+        d.arc([C - R - 18, cy - R - 18, C + R + 18, cy + R + 18], start=90 + g / 2, end=450 - g / 2, fill=GOLD, width=9)
     # Blastocele + citotrofoblasto.
-    circle(d, C, cy + 6, R - 20, fill=(20, 90, 140), outline=CYAN, width=3)
+    circle(d, C, cy + 6, R - 20, fill=(22, 92, 144), outline=(125, 211, 252), width=3)
     for i in range(18):
         a = i / 18 * TAU
-        cell(d, C + math.cos(a) * R, cy + math.sin(a) * R, 22, PINK, PINK_LINE, (131, 24, 67), ry=12, ang=a + math.pi / 2)
-    # Massa celular interna -> disco bilaminar (epiblasto + hipoblasto) e cavidade amniótica.
+        cell(d, C + math.cos(a) * R, cy + math.sin(a) * R, 21, PINK, PINK_LINE, (131, 24, 67), ry=12, ang=a + math.pi / 2)
+    # Massa celular interna -> disco bilaminar (epiblasto + hipoblasto arredondado) e cavidade amniótica.
     if p < 0.52:
-        for k, (ox, oy) in enumerate(((-36, 0), (-12, -6), (12, -6), (36, 0), (-24, 20), (0, 16), (24, 20))):
+        for ox, oy in ((-36, 0), (-12, -6), (12, -6), (36, 0), (-24, 20), (0, 16), (24, 20)):
             cell(d, C + ox, top + 40 + oy, 15, BLUE, BLUE_LINE, (30, 58, 138))
     else:
         for k in range(7):
             x = C - 54 + k * 18
-            cell(d, x, top + 44, 7, EPI, BLUE_LINE, (23, 37, 84), ry=15)
-            d.rectangle([x - 8, top + 60, x + 8, top + 74], fill=HYPO, outline=(254, 243, 199))
+            cell(d, x, top + 44, 7.5, EPI, BLUE_LINE, (23, 37, 84), ry=15)
+            rounded_cell(d, x, top + 67, 8, 7.5, HYPO, (254, 243, 199), (120, 53, 15))
         amn = seg(p, 0.66, 0.95)
         if amn > 0.02:
-            rot_ellipse(d, C, top + 22, 46 * amn + 2, 9 * amn + 1, 0, (14, 45, 70), (56, 189, 248), 3)
+            rot_ellipse(d, C, top + 22, 46 * amn + 2, 10 * amn + 1, 0, (18, 56, 88), (96, 196, 250), 3)
     return img
 
 
@@ -396,39 +435,51 @@ def guide_disco_bilaminar(p: float) -> Image.Image:
     img, d = canvas()
     a = seg(p, 0.0, 0.45)
     sec = seg(p, 0.55, 0.85)
-    villi = seg(p, 0.1, 0.7)
-    for k in range(26):
-        ang = k / 26 * TAU
-        circle(d, C + math.cos(ang) * 234, C + math.sin(ang) * 234, 4 + 6 * villi, fill=PINK, outline=PINK_LINE, width=2)
-    circle(d, C, C, 225, outline=PINK, width=10)
+    villi = seg(p, 0.08, 0.72)
+    # Vilosidades coriônicas orgânicas (projeções arredondadas contínuas saindo do córion)
+    chorion_pts = []
+    n_pts = 160
+    for i in range(n_pts):
+        ang = i / n_pts * TAU
+        lobe = 0.5 + 0.5 * math.cos(ang * 20.0)
+        r = 216 + villi * (18 * (lobe ** 1.4))
+        chorion_pts.append((C + math.cos(ang) * r, C + math.sin(ang) * r))
+    d.polygon(chorion_pts, fill=(176, 48, 104), outline=PINK_LINE, width=2)
+    circle(d, C, C, 206, fill=(16, 24, 42), outline=(244, 158, 196), width=3)
     meso = seg(p, 0.3, 0.6)
     if meso > 0.02:
-        circle(d, C, C, 210, outline=(248, 113, 113), width=int(2 + 3 * meso))
-    if p > 0.4:
-        stalk = seg(p, 0.4, 0.7)
-        d.rectangle([C - 13, C - 218, C + 13, C - 218 + 130 * stalk], fill=(248, 113, 113))
+        circle(d, C, C, 198, outline=(244, 128, 138), width=int(2 + 3 * meso))
+    # Pedículo de fixação com contorno suave
+    if p > 0.38:
+        stalk = seg(p, 0.38, 0.7)
+        d.rounded_rectangle(
+            [C - 14, C - 204, C + 14, C - 204 + 122 * stalk],
+            radius=10,
+            fill=(232, 104, 118),
+            outline=(254, 202, 202),
+            width=2,
+        )
     # Saco vitelino (primário -> secundário) e cisto exocelômico.
-    yrx = lerp(140, 95, sec)
-    yry = lerp(90, 62, sec)
-    circle_box = [C - yrx, C + 24, C + yrx, C + 24 + 2 * yry]
-    d.ellipse(circle_box, fill=(60, 45, 10), outline=(251, 191, 36), width=5)
+    yrx = lerp(136, 94, sec)
+    yry = lerp(86, 60, sec)
+    d.ellipse([C - yrx, C + 22, C + yrx, C + 22 + 2 * yry], fill=(78, 56, 16), outline=(251, 191, 36), width=4)
     if p > 0.65:
         cyst = seg(p, 0.65, 0.95)
-        circle(d, C, C + 196, 10 + 16 * cyst, fill=(60, 45, 10), outline=(251, 191, 36), width=4)
+        circle(d, C, C + 178, 9 + 14 * cyst, fill=(78, 56, 16), outline=(251, 191, 36), width=3)
     # Cavidade amniótica acima do epiblasto.
-    d.ellipse([C - 130, C - 30 - 2 * lerp(14, 70, a), C + 130, C - 28], fill=(14, 45, 70), outline=(56, 189, 248), width=5)
-    # Disco: epiblasto (colunar) e hipoblasto (cúbico).
+    d.ellipse([C - 128, C - 28 - 2 * lerp(14, 68, a), C + 128, C - 26], fill=(20, 62, 98), outline=(96, 196, 250), width=4)
+    # Disco: epiblasto colunar e hipoblasto cúbico arredondado.
     for k in range(14):
         x = C - 120 + k * 18.5
         cell(d, x, C - 10, 8, EPI, BLUE_LINE, (23, 37, 84), ry=17)
-        d.rectangle([x - 8, C + 8, x + 8, C + 24], fill=HYPO, outline=(254, 243, 199))
+        rounded_cell(d, x, C + 16, 8.2, 8, HYPO, (254, 243, 199), (120, 53, 15))
     return img
 
 
 # --------------------------------------------------------------------------------------
 # 6) Gastrulação (Dia 14,5 -> 21): corte transversal do disco
 # --------------------------------------------------------------------------------------
-EPI_Y, ENDO_Y, MESO_Y = 190, 262, 226
+EPI_Y, ENDO_Y, MESO_Y = 192, 266, 229
 
 
 def _groove(x: float, depth: float) -> float:
@@ -437,44 +488,43 @@ def _groove(x: float, depth: float) -> float:
 
 def guide_gastrulacao(p: float) -> Image.Image:
     img, d = canvas()
-    depth = 22 * seg(p, 0.0, 0.2)
-    xs = [60 + k * (392 / 19) for k in range(20)]
+    # Contexto anatômico sutil: cavidade amniótica (cima) e teto do saco vitelino (baixo)
+    d.ellipse([C - 210, 64, C + 210, 212], fill=(16, 36, 62), outline=(56, 128, 184), width=2)
+    d.ellipse([C - 210, 252, C + 210, 420], fill=(42, 34, 18), outline=(168, 128, 42), width=2)
+    depth = 24 * seg(p, 0.0, 0.2)
+    xs = [62 + k * (388 / 19) for k in range(20)]
     reach1 = 205 * seg(p, 0.22, 0.55)
-    # Linha de endoderma/hipoblasto.
+    # Linha de endoderma/hipoblasto com células orgânicas arredondadas.
     for x in xs:
         replaced = abs(x - C) < reach1
-        push = 0.0 if replaced else 18 * seg(p, 0.22, 0.55) * (1 if x > C else -1)
+        push = 0.0 if replaced else 16 * seg(p, 0.22, 0.55) * (1 if x > C else -1)
         color = ENDO if replaced else HYPO
-        d.rectangle([x + push - 9, ENDO_Y - 9, x + push + 9, ENDO_Y + 9], fill=color, outline=(254, 243, 199))
-    # 2ª onda: mesoderma espalhando entre as camadas.
-    reach2 = int(9 * seg(p, 0.5, 0.95))
+        rounded_cell(d, x + push, ENDO_Y, 9, 8.5, color, (254, 243, 199), (120, 53, 15))
+    # 2ª onda: mesoderma mesenquimal (células fusiformes/ameboides orgânicas migrando lateralmente).
+    reach2 = int(9 * seg(p, 0.48, 0.95))
     for k in range(1, reach2 + 1):
         for s in (-1, 1):
-            x = C + s * k * 22
-            pts = []
-            for j in range(10):
-                ang = j / 10 * TAU
-                rr = 11 if j % 2 == 0 else 6
-                pts.append((x + math.cos(ang) * rr, MESO_Y + math.sin(ang) * rr * 0.8))
-            d.polygon(pts, fill=MESO, outline=(254, 202, 202), width=2)
+            x = C + s * k * 21
+            y_off = 3.5 * math.sin(k * 1.4 + p * 6.0)
+            cell(d, x, MESO_Y + y_off, 11.5, MESO, (254, 202, 202), (127, 29, 29), ry=7.5, ang=s * 0.18)
     # Células em trânsito pela linha primitiva (transição epitélio-mesênquima).
     for i in range(6):
-        t0 = 0.22 + i * 0.06
-        u = seg(p, t0, t0 + 0.2)
+        t0 = 0.20 + i * 0.07
+        u = seg(p, t0, t0 + 0.24)
         if u <= 0.0 or u >= 1.0:
             continue
         s = -1 if i % 2 == 0 else 1
         target_y = ENDO_Y if i < 3 else MESO_Y
         if u < 0.4:
             k = u / 0.4
-            x, y = lerp(C + s * 80, C + s * 6, k), EPI_Y + 6
+            x, y = lerp(C + s * 82, C + s * 6, k), EPI_Y + 6
         elif u < 0.7:
             k = (u - 0.4) / 0.3
             x, y = C + s * 6, lerp(EPI_Y + 18, target_y, k)
         else:
             k = (u - 0.7) / 0.3
-            x, y = C + s * lerp(6, 70, k), target_y
-        circle(d, x, y, 8, fill=ENDO if i < 3 else MESO, outline=(255, 255, 255), width=2)
+            x, y = C + s * lerp(6, 74, k), target_y
+        cell(d, x, y, 8.5, ENDO if i < 3 else MESO, (255, 255, 255), (120, 30, 30))
     # Epiblasto colunar com o sulco primitivo no meio.
     for x in xs:
         y = EPI_Y + _groove(x, depth)
@@ -491,7 +541,7 @@ def guide_neurulacao(p: float) -> Image.Image:
     g = seg(p, 0.45, 0.9)
     fold = seg(p, 0.6, 1.0)
     tube_cy = lerp(170, 200, f)
-    # Endoderma -> intestino primitivo.
+    # Endoderma -> intestino primitivo (células epiteliais arredondadas!).
     for k in range(22):
         u = k / 21 - 0.5
         fx, fy = C + u * 430, 330
@@ -500,32 +550,26 @@ def guide_neurulacao(p: float) -> Image.Image:
             tx, ty = C + math.cos(ang + math.pi) * 34, 364 + math.sin(ang + math.pi) * 34
         else:
             tx, ty = C + u * 430 * lerp(1, 0.86, fold), 330 + 6 * fold
-        d.rectangle([lerp(fx, tx, fold) - 9, lerp(fy, ty, fold) - 9, lerp(fx, tx, fold) + 9, lerp(fy, ty, fold) + 9],
-                    fill=ENDO, outline=(254, 243, 199))
-    # Mesoderma lateral (somático/esplâncnico) e intermediário.
+        rounded_cell(d, lerp(fx, tx, fold), lerp(fy, ty, fold), 9, 8.5, ENDO, (254, 243, 199), (120, 53, 15))
+    # Mesoderma lateral (somático/esplâncnico arredondado), intermediário e somitos em roseta.
     split = seg(p, 0.4, 0.8)
     for s in (-1, 1):
-        x0, x1 = C + s * 196, C + s * 252
-        d.rectangle([min(x0, x1), 270 - 10 * split, max(x0, x1), 280 - 10 * split], fill=(251, 113, 133))
-        d.rectangle([min(x0, x1), 288 + 10 * split, max(x0, x1), 298 + 10 * split], fill=(251, 113, 133))
-        rot_ellipse(d, C + s * 172, 282, 16, 12, 0, (251, 113, 133), (255, 228, 230), 2)
-        som = seg(p, 0.3, 0.6)
+        x0, x1 = C + s * 194, C + s * 250
+        d.rounded_rectangle([min(x0, x1), 268 - 10 * split, max(x0, x1), 280 - 10 * split], radius=6, fill=(244, 114, 136), outline=(255, 228, 230), width=1)
+        d.rounded_rectangle([min(x0, x1), 288 + 10 * split, max(x0, x1), 300 + 10 * split], radius=6, fill=(244, 114, 136), outline=(255, 228, 230), width=1)
+        cell(d, C + s * 170, 282, 16, (244, 114, 136), (255, 228, 230), (136, 19, 55), ry=12)
+        som = seg(p, 0.25, 0.65)
         sx = C + s * 112
-        if som < 0.5:
-            rot_ellipse(d, sx, 272, 50, 32, 0, None, (248, 113, 113), 3)
-            for j in range(6):
-                circle(d, sx + math.cos(j) * 26, 272 + math.sin(j * 1.7) * 14, 5, fill=MESO)
-        else:
-            rr = lerp(30, 40, som)
-            circle(d, sx, 272, rr, fill=MESO, outline=(254, 202, 202), width=3)
-            for j in range(8):
-                a = j / 8 * TAU
-                circle(d, sx + math.cos(a) * rr * 0.6, 272 + math.sin(a) * rr * 0.6, 4, fill=(127, 29, 29))
+        rr = lerp(28, 40, som)
+        rot_ellipse(d, sx, 272, lerp(46, rr, som), lerp(28, rr, som), 0, mix((160, 42, 54), MESO, 0.35 + 0.65 * som), (254, 202, 202), 2)
+        for j in range(8):
+            a = j / 8 * TAU
+            cell(d, sx + math.cos(a) * rr * 0.56, 272 + math.sin(a) * rr * 0.56, 7.5, MESO, (254, 202, 202), (127, 29, 29))
     # Notocorda (indutora).
-    circle(d, C, 262, 22, fill=GOLD, outline=(254, 249, 195), width=3)
+    cell(d, C, 262, 22, GOLD, (254, 249, 195), (113, 63, 18), nuc=False)
     for j in range(5):
         a = j / 5 * TAU
-        circle(d, C + math.cos(a) * 11, 262 + math.sin(a) * 11, 3, fill=(113, 63, 18))
+        circle(d, C + math.cos(a) * 10, 262 + math.sin(a) * 10, 3.2, fill=(113, 63, 18))
     # Ectoderma superficial: começa lateral e fecha por cima do tubo.
     for s in (-1, 1):
         for j in range(8):

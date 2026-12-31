@@ -89,13 +89,83 @@ def warp_gpu_or_cv(img: np.ndarray, flow: np.ndarray, scale: float) -> np.ndarra
 
 def make_hd_painter():
     from diffusers import (
+        AutoencoderKL,
         ControlNetModel,
+        EulerAncestralDiscreteScheduler,
         StableDiffusionControlNetImg2ImgPipeline,
+        StableDiffusionXLControlNetImg2ImgPipeline,
         UniPCMultistepScheduler,
     )
 
-    assert torch.cuda.is_available(), "Ative a GPU T4 no Google Colab."
-    print("GPU:", torch.cuda.get_device_name(0), flush=True)
+    assert torch.cuda.is_available(), "Ative a GPU no Google Colab."
+    gpu_name = torch.cuda.get_device_name(0)
+    vram_gb = torch.cuda.get_device_properties(0).total_memory / (1024**3)
+    print(f"GPU: {gpu_name} ({vram_gb:.1f} GB VRAM)", flush=True)
+
+    rich_base = (
+        "masterpiece medical textbook embryology illustration in Netter and Moore atlas style, "
+        "lush organic watercolor and gouache shading, translucent soft biological cell membranes with "
+        "volumetric 3D cytoplasmic lighting and subtle nuclei, silky smooth organic contours, "
+        "deep dark navy background, clean museum quality scientific art, no text, no labels, "
+    )
+    rich_neg = (
+        "dreamstime, shutterstock, getty, istock, alamy, watermark, logo, signature, text, letters, "
+        "numbers, flat vector, geometric, sharp corners, squares, triangles, polygons, clip art, "
+        "diagram icon, pixelated, blurry, messy, harsh white outlines"
+    )
+
+    # Tenta SDXL ControlNet primeiro (muito mais orgânico, zero marca d'água, brilha na A100 40GB!)
+    if vram_gb >= 18.0:
+        try:
+            print("Carregando SDXL + ControlNet Canny (qualidade atlas médico orgânico)...", flush=True)
+            controlnet = ControlNetModel.from_pretrained(
+                "diffusers/controlnet-canny-sdxl-1.0", torch_dtype=torch.float16
+            )
+            vae = AutoencoderKL.from_pretrained(
+                "madebyollin/sdxl-vae-fp16-fix", torch_dtype=torch.float16
+            )
+            pipe = StableDiffusionXLControlNetImg2ImgPipeline.from_pretrained(
+                "stabilityai/stable-diffusion-xl-base-1.0",
+                controlnet=controlnet,
+                vae=vae,
+                torch_dtype=torch.float16,
+                variant="fp16",
+                use_safetensors=True,
+            ).to("cuda")
+            pipe.scheduler = EulerAncestralDiscreteScheduler.from_config(pipe.scheduler.config)
+            pipe.set_progress_bar_config(disable=True)
+            print("Pipeline ativo: SDXL 1.0 + ControlNet suave!", flush=True)
+
+            def paint_sdxl(seq_id: str, guide_hd: Image.Image, prev_aligned: np.ndarray | None) -> Image.Image:
+                # Suaviza o guia antes do Canny para dissolver arestas geométricas em curvas orgânicas!
+                guide_np = np.array(guide_hd)
+                soft_np = cv2.GaussianBlur(guide_np, (5, 5), 1.4)
+                edges = cv2.Canny(soft_np, 45, 130)
+                ctrl = Image.fromarray(np.stack([edges] * 3, axis=-1))
+
+                if prev_aligned is not None:
+                    init_np = cv2.addWeighted(soft_np, 0.72, prev_aligned, 0.28, 0)
+                    init_img = Image.fromarray(init_np)
+                else:
+                    init_img = Image.fromarray(soft_np)
+
+                gen = torch.Generator(device="cuda").manual_seed(SEEDS[seq_id])
+                return pipe(
+                    prompt=rich_base + PROMPTS[seq_id],
+                    negative_prompt=rich_neg,
+                    image=init_img,
+                    control_image=ctrl,
+                    strength=0.58,
+                    controlnet_conditioning_scale=0.56,
+                    num_inference_steps=20,
+                    guidance_scale=7.5,
+                    generator=gen,
+                ).images[0]
+
+            return paint_sdxl
+        except Exception as exc:  # noqa: BLE001
+            print("SDXL indisponível, usando fallback SD 1.5 orgânico:", exc, flush=True)
+
     controlnet = ControlNetModel.from_pretrained(
         "lllyasviel/sd-controlnet-canny", torch_dtype=torch.float16
     )
@@ -116,26 +186,26 @@ def make_hd_painter():
 
     def paint(seq_id: str, guide_hd: Image.Image, prev_aligned: np.ndarray | None) -> Image.Image:
         guide_np = np.array(guide_hd)
-        edges = cv2.Canny(guide_np, 55, 155)
+        soft_np = cv2.GaussianBlur(guide_np, (5, 5), 1.3)
+        edges = cv2.Canny(soft_np, 50, 140)
         ctrl = Image.fromarray(np.stack([edges] * 3, axis=-1))
 
-        # Mistura sutil com o quadro anterior alinhado para coerência temporal de pincelada
         if prev_aligned is not None:
-            init_np = cv2.addWeighted(guide_np, 0.80, prev_aligned, 0.20, 0)
+            init_np = cv2.addWeighted(soft_np, 0.74, prev_aligned, 0.26, 0)
             init_img = Image.fromarray(init_np)
         else:
-            init_img = guide_hd
+            init_img = Image.fromarray(soft_np)
 
         gen = torch.Generator(device="cuda").manual_seed(SEEDS[seq_id])
         return pipe(
-            prompt=BASE_PROMPT + PROMPTS[seq_id],
-            negative_prompt=NEG_PROMPT,
+            prompt=rich_base + PROMPTS[seq_id],
+            negative_prompt=rich_neg,
             image=init_img,
             control_image=ctrl,
-            strength=0.50,
-            controlnet_conditioning_scale=0.98,
+            strength=0.58,
+            controlnet_conditioning_scale=0.62,
             num_inference_steps=22,
-            guidance_scale=7.2,
+            guidance_scale=7.5,
             generator=gen,
         ).images[0]
 
@@ -261,9 +331,9 @@ def build_sequence_keys(seq_id: str, keys: int, work: str, paint, calc_flow) -> 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out-root", default="/content/atlas_videos_hd60")
-    ap.add_argument("--work", default="/content/atlas_videos_hd60_work")
-    ap.add_argument("--keys", type=int, default=40)
+    ap.add_argument("--out-root", default="/content/atlas_videos_sdxl60")
+    ap.add_argument("--work", default="/content/atlas_videos_sdxl60_work")
+    ap.add_argument("--keys", type=int, default=32)
     ap.add_argument("--factor", type=int, default=INTERP_FACTOR)
     ap.add_argument("--only", nargs="*", default=None)
     args = ap.parse_args()
