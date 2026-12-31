@@ -15,6 +15,11 @@ const GTEX: FigureCredit = {
   licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
 };
 
+const TRATADO: FigureCredit = {
+  author: "Atlas da Turma XVI (ilustração didática baseada em Gartner)",
+  license: "Própria",
+};
+
 const fontes = (...list: Provenance[]): SummaryBlock => ({ type: "fontes", sources: toSourceRefs(list) });
 const fig = (slug: string, width: number, height: number, caption: string): SummaryBlock => ({
   type: "figura",
@@ -225,6 +230,15 @@ export const histologiaTecidoAdiposo: Lesson = {
       text: "Na gordura **unilocular (branca/amarela)**, uma **única gotícula lipídica** volumosa (até 120 µm, sem membrana envoltória) empurra o citoplasma e o **núcleo achatado para a periferia**, criando o perfil em **anel de sinete**. No preparo rotineiro em parafina (H&E), os solventes orgânicos dissolvem os lipídios neutros, deixando o vacúolo vazio — para preservá-los, usam-se cortes congelados corados com **Sudan**. Cada adipócito é envolvido externamente por uma **lâmina externa**, e **septos** de conjuntivo dividem o tecido em lóbulos.",
     },
     fig("tecido-adiposo", 561, 441, "A ~4×: lóbulos de **adipócitos** uniloculares separados por **septos** de conjuntivo com **vasos**."),
+    {
+      type: "figura",
+      src: "/api/histologia/figuras/tecido-adiposo-comparacao.webp",
+      width: 1376,
+      height: 768,
+      caption:
+        "**Comparação histológica — adipócito unilocular (branco) vs. multilocular (pardo):** à esquerda, gotícula lipídica única central com núcleo achatado periférico em anel de sinete; à direita, células menores com núcleo central, múltiplas gotículas, abundantes mitocôndrios e rica rede capilar.",
+      credit: TRATADO,
+    },
     fontes(G.adiposo, G.adiposoExtraido),
     { type: "secao", eyebrow: "Bioquímica", title: "2. Lipogênese, lipólise e termogênese mitocondrial" },
     {

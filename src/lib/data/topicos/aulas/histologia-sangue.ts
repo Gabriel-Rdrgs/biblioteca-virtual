@@ -15,6 +15,11 @@ const CMB: FigureCredit = {
   licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
 };
 
+const TRATADO: FigureCredit = {
+  author: "Atlas da Turma XVI (ilustração didática baseada em Gartner)",
+  license: "Própria",
+};
+
 const fontes = (...list: Provenance[]): SummaryBlock => ({ type: "fontes", sources: toSourceRefs(list) });
 const fig = (n: number, width: number, height: number, caption: string): SummaryBlock => ({
   type: "figura",
@@ -23,6 +28,14 @@ const fig = (n: number, width: number, height: number, caption: string): Summary
   height,
   caption,
   credit: CMB,
+});
+const figTratado = (file: string, width: number, height: number, caption: string): SummaryBlock => ({
+  type: "figura",
+  src: `/api/histologia/figuras/${file}.webp`,
+  width,
+  height,
+  caption,
+  credit: TRATADO,
 });
 const q = (question: string, answer: string, ...src: Provenance[]) => ({ q: question, a: answer, sources: toSourceRefs(src) });
 
@@ -55,6 +68,18 @@ export const histologiaEsfregacoSangue: Lesson = {
       type: "texto",
       text: "No esfregaço corado por misturas de **Romanovsky** (**Wright** ou **Giemsa**), o **azul de metileno** cora componentes ácidos em azul, a **eosina** cora componentes básicos em rosa e os **azures** conferem tons azul-avermelhados/púrpuras.",
     },
+    figTratado(
+      "esfregaco-sangue-elementos",
+      1376,
+      768,
+      "**Atlas dos elementos figurados do sangue periférico (Romanovsky):** hemácias bicôncavas anucleadas (7,5 µm), plaquetas (2–4 µm), neutrófilo multilobulado, eosinófilo bilobulado, basófilo em S, linfócito e monócito reniforme.",
+    ),
+    figTratado(
+      "esfregaco-sangue-grafico-hematocrito",
+      1400,
+      537,
+      "**Frações do hematócrito (~55% plasma, ~44% hemácias, ~1% camada leucocitária) e distribuição percentual normal dos leucócitos** (Gartner, Quadro 10.3).",
+    ),
     {
       type: "tabela",
       caption: "Principais proteínas plasmáticas (Gartner, Quadro 10.1).",
@@ -110,6 +135,12 @@ export const histologiaEsfregacoSangue: Lesson = {
       type: "texto",
       text: "A **medula óssea** (~5% do peso corporal) ocupa a cavidade medular e os espaços entre trabéculas esponjosas. No recém-nascido predomina a **medula óssea vermelha** (ativa); por volta dos 20 anos, as diáfises abrigam **medula óssea amarela** (células reticulares adventiciais acumulam gordura), que permanece **reversível para vermelha** em hemorragias graves ou leucemias.",
     },
+    figTratado(
+      "esfregaco-sangue-medula",
+      1376,
+      768,
+      "**Histologia da medula óssea vermelha ativa:** sinusoide vascular central, adipócitos claros, megacariócito gigante com núcleo lobulado poliploide liberando plaquetas, ilha eritroblástica ao redor de macrófago e ninhos de granulócitos em maturação.",
+    ),
     { type: "subsecao", title: "As 4 fases da hematopoese pré-natal" },
     {
       type: "etapas",
@@ -135,6 +166,12 @@ export const histologiaEsfregacoSangue: Lesson = {
     },
     fontes(G.medulaOssea, G.hematopoeseFatores),
     { type: "secao", eyebrow: "Maturação", title: "4. Maturação das linhagens (eritropoese, granulocitopoese, plaquetas e linfócitos)" },
+    figTratado(
+      "esfregaco-sangue-grafico-prod",
+      1400,
+      504,
+      "**Produção diária estimada de células sanguíneas na medula óssea adulta** (escala logarítmica; Gartner, Cap. 10).",
+    ),
     {
       type: "tabela",
       caption: "Resumo das cinco linhagens hematopoéticas.",

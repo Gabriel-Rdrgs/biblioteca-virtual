@@ -1,12 +1,17 @@
 import { GARTNER as G } from "@/lib/data/questions/histologia-fontes";
 import { toSourceRefs, type Provenance } from "@/lib/domain/provenance";
-import type { Lesson, SummaryBlock } from "@/lib/domain/topic-types";
+import type { FigureCredit, Lesson, SummaryBlock } from "@/lib/domain/topic-types";
 
 /**
  * Aula: cartilagem. Escrita a partir do Gartner (cap. 7) e integrada à
  * Parte 3 (Cap. 7) do Tratado Ilustrado dos Tecidos Conjuntivos; a lâmina
  * é do TCGA (CC BY 3.0).
  */
+
+const TRATADO: FigureCredit = {
+  author: "Atlas da Turma XVI (ilustração didática baseada em Gartner)",
+  license: "Própria",
+};
 
 const fontes = (...list: Provenance[]): SummaryBlock => ({ type: "fontes", sources: toSourceRefs(list) });
 const q = (question: string, answer: string, ...src: Provenance[]) => ({ q: question, a: answer, sources: toSourceRefs(src) });
@@ -39,6 +44,15 @@ export const histologiaCartilagem: Lesson = {
     {
       type: "texto",
       text: "O **pericôndrio** é uma bainha de conjuntivo **denso não modelado** com duas camadas: a **fibrosa externa** (colágeno tipo I, fibroblastos e vasos) e a **celular interna** (células condrogênicas que se diferenciam em condroblastos). **Exceções sem pericôndrio:** cartilagem articular, placa epifisária e fibrocartilagem.",
+    },
+    {
+      type: "figura",
+      src: "/api/histologia/figuras/cartilagem-tres-tipos.webp",
+      width: 1376,
+      height: 768,
+      caption:
+        "**Comparação histológica dos três tipos de cartilagem:** hialina (pericôndrio, grupos isógenos e matriz territorial basófila), elástica (condrócitos maiores e densa rede de fibras elásticas) e fibrocartilagem (sem pericôndrio, fileiras paralelas de condrócitos entre feixes de colágeno tipo I).",
+      credit: TRATADO,
     },
     {
       type: "tabela",

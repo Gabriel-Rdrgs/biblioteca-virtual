@@ -1,12 +1,26 @@
 import { GARTNER as G } from "@/lib/data/questions/histologia-fontes";
 import { toSourceRefs, type Provenance } from "@/lib/domain/provenance";
-import type { Lesson, SummaryBlock } from "@/lib/domain/topic-types";
+import type { FigureCredit, Lesson, SummaryBlock } from "@/lib/domain/topic-types";
 
 /**
  * Aula: Matriz Extracelular, Fibras e Células do Tecido Conjuntivo.
  * Baseada nos Capítulos 4 e 6 do Gartner (Tratado de Histologia em Cores),
  * integrando a Parte 1 (Cap. 1–4) do Tratado Ilustrado dos Tecidos Conjuntivos.
  */
+
+const TRATADO: FigureCredit = {
+  author: "Atlas da Turma XVI (ilustração didática baseada em Gartner)",
+  license: "Própria",
+};
+
+const fig = (file: string, width: number, height: number, caption: string): SummaryBlock => ({
+  type: "figura",
+  src: `/api/histologia/figuras/${file}.webp`,
+  width,
+  height,
+  caption,
+  credit: TRATADO,
+});
 
 const fontes = (...list: Provenance[]): SummaryBlock => ({
   type: "fontes",
@@ -65,6 +79,12 @@ export const histologiaConjuntivoGeral: Lesson = {
       title: "Cadeia causal universal dos tecidos conjuntivos",
       text: "Todo tecido conjuntivo obedece a uma mesma lógica integrativa: **Molécula** (GAGs, colágenos, elastina, hidroxiapatita) → **Biofísica** (hidratação, tração, elasticidade, rigidez) → **Microscopia** (HE, PAS, prata, orceína, metacromasia) → **Fisiologia** (trocas, defesa, suporte, termogênese) → **Clínica** (edema, escorbuto, raquitismo, anemias).",
     },
+    fig(
+      "conjuntivo-geral-mec-3d",
+      1376,
+      768,
+      "**Arquitetura tridimensional da matriz extracelular:** rede integrada de fibras colágenas, elásticas e reticulares imersas na substância fundamental hidratada, sustentando células residentes e capilares sanguíneos.",
+    ),
     {
       type: "secao",
       eyebrow: "Capítulo 1",
@@ -78,6 +98,12 @@ export const histologiaConjuntivoGeral: Lesson = {
       type: "texto",
       text: "**Origem embrionária:** quase todos os tecidos conjuntivos derivam da **mesoderme**, via tecido embrionário multipotente denominado **mesênquima** (na cabeça e no pescoço, parte do mesênquima origina-se também da crista neural). Mesmo no adulto, células mesenquimais indiferenciadas (**células adventícias**) permanecem em reserva para reparo e cicatrização.",
     },
+    fig(
+      "conjuntivo-geral-frouxo-3d",
+      1376,
+      768,
+      "**Organização tridimensional do tecido conjuntivo frouxo:** fibroblasto estrelado junto a feixes colágenos, fibras elásticas finas, rede reticular delicada e SFA hidratada permeada por capilar sanguíneo e macrófago residente.",
+    ),
     { type: "subsecao", title: "Dinâmica do líquido tissular (plasma intersticial)" },
     {
       type: "etapas",
@@ -135,6 +161,12 @@ export const histologiaConjuntivoGeral: Lesson = {
         ["**Dermatansulfato**", "10–30 mil", "Glicuronato/iduronato + N-acetilgalactosamina", "Sim", "Sim", "Válvulas cardíacas, pele, vasos"],
       ],
     },
+    fig(
+      "conjuntivo-geral-grafico-gags",
+      1400,
+      543,
+      "**Escala logarítmica de massa molecular dos GAGs** (Gartner, Quadro 4.1): destaque para o ácido hialurônico (10⁷–10⁸ Da), único não sulfatado e sem ligação covalente à proteína.",
+    ),
     { type: "subsecao", title: "Proteoglicanos e agregados de agrecano" },
     {
       type: "texto",
@@ -184,6 +216,12 @@ export const histologiaConjuntivoGeral: Lesson = {
         },
       ],
     },
+    fig(
+      "conjuntivo-geral-membrana-basal",
+      1376,
+      768,
+      "**Ultraestrutura da interface epitélio–conjuntivo (membrana basal):** células epiteliais com integrinas na base, lâmina lúcida (laminina em cruz), lâmina densa (rede de colágeno IV + perlacano) e lâmina reticular (colágenos I/III presos por fibrilas de ancoragem de colágeno VII).",
+    ),
     {
       type: "destaque",
       tone: "prova",
@@ -234,6 +272,12 @@ export const histologiaConjuntivoGeral: Lesson = {
         ["**Coloração**", "Rosa (HE); Azul (Tricrômico)", "**Preto (Prata / argirófilas)**; Magenta (PAS)", "**Castanho (Orceína)**; **Azul (Weigert)**"],
       ],
     },
+    fig(
+      "conjuntivo-geral-grafico-cicatriz",
+      1400,
+      528,
+      "**Maturação da cicatriz cutânea:** recuperação da resistência tênsil pela substituição gradual de colágeno tipo III (~10% na 1ª semana) por colágeno tipo I (~80% na 5ª semana).",
+    ),
     {
       type: "destaque",
       tone: "clinica",
@@ -246,6 +290,12 @@ export const histologiaConjuntivoGeral: Lesson = {
       eyebrow: "Capítulo 4",
       title: "4. Células do tecido conjuntivo: residentes e transitórias",
     },
+    fig(
+      "conjuntivo-geral-celulas",
+      1376,
+      768,
+      "**Células residentes e transitórias do conjuntivo:** mastócito repleto de grânulos metacromáticos junto a capilar, plasmócito com núcleo excêntrico em face de relógio e halo de Golgi, macrófago irregular e fibroblasto fusiforme junto a feixes colágenos.",
+    ),
     {
       type: "colunas",
       columns: [

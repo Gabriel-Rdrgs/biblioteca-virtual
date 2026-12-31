@@ -1,12 +1,26 @@
 import { GARTNER as G } from "@/lib/data/questions/histologia-fontes";
 import { toSourceRefs, type Provenance } from "@/lib/domain/provenance";
-import type { Lesson, SummaryBlock } from "@/lib/domain/topic-types";
+import type { FigureCredit, Lesson, SummaryBlock } from "@/lib/domain/topic-types";
 
 /**
  * Aula: Tecido Ósseo, Ossificação e Placa Epifisária.
  * Baseada no Capítulo 7 do Gartner, integrando a Parte 4 (Cap. 8–9)
  * do Tratado Ilustrado dos Tecidos Conjuntivos.
  */
+
+const TRATADO: FigureCredit = {
+  author: "Atlas da Turma XVI (ilustração didática baseada em Gartner)",
+  license: "Própria",
+};
+
+const fig = (file: string, width: number, height: number, caption: string): SummaryBlock => ({
+  type: "figura",
+  src: `/api/histologia/figuras/${file}.webp`,
+  width,
+  height,
+  caption,
+  credit: TRATADO,
+});
 
 const fontes = (...list: Provenance[]): SummaryBlock => ({
   type: "fontes",
@@ -73,6 +87,18 @@ export const histologiaOsso: Lesson = {
       type: "texto",
       text: "O **osso** é um tecido conjuntivo dinâmico de matriz calcificada que se remodela continuamente às forças mecânicas: pressões excessivas induzem reabsorção, enquanto a tração estimula neoformação óssea. Armazena cerca de **99% do cálcio corporal**, protege órgãos vitais, atua como alavanca muscular e abriga a medula óssea.",
     },
+    fig(
+      "tecido-osseo-arquitetura",
+      1376,
+      768,
+      "**Arquitetura tridimensional do osso compacto e trabecular:** sistemas de Havers (ósteons) com lamelas concêntricas ao redor do canal central, interligados por canais de Volkmann, osteócitos em lacunas com canalículos, periósteo externo e trabéculas do osso esponjoso.",
+    ),
+    fig(
+      "tecido-osseo-grafico-matriz",
+      1400,
+      539,
+      "**Proporções bioquímicas fundamentais:** cartilagem hialina (~80% água de hidratação no peso úmido) vs. matriz óssea (~65% inorgânica de hidroxiapatita e ~35% orgânica de colágeno tipo I no peso seco).",
+    ),
     {
       type: "ficha",
       rows: [
@@ -165,6 +191,12 @@ export const histologiaOsso: Lesson = {
       type: "texto",
       text: "Embriologicamente, o osso forma-se por via **intramembranosa** (condensação direta do mesênquima em osteoblastos formando trabéculas, tábuas interna/externa, diploê e fontanelas nos ossos chatos do crânio) ou por via **endocondral** (substituição de um molde prévio de cartilagem hialina). O primeiro tecido formado é sempre **osso primário (imaturo)**, depois substituído por **osso secundário (lamelar maduro)**.",
     },
+    fig(
+      "tecido-osseo-endocondral",
+      1376,
+      768,
+      "**Estágios progressivos da ossificação endocondral de um osso longo:** (1) molde de cartilagem hialina; (2) hipertrofia central e colar ósseo subperiósteo; (3) invasão pelo botão periósteo no centro primário; (4) expansão medular e centros secundários epifisários (sem colar ósseo); (5) osso maduro com cartilagem articular e placa epifisária.",
+    ),
     { type: "subsecao", title: "Sequência da ossificação endocondral (Gartner, Quadro 7.3)" },
     {
       type: "tabela",
