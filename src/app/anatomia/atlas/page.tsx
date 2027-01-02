@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Bone, Cable, Compass, GraduationCap, PersonStanding, Target } from "lucide-react";
 import { AnatomyAtlas, type AtlasSystem } from "@/components/anatomia/anatomy-atlas";
 import { ReferenceFrames } from "@/components/anatomia/reference-frames";
 import { type ViewName } from "@/components/anatomia/anatomy-viewer";
@@ -7,6 +9,7 @@ import { anatomyData, anatomyLandmarks } from "@/lib/repository/anatomia";
 import { atlasNerves } from "@/lib/repository/anatomia";
 import { MODEL_CREDIT } from "@/lib/domain/anatomy-types";
 import { axisById, movementById, planeById, type AxisId, type PlaneId } from "@/lib/domain/body-frames";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Atlas 3D",
@@ -14,19 +17,6 @@ export const metadata: Metadata = {
     "O corpo em 3D por sistema e por região: fichas de músculos, ossos e nervos, os acidentes ósseos marcados no modelo e o trajeto dos nervos dos membros.",
 };
 
-/**
- * Entradas: ?estrutura=femur abre já na ficha; ?sistema=ossos começa com os
- * músculos desligados; ?regiao=coxa leva a câmera até a região;
- * ?estrutura=femur&acidente=trocanter-maior já acende o ponto no osso e
- * leva a câmera até ele; ?lado=esquerdo|direito enquadra só um lado (num osso
- * par, a câmera chega perto de um deles);
- * ?nervo=radial acende o nervo e os músculos que ele inerva.
- *
- * Modo "Planos e movimentos": ?modo=planos, com ?plano=frontal (vários
- * separados por vírgula), ?eixo=longitudinal, ?movimento=joelho-flexao-extensao,
- * ?fase=a|b (para na ponta do movimento), ?vista=left e ?captura=1 (só o
- * corpo, para as imagens do baralho).
- */
 export default async function AtlasPage({
   searchParams,
 }: {
@@ -54,19 +44,79 @@ export default async function AtlasPage({
     sistema === "ossos" || sistema === "musculos" || sistema === "nervos" ? sistema : undefined;
   const regionName = regiao ? anatomyData.regions.find((r) => r.id === regiao)?.name : undefined;
 
+  const quickSystems = [
+    { id: "musculos", label: "Músculos", href: "/anatomia/atlas?sistema=musculos", icon: PersonStanding },
+    { id: "ossos", label: "Esqueleto", href: "/anatomia/atlas?sistema=ossos", icon: Bone },
+    { id: "nervos", label: "Nervos", href: "/anatomia/atlas?sistema=nervos", icon: Cable },
+    { id: "planos", label: "Planos & Eixos", href: "/anatomia/atlas?modo=planos", icon: Compass },
+  ] as const;
+
   return (
-    <div className="mx-auto max-w-[96rem] px-2 py-2 sm:px-5 sm:py-4">
-      {/* No celular cada centímetro vai para o corpo; o caminho volta pela barra de baixo. */}
+    <div className="mx-auto max-w-[96rem] space-y-3 px-2 py-2 sm:px-5 sm:py-4">
       <div className="hidden sm:block">
         <Breadcrumbs
           trail={[
             { label: "Atlas de anatomia", href: "/anatomia" },
             ...(regionName && regiao ? [{ label: regionName, href: `/anatomia/regiao/${regiao}` }] : []),
-            { label: "3D" },
+            { label: "Estúdio 3D" },
           ]}
         />
       </div>
-      <h1 className="sr-only">Atlas 3D</h1>
+
+      {/* Spatial Glass Telemetry HUD */}
+      <div className="rounded-hero relative flex flex-wrap items-center justify-between gap-3 overflow-hidden border border-white/10 bg-[#0a0a0d] px-4 py-3 text-white shadow-[var(--shadow-float)] sm:px-5">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/45 to-transparent"
+        />
+        <div className="flex items-center gap-3">
+          <span className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-gold/12 px-3 py-1 font-mono text-[0.7rem] tracking-wider text-gold uppercase">
+            <span className="cortex-breathe size-1.5 rounded-full bg-gold" aria-hidden="true" />
+            Estúdio 3D Interativo
+          </span>
+          <h1 className="hidden text-sm font-semibold text-white md:block">
+            {regionName ? `Região: ${regionName}` : "Corpo Humano Completo · Z-Anatomy"}
+          </h1>
+        </div>
+
+        <nav aria-label="Sistemas e modos do Atlas 3D" className="flex flex-wrap items-center gap-1.5">
+          {quickSystems.map((item) => {
+            const Icon = item.icon;
+            const active = system === item.id;
+            return (
+              <Link
+                key={item.id}
+                href={item.href}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-all",
+                  active
+                    ? "bg-[linear-gradient(#f5d47d,#d29b30)] font-semibold text-[#1a1204]"
+                    : "border border-white/15 bg-white/6 text-white/85 hover:border-gold/45 hover:bg-white/12",
+                )}
+              >
+                <Icon className="size-3.5" aria-hidden="true" />
+                {item.label}
+              </Link>
+            );
+          })}
+          <span className="mx-1 hidden h-4 w-px bg-white/15 sm:inline-block" aria-hidden="true" />
+          <Link
+            href="/anatomia/licoes"
+            className="hidden items-center gap-1.5 rounded-full border border-white/12 bg-black/40 px-3 py-1.5 text-xs text-white/80 transition-colors hover:border-gold/40 hover:text-white sm:inline-flex"
+          >
+            <GraduationCap className="size-3.5 text-gold" aria-hidden="true" />
+            Lições
+          </Link>
+          <Link
+            href="/anatomia/quiz"
+            className="hidden items-center gap-1.5 rounded-full border border-white/12 bg-black/40 px-3 py-1.5 text-xs text-white/80 transition-colors hover:border-gold/40 hover:text-white sm:inline-flex"
+          >
+            <Target className="size-3.5 text-gold" aria-hidden="true" />
+            Quiz
+          </Link>
+        </nav>
+      </div>
+
       <AnatomyAtlas
         data={anatomyData}
         landmarks={anatomyLandmarks}

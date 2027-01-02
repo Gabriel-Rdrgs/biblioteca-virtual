@@ -5,7 +5,7 @@ import { Trash2 } from "lucide-react";
 import { gradeSchemes } from "@/lib/repository/grading";
 import { formatGrade, semesterOverview } from "@/lib/domain/grading";
 import { clearGrades } from "@/lib/grade-storage";
-import { Badge, Button, Card } from "@/components/ui/primitives";
+import { Button } from "@/components/ui/primitives";
 import { useGradeBook } from "./use-grade-book";
 import { GradeRow } from "./grade-row";
 
@@ -67,56 +67,111 @@ export function GradePanel({
   return (
     <div>
       {visao.started > 0 ? (
-        <Card raio="hero" respiro="sm" className="mb-4 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <div>
-            <p className="text-ink-faint text-micro tracking-[0.12em] uppercase">
-              Média do semestre
-            </p>
-            <p className="font-display mt-0.5 text-3xl leading-none font-semibold tabular-nums">
-              {visao.media === null ? "—" : formatGrade(visao.media)}
-            </p>
-            <p className="text-ink-faint mt-1 text-xs leading-relaxed">
-              {visao.media === null
-                ? "nenhuma matéria com as duas bimestrais fechadas"
-                : `de ${visao.aprovadas + visao.naAra + visao.reprovadas} ${
-                    visao.aprovadas + visao.naAra + visao.reprovadas === 1
-                      ? "matéria com as duas bimestrais"
-                      : "matérias com as duas bimestrais"
-                  }`}
-            </p>
+        <section
+          aria-label="Cockpit da média do semestre"
+          className="rounded-hero relative mb-6 flex flex-wrap items-center justify-between gap-6 overflow-hidden border border-white/10 bg-[#0a0a0d] p-6 text-white shadow-[var(--shadow-float)]"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 -right-20 size-72 rounded-full opacity-30 blur-3xl"
+            style={{
+              background:
+                "radial-gradient(circle, rgb(226 181 82 / 0.55) 0%, transparent 72%)",
+            }}
+          />
+          <div className="relative z-10 flex items-center gap-5">
+            {/* Medidor radial SVG (0..10) com arco dourado */}
+            <div className="relative flex size-24 shrink-0 items-center justify-center">
+              <svg viewBox="0 0 96 96" className="-rotate-90 size-24" aria-hidden="true">
+                <circle
+                  cx="48"
+                  cy="48"
+                  r="40"
+                  fill="none"
+                  stroke="rgb(255 255 255 / 0.12)"
+                  strokeWidth="7"
+                />
+                <circle
+                  cx="48"
+                  cy="48"
+                  r="40"
+                  fill="none"
+                  stroke={
+                    visao.media !== null && visao.media < 6 ? "#ff6b62" : "#e2b552"
+                  }
+                  strokeWidth="7"
+                  strokeLinecap="round"
+                  strokeDasharray={2 * Math.PI * 40}
+                  strokeDashoffset={
+                    2 * Math.PI * 40 * (1 - Math.min(1, Math.max(0, (visao.media ?? 0) / 10)))
+                  }
+                />
+              </svg>
+              <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <span className="font-mono text-2xl font-semibold leading-none tabular-nums">
+                  {visao.media === null ? "—" : formatGrade(visao.media)}
+                </span>
+                <span className="mt-0.5 font-mono text-[0.6rem] text-white/55 uppercase">
+                  / 10,0
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <p className="font-mono text-[0.68rem] tracking-[0.12em] text-gold uppercase">
+                Telemetria do semestre
+              </p>
+              <p className="mt-1 text-lg font-semibold text-white">
+                {visao.media === null
+                  ? "Aguardando fechar bimestrais"
+                  : visao.media >= 6
+                    ? "Acima da média de aprovação (6,0)"
+                    : "Atenção: abaixo da linha de corte (6,0)"}
+              </p>
+              <p className="mt-0.5 text-xs text-white/65">
+                {visao.media === null
+                  ? "Anote N1 e N2 para calcular a média ponderada oficial."
+                  : `Baseado em ${visao.aprovadas + visao.naAra + visao.reprovadas} ${
+                      visao.aprovadas + visao.naAra + visao.reprovadas === 1
+                        ? "matéria fechada"
+                        : "matérias fechadas"
+                    }.`}
+              </p>
+            </div>
           </div>
 
-          <dl className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            <div className="flex items-center gap-2">
-              <dt className="text-ink-muted">Aprovadas</dt>
-              <dd>
-                <Badge tom="sucesso">{visao.aprovadas}</Badge>
+          <dl className="relative z-10 flex flex-wrap gap-3 text-sm">
+            <div className="rounded-card border border-white/12 bg-white/5 px-4 py-2.5">
+              <dt className="font-mono text-[0.65rem] text-white/55 uppercase">Aprovadas</dt>
+              <dd className="mt-0.5 font-mono text-xl font-semibold text-[#5fd39b]">
+                {visao.aprovadas}
               </dd>
             </div>
             {visao.naAra > 0 ? (
-              <div className="flex items-center gap-2">
-                <dt className="text-ink-muted">Na ARA</dt>
-                <dd>
-                  <Badge tom="acento">{visao.naAra}</Badge>
-                </dd>
+              <div className="rounded-card border border-gold/30 bg-gold/10 px-4 py-2.5">
+                <dt className="font-mono text-[0.65rem] text-gold uppercase">Na ARA</dt>
+                <dd className="mt-0.5 font-mono text-xl font-semibold text-gold">{visao.naAra}</dd>
               </div>
             ) : null}
-            <div className="flex items-center gap-2">
-              <dt className="text-ink-muted">Anotando</dt>
-              <dd>
-                <Badge tom="neutro">
-                  {visao.started} de {visao.total}
-                </Badge>
+            <div className="rounded-card border border-white/12 bg-white/5 px-4 py-2.5">
+              <dt className="font-mono text-[0.65rem] text-white/55 uppercase">Anotando</dt>
+              <dd className="mt-0.5 font-mono text-xl font-semibold text-white">
+                {visao.started}/{visao.total}
               </dd>
             </div>
           </dl>
-        </Card>
+        </section>
       ) : (
-        <p className="text-ink-muted glass rounded-panel mb-4 p-4 text-sm leading-relaxed text-pretty">
-          Anote o que tirou em qualquer avaliação e a conta aparece aqui: a nota da bimestral, a
-          média parcial e quanto falta na outra para fechar 6,0. As fórmulas são as dos planos de
-          ensino, uma por matéria.
-        </p>
+        <div className="rounded-hero relative mb-6 overflow-hidden border border-white/10 bg-[#0a0a0d] p-5 text-white shadow-[var(--shadow-float)]">
+          <p className="font-mono text-[0.68rem] tracking-[0.12em] text-gold uppercase">
+            Simulador de aprovação · 6,0
+          </p>
+          <p className="mt-1.5 text-sm leading-relaxed text-white/80 text-pretty">
+            Toque em qualquer matéria abaixo para lançar suas notas: o painel calcula a média
+            parcial com a fórmula oficial do plano de ensino e mostra exatamente quanto falta para
+            fechar 6,0 sem ir para a ARA.
+          </p>
+        </div>
       )}
 
       <ul aria-label="Notas por matéria" className="space-y-2.5">

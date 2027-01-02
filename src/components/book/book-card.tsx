@@ -44,22 +44,29 @@ export function BookCard({ entry, query = "", hideDisciplines, className }: Book
   return (
     <article
       className={cn(
-        "group rounded-panel relative flex flex-col gap-3 p-2 transition-colors",
-        "hover:glass",
+        "group rounded-panel relative flex flex-col gap-3.5 p-2.5 transition-all duration-300",
+        "hover:bg-surface-elevated/80 hover:shadow-[var(--shadow-lift)]",
         className,
       )}
     >
-      <div className="relative transition-transform duration-300 ease-out group-hover:-translate-y-1 motion-reduce:transform-none">
-        <BookCover book={book} size="md" decorative />
-        {book.provenance.reviewStatus === "pendente" ? (
-          <ReviewBadge className="absolute top-2 right-2 shadow-[var(--shadow-raise)]" />
-        ) : null}
-        {book.file ? (
-          <span className="glass-strong text-primary text-micro absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-semibold backdrop-blur">
-            <FileText className="size-3" aria-hidden="true" />
-            PDF
-          </span>
-        ) : null}
+      <div className="relative [perspective:900px]">
+        <div className="relative transition-all duration-500 ease-out group-hover:-translate-y-2 group-hover:[transform:rotateY(-6deg)_rotateX(2deg)_translateY(-6px)] motion-reduce:transform-none">
+          <BookCover book={book} size="md" decorative />
+          {book.provenance.reviewStatus === "pendente" ? (
+            <ReviewBadge className="absolute top-2 right-2 shadow-[var(--shadow-raise)]" />
+          ) : null}
+          {book.file ? (
+            <span className="bg-night/90 text-gold ring-gold/40 text-micro absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono font-semibold shadow-md ring-1 backdrop-blur-md">
+              <FileText className="size-3" aria-hidden="true" />
+              PDF
+            </span>
+          ) : null}
+        </div>
+        {/* Reflexo de prateleira sutil abaixo da capa */}
+        <span
+          aria-hidden="true"
+          className="mx-auto mt-2 block h-1 w-4/5 rounded-full bg-gradient-to-r from-transparent via-black/15 to-transparent opacity-60 transition-opacity group-hover:opacity-100 dark:via-gold/25"
+        />
       </div>
 
       <div className="flex min-w-0 flex-col gap-1 px-1">

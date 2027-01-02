@@ -16,6 +16,7 @@ import {
   WalletCards,
   type LucideIcon,
 } from "lucide-react";
+import { MissionCockpit } from "@/components/estudar/mission-cockpit";
 import { Reveal, SpotlightCard } from "@/components/motion/primitives";
 import { CinematicHero } from "@/components/ui/cinematic-hero";
 import { SafeImage } from "@/components/ui/safe-image";
@@ -207,6 +208,8 @@ export default async function EstudarPage() {
           { label: "Laboratórios", href: "/ferramentas" },
         ]}
       />
+
+      <MissionCockpit />
 
       <Reveal className="grid gap-4 lg:grid-cols-2">
         <TodayCard />

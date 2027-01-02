@@ -1,10 +1,20 @@
 import type { Metadata } from "next";
 import { CalendarViews, type DisciplineChip } from "@/components/calendar/calendar-views";
+import {
+  ExamCountdownRadar,
+  type CountdownExam,
+} from "@/components/calendar/exam-countdown-radar";
 import type { EventLinks } from "@/components/calendar/event-item";
 import { Reveal } from "@/components/motion/primitives";
 import { CinematicHero } from "@/components/ui/cinematic-hero";
+import {
+  assessmentLabel,
+  formatAssessmentDate,
+  isExam,
+} from "@/lib/domain/assessment-types";
 import { toKey } from "@/lib/domain/calendar-types";
 import { isLesson, lessonLabel, summaryLabel } from "@/lib/domain/summary-types";
+import { getUpcomingAssessments } from "@/lib/repository/assessments";
 import { getAxesByAssessment, getCalendarEvents } from "@/lib/repository/calendar";
 import { getSummaries } from "@/lib/repository/summaries";
 import { getDisciplines } from "@/lib/repository";
@@ -17,21 +27,32 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-/**
- * O calendário do semestre.
- *
- * O servidor monta os eventos e as ligações; as vistas, os filtros e o
- * cruzamento com o progresso são do cliente, porque trocar de mês não devia
- * custar uma ida ao servidor — e o progresso só existe neste aparelho.
- */
 export default async function CalendarioPage() {
-  const [eventos, disciplines, summaries, eixosPorAvaliacao] = await Promise.all([
+  const [eventos, disciplines, summaries, eixosPorAvaliacao, upcoming] = await Promise.all([
     getCalendarEvents(),
     getDisciplines(),
     getSummaries(),
     getAxesByAssessment(),
+    getUpcomingAssessments(),
   ]);
   const exams = getExams();
+  const disciplineById = new Map(disciplines.map((d) => [d.id, d]));
+
+  const radarExams: CountdownExam[] = upcoming
+    .filter((u) => isExam(u.assessment))
+    .slice(0, 3)
+    .map((u) => {
+      const d = disciplineById.get(u.assessment.disciplineId);
+      return {
+        id: u.assessment.id,
+        title: assessmentLabel(u.assessment),
+        dateLabel: formatAssessmentDate(u.assessment.date),
+        disciplineShort: d?.shortName ?? u.assessment.disciplineId,
+        color: d?.color ?? "#e2b552",
+        daysLeft: u.daysLeft,
+        href: `/provas/${u.assessment.id}`,
+      };
+    });
 
   const disciplinas: DisciplineChip[] = disciplines
     .filter((d) => eventos.some((evento) => evento.disciplineId === d.id))
@@ -43,17 +64,9 @@ export default async function CalendarioPage() {
       slug: d.slug,
     }));
 
-  // Para cada evento, o que dá para fazer a partir dele.
   const links: Record<string, EventLinks> = {};
   for (const evento of eventos) {
     if (evento.kind === "avaliacao") {
-      /*
-        No cartão de uma prova, o resumo que importa é o que foi escrito
-        para ela. Catorze aulas caem na N1 de MAC I, e listar as catorze
-        aqui viraria uma parede de botões — elas já aparecem no calendário
-        nas suas próprias datas e na página de resumos. Quando a matéria
-        ainda não tem resumo de ciclo, as aulas valem como o que há.
-      */
       const daProva = summaries.filter((summary) => summary.assessmentIds.includes(evento.id));
       const ciclos = daProva.filter((summary) => !isLesson(summary));
 
@@ -84,7 +97,7 @@ export default async function CalendarioPage() {
         image="/visuals/portal-agenda.jpg"
         eyebrow="Cronograma do Semestre"
         title="Agenda & Avaliações"
-        description="Todas as datas de provas, entregas e aulas do semestre — com acesso direto ao que cai em cada avaliação e como revisar."
+        description="Todas as datas de provas, entregas e aulas do semestre — com radar orbital de contagem regressiva e acesso direto ao plano de cada avaliação."
         metrics={[
           { value: String(totalProvas), label: "Avaliações" },
           { value: String(eventos.length), label: "Eventos" },
@@ -96,6 +109,8 @@ export default async function CalendarioPage() {
           { label: "Simulados", href: "/simulados" },
         ]}
       />
+
+      <ExamCountdownRadar exams={radarExams} />
 
       <Reveal>
         <CalendarViews
