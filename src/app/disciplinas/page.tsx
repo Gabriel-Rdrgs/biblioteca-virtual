@@ -26,7 +26,7 @@ export default async function DisciplinesPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-10 px-4 py-6 sm:px-6 lg:px-8">
       <CinematicHero
-        image="/home/cortex-hero.jpg"
+        image="/visuals/portal-biblioteca.jpg"
         eyebrow="Mapa Curricular · Medicina"
         title="Matérias da Graduação"
         description="Cada unidade curricular organizada por período com ementa, bibliografia comentada, tópicos e plano de ensino oficial."

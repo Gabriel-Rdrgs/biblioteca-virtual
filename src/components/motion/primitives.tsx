@@ -144,7 +144,7 @@ export function SpotlightCard({
       ref={ref}
       onPointerMove={onPointerMove}
       data-glow={glow}
-      className={cn("spotlight-card group relative overflow-hidden", className)}
+      className={cn("spotlight-card group relative isolate overflow-hidden", className)}
     >
       {children}
     </div>

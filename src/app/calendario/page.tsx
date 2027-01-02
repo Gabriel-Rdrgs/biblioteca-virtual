@@ -81,7 +81,7 @@ export default async function CalendarioPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-8 px-4 py-6 sm:px-6 lg:px-8">
       <CinematicHero
-        image="/home/cortex-hero.jpg"
+        image="/visuals/portal-agenda.jpg"
         eyebrow="Cronograma do Semestre"
         title="Agenda & Avaliações"
         description="Todas as datas de provas, entregas e aulas do semestre — com acesso direto ao que cai em cada avaliação e como revisar."

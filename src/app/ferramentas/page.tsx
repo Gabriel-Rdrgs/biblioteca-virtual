@@ -1,79 +1,34 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import {
-  Activity,
-  ArrowUpRight,
-  Baby,
-  Bone,
-  Bug,
-  ClipboardCheck,
-  Dna,
-  FlaskConical,
-  HeartPulse,
-  Microscope,
-  PersonStanding,
-  Pill,
-  ScanLine,
-  Stethoscope,
-  TestTube2,
-  type LucideIcon,
-} from "lucide-react";
-import {
-  Reveal,
-  SpotlightCard,
-  StaggerGroup,
-  StaggerItem,
-} from "@/components/motion/primitives";
-import { Badge } from "@/components/ui/badge";
-import { PageHeader } from "@/components/ui/primitives";
+import { LabStage, type ShowroomLab } from "@/components/ferramentas/lab-stage";
+import { Reveal } from "@/components/motion/primitives";
 
 export const metadata: Metadata = {
   title: "Laboratórios Interativos",
   description:
-    "Ecossistema completo de laboratórios interativos para toda a graduação de Medicina: Atlas 3D, Microscópio Virtual, Embriologia 2D/3D, Ausculta, ECG, Fisiologia, Bioquímica, Farmacologia e Radiologia.",
+    "Ecossistema completo de laboratórios interativos para toda a graduação de Medicina: Atlas 3D, Microscópio Virtual, Embriologia 2D/3D, Ausculta, ECG, Fisiologia, Bioquímica, Microbiologia e Radiologia.",
 };
 
-interface ActiveLabItem {
-  readonly id: string;
-  readonly title: string;
-  readonly subject: string;
-  readonly description: string;
-  readonly href: string;
-  readonly image: string;
-  readonly badge: string;
-  readonly icon: LucideIcon;
-  readonly glow: "anatomy" | "histology" | "embryology" | "clinical";
-  readonly shortcuts: readonly { readonly label: string; readonly href: string }[];
-}
-
-interface UpcomingLabItem {
-  readonly id: string;
-  readonly title: string;
-  readonly subject: string;
-  readonly description: string;
-  readonly badge: string;
-  readonly icon: LucideIcon;
-  readonly fgClass: string;
-  readonly bgClass: string;
-  readonly glow: "gold" | "anatomy" | "histology" | "embryology" | "physiology" | "clinical";
-}
-
-const LIVE_LABS: readonly ActiveLabItem[] = [
+const LABS: readonly ShowroomLab[] = [
   {
     id: "anatomia-3d",
     title: "Atlas de Anatomia 3D",
-    subject: "Anatomia · 205 estruturas · 44 nervos",
+    shortTitle: "Atlas 3D",
+    subject: "Anatomia · Locomotor & Nervos",
     description:
-      "Acidentes ósseos com shader na superfície, raio-X, 67 lições em 3 rodadas e modo desafio cronometrado.",
-    href: "/anatomia/atlas",
+      "Modelo anatômico tridimensional completo com 205 estruturas, 120 acidentes ósseos com shader na superfície, 44 nervos por plexo, raio-X, 67 lições em 3 rodadas e modo desafio.",
     image: "/visuals/portal-anatomia.jpg",
-    badge: "Disponível",
-    icon: PersonStanding,
-    glow: "anatomy",
-    shortcuts: [
-      { label: "Abrir Atlas 3D", href: "/anatomia/atlas" },
-      { label: "Lições", href: "/anatomia/licoes" },
+    status: "ativo",
+    badge: "Ativo agora",
+    icon: "anatomy",
+    specs: [
+      { label: "Estruturas", value: "205" },
+      { label: "Acidentes", value: "120" },
+      { label: "Nervos", value: "44" },
+      { label: "Licença", value: "CC BY-SA 4.0" },
+    ],
+    actions: [
+      { label: "Abrir Atlas 3D", href: "/anatomia/atlas", primary: true },
+      { label: "67 Lições", href: "/anatomia/licoes" },
       { label: "Nervos", href: "/anatomia/nervos" },
       { label: "Quiz", href: "/anatomia/quiz" },
     ],
@@ -81,324 +36,198 @@ const LIVE_LABS: readonly ActiveLabItem[] = [
   {
     id: "microscopio",
     title: "Microscópio Virtual Deep Zoom",
-    subject: "Histologia · 26 lâminas · 4× a 100×",
+    shortTitle: "Microscópio",
+    subject: "Histologia · 26 Lâminas",
     description:
-      "Lâminas inteiras com barra de escala em µm, 105 estruturas destacadas e treino direto da prova prática.",
-    href: "/histologia",
+      "Lâminas histológicas inteiras de tecidos humanos normais com zoom óptico contínuo de 4× a 100×, barra de escala em µm, 105 estruturas destacadas e treino direto da prova prática.",
     image: "/visuals/portal-histologia.jpg",
-    badge: "Disponível",
-    icon: Microscope,
-    glow: "histology",
-    shortcuts: [
-      { label: "Abrir Lâminas", href: "/histologia" },
-      { label: "Nomear", href: "/histologia/nomear" },
-      { label: "Quiz", href: "/histologia/quiz" },
+    status: "ativo",
+    badge: "Ativo agora",
+    icon: "histology",
+    specs: [
+      { label: "Lâminas", value: "26" },
+      { label: "Estruturas", value: "105" },
+      { label: "Zoom", value: "4× – 100×" },
+      { label: "Resolução", value: "0,49 µm/px" },
+    ],
+    actions: [
+      { label: "Abrir Acervo", href: "/histologia", primary: true },
+      { label: "Nomeie a estrutura", href: "/histologia/nomear" },
+      { label: "Que tecido é esse?", href: "/histologia/quiz" },
     ],
   },
   {
     id: "embriologia",
     title: "Embriologia Interativa 2D/3D",
+    shortTitle: "Embriologia 3D",
     subject: "Embriologia · Dia 0 ao Dia 28",
     description:
-      "Jornada contínua da ovulação à neurulação com mini-mapa anatômico, simulador clínico ('E se der errado?') e derivados.",
-    href: "/embriologia",
+      "Jornada contínua da ovulação à neurulação com modelo 3D interativo, mini-mapa anatômico, simulador clínico ('E se der errado?') e derivados dos três folhetos embrionários.",
     image: "/visuals/portal-embriologia.jpg",
+    status: "ativo",
     badge: "100% próprio",
-    icon: Baby,
-    glow: "embryology",
-    shortcuts: [
-      { label: "Explorar 3D", href: "/embriologia" },
+    icon: "embryology",
+    specs: [
+      { label: "Janela", value: "Dia 0 → 28" },
+      { label: "Motor", value: "WebGL 3D" },
+      { label: "Licença", value: "Próprio" },
     ],
+    actions: [{ label: "Explorar Embriologia 3D", href: "/embriologia", primary: true }],
   },
   {
     id: "prova-pratica",
     title: "Gincana · Prova Prática & Arena",
+    shortTitle: "Prova Prática",
     subject: "MAC I · Estações Cronometradas",
     description:
-      "Simulador de bancada prática com tempo de leitura, gabarito comentado, modo rápido e caderno de erros.",
-    href: "/estudar/pratica",
+      "Simulador real de bancada prática com cronômetro de leitura e resposta, gabarito comentado, simulado de imagem e caderno de erros com revisão espaçada.",
     image: "/visuals/portal-treino.jpg",
-    badge: "Disponível",
-    icon: ClipboardCheck,
-    glow: "clinical",
-    shortcuts: [
-      { label: "Abrir Gincana", href: "/estudar/pratica" },
+    status: "ativo",
+    badge: "Ativo agora",
+    icon: "practice",
+    specs: [
+      { label: "Questões", value: "604+" },
+      { label: "Motor SRS", value: "FSRS v5" },
+      { label: "Modo", value: "Cronometrado" },
+    ],
+    actions: [
+      { label: "Abrir Prova Prática", href: "/estudar/pratica", primary: true },
       { label: "Modo Rápido", href: "/estudar/rapido" },
-      { label: "Erros", href: "/estudar/erros" },
+      { label: "Caderno de Erros", href: "/estudar/erros" },
       { label: "Simulados", href: "/simulados" },
     ],
   },
-];
-
-const UPCOMING_LABS: readonly UpcomingLabItem[] = [
   {
     id: "ausculta",
     title: "Ausculta Cardíaca & Pulmonar",
+    shortTitle: "Ausculta",
     subject: "Semiologia · HA",
     description:
-      "Tórax interativo com focos reais, fonocardiograma sincronizado ao vivo, velocidade 0,5× e quiz de sopros e ruídos adventícios.",
+      "Tórax interativo com focos reais (aórtico, pulmonar, tricúspide, mitral e campos pulmonares), fonocardiograma sincronizado ao vivo, velocidade 0,5× e treino auditivo de sopros e ruídos adventícios.",
+    image: "/visuals/portal-ausculta.jpg",
+    status: "em_construcao",
     badge: "Onda 3",
-    icon: HeartPulse,
-    fgClass: "text-domain-clinical",
-    bgClass: "bg-domain-clinical-soft",
-    glow: "clinical",
+    icon: "ausculta",
+    specs: [
+      { label: "Focos", value: "Cardíacos + Pulmonares" },
+      { label: "Áudio", value: "Fonocardiograma 0,5×" },
+      { label: "Base", value: "DP / CC BY 4.0" },
+    ],
+    actions: [],
   },
   {
     id: "ecg",
-    title: "Laboratório de ECG (12 Derivações)",
+    title: "Laboratório de ECG · 12 Derivações",
+    shortTitle: "ECG 12D",
     subject: "Cardiologia · Semiologia",
     description:
-      "Papel milimetrado real (PTB-XL CC BY 4.0) com paquímetro digital (RR, PR, QRS, QTc), eixo elétrico e treino de 30+ arritmias e IAM.",
+      "Papel milimetrado clínico real (PTB-XL) com paquímetro digital para medir RR, PR, QRS e QTc, cálculo de eixo elétrico e banco interativo de arritmias e síndromes coronarianas.",
+    image: "/visuals/portal-ecg.jpg",
+    status: "em_construcao",
     badge: "Onda 3",
-    icon: Activity,
-    fgClass: "text-domain-anatomy",
-    bgClass: "bg-domain-anatomy-soft",
-    glow: "anatomy",
+    icon: "ecg",
+    specs: [
+      { label: "Derivações", value: "12 simultâneas" },
+      { label: "Ferramenta", value: "Paquímetro Digital" },
+      { label: "Dataset", value: "PTB-XL CC BY 4.0" },
+    ],
+    actions: [],
   },
   {
     id: "fisiologia",
     title: "Simuladores de Fisiologia Dinâmica",
+    shortTitle: "Fisiologia",
     subject: "Fisiologia · 4 Bancadas",
     description:
-      "Curva Pressão-Volume (Wiggers), Espirometria + Efeito Bohr, Potencial de Ação e Néfron interativo variando parâmetros em tempo real.",
+      "Curva Pressão-Volume (Wiggers), Espirometria + Efeito Bohr, Potencial de Ação neuronal/cardíaco e Néfron interativo reagindo em tempo real às variáveis fisiológicas.",
+    image: "/visuals/portal-fisiologia.jpg",
+    status: "em_construcao",
     badge: "Onda 3",
-    icon: Bone,
-    fgClass: "text-domain-physiology",
-    bgClass: "bg-domain-physiology-soft",
-    glow: "physiology",
+    icon: "physiology",
+    specs: [
+      { label: "Bancadas", value: "4 simuladores" },
+      { label: "Cálculo", value: "Tempo real (60fps)" },
+      { label: "Licença", value: "100% próprio" },
+    ],
+    actions: [],
   },
   {
     id: "bioquimica",
     title: "Mapa Metabólico Interativo",
-    subject: "Bioquímica",
+    shortTitle: "Bioquímica",
+    subject: "Bioquímica Médica",
     description:
-      "Glicólise, Krebs, Cadeia Respiratória, Beta-oxidação e Ureia com simulador de Jejum, Pós-prandial, Exercício e bloqueio enzimático.",
+      "Glicólise, Ciclo de Krebs, Cadeia Respiratória, Beta-oxidação e Ciclo da Ureia integrados com simulador de Jejum, Pós-prandial, Exercício e bloqueio enzimático.",
+    image: "/visuals/portal-bioquimica.jpg",
+    status: "em_construcao",
     badge: "Onda 3",
-    icon: Dna,
-    fgClass: "text-domain-embryology",
-    bgClass: "bg-domain-embryology-soft",
-    glow: "embryology",
-  },
-  {
-    id: "parasitologia",
-    title: "Atlas & Ciclos de Parasitologia",
-    subject: "Parasitologia Médica",
-    description:
-      "Comparador lado a lado de ovos, cistos e trofozoítos (CDC PHIL DP) + ciclos biológicos interativos com ponto de bloqueio terapêutico.",
-    badge: "Fase 2",
-    icon: Bug,
-    fgClass: "text-domain-pharma",
-    bgClass: "bg-domain-pharma-soft",
-    glow: "embryology",
+    icon: "biochem",
+    specs: [
+      { label: "Vias", value: "5 vias integradas" },
+      { label: "Estados", value: "Jejum / Exercício" },
+      { label: "Licença", value: "100% próprio" },
+    ],
+    actions: [],
   },
   {
     id: "microbiologia",
-    title: "Bancada de Microbiologia & Imuno",
-    subject: "Microbiologia · Imunologia",
+    title: "Microbiologia, Imuno & Parasitologia",
+    shortTitle: "Micro & Parasito",
+    subject: "Microbiologia · Parasitologia",
     description:
-      "Fluxograma virtual (Gram → Catalase → Coagulase), vírus em SVG próprio e interpretador de sorologia (Hepatite B, HIV, Sífilis).",
+      "Fluxograma virtual de bancada (Gram → Catalase → Coagulase), comparador lado a lado de ovos/cistos (CDC PHIL DP) e interpretador de sorologias clínicas.",
+    image: "/visuals/portal-microbiologia.jpg",
+    status: "em_construcao",
     badge: "Fase 2",
-    icon: FlaskConical,
-    fgClass: "text-domain-histology",
-    bgClass: "bg-domain-histology-soft",
-    glow: "histology",
-  },
-  {
-    id: "farmacologia",
-    title: "Simulador PK/PD & SNA",
-    subject: "Farmacologia",
-    description:
-      "Curvas de meia-vida, steady-state e dose de ataque + simulador do Sistema Nervoso Autônomo e matriz de espectro antimicrobiano.",
-    badge: "Fase 2",
-    icon: Pill,
-    fgClass: "text-domain-pharma",
-    bgClass: "bg-domain-pharma-soft",
-    glow: "embryology",
-  },
-  {
-    id: "patologia",
-    title: "Patologia Split-Screen (Normal × Doente)",
-    subject: "Patologia Geral & Especial",
-    description:
-      "Microscópio em tela dividida comparando tecido normal (GTEx) e patológico (TCGA) com anotações de inflamação, necrose e neoplasias.",
-    badge: "Fase 2",
-    icon: Microscope,
-    fgClass: "text-domain-histology",
-    bgClass: "bg-domain-histology-soft",
-    glow: "histology",
+    icon: "micro",
+    specs: [
+      { label: "Fluxograma", value: "Gram + Provas" },
+      { label: "Atlas", value: "CDC PHIL (DP)" },
+      { label: "Sorologia", value: "Hep B / HIV / Sífilis" },
+    ],
+    actions: [],
   },
   {
     id: "radiologia",
     title: "PACS Leve · Radiologia (RX & TC)",
+    shortTitle: "Radiologia",
     subject: "Diagnóstico por Imagem",
     description:
-      "Controle de janela/contraste (Window/Level), fatias de TC e modo 'Aponte o achado' (NIH ChestX-ray14 CC0 / IDC CC BY).",
+      "Visualizador diagnóstico com ajuste de janela/nível (Window/Level), navegação em fatias de tomografia e modo 'Aponte o achado' com bases abertas NIH e NCI IDC.",
+    image: "/visuals/portal-radiologia.jpg",
+    status: "em_construcao",
     badge: "Fase 2",
-    icon: ScanLine,
-    fgClass: "text-domain-physiology",
-    bgClass: "bg-domain-physiology-soft",
-    glow: "physiology",
-  },
-  {
-    id: "exames-casos",
-    title: "Gasometria, Hemograma & Casos Clínicos",
-    subject: "Clínica Médica · Internato",
-    description:
-      "Gerador infinito de gasometria arterial (Ânion Gap, Winter, Delta-Delta), interpretação de hemograma/líquor e casos passo a passo.",
-    badge: "Fase 2",
-    icon: TestTube2,
-    fgClass: "text-domain-clinical",
-    bgClass: "bg-domain-clinical-soft",
-    glow: "clinical",
+    icon: "radiology",
+    specs: [
+      { label: "Controles", value: "Window / Level" },
+      { label: "Modalidades", value: "RX Tórax + TC" },
+      { label: "Bases", value: "NIH CC0 / IDC CC BY" },
+    ],
+    actions: [],
   },
 ];
 
 export default function FerramentasPage() {
   return (
-    <div className="mx-auto max-w-7xl space-y-12 px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6">
       <Reveal>
-        <PageHeader
-          kicker="Ecossistema de Estudo Ativo"
-          title="Laboratórios da Graduação"
-          description="Ferramentas visuais e simuladores interativos construídos para você ver, ouvir, testar e dominar cada disciplina de Medicina — do ciclo básico ao internato."
-        />
-      </Reveal>
-
-      <section aria-labelledby="labs-ativos" className="space-y-4">
-        <div className="flex items-center justify-between gap-4">
-          <h2 id="labs-ativos" className="text-ink text-lg font-semibold tracking-tight">
-            Ativos agora ({LIVE_LABS.length})
-          </h2>
-          <Badge tom="sucesso">Prontos para treinar</Badge>
-        </div>
-
-        <StaggerGroup className="grid gap-5 md:grid-cols-2">
-          {LIVE_LABS.map((lab) => {
-            const Icon = lab.icon;
-            return (
-              <StaggerItem key={lab.id}>
-                <SpotlightCard
-                  glow={lab.glow}
-                  className="rounded-hero relative flex min-h-[280px] flex-col justify-between border border-white/10 bg-[#0b0b0d] p-6 text-white shadow-[var(--shadow-float)]"
-                >
-                  <Image
-                    src={lab.image}
-                    alt=""
-                    fill
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                    className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0"
-                    style={{
-                      background:
-                        "linear-gradient(180deg, rgb(8 8 10 / 0.32) 0%, rgb(8 8 10 / 0.65) 48%, rgb(6 6 8 / 0.95) 100%)",
-                    }}
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"
-                  />
-
-                  <div className="relative z-10 flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/50 px-3 py-1 font-mono text-[0.7rem] text-white/90 backdrop-blur-md">
-                      <Icon className="text-gold size-3.5" aria-hidden="true" />
-                      {lab.subject}
-                    </span>
-                    <Link
-                      href={lab.href}
-                      aria-label={`Abrir ${lab.title}`}
-                      className="inline-flex size-9 items-center justify-center rounded-full border border-white/15 bg-black/50 text-white backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-gold/60 hover:bg-gold hover:text-[#1a1204]"
-                    >
-                      <ArrowUpRight className="size-4" aria-hidden="true" />
-                    </Link>
-                  </div>
-
-                  <div className="relative z-10 mt-12 space-y-3">
-                    <Link href={lab.href} className="block">
-                      <h3 className="text-on-photo text-2xl font-semibold tracking-[-0.025em] text-white transition-colors group-hover:text-gold">
-                        {lab.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-white/80">
-                        {lab.description}
-                      </p>
-                    </Link>
-
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {lab.shortcuts.map((sc, idx) => (
-                        <Link
-                          key={sc.href}
-                          href={sc.href}
-                          className={
-                            idx === 0
-                              ? "rounded-full bg-[linear-gradient(#f5d47d,#d29b30)] px-3.5 py-1.5 text-xs font-semibold text-[#241703] shadow-sm transition-transform hover:-translate-y-0.5"
-                              : "rounded-full border border-white/18 bg-black/50 px-3 py-1.5 text-xs font-medium text-white/90 backdrop-blur-md transition-all hover:border-gold/50 hover:bg-white/15"
-                          }
-                        >
-                          {sc.label}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                </SpotlightCard>
-              </StaggerItem>
-            );
-          })}
-        </StaggerGroup>
-      </section>
-
-      <section aria-labelledby="labs-proximos" className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 id="labs-proximos" className="text-ink text-lg font-semibold tracking-tight">
-              Próximos Laboratórios da Graduação ({UPCOMING_LABS.length})
-            </h2>
-            <p className="text-ink-muted mt-0.5 text-sm">
-              Em construção nas próximas ondas — todos 100% próprios ou em bases científicas
-              abertas (CC0 / CC BY).
+            <p className="text-accent font-mono text-xs tracking-[0.12em] uppercase">
+              Ecossistema Córtex Studio
+            </p>
+            <h1 className="text-ink mt-1 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
+              Showroom de Laboratórios
+            </h1>
+            <p className="text-ink-muted mt-1 max-w-2xl text-sm sm:text-base">
+              Navegue pelo palco interativo para abrir qualquer laboratório ativo em 1 clique ou
+              inspecionar os simuladores em construção para toda a graduação de Medicina.
             </p>
           </div>
-          <span className="text-ink-faint inline-flex items-center gap-1.5 font-mono text-xs">
-            <Stethoscope className="size-3.5" aria-hidden="true" />
-            Ciclo Básico → Clínico → Internato
-          </span>
         </div>
+      </Reveal>
 
-        <StaggerGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" stagger={0.04}>
-          {UPCOMING_LABS.map((lab) => {
-            const Icon = lab.icon;
-            return (
-              <StaggerItem key={lab.id}>
-                <SpotlightCard
-                  glow={lab.glow}
-                  className="bento-card rounded-card flex h-full flex-col justify-between p-5"
-                >
-                  <div className="relative z-10">
-                    <div className="flex items-center justify-between gap-3">
-                      <span
-                        className={`${lab.bgClass} ${lab.fgClass} inline-flex size-10 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110`}
-                      >
-                        <Icon className="size-5" aria-hidden="true" />
-                      </span>
-                      <Badge tom="contorno">{lab.badge}</Badge>
-                    </div>
-                    <p className="text-ink-faint mt-3.5 font-mono text-[0.7rem] uppercase">
-                      {lab.subject}
-                    </p>
-                    <h3 className="text-ink mt-1 text-base font-semibold tracking-tight">
-                      {lab.title}
-                    </h3>
-                    <p className="text-ink-muted mt-1.5 text-sm leading-relaxed">
-                      {lab.description}
-                    </p>
-                  </div>
-                </SpotlightCard>
-              </StaggerItem>
-            );
-          })}
-        </StaggerGroup>
-      </section>
+      <LabStage labs={LABS} />
     </div>
   );
 }

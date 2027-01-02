@@ -33,7 +33,7 @@ export default async function BooksPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6">
       <CinematicHero
-        image="/home/cortex-hero.jpg"
+        image="/visuals/portal-biblioteca.jpg"
         eyebrow="Acervo Bibliográfico"
         title="Biblioteca Médica"
         description="Catálogo completo da bibliografia dos planos de ensino, cruzado por matéria, período e tópicos de estudo."

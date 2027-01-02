@@ -167,29 +167,48 @@ export default async function AnatomiaPage({
 
       {/* ------------------------------------------------------ regiões */}
       <section aria-labelledby="regioes" className="space-y-4">
-        <h2 id="regioes" className="text-ink text-xl font-semibold tracking-tight">
-          Regiões do corpo
-        </h2>
-        <StaggerGroup className="grid grid-cols-2 gap-3 lg:grid-cols-4" stagger={0.04}>
-          {regions.map((r) => (
-            <StaggerItem key={r.id}>
-              <SpotlightCard glow="anatomy" className="bento-card rounded-card h-full">
-                <Link
-                  href={`/anatomia/regiao/${r.id}`}
-                  className="flex h-full min-h-28 flex-col justify-between p-4"
-                >
-                  <span className="text-ink leading-tight font-semibold">{r.name}</span>
-                  <span className="text-ink-muted mt-3 font-mono text-[0.72rem] leading-relaxed">
-                    {plural(r.superficial.length + r.deep.length, "músculo", "músculos")}
-                    <br />
-                    {plural(r.bones.length, "osso", "ossos")}
-                    {r.landmarks ? ` · ${plural(r.landmarks, "acidente", "acidentes")}` : ""}
-                  </span>
-                </Link>
-              </SpotlightCard>
-            </StaggerItem>
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <p className="text-ink-faint font-mono text-[0.7rem] tracking-[0.08em] uppercase">
+              Índice topográfico
+            </p>
+            <h2 id="regioes" className="text-ink text-xl font-semibold tracking-tight">
+              Regiões do corpo
+            </h2>
+          </div>
+          <span className="text-ink-faint font-mono text-xs">{regions.length} regiões mapeadas</span>
+        </div>
+
+        <Reveal className="bento-card rounded-hero divide-line overflow-hidden divide-y">
+          {regions.map((r, idx) => (
+            <Link
+              key={r.id}
+              href={`/anatomia/regiao/${r.id}`}
+              className="group hover:bg-surface-sunken/70 relative flex items-center justify-between gap-4 px-5 py-4 transition-colors"
+            >
+              <span
+                aria-hidden="true"
+                className="bg-gold absolute inset-y-2 left-0 w-1 scale-y-0 rounded-r-full transition-transform duration-200 group-hover:scale-y-100"
+              />
+              <span className="flex min-w-0 items-center gap-4">
+                <span className="text-ink-faint font-mono text-xs tabular-nums">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span className="text-ink group-hover:text-accent truncate text-base font-semibold transition-colors">
+                  {r.name}
+                </span>
+              </span>
+              <span className="flex shrink-0 items-center gap-4">
+                <span className="text-ink-muted hidden font-mono text-xs sm:inline">
+                  {plural(r.superficial.length + r.deep.length, "músculo", "músculos")} ·{" "}
+                  {plural(r.bones.length, "osso", "ossos")}
+                  {r.landmarks ? ` · ${plural(r.landmarks, "acidente", "acidentes")}` : ""}
+                </span>
+                <ArrowRight className="text-ink-faint group-hover:text-ink size-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
           ))}
-        </StaggerGroup>
+        </Reveal>
       </section>
 
       {/* ------------------------------------------------------ estudar */}

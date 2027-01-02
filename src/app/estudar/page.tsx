@@ -165,37 +165,6 @@ function Tile({
   );
 }
 
-/** Uma ferramenta que ainda não existe: o lugar dela, sem link. */
-function ComingTile({
-  icon: Icon,
-  eyebrow,
-  title,
-  children,
-}: {
-  icon: LucideIcon;
-  eyebrow: string;
-  title: string;
-  children: ReactNode;
-}) {
-  return (
-    <section
-      aria-label={`${eyebrow}: em breve`}
-      className="border-line relative flex flex-col rounded-panel border border-dashed p-5 sm:p-6"
-    >
-      <span className="text-ink-faint inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.08em] uppercase">
-        <Icon className="size-3.5" aria-hidden="true" />
-        {eyebrow}
-      </span>
-      <h3 className="text-ink-muted mt-2 text-xl font-medium tracking-[-0.02em]">{title}</h3>
-      <p className="text-ink-faint mt-1 text-sm leading-relaxed">{children}</p>
-      <span className="flex-1" />
-      <span className="bg-surface-sunken text-ink-muted mt-4 w-fit rounded-full px-3 py-1 text-xs font-medium">
-        Em breve
-      </span>
-    </section>
-  );
-}
-
 const STEPS = ["Resumo", "Cartões", "Questões", "Revisão"];
 
 export default async function EstudarPage() {
@@ -295,8 +264,8 @@ export default async function EstudarPage() {
         </section>
       </Reveal>
 
-      <h2 className="mt-12 mb-4 text-xl font-medium">Ferramentas</h2>
-      <div className="grid gap-4 md:grid-cols-2 lg:auto-rows-[minmax(13.5rem,auto)] lg:grid-cols-4">
+      <h2 className="mt-12 mb-4 text-xl font-semibold tracking-tight">Laboratórios & Ferramentas</h2>
+      <div className="grid gap-4 md:grid-cols-2 lg:auto-rows-[minmax(14rem,auto)] lg:grid-cols-4">
         <Tile
           href="/anatomia"
           icon={PersonStanding}
@@ -304,25 +273,31 @@ export default async function EstudarPage() {
           title="O corpo inteiro, em 3D"
           dark
           className="min-h-[26rem] md:col-span-2 lg:row-span-2"
-          stat={{ value: fmt(muscles), label: `músculos · ${fmt(bones)} ossos · ${fmt(landmarks)} acidentes` }}
+          stat={{
+            value: fmt(muscles),
+            label: `músculos · ${fmt(bones)} ossos · ${fmt(landmarks)} acidentes`,
+          }}
           shortcuts={[
             { href: "/anatomia/atlas", label: "Atlas" },
             { href: "/anatomia/licoes", label: "Lições" },
+            { href: "/anatomia/nervos", label: "Nervos" },
             { href: "/anatomia/quiz", label: "Desafio" },
-            { href: "/anatomia/revisar", label: "Revisar" },
           ]}
           visual={
-            <span aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 w-[62%]">
+            <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/estudar/corpo-3d.jpg"
+                src="/visuals/portal-anatomia.jpg"
                 alt=""
-                className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                className="size-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
               />
-              <span className="from-night absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r to-transparent" />
-              <span className="from-night absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t to-transparent" />
-              {/* No celular o texto passa por cima do tronco: escurece o topo. */}
-              <span className="from-night/90 absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b to-transparent sm:hidden" />
+              <span
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgb(8 8 10 / 0.45) 0%, rgb(8 8 10 / 0.58) 50%, rgb(6 6 8 / 0.94) 100%)",
+                }}
+              />
             </span>
           }
         >
@@ -336,16 +311,29 @@ export default async function EstudarPage() {
           title="Microscópio virtual"
           className="md:col-span-2"
           narrow
-          stat={{ value: String(histologySlides.length), label: `lâminas · ${structures} estruturas destacadas` }}
+          stat={{
+            value: String(histologySlides.length),
+            label: `lâminas · ${structures} estruturas destacadas`,
+          }}
           shortcuts={[
             { href: "/histologia/nomear", label: "Nomeie a estrutura" },
             { href: "/histologia/quiz", label: "Que tecido é esse?" },
           ]}
           visual={
-            <span aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-[36%] gap-2 p-3 sm:flex">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[38%] gap-2 p-3 sm:flex"
+            >
               {histologySlides.slice(0, 3).map((s) => (
-                <span key={s.slug} className="bg-surface-sunken flex-1 overflow-hidden rounded-xl opacity-80">
-                  <SafeImage src={thumbnailUrl(s.slug)} alt="" className="size-full object-cover" />
+                <span
+                  key={s.slug}
+                  className="border-line/70 bg-surface-sunken flex-1 overflow-hidden rounded-xl border shadow-sm"
+                >
+                  <SafeImage
+                    src={thumbnailUrl(s.slug)}
+                    alt=""
+                    className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                 </span>
               ))}
             </span>
@@ -357,22 +345,65 @@ export default async function EstudarPage() {
         <Tile
           href="/embriologia"
           icon={Baby}
-          eyebrow="Embriologia"
-          title="Linha do tempo do desenvolvimento"
+          eyebrow="Embriologia 2D/3D"
+          title="Desenvolvimento humano"
+          dark
           stat={{
             value: String(EMBRYO_STAGES.length),
-            label: `etapas · ${GERM_DERIVATIVES.length} derivados dos folhetos`,
+            label: `etapas · ${GERM_DERIVATIVES.length} derivados`,
           }}
+          visual={
+            <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/visuals/portal-embriologia.jpg"
+                alt=""
+                className="size-full object-cover object-center opacity-70 transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <span
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgb(8 8 10 / 0.5) 0%, rgb(6 6 8 / 0.92) 100%)",
+                }}
+              />
+            </span>
+          }
         >
-          Da foliculogênese à 4ª semana, com esquemas que acendem, folhetos e treino rápido.
+          Da foliculogênese à 4ª semana, com modelo 3D e simulador clínico.
         </Tile>
-        <ComingTile icon={HeartPulse} eyebrow="HA" title="Sons de ausculta">
-          Ausculta cardíaca e pulmonar, com o treino de reconhecer cada som.
-        </ComingTile>
+
+        <Tile
+          href="/ferramentas"
+          icon={HeartPulse}
+          eyebrow="Próximo Lab · HA"
+          title="Ausculta & ECG"
+          dark
+          shortcuts={[{ href: "/ferramentas", label: "Ver 14 laboratórios" }]}
+          visual={
+            <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/visuals/portal-ausculta.jpg"
+                alt=""
+                className="size-full object-cover object-center opacity-70 transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <span
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgb(8 8 10 / 0.45) 0%, rgb(6 6 8 / 0.92) 100%)",
+                }}
+              />
+            </span>
+          }
+        >
+          Focos cardíacos e pulmonares, fonocardiograma e ECG 12 derivações.
+        </Tile>
       </div>
 
-      <h2 className="mt-12 mb-4 text-xl font-medium">Estudar e praticar</h2>
-      <div className="grid gap-4 md:grid-cols-2 lg:auto-rows-[minmax(13.5rem,auto)] lg:grid-cols-4">
+      <h2 className="mt-12 mb-4 text-xl font-semibold tracking-tight">Estudar e praticar</h2>
+      <div className="grid gap-4 md:grid-cols-2 lg:auto-rows-[minmax(14rem,auto)] lg:grid-cols-4">
         <Tile
           href="/topicos"
           icon={Route}
@@ -383,7 +414,7 @@ export default async function EstudarPage() {
           visual={
             <ol
               aria-hidden="true"
-              className="absolute top-6 right-14 hidden items-center gap-1.5 text-xs font-medium sm:flex"
+              className="pointer-events-none absolute top-6 right-14 z-0 hidden items-center gap-1.5 text-xs font-medium sm:flex"
             >
               {STEPS.map((step, i) => (
                 <li key={step} className="flex items-center gap-1.5">
@@ -411,7 +442,25 @@ export default async function EstudarPage() {
           icon={WalletCards}
           eyebrow="Flashcards"
           title="Repetição espaçada"
+          dark
           stat={{ value: fmt(cards), label: "cartões" }}
+          visual={
+            <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/visuals/portal-flashcards.jpg"
+                alt=""
+                className="size-full object-cover object-center opacity-65 transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <span
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgb(8 8 10 / 0.45) 0%, rgb(6 6 8 / 0.92) 100%)",
+                }}
+              />
+            </span>
+          }
         >
           Cada cartão volta no dia certo, antes de você esquecer.
         </Tile>
@@ -451,10 +500,28 @@ export default async function EstudarPage() {
           href="/progresso"
           icon={LineChart}
           eyebrow="Desempenho"
-          title="Como você está"
+          title="Evolução & Telemetria"
+          dark
           className="md:col-span-2"
+          visual={
+            <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/visuals/portal-progresso.jpg"
+                alt=""
+                className="size-full object-cover object-center opacity-70 transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <span
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(95deg, rgb(6 6 8 / 0.94) 0%, rgb(6 6 8 / 0.65) 55%, rgb(6 6 8 / 0.35) 100%)",
+                }}
+              />
+            </span>
+          }
         >
-          A semana, o acerto por assunto e o tempo de foco.
+          A semana, a taxa de acerto por assunto e o tempo de foco em tempo real.
         </Tile>
       </div>
 

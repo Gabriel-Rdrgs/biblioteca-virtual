@@ -26,7 +26,7 @@ export default async function NotasPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-8 px-4 py-6 sm:px-6 lg:px-8">
       <CinematicHero
-        image="/visuals/portal-treino.jpg"
+        image="/visuals/portal-progresso.jpg"
         eyebrow="Controle Acadêmico"
         title="Minhas Notas & Metas"
         description="Acompanhe a média parcial de cada disciplina, simule quanto falta para fechar 6,0 e identifique prioridades antes da ARA."
