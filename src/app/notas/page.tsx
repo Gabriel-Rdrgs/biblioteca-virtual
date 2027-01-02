@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GradePanel, type GradeDiscipline } from "@/components/grades/grade-panel";
-import { PageHeader } from "@/components/ui/primitives";
+import { Reveal } from "@/components/motion/primitives";
+import { CinematicHero } from "@/components/ui/cinematic-hero";
 import { getDisciplines } from "@/lib/repository";
 
 export const metadata: Metadata = {
@@ -12,17 +13,6 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-/**
- * As oito matérias em notas, lado a lado.
- *
- * Esta página não é mais onde a nota se digita — isso virou um pop-up, que
- * abre também da matéria e do cartão da prova no calendário. O que ela faz é
- * o que nenhuma outra tela faz: as oito juntas, para comparar e ver qual
- * está perto da ARA.
- *
- * O servidor só entrega os nomes das disciplinas: as notas vivem no aparelho
- * de quem anotou, e as fórmulas vêm dos planos de ensino.
- */
 export default async function NotasPage() {
   const disciplines = await getDisciplines();
   const disciplinas: GradeDiscipline[] = disciplines.map((d) => ({
@@ -34,12 +24,27 @@ export default async function NotasPage() {
   }));
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
-      <PageHeader title="Minhas notas" description="A nota de cada prova, a média parcial e quanto falta na próxima para fechar 6,0." />
+    <div className="mx-auto max-w-5xl space-y-8 px-4 py-6 sm:px-6 lg:px-8">
+      <CinematicHero
+        image="/visuals/portal-treino.jpg"
+        eyebrow="Controle Acadêmico"
+        title="Minhas Notas & Metas"
+        description="Acompanhe a média parcial de cada disciplina, simule quanto falta para fechar 6,0 e identifique prioridades antes da ARA."
+        metrics={[
+          { value: String(disciplinas.length), label: "Disciplinas" },
+          { value: "6,0", label: "Média alvo" },
+        ]}
+        actions={[
+          { label: "Ver Agenda de Provas", href: "/calendario", primary: true },
+          { label: "Desempenho de Estudo", href: "/progresso" },
+        ]}
+      />
 
-      <GradePanel disciplinas={disciplinas} />
+      <Reveal>
+        <GradePanel disciplinas={disciplinas} />
+      </Reveal>
 
-      <p className="text-ink-faint mt-10 text-xs leading-relaxed">
+      <p className="text-ink-faint text-xs leading-relaxed">
         A mesma folha de notas abre da página de cada matéria e do cartão da prova no{" "}
         <Link href="/calendario" className="hover:text-ink underline">
           calendário

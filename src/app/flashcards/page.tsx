@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/ui/primitives";
 import { DeckHub, type HubGroup } from "@/components/flashcards/deck-hub";
+import { Reveal } from "@/components/motion/primitives";
+import { CinematicHero } from "@/components/ui/cinematic-hero";
 import { orderDecks } from "@/lib/repository/flashcards";
 import { assessmentLabel, countdownLabel, isExam } from "@/lib/domain/assessment-types";
 import { getDisciplines } from "@/lib/repository";
@@ -61,16 +62,31 @@ export default async function FlashcardsPage({
   const cards = all.reduce((n, d) => n + d.cardIds.length, 0);
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-      <PageHeader
-        title="Flashcards"
-        description={`${all.length} baralhos e ${cards.toLocaleString("pt-BR")} cartões. Vire, diga se sabia, e o que você errar volta no dia certo.`}
+    <div className="mx-auto max-w-5xl space-y-8 px-4 py-6 sm:px-6">
+      <CinematicHero
+        image="/visuals/portal-flashcards.jpg"
+        eyebrow="Estúdio de Memória Ativa"
+        title="Flashcards & Revisão Espaçada"
+        description="Vire o cartão, avalie sua lembrança e deixe o algoritmo trazer de volta cada conceito exatamente antes de você esquecer."
+        metrics={[
+          { value: String(all.length), label: "Baralhos" },
+          { value: cards.toLocaleString("pt-BR"), label: "Cartões" },
+          { value: String(groups.length), label: "Matérias" },
+        ]}
+        actions={[
+          { label: "Criar ou importar baralho", href: "/flashcards/novo", primary: true },
+          { label: "Revisar meus erros", href: "/estudar/erros" },
+          { label: "Simulado de imagem", href: "/estudar/imagem" },
+        ]}
       />
-      <DeckHub
-        groups={groups}
-        shared={summaries.turma}
-        {...(materia ? { initialFilter: materia } : {})}
-      />
+
+      <Reveal>
+        <DeckHub
+          groups={groups}
+          shared={summaries.turma}
+          {...(materia ? { initialFilter: materia } : {})}
+        />
+      </Reveal>
     </div>
   );
 }

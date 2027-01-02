@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CalendarDays } from "lucide-react";
+import { Reveal } from "@/components/motion/primitives";
+import { CinematicHero } from "@/components/ui/cinematic-hero";
 import { SummaryTimeline } from "@/components/summaries/summary-timeline";
-import { ButtonLink, EmptyState, PageHeader } from "@/components/ui/primitives";
+import { ButtonLink, EmptyState } from "@/components/ui/primitives";
 import { assessmentLabel, isExam } from "@/lib/domain/assessment-types";
 import { getAssessments, getUpcomingAssessments } from "@/lib/repository/assessments";
 import { getSummaries } from "@/lib/repository/summaries";
@@ -44,8 +46,22 @@ export default async function ResumosPage() {
     .filter((grupo) => grupo.list.length > 0);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-      <PageHeader title="Resumos" description="Feitos pela turma a partir das aulas, por matéria e pela prova em que caem." />
+    <div className="mx-auto max-w-5xl space-y-8 px-4 py-6 sm:px-6 lg:px-8">
+      <CinematicHero
+        image="/visuals/portal-flashcards.jpg"
+        eyebrow="Síntese Editorial"
+        title="Resumos de Aula"
+        description="Material enxuto organizado por matéria e pela prova em que o conteúdo cai — pronto para revisar rápido ou imprimir."
+        metrics={[
+          { value: String(summaries.length), label: "Resumos" },
+          { value: String(porDisciplina.length), label: "Matérias" },
+        ]}
+        actions={[
+          { label: "Trilhas de tópicos", href: "/topicos", primary: true },
+          { label: "Flashcards", href: "/flashcards" },
+          { label: "Biblioteca", href: "/livros" },
+        ]}
+      />
 
       {porDisciplina.length === 0 ? (
         <EmptyState
@@ -80,7 +96,7 @@ export default async function ResumosPage() {
         </nav>
       ) : null}
 
-      <div className="space-y-14">
+      <Reveal className="space-y-14">
         {porDisciplina.map(({ discipline, list, cycles, next }) => (
           <section
             key={discipline.id}
@@ -122,7 +138,7 @@ export default async function ResumosPage() {
             />
           </section>
         ))}
-      </div>
+      </Reveal>
 
       <p className="text-ink-faint mt-12 text-xs leading-relaxed">
         Material de estudo da turma, escrito a partir das aulas. Não substitui o plano de ensino nem

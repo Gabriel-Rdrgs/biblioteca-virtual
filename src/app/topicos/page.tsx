@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/ui/primitives";
+import { Reveal } from "@/components/motion/primitives";
 import { ModuleBrowser } from "@/components/topics/module-browser";
 import { ModuleCredits } from "@/components/topics/module-credits";
+import { CinematicHero } from "@/components/ui/cinematic-hero";
 import { isExam } from "@/lib/domain/assessment-types";
 import { getDisciplines } from "@/lib/repository";
 import { getUpcomingAssessments } from "@/lib/repository/assessments";
@@ -14,11 +15,6 @@ export const metadata: Metadata = {
 };
 export const dynamic = "force-dynamic";
 
-/**
- * Os módulos de estudo de cada matéria — a da próxima prova primeiro. A
- * matéria e a área se escolhem por chips; cada módulo abre ali mesmo com os
- * tópicos numerados. `?materia=` escolhe a matéria na chegada.
- */
 export default async function TopicsPage({
   searchParams,
 }: {
@@ -42,17 +38,31 @@ export default async function TopicsPage({
       tracks: getModuleTracks(d.id),
     }))
     .filter((d) => d.tracks.length > 0)
-    // Estável: sem prova marcada, fica a ordem do catálogo.
     .sort((a, b) => soon(a.id) - soon(b.id));
 
+  const totalTracks = browse.reduce((n, d) => n + d.tracks.length, 0);
+
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-      <PageHeader
-        title="Tópicos"
-        description="Cada matéria em módulos, na ordem de aprender: resumo, cartões, questões e revisões numa trilha."
+    <div className="mx-auto max-w-5xl space-y-8 px-4 py-6 sm:px-6">
+      <CinematicHero
+        image="/visuals/portal-embriologia.jpg"
+        eyebrow="Trilhas Guiadas de Estudo"
+        title="Tópicos & Módulos"
+        description="Cada matéria dividida em trilhas progressivas: resumo nativo, flashcards, questões comentadas e revisões integradas."
+        metrics={[
+          { value: String(browse.length), label: "Matérias" },
+          { value: String(totalTracks), label: "Trilhas" },
+        ]}
+        actions={[
+          { label: "Estudar Agora", href: "/estudar/agora", primary: true },
+          { label: "Simulados", href: "/simulados" },
+          { label: "Flashcards", href: "/flashcards" },
+        ]}
       />
-      <ModuleBrowser disciplines={browse} {...(materia ? { initialDiscipline: materia } : {})} />
-      <ModuleCredits credits={moduleCredits()} />
+      <Reveal>
+        <ModuleBrowser disciplines={browse} {...(materia ? { initialDiscipline: materia } : {})} />
+        <ModuleCredits credits={moduleCredits()} />
+      </Reveal>
     </div>
   );
 }

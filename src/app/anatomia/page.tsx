@@ -1,17 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight, Bone, Cable, GraduationCap, PersonStanding, RotateCcw, Target } from "lucide-react";
+import {
+  ArrowRight,
+  Bone,
+  Cable,
+  GraduationCap,
+  PersonStanding,
+  RotateCcw,
+  Target,
+} from "lucide-react";
 import { AtlasSearch, type SearchEntry } from "@/components/anatomia/atlas-search";
 import { StudyToday } from "@/components/anatomia/study-today";
+import {
+  Reveal,
+  SpotlightCard,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/motion/primitives";
+import { CinematicHero } from "@/components/ui/cinematic-hero";
 import {
   allTrainableMuscles,
   anatomyData,
   anatomyLessons,
   landmarkCount,
+  nerves,
   regionIndex,
 } from "@/lib/repository/anatomia";
-import { nerves } from "@/lib/repository/anatomia";
 import { fold, MODEL_CREDIT, structureNames } from "@/lib/domain/anatomy-types";
 import { NERVE_GROUP_LABELS } from "@/lib/domain/nerves";
 
@@ -20,12 +35,6 @@ export const metadata: Metadata = {
   description:
     "Músculos, ossos e acidentes ósseos num corpo em 3D, organizados por sistema e por região, com lições, revisão e desafios.",
 };
-
-/**
- * A porta da anatomia, organizada como um atlas: primeiro achar (busca,
- * sistemas, regiões do corpo), depois estudar. As lições, que antes enchiam
- * esta página, moram em /anatomia/licoes.
- */
 
 function plural(n: number, one: string, many: string) {
   return `${n} ${n === 1 ? one : many}`;
@@ -53,7 +62,6 @@ export default async function AnatomiaPage({
       hint: `${s.kind === "bone" ? "Osso" : s.kind === "muscle" ? "Músculo" : "Estrutura"} · ${regionName.get(s.region) ?? ""}`,
       names: structureNames(s).map(fold).join("|"),
     })),
-    // Os nervos abrem a própria ficha, não o atlas.
     ...nerves.map((n) => ({
       id: `nervo-${n.id}`,
       namePt: n.name,
@@ -64,144 +72,173 @@ export default async function AnatomiaPage({
   ];
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-4 sm:px-6 sm:py-6">
-      <header className="space-y-4">
-        <div>
-          <p className="text-ink-faint text-micro font-semibold tracking-[0.14em] uppercase">
-            Anatomia 3D
-          </p>
-          <h1 className="mt-1 text-3xl font-semibold sm:text-4xl">Atlas de anatomia</h1>
-          <p className="text-ink-muted mt-1 text-sm sm:text-base">
-            {muscles} músculos, {bones} ossos e {landmarks} acidentes ósseos num corpo que se gira com
-            o dedo.
-          </p>
-        </div>
+    <div className="mx-auto max-w-6xl space-y-10 px-4 py-6 sm:px-6">
+      <CinematicHero
+        image="/visuals/portal-anatomia.jpg"
+        eyebrow="Estúdio Anatômico 3D"
+        title="Atlas de Anatomia"
+        description="Explore músculos superficiais e profundos, ossos, acidentes ósseos com shader na superfície e trajetos nervosos em tempo real."
+        metrics={[
+          { value: String(muscles), label: "Músculos" },
+          { value: String(bones), label: "Ossos" },
+          { value: String(landmarks), label: "Acidentes" },
+          { value: String(nerves.length), label: "Nervos" },
+        ]}
+        actions={[
+          { label: "Abrir Atlas 3D", href: "/anatomia/atlas", primary: true },
+          { label: `${anatomyLessons.length} Lições`, href: "/anatomia/licoes" },
+          { label: "Mapa de Nervos", href: "/anatomia/nervos" },
+          { label: "Desafio Quiz", href: "/anatomia/quiz" },
+        ]}
+      />
+
+      <Reveal className="space-y-4">
         <AtlasSearch entries={entries} />
         <StudyToday
           lessons={anatomyLessons.map(({ id, title }) => ({ id, title }))}
           trainable={allTrainableMuscles().map((m) => m.id)}
         />
-      </header>
+      </Reveal>
 
       {/* ------------------------------------------------------ sistemas */}
-      <section aria-labelledby="sistemas" className="mt-8">
-        <h2 id="sistemas" className="mb-3 text-xl font-semibold">
-          Sistemas
+      <section aria-labelledby="sistemas" className="space-y-4">
+        <h2 id="sistemas" className="text-ink text-xl font-semibold tracking-tight">
+          Explorar por sistema
         </h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <Link
-            href="/anatomia/atlas?sistema=ossos"
-            className="glass group flex items-center gap-4 rounded-2xl p-4 transition-colors"
-          >
-            <span className="bg-primary-soft text-primary grid size-12 shrink-0 place-items-center rounded-xl">
-              <Bone className="size-6" aria-hidden="true" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block font-semibold">Sistema esquelético</span>
-              <span className="text-ink-muted block text-sm">
-                {bones} ossos · {landmarks} acidentes no modelo
-              </span>
-            </span>
-            <ArrowRight className="text-ink-faint size-5 shrink-0 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-          <Link
-            href="/anatomia/atlas?sistema=musculos"
-            className="glass group flex items-center gap-4 rounded-2xl p-4 transition-colors"
-          >
-            <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#ff4d3a]/12 text-[#d2412f]">
-              <PersonStanding className="size-6" aria-hidden="true" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block font-semibold">Sistema muscular</span>
-              <span className="text-ink-muted block text-sm">
-                {muscles} músculos, superficiais e profundos
-              </span>
-            </span>
-            <ArrowRight className="text-ink-faint size-5 shrink-0 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-          <Link
-            href="/anatomia/nervos"
-            className="glass group flex items-center gap-4 rounded-2xl p-4 transition-colors"
-          >
-            <span className="bg-gold/15 text-gold-deep grid size-12 shrink-0 place-items-center rounded-xl">
-              <Cable className="size-6" aria-hidden="true" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block font-semibold">Nervos</span>
-              <span className="text-ink-muted block text-sm">
-                {nerves.length} nervos, por plexo, com os músculos e as lesões
-              </span>
-            </span>
-            <ArrowRight className="text-ink-faint size-5 shrink-0 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </div>
+        <StaggerGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <StaggerItem>
+            <SpotlightCard glow="gold" className="bento-card rounded-panel h-full">
+              <Link
+                href="/anatomia/atlas?sistema=ossos"
+                className="flex h-full items-center gap-4 p-5"
+              >
+                <span className="bg-primary-soft text-accent grid size-12 shrink-0 place-items-center rounded-2xl transition-transform duration-300 group-hover:scale-110">
+                  <Bone className="size-6" aria-hidden="true" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="text-ink block font-semibold">Sistema esquelético</span>
+                  <span className="text-ink-muted block text-sm">
+                    {bones} ossos · {landmarks} acidentes no modelo
+                  </span>
+                </span>
+                <ArrowRight className="text-ink-faint size-5 shrink-0 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </SpotlightCard>
+          </StaggerItem>
+
+          <StaggerItem>
+            <SpotlightCard glow="anatomy" className="bento-card rounded-panel h-full">
+              <Link
+                href="/anatomia/atlas?sistema=musculos"
+                className="flex h-full items-center gap-4 p-5"
+              >
+                <span className="bg-domain-anatomy-soft text-domain-anatomy grid size-12 shrink-0 place-items-center rounded-2xl transition-transform duration-300 group-hover:scale-110">
+                  <PersonStanding className="size-6" aria-hidden="true" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="text-ink block font-semibold">Sistema muscular</span>
+                  <span className="text-ink-muted block text-sm">
+                    {muscles} músculos, superficiais e profundos
+                  </span>
+                </span>
+                <ArrowRight className="text-ink-faint size-5 shrink-0 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </SpotlightCard>
+          </StaggerItem>
+
+          <StaggerItem>
+            <SpotlightCard glow="clinical" className="bento-card rounded-panel h-full">
+              <Link href="/anatomia/nervos" className="flex h-full items-center gap-4 p-5">
+                <span className="bg-domain-clinical-soft text-domain-clinical grid size-12 shrink-0 place-items-center rounded-2xl transition-transform duration-300 group-hover:scale-110">
+                  <Cable className="size-6" aria-hidden="true" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="text-ink block font-semibold">Nervos & Plexos</span>
+                  <span className="text-ink-muted block text-sm">
+                    {nerves.length} nervos com músculos e lesões clínicas
+                  </span>
+                </span>
+                <ArrowRight className="text-ink-faint size-5 shrink-0 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </SpotlightCard>
+          </StaggerItem>
+        </StaggerGroup>
       </section>
 
       {/* ------------------------------------------------------ regiões */}
-      <section aria-labelledby="regioes" className="mt-8">
-        <h2 id="regioes" className="mb-3 text-xl font-semibold">
+      <section aria-labelledby="regioes" className="space-y-4">
+        <h2 id="regioes" className="text-ink text-xl font-semibold tracking-tight">
           Regiões do corpo
         </h2>
-        <ul className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+        <StaggerGroup className="grid grid-cols-2 gap-3 lg:grid-cols-4" stagger={0.04}>
           {regions.map((r) => (
-            <li key={r.id}>
-              <Link
-                href={`/anatomia/regiao/${r.id}`}
-                className="glass flex h-full min-h-24 flex-col justify-between rounded-2xl p-3.5 sm:p-4"
-              >
-                <span className="leading-tight font-semibold">{r.name}</span>
-                <span className="text-ink-muted mt-2 text-xs leading-snug">
-                  {plural(r.superficial.length + r.deep.length, "músculo", "músculos")}
-                  <br />
-                  {plural(r.bones.length, "osso", "ossos")}
-                  {r.landmarks ? ` · ${plural(r.landmarks, "acidente", "acidentes")}` : ""}
-                </span>
-              </Link>
-            </li>
+            <StaggerItem key={r.id}>
+              <SpotlightCard glow="anatomy" className="bento-card rounded-card h-full">
+                <Link
+                  href={`/anatomia/regiao/${r.id}`}
+                  className="flex h-full min-h-28 flex-col justify-between p-4"
+                >
+                  <span className="text-ink leading-tight font-semibold">{r.name}</span>
+                  <span className="text-ink-muted mt-3 font-mono text-[0.72rem] leading-relaxed">
+                    {plural(r.superficial.length + r.deep.length, "músculo", "músculos")}
+                    <br />
+                    {plural(r.bones.length, "osso", "ossos")}
+                    {r.landmarks ? ` · ${plural(r.landmarks, "acidente", "acidentes")}` : ""}
+                  </span>
+                </Link>
+              </SpotlightCard>
+            </StaggerItem>
           ))}
-        </ul>
+        </StaggerGroup>
       </section>
 
       {/* ------------------------------------------------------ estudar */}
-      <section aria-labelledby="estudar" className="mt-8">
-        <h2 id="estudar" className="mb-3 text-xl font-semibold">
-          Estudar
+      <section aria-labelledby="estudar" className="space-y-4">
+        <h2 id="estudar" className="text-ink text-xl font-semibold tracking-tight">
+          Modos de treino ativo
         </h2>
-        <ul className="grid gap-2 sm:grid-cols-3 sm:gap-3">
+        <StaggerGroup className="grid gap-4 sm:grid-cols-3">
           {[
             {
               href: "/anatomia/licoes",
               icon: GraduationCap,
-              title: "Lições",
-              text: `${anatomyLessons.length} lições: o nome acende e você escreve, em três rodadas.`,
+              title: "Lições guiadas",
+              text: `${anatomyLessons.length} lições: a estrutura acende e você escreve em três rodadas.`,
+              glow: "gold" as const,
             },
             {
               href: "/anatomia/revisar",
               icon: RotateCcw,
-              title: "Revisar",
-              text: "O que venceu hoje na revisão espaçada (1, 3, 7, 14, 30 dias).",
+              title: "Revisão espaçada",
+              text: "O que venceu hoje na revisão inteligente (1, 3, 7, 14, 30 dias).",
+              glow: "embryology" as const,
             },
             {
               href: "/anatomia/quiz",
               icon: Target,
-              title: "Desafiar",
-              text: "Identificar, localizar tocando e reconhecer pela função.",
+              title: "Modo Desafio",
+              text: "Identificar, localizar tocando no modelo e reconhecer pela função.",
+              glow: "anatomy" as const,
             },
-          ].map(({ href, icon: Icon, title, text }) => (
-            <li key={href}>
-              <Link href={href} className="glass flex h-full items-start gap-3 rounded-2xl p-4">
-                <Icon className="text-primary mt-0.5 size-5 shrink-0" aria-hidden="true" />
-                <span className="min-w-0">
-                  <span className="block font-semibold">{title}</span>
-                  <span className="text-ink-muted block text-sm leading-snug">{text}</span>
-                </span>
-              </Link>
-            </li>
+          ].map(({ href, icon: Icon, title, text, glow }) => (
+            <StaggerItem key={href}>
+              <SpotlightCard glow={glow} className="bento-card rounded-panel h-full">
+                <Link href={href} className="flex h-full items-start gap-3.5 p-5">
+                  <span className="bg-accent-soft text-accent inline-flex size-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="text-ink block font-semibold">{title}</span>
+                    <span className="text-ink-muted mt-1 block text-sm leading-snug">{text}</span>
+                  </span>
+                </Link>
+              </SpotlightCard>
+            </StaggerItem>
           ))}
-        </ul>
+        </StaggerGroup>
       </section>
 
-      <p className="text-ink-faint mt-10 text-xs leading-relaxed">{MODEL_CREDIT}</p>
+      <p className="text-ink-faint text-xs leading-relaxed">{MODEL_CREDIT}</p>
     </div>
   );
 }

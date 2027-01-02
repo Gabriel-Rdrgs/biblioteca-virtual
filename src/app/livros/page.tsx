@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CatalogBrowser } from "@/components/catalog/catalog-browser";
-import { PageHeader } from "@/components/ui/primitives";
+import { Reveal } from "@/components/motion/primitives";
+import { CinematicHero } from "@/components/ui/cinematic-hero";
 import { getCatalog, getDisciplines, getTopics, toCatalogEntries } from "@/lib/repository";
 
 export const metadata: Metadata = {
@@ -13,8 +14,13 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function BooksPage() {
-  const entries = toCatalogEntries(await getCatalog());
-  const disciplines = (await getDisciplines()).map((d) => ({
+  const [catalog, rawDisciplines, topics] = await Promise.all([
+    getCatalog(),
+    getDisciplines(),
+    getTopics(),
+  ]);
+  const entries = toCatalogEntries(catalog);
+  const disciplines = rawDisciplines.map((d) => ({
     id: d.id,
     slug: d.slug,
     name: d.name,
@@ -25,12 +31,26 @@ export default async function BooksPage() {
   }));
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      <PageHeader
-        title="Livros"
-        description={`${entries.length} títulos da bibliografia dos planos de ensino, com o que a turma acrescentou.`}
+    <div className="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6">
+      <CinematicHero
+        image="/home/cortex-hero.jpg"
+        eyebrow="Acervo Bibliográfico"
+        title="Biblioteca Médica"
+        description="Catálogo completo da bibliografia dos planos de ensino, cruzado por matéria, período e tópicos de estudo."
+        metrics={[
+          { value: String(entries.length), label: "Títulos" },
+          { value: String(disciplines.length), label: "Matérias" },
+          { value: String(topics.length), label: "Tópicos ligados" },
+        ]}
+        actions={[
+          { label: "Resumos autorais", href: "/resumos", primary: true },
+          { label: "Trilhas de tópicos", href: "/topicos" },
+          { label: "Planos de ensino", href: "/planos-de-ensino" },
+        ]}
       />
-      <CatalogBrowser entries={entries} disciplines={disciplines} topics={await getTopics()} />
+      <Reveal>
+        <CatalogBrowser entries={entries} disciplines={disciplines} topics={topics} />
+      </Reveal>
     </div>
   );
 }

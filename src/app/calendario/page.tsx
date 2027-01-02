@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { CalendarViews, type DisciplineChip } from "@/components/calendar/calendar-views";
 import type { EventLinks } from "@/components/calendar/event-item";
-import { PageHeader } from "@/components/ui/primitives";
+import { Reveal } from "@/components/motion/primitives";
+import { CinematicHero } from "@/components/ui/cinematic-hero";
 import { toKey } from "@/lib/domain/calendar-types";
 import { isLesson, lessonLabel, summaryLabel } from "@/lib/domain/summary-types";
 import { getAxesByAssessment, getCalendarEvents } from "@/lib/repository/calendar";
@@ -75,19 +76,38 @@ export default async function CalendarioPage() {
     }
   }
 
-  return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
-      <PageHeader title="Agenda" description="As datas do semestre, com o que cai em cada prova e como estudar para ela." />
+  const totalProvas = eventos.filter((e) => e.kind === "avaliacao").length;
 
-      <CalendarViews
-        eventos={eventos}
-        disciplinas={disciplinas}
-        links={links}
-        eixosPorAvaliacao={eixosPorAvaliacao}
-        hoje={toKey(new Date())}
+  return (
+    <div className="mx-auto max-w-5xl space-y-8 px-4 py-6 sm:px-6 lg:px-8">
+      <CinematicHero
+        image="/home/cortex-hero.jpg"
+        eyebrow="Cronograma do Semestre"
+        title="Agenda & Avaliações"
+        description="Todas as datas de provas, entregas e aulas do semestre — com acesso direto ao que cai em cada avaliação e como revisar."
+        metrics={[
+          { value: String(totalProvas), label: "Avaliações" },
+          { value: String(eventos.length), label: "Eventos" },
+          { value: String(disciplinas.length), label: "Matérias" },
+        ]}
+        actions={[
+          { label: "Minhas Notas", href: "/notas", primary: true },
+          { label: "Estudar Agora", href: "/estudar/agora" },
+          { label: "Simulados", href: "/simulados" },
+        ]}
       />
 
-      <p className="text-ink-faint mt-12 text-xs leading-relaxed">
+      <Reveal>
+        <CalendarViews
+          eventos={eventos}
+          disciplinas={disciplinas}
+          links={links}
+          eixosPorAvaliacao={eixosPorAvaliacao}
+          hoje={toKey(new Date())}
+        />
+      </Reveal>
+
+      <p className="text-ink-faint text-xs leading-relaxed">
         Todos os planos avisam que o cronograma pode sofrer ajustes ao longo do semestre. Confirme
         com o docente antes de contar com uma data. E onde o plano não disser o contrário, conte com
         uma N2 que também cobre o conteúdo da N1. As aulas que aparecem aqui são as que já têm

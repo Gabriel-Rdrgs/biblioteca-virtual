@@ -12,12 +12,12 @@ import {
   Microscope,
   PersonStanding,
   Route,
-  Sparkles,
   Stethoscope,
   WalletCards,
   type LucideIcon,
 } from "lucide-react";
-import { PageHeader } from "@/components/ui/primitives";
+import { Reveal, SpotlightCard } from "@/components/motion/primitives";
+import { CinematicHero } from "@/components/ui/cinematic-hero";
 import { SafeImage } from "@/components/ui/safe-image";
 import { TodayCard } from "@/components/exam/today-card";
 import { anatomyData, landmarkCount } from "@/lib/repository/anatomia";
@@ -112,24 +112,25 @@ function Tile({
   visual?: ReactNode;
 }) {
   return (
-    <section
+    <SpotlightCard
+      glow={dark ? "gold" : "clinical"}
       className={cn(
-        "group relative isolate flex flex-col overflow-hidden rounded-panel p-5 transition-shadow hover:shadow-lg sm:p-6",
-        dark ? "bg-night text-white" : "glass",
+        "rounded-panel flex flex-col p-5 sm:p-6",
+        dark ? "bg-night border border-white/10 text-white shadow-[var(--shadow-float)]" : "bento-card",
         className,
       )}
     >
       {visual}
       <span
         className={cn(
-          "inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.08em] uppercase",
-          dark ? "text-gold" : "text-gold-deep",
+          "relative z-10 inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.08em] uppercase",
+          dark ? "text-gold" : "text-accent",
         )}
       >
         <Icon className="size-3.5" aria-hidden="true" />
         {eyebrow}
       </span>
-      <h3 className={cn("mt-2 text-xl font-medium tracking-[-0.02em] sm:text-2xl", narrow && "sm:max-w-[60%]")}>
+      <h3 className={cn("relative z-10 mt-2 text-xl font-semibold tracking-[-0.02em] sm:text-2xl", narrow && "sm:max-w-[60%]")}>
         <Link href={href} className="after:absolute after:inset-0 after:content-['']">
           {title}
         </Link>
@@ -137,8 +138,8 @@ function Tile({
       {children ? (
         <p
           className={cn(
-            "mt-1 max-w-sm text-sm leading-relaxed",
-            dark ? "text-white/70" : "text-ink-muted",
+            "relative z-10 mt-1 max-w-sm text-sm leading-relaxed",
+            dark ? "text-white/75" : "text-ink-muted",
             narrow && "sm:max-w-[60%]",
           )}
         >
@@ -147,20 +148,20 @@ function Tile({
       ) : null}
       <span className="flex-1" />
       {stat ? (
-        <span className="mt-4 flex items-baseline gap-2">
+        <span className="relative z-10 mt-4 flex items-baseline gap-2">
           <span className="font-mono text-3xl font-medium tracking-[-0.04em]">{stat.value}</span>
-          <span className={cn("text-sm", dark ? "text-white/60" : "text-ink-faint")}>{stat.label}</span>
+          <span className={cn("text-sm", dark ? "text-white/65" : "text-ink-faint")}>{stat.label}</span>
         </span>
       ) : null}
       {shortcuts?.length ? <Shortcuts items={shortcuts} dark={dark} /> : null}
       <ArrowRight
         aria-hidden="true"
         className={cn(
-          "absolute top-5 right-5 size-5 transition-transform group-hover:translate-x-0.5 sm:top-6 sm:right-6",
-          dark ? "text-white/50" : "text-ink-faint",
+          "absolute top-5 right-5 z-10 size-5 transition-transform group-hover:translate-x-1 sm:top-6 sm:right-6",
+          dark ? "text-white/60" : "text-ink-faint",
         )}
       />
-    </section>
+    </SpotlightCard>
   );
 }
 
@@ -217,25 +218,31 @@ export default async function EstudarPage() {
   const fmt = (n: number) => n.toLocaleString("pt-BR");
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <PageHeader
-        title="Estudar"
-        description="O que está esperando você hoje, as próximas provas e as ferramentas para cada jeito de estudar."
-        actions={
-          <Link
-            href="/estudar/agora"
-            className="btn-gold inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-sm font-medium"
-          >
-            <Sparkles className="size-4" aria-hidden="true" />
-            Estudar agora
-          </Link>
-        }
+    <div className="mx-auto max-w-6xl space-y-8 px-4 py-6 sm:px-6">
+      <CinematicHero
+        image="/visuals/portal-treino.jpg"
+        eyebrow="Central de Comando"
+        title="Estudar com Precisão"
+        description="Tudo o que espera por você hoje, as próximas provas e acesso direto a cada modo de treino e laboratório."
+        metrics={[
+          { value: fmt(objetivas), label: "Questões" },
+          { value: fmt(cards), label: "Flashcards" },
+          { value: String(simulados), label: "Simulados" },
+          { value: String(topics), label: "Tópicos" },
+        ]}
+        actions={[
+          { label: "Estudar Agora", href: "/estudar/agora", primary: true },
+          { label: "Modo Rápido", href: "/estudar/rapido" },
+          { label: "Caderno de Erros", href: "/estudar/erros" },
+          { label: "Prova Prática", href: "/estudar/pratica" },
+          { label: "Laboratórios", href: "/ferramentas" },
+        ]}
       />
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <Reveal className="grid gap-4 lg:grid-cols-2">
         <TodayCard />
 
-        <section aria-labelledby="provas" className="glass rounded-panel p-2">
+        <section aria-labelledby="provas" className="bento-card rounded-panel p-2">
           <div className="flex items-baseline justify-between px-3 pt-3 pb-1">
             <h2 id="provas" className="text-lg font-medium">
               Próximas provas
@@ -286,7 +293,7 @@ export default async function EstudarPage() {
             </ul>
           )}
         </section>
-      </div>
+      </Reveal>
 
       <h2 className="mt-12 mb-4 text-xl font-medium">Ferramentas</h2>
       <div className="grid gap-4 md:grid-cols-2 lg:auto-rows-[minmax(13.5rem,auto)] lg:grid-cols-4">

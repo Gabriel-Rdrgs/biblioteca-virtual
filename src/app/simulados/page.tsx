@@ -12,7 +12,8 @@ import { PracticeLauncher } from "@/components/exam/practice-launcher";
 import { bankQuestions } from "@/lib/repository/exams";
 import { getImageDecks } from "@/lib/repository/flashcards";
 import { getTopics } from "@/lib/repository/topics";
-import { PageHeader } from "@/components/ui/primitives";
+import { Reveal } from "@/components/motion/primitives";
+import { CinematicHero } from "@/components/ui/cinematic-hero";
 import { isExam } from "@/lib/domain/assessment-types";
 import { getDisciplines } from "@/lib/repository";
 import { getUpcomingAssessments } from "@/lib/repository/assessments";
@@ -27,11 +28,6 @@ export const dynamic = "force-dynamic";
 
 /**
  * Praticar: tudo o que é resolver, num lugar só.
- *
- * Em cima, o lançador: a matéria, o jeito de treinar (questões, cartões, os
- * erros, figuras, o corpo 3D, lâminas, estações) e um botão. Embaixo, por
- * matéria e recolhidos, os simulados completos e o montador de treino — a
- * matéria da próxima prova vem primeiro.
  */
 export default async function QuestoesPage() {
   const [disciplines, upcoming] = await Promise.all([getDisciplines(), getUpcomingAssessments()]);
@@ -62,13 +58,27 @@ export default async function QuestoesPage() {
   const total = groups.reduce((n, g) => n + g.questions, 0);
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-      <PageHeader
-        title="Praticar"
-        description={`${total} questões no banco da turma, com gabarito comentado, e os outros jeitos de treinar.`}
+    <div className="mx-auto max-w-5xl space-y-8 px-4 py-6 sm:px-6">
+      <CinematicHero
+        image="/visuals/portal-treino.jpg"
+        eyebrow="Arena de Provas & Simulados"
+        title="Praticar em Alto Nível"
+        description="Resolva questões comentadas, monte simulados sob medida por eixo temático ou encare a bancada cronometrada da prova prática."
+        metrics={[
+          { value: total.toLocaleString("pt-BR"), label: "Questões" },
+          { value: String(exams.length), label: "Simulados" },
+          { value: String(groups.length), label: "Matérias" },
+        ]}
+        actions={[
+          { label: "Modo Rápido", href: "/estudar/rapido", primary: true },
+          { label: "Caderno de Erros", href: "/estudar/erros" },
+          { label: "Prova Prática", href: "/estudar/pratica" },
+          { label: "Flashcards", href: "/flashcards" },
+        ]}
       />
 
-      <PracticeLauncher
+      <Reveal>
+        <PracticeLauncher
         subjects={groups
           .filter((g) => g.areas.length > 0)
           .map((g) => ({
@@ -90,7 +100,8 @@ export default async function QuestoesPage() {
             slides: getTopics(g.discipline.id).some((t) => t.area === "Histologia"),
             stations: getTopics(g.discipline.id).some((t) => Boolean(t.practiceTopic)),
           }))}
-      />
+        />
+      </Reveal>
 
       <h2 className="mt-10 mb-4 text-xl font-medium">Simulados e treinos por matéria</h2>
       <div className="space-y-3">
