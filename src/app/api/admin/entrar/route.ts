@@ -7,18 +7,24 @@ import {
   createAdminToken,
   createSessionToken,
   requestIsHttps,
+  safeRedirectPath,
   sessionCookieOptions,
 } from "@/lib/auth";
-
-function safeNext(value: FormDataEntryValue | null): string {
-  if (typeof value !== "string") return "/admin";
-  return value.startsWith("/") && !value.startsWith("//") ? value : "/admin";
-}
+import { checkRateLimit, clientIp } from "@/lib/rate-limit";
 
 export async function POST(request: NextRequest) {
+  const ip = clientIp(request);
+  const limit = checkRateLimit(`admin-entrar:${ip}`, { limit: 5, windowMs: 60_000 });
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: "Muitas tentativas administrativas. Aguarde um minuto." },
+      { status: 429, headers: { "Retry-After": String(limit.retryAfterSeconds) } },
+    );
+  }
+
   const form = await request.formData();
   const password = form.get("senha");
-  const next = safeNext(form.get("proximo"));
+  const next = safeRedirectPath(form.get("proximo"), "/admin", request.nextUrl.origin);
 
   if (typeof password !== "string" || !adminPasswordMatches(password)) {
     const url = request.nextUrl.clone();

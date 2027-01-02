@@ -31,8 +31,32 @@ export function adminConfigured(): boolean {
   return Boolean(process.env.ATLAS_SENHA_ADMIN);
 }
 
-function secret(): string {
-  return process.env.ATLAS_COOKIE_SECRET || process.env.ATLAS_SENHA_TURMA || "";
+const MIN_PROD_SECRET_LENGTH = 32;
+
+/**
+ * Resolve o segredo HMAC com separação de domínio por papel.
+ *
+ * Fail-closed: nunca usa ATLAS_SENHA_TURMA para assinar tokens de admin (o que
+ * permitiria a qualquer aluno forjar o cookie administrativo). Em produção,
+ * exige ATLAS_COOKIE_SECRET com pelo menos 32 caracteres para ambos os papéis.
+ */
+function secretForRole(role: Role): string | null {
+  const configured = process.env.ATLAS_COOKIE_SECRET?.trim() ?? "";
+  if (configured.length > 0) {
+    if (process.env.NODE_ENV === "production" && configured.length < MIN_PROD_SECRET_LENGTH) {
+      return null;
+    }
+    return `atlas:${role}:${configured}`;
+  }
+
+  // Admin nunca pode depender da senha compartilhada da turma.
+  if (role === "admin") return null;
+
+  // Em produção, exige segredo dedicado também para a sessão da turma.
+  if (process.env.NODE_ENV === "production") return null;
+
+  const devFallback = process.env.ATLAS_SENHA_TURMA?.trim() ?? "";
+  return devFallback.length > 0 ? `atlas:turma:${devFallback}` : null;
 }
 
 function toBase64Url(bytes: ArrayBuffer): string {
@@ -42,10 +66,12 @@ function toBase64Url(bytes: ArrayBuffer): string {
     .replace(/=+$/, "");
 }
 
-async function hmac(message: string): Promise<string> {
+async function hmac(message: string, role: Role): Promise<string | null> {
+  const rawSecret = secretForRole(role);
+  if (!rawSecret) return null;
   const key = await crypto.subtle.importKey(
     "raw",
-    new TextEncoder().encode(secret()),
+    new TextEncoder().encode(rawSecret),
     { name: "HMAC", hash: "SHA-256" },
     false,
     ["sign"],
@@ -53,11 +79,16 @@ async function hmac(message: string): Promise<string> {
   return toBase64Url(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message)));
 }
 
-/** Constant-time comparison, so a wrong password fails in the same time as a right one. */
+/**
+ * Comparação em tempo constante sem retorno antecipado por tamanho, evitando
+ * vazar o comprimento da senha por timing.
+ */
 function timingSafeEqual(a: string, b: string): boolean {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  const maxLen = Math.max(a.length, b.length);
+  let diff = a.length ^ b.length;
+  for (let i = 0; i < maxLen; i++) {
+    diff |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+  }
   return diff === 0;
 }
 
@@ -77,10 +108,36 @@ export function adminPasswordMatches(candidate: string): boolean {
   return matches(candidate, process.env.ATLAS_SENHA_ADMIN);
 }
 
+/**
+ * Garante que o destino pós-login seja estritamente relativo à mesma origem,
+ * bloqueando protocolos, `//evil.com`, `/\evil.com` e caracteres de controle.
+ */
+export function safeRedirectPath(
+  value: FormDataEntryValue | string | null | undefined,
+  fallback: string,
+  origin: string,
+): string {
+  if (typeof value !== "string") return fallback;
+  if (!value.startsWith("/") || value.startsWith("//") || value.includes("\\")) return fallback;
+  if (/[\u0000-\u001f\u007f]/.test(value)) return fallback;
+  try {
+    const resolved = new URL(value, origin);
+    const base = new URL(origin);
+    if (resolved.origin !== base.origin) return fallback;
+    return `${resolved.pathname}${resolved.search}${resolved.hash}`;
+  } catch {
+    return fallback;
+  }
+}
+
 /** Token = role + expiry timestamp, signed together. */
 async function createToken(role: Role, days: number): Promise<string> {
   const payload = `${role}:${Date.now() + days * 24 * 60 * 60 * 1000}`;
-  return `${payload}.${await hmac(payload)}`;
+  const signature = await hmac(payload, role);
+  if (!signature) {
+    throw new Error("ATLAS_COOKIE_SECRET não configurado ou curto demais para assinar a sessão.");
+  }
+  return `${payload}.${signature}`;
 }
 
 async function verifyToken(token: string | undefined, role: Role): Promise<boolean> {
@@ -92,7 +149,9 @@ async function verifyToken(token: string | undefined, role: Role): Promise<boole
   const [tokenRole, expires] = payload.split(":");
   if (tokenRole !== role || !expires || !/^\d+$/.test(expires)) return false;
   if (Number(expires) < Date.now()) return false;
-  return timingSafeEqual(signature, await hmac(payload));
+  const expected = await hmac(payload, role);
+  if (!expected) return false;
+  return timingSafeEqual(signature, expected);
 }
 
 export const createSessionToken = () => createToken("turma", SESSION_DAYS);

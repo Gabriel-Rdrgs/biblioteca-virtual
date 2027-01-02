@@ -9,22 +9,29 @@ import {
 } from "@/lib/auth";
 
 /** Paths reachable before any login. */
-const OPEN_PREFIXES = [
+const OPEN_EXACT = new Set([
   "/entrar",
   "/api/entrar",
   "/api/sair",
   "/admin/entrar",
   "/api/admin/entrar",
   "/api/admin/sair",
-  "/_next",
-  "/favicon",
+  "/favicon.ico",
+  "/icon.png",
+  "/apple-icon.png",
+]);
+
+const OPEN_PREFIXES = [
+  "/_next/",
   // O brasão da turma e os ícones da aba: aparecem já na tela de entrada.
   "/brasao/",
   // A foto do banner da home: o otimizador de imagens a busca sem o cookie.
   "/home/",
-  "/icon",
-  "/apple-icon",
 ];
+
+function isOpenPath(pathname: string): boolean {
+  return OPEN_EXACT.has(pathname) || OPEN_PREFIXES.some((prefix) => pathname.startsWith(prefix));
+}
 
 function redirectTo(request: NextRequest, pathname: string) {
   const url = request.nextUrl.clone();
@@ -36,7 +43,7 @@ function redirectTo(request: NextRequest, pathname: string) {
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (OPEN_PREFIXES.some((prefix) => pathname.startsWith(prefix))) {
+  if (isOpenPath(pathname)) {
     return NextResponse.next();
   }
 

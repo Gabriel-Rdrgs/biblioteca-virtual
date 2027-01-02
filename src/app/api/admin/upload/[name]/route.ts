@@ -55,8 +55,14 @@ export async function PUT(request: NextRequest, context: { params: Promise<{ nam
     return NextResponse.json({ ok: true, sizeBytes: received });
   } catch (error) {
     await unlink(path).catch(() => undefined);
-    const message = error instanceof Error ? error.message : "Falha ao gravar o arquivo.";
-    return NextResponse.json({ error: message }, { status: 400 });
+    const isOverflow = error instanceof Error && error.message === "Arquivo maior que o limite.";
+    if (!isOverflow) {
+      console.error("[admin/upload] falha ao gravar arquivo:", error);
+    }
+    return NextResponse.json(
+      { error: isOverflow ? "Arquivo maior que o limite." : "Falha ao gravar o arquivo." },
+      { status: 400 },
+    );
   }
 }
 

@@ -39,7 +39,10 @@ export async function GET(request: NextRequest, context: { params: Promise<{ arq
       folder: "flashcards",
       contentType,
     });
-    return NextResponse.redirect(url, { status: 302 });
+    return NextResponse.redirect(url, {
+      status: 302,
+      headers: { "Cache-Control": "private, no-store" },
+    });
   }
 
   const path = resolve(STORAGE_DIR, name);
@@ -50,15 +53,21 @@ export async function GET(request: NextRequest, context: { params: Promise<{ arq
     return new Response("Arquivo não encontrado.", { status: 404 });
   }
 
+  const headers: Record<string, string> = {
+    "Content-Type": contentType,
+    "Content-Length": String(size),
+    "Content-Disposition": `${download ? "attachment" : "inline"}; filename="${name}"`,
+    "X-Content-Type-Options": "nosniff",
+    // Figures never change once published; the session gate keeps them private.
+    "Cache-Control": "private, max-age=86400",
+  };
+  if (contentType === "image/svg+xml") {
+    headers["Content-Security-Policy"] = "sandbox";
+  }
+
   return new Response(Readable.toWeb(createReadStream(path)) as ReadableStream, {
     status: 200,
-    headers: {
-      "Content-Type": contentType,
-      "Content-Length": String(size),
-      "Content-Disposition": `${download ? "attachment" : "inline"}; filename="${name}"`,
-      // Figures never change once published; the session gate keeps them private.
-      "Cache-Control": "private, max-age=86400",
-    },
+    headers,
   });
 }
 

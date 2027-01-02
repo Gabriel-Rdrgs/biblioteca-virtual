@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { checkRateLimit, clientIp } from "@/lib/rate-limit";
 import { publishSharedDeck, sharedDeckInputSchema } from "@/lib/shared-decks";
 import { sharedDeckErrorResponse } from "../_shared";
 
@@ -9,6 +10,17 @@ import { sharedDeckErrorResponse } from "../_shared";
 
 /** POST — publica um baralho; devolve o id e o segredo para editá-lo depois. */
 export async function POST(request: NextRequest) {
+  const limit = checkRateLimit(`shared-deck:${clientIp(request)}`, {
+    limit: 10,
+    windowMs: 60_000,
+  });
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: "Muitas publicações em pouco tempo. Aguarde um minuto." },
+      { status: 429, headers: { "Retry-After": String(limit.retryAfterSeconds) } },
+    );
+  }
+
   try {
     const input = sharedDeckInputSchema.parse(await request.json());
     const { id, token } = await publishSharedDeck(input);

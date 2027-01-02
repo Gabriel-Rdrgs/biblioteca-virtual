@@ -4,19 +4,24 @@ import {
   createSessionToken,
   passwordMatches,
   requestIsHttps,
+  safeRedirectPath,
   sessionCookieOptions,
 } from "@/lib/auth";
-
-/** Only same-site relative paths are honoured as a post-login destination. */
-function safeNext(value: FormDataEntryValue | null): string {
-  if (typeof value !== "string") return "/";
-  return value.startsWith("/") && !value.startsWith("//") ? value : "/";
-}
+import { checkRateLimit, clientIp } from "@/lib/rate-limit";
 
 export async function POST(request: NextRequest) {
+  const ip = clientIp(request);
+  const limit = checkRateLimit(`entrar:${ip}`, { limit: 10, windowMs: 60_000 });
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: "Muitas tentativas. Aguarde um minuto e tente novamente." },
+      { status: 429, headers: { "Retry-After": String(limit.retryAfterSeconds) } },
+    );
+  }
+
   const form = await request.formData();
   const password = form.get("senha");
-  const next = safeNext(form.get("proximo"));
+  const next = safeRedirectPath(form.get("proximo"), "/", request.nextUrl.origin);
 
   if (typeof password !== "string" || !passwordMatches(password)) {
     const url = request.nextUrl.clone();
