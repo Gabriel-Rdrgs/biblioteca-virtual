@@ -258,7 +258,7 @@ function ModuleItem({
               aria-expanded={open}
               aria-controls={panelId}
               onClick={onToggle}
-              className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+              className="rounded-sm text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
             >
               {mod.title}
             </button>

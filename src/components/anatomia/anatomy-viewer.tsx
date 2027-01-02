@@ -15,7 +15,7 @@ import type {
 } from "three";
 import type { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { meshKey, type AnatomyLayer } from "@/lib/domain/anatomy-types";
-import { MODEL_URL } from "@/lib/repository/anatomia";
+import { MODEL_URL } from "@/lib/repository/anatomia-model";
 import { cn } from "@/lib/utils";
 import {
   createFrameRig,

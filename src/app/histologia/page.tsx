@@ -70,7 +70,7 @@ export default function HistologyPage() {
           className="glass hover:glass-strong group flex min-h-48 flex-col justify-between rounded-panel p-6"
         >
           <span>
-            <span className="text-gold-deep inline-flex items-center gap-2 text-sm font-semibold">
+            <span className="text-accent inline-flex items-center gap-2 text-sm font-semibold">
               <MicroscopeIcon className="size-4" aria-hidden="true" />
               Reconhecer
             </span>

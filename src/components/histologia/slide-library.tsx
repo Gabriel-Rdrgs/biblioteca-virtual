@@ -97,7 +97,7 @@ export function SlideLibrary({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar lâmina, órgão ou estrutura (ex.: perineuro)"
             aria-label="Buscar lâmina"
-            className="min-w-0 flex-1 bg-transparent text-sm outline-none"
+            className="min-w-0 flex-1 rounded-sm bg-transparent text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
           />
           {query ? (
             <button

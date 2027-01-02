@@ -143,7 +143,7 @@ export function DeckHub({
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Buscar baralho: crânio, plexo braquial, epitélio…"
-        className="bg-surface border-line min-h-12 w-full rounded-full border pr-11 pl-11 text-base outline-none focus:border-ink-faint"
+        className="bg-surface border-line focus-visible:border-accent min-h-12 w-full rounded-full border pr-11 pl-11 text-base focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ring)]"
       />
       {query ? (
         <button

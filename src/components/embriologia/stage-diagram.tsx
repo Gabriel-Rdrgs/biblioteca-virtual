@@ -59,7 +59,7 @@ function InteractivePart({
           onSelect(id);
         }
       }}
-      className="cursor-pointer transition-opacity duration-200 focus:outline-none"
+      className="cursor-pointer transition-opacity duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
       style={{
         opacity: isDim ? 0.34 : 1,
         filter: isLit ? "drop-shadow(0 0 8px rgb(226 181 82 / 0.75))" : undefined,

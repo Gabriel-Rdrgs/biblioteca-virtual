@@ -116,7 +116,7 @@ export function EntityDrawerProvider({ children }: { children: ReactNode }) {
             aria-modal="true"
             aria-label={typeof summary === "object" && summary ? summary.title : "Ficha"}
             className={cn(
-              "bg-canvas border-line absolute flex flex-col shadow-2xl outline-none",
+              "bg-canvas border-line absolute flex flex-col shadow-2xl focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ring)]",
               // Celular: de baixo para cima; computador: na lateral direita.
               "inset-x-0 bottom-0 max-h-[85dvh] rounded-t-3xl border-t",
               "sm:inset-y-0 sm:right-0 sm:left-auto sm:max-h-none sm:w-[26rem] sm:rounded-none sm:border-t-0 sm:border-l",

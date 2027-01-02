@@ -140,7 +140,7 @@ export function Tabs({
           aria-labelledby={`${base}-tab-${tab.id}`}
           hidden={tab.id !== active}
           tabIndex={0}
-          className="pt-6 focus-visible:outline-none"
+          className="rounded-control pt-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
         >
           {tab.id === active ? tab.content : null}
         </div>

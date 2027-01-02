@@ -13,12 +13,14 @@
   --canvas: #f6f7f9;
   --canvas-deep: #eceef2;
   --surface: #ffffff;
+  --surface-elevated: #ffffff;
   --surface-sunken: #f2f3f5;
   --surface-sunken-2: #e7e9ee;
 
   --ink: #111113;
   --ink-muted: #4e5768;
-  --ink-faint: #7c8596;
+  /* WCAG 2.2 AA: #596273 sobre #f6f7f9 (5.68:1) e #ffffff (6.11:1) */
+  --ink-faint: #596273;
 
   --line: #e6e8ec;
   --line-strong: #d3d6dd;
@@ -44,6 +46,20 @@
   --danger: #b3261e;
   --danger-soft: #fbe5e2;
 
+  /* Tokens semânticos de domínio (Córtex v2 — todos ≥ 4.5:1 em tema claro) */
+  --domain-anatomy: #9b2c2c;
+  --domain-anatomy-soft: #fdf2f2;
+  --domain-histology: #6b21a8;
+  --domain-histology-soft: #f5f3ff;
+  --domain-embryology: #0f766e;
+  --domain-embryology-soft: #f0fdfa;
+  --domain-physiology: #1d4ed8;
+  --domain-physiology-soft: #eff6ff;
+  --domain-clinical: #b45309;
+  --domain-clinical-soft: #fffbeb;
+  --domain-pharma: #047857;
+  --domain-pharma-soft: #ecfdf5;
+
   --ring: #b8862a;
   --shadow-color: 0 0 0;
 
@@ -54,6 +70,8 @@
   --glass-edge: transparent;
   --glass-highlight: transparent;
   --glass-bar: rgb(246 247 249 / 0.88);
+  --spatial-glass: rgb(255 255 255 / 0.84);
+  --spatial-glass-border: rgb(17 17 19 / 0.08);
   --glow-a: transparent;
   --glow-b: transparent;
   --glow-c: transparent;
@@ -64,6 +82,7 @@
     --canvas: #0a0a0b;
     --canvas-deep: #050506;
     --surface: #141416;
+    --surface-elevated: #1a1a1e;
     --surface-sunken: #1e1e21;
     --surface-sunken-2: #2a2a2e;
 
@@ -92,15 +111,30 @@
     --danger: #ff6b62;
     --danger-soft: #331512;
 
+    --domain-anatomy: #f87171;
+    --domain-anatomy-soft: rgb(248 113 113 / 0.14);
+    --domain-histology: #c084fc;
+    --domain-histology-soft: rgb(192 132 252 / 0.14);
+    --domain-embryology: #2dd4bf;
+    --domain-embryology-soft: rgb(45 212 191 / 0.14);
+    --domain-physiology: #60a5fa;
+    --domain-physiology-soft: rgb(96 165 250 / 0.14);
+    --domain-clinical: #fbbf24;
+    --domain-clinical-soft: rgb(251 191 36 / 0.14);
+    --domain-pharma: #34d399;
+    --domain-pharma-soft: rgb(52 211 153 / 0.14);
+
     --ring: #e2b552;
     --shadow-color: 0 0 0;
 
     --glass: #141416;
     --glass-strong: #1e1e21;
     --glass-border: #26262a;
-    --glass-edge: transparent;
+    --glass-edge: rgb(255 255 255 / 0.06);
     --glass-highlight: transparent;
     --glass-bar: rgb(10 10 11 / 0.88);
+    --spatial-glass: rgb(20 20 22 / 0.82);
+    --spatial-glass-border: rgb(255 255 255 / 0.1);
     --glow-a: transparent;
     --glow-b: transparent;
     --glow-c: transparent;
@@ -111,6 +145,7 @@
   --canvas: #0a0a0b;
   --canvas-deep: #050506;
   --surface: #141416;
+  --surface-elevated: #1a1a1e;
   --surface-sunken: #1e1e21;
   --surface-sunken-2: #2a2a2e;
 
@@ -139,15 +174,30 @@
   --danger: #ff6b62;
   --danger-soft: #331512;
 
+  --domain-anatomy: #f87171;
+  --domain-anatomy-soft: rgb(248 113 113 / 0.14);
+  --domain-histology: #c084fc;
+  --domain-histology-soft: rgb(192 132 252 / 0.14);
+  --domain-embryology: #2dd4bf;
+  --domain-embryology-soft: rgb(45 212 191 / 0.14);
+  --domain-physiology: #60a5fa;
+  --domain-physiology-soft: rgb(96 165 250 / 0.14);
+  --domain-clinical: #fbbf24;
+  --domain-clinical-soft: rgb(251 191 36 / 0.14);
+  --domain-pharma: #34d399;
+  --domain-pharma-soft: rgb(52 211 153 / 0.14);
+
   --ring: #e2b552;
   --shadow-color: 0 0 0;
 
   --glass: #141416;
   --glass-strong: #1e1e21;
   --glass-border: #26262a;
-  --glass-edge: transparent;
+  --glass-edge: rgb(255 255 255 / 0.06);
   --glass-highlight: transparent;
   --glass-bar: rgb(10 10 11 / 0.88);
+  --spatial-glass: rgb(20 20 22 / 0.82);
+  --spatial-glass-border: rgb(255 255 255 / 0.1);
   --glow-a: transparent;
   --glow-b: transparent;
   --glow-c: transparent;
@@ -166,6 +216,25 @@
   background: var(--glass-strong);
 }
 
+/* Córtex v2 — Bento card com brilho superior sutil no escuro OLED */
+@utility bento-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--line);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    0 1px 2px rgb(var(--shadow-color) / 0.05),
+    0 8px 24px rgb(var(--shadow-color) / 0.04);
+}
+
+/* Córtex v2 — Spatial Glass controlado para controles flutuantes (3D, Microscópio, ECG, RX) */
+@utility spatial-glass {
+  background: var(--spatial-glass);
+  border: 1px solid var(--spatial-glass-border);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 8px 28px rgb(var(--shadow-color) / 0.14);
+}
+
 /* A barra fixa do celular fica por cima do conteúdo que rola: precisa de um
    fundo quase opaco, ou a capa escura de um livro atravessa e come o rótulo. */
 @utility glass-bar {
@@ -178,6 +247,7 @@
   --color-canvas: var(--canvas);
   --color-canvas-deep: var(--canvas-deep);
   --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
   --color-surface-sunken: var(--surface-sunken);
 
   --color-ink: var(--ink);
@@ -205,6 +275,19 @@
 
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
+
+  --color-domain-anatomy: var(--domain-anatomy);
+  --color-domain-anatomy-soft: var(--domain-anatomy-soft);
+  --color-domain-histology: var(--domain-histology);
+  --color-domain-histology-soft: var(--domain-histology-soft);
+  --color-domain-embryology: var(--domain-embryology);
+  --color-domain-embryology-soft: var(--domain-embryology-soft);
+  --color-domain-physiology: var(--domain-physiology);
+  --color-domain-physiology-soft: var(--domain-physiology-soft);
+  --color-domain-clinical: var(--domain-clinical);
+  --color-domain-clinical-soft: var(--domain-clinical-soft);
+  --color-domain-pharma: var(--domain-pharma);
+  --color-domain-pharma-soft: var(--domain-pharma-soft);
 
   --font-display: var(--font-inter-tight), "Inter Tight", ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter-tight), "Inter Tight", ui-sans-serif, system-ui, sans-serif;
