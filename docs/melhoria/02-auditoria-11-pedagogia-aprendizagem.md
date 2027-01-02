@@ -1,0 +1,22 @@
+# 02.11 — Auditoria de Pedagogia e Ciência da Aprendizagem
+
+> **Navegação:** [← Qualidade de Conteúdo](./02-auditoria-10-qualidade-conteudo.md) · [Resumo Executivo](./00-resumo-executivo.md) · [Próxima: Licenças & IP →](./02-auditoria-12-conteudo-legal-licencas.md)
+
+## 1. Avaliação Pedagógica Geral
+
+O Atlas já acerta nos fundamentos da ciência cognitiva: combina **prática de recuperação ativa** (*retrieval practice* via flashcards, modo rápido, digitar resposta e quiz 3D), **codificação dupla** (*dual coding* via esquemas SVG + modelo 3D + lâminas) e **estrutura guiada** (trilhas de tópicos + Estudar Agora + Modo Foco).
+
+Entretanto, os **motores algorítmicos atuais são de 1ª geração (estáticos e desconectados)** — o que limita drasticamente a retenção real de longo prazo e a percepção de inteligência do produto.
+
+## 2. Achados com Evidências
+
+| ID | Achado (FATO / evidência) | Sev. | Esforço | Impacto Esperado |
+|---|---|---|---|---|
+| **PED-01** | **Leitner fixo em vez de FSRS (`src/lib/domain/flashcard-review.ts`):** 6 caixas estáticas `[0, 1, 3, 7, 16, 35]` dias, sem adaptação individual por cartão. `errei` na caixa 5 zera para caixa 0 (punição excessiva que gera fadiga); `lapses` é gravado mas nunca usado (sem detecção de *leeches* — cartões sanguessuga); **anomalia em `quase` na caixa 5**: mantém `box = 5` com `due = +1d` e no dia seguinte um `sei` salta para 35 dias. | **P0** | **M** | Migrar para **FSRS v5 (`ts-fsrs`)** reduz em **20–30% o volume de revisões diárias** mantendo a mesma taxa de retenção (~90%), sendo grande argumento de marketing frente ao Anki padrão. |
+| **PED-02** | **Dois motores de SRS desconectados:** `flashcard-review.ts` (Leitner, ISO dates) e `anatomy-progress.ts` (`[1,3,7,14,30]`, ms timestamps, binário ok/erro) não conversam. Histologia e Embriologia não têm SRS algum. | **P1** | **M** | **Fila Única de Revisão Espaçada (FSRS)** integrando Flashcards + Anatomia 3D + Lâminas + Questões erradas em um único hábito diário. |
+| **PED-03** | **`Estudar Agora` (`session-plan.ts`) ignora 3D, Histologia e Prova Prática:** Só agenda fila de erros, flashcards, revisões agendadas e questões objetivas, com custos de tempo fixos (`card: 15s`, `question: 75s`). | **P1** | **P** | Inclui intercalação multimodal real (prática visual 3D/lâmina + questões + flashcards) na sessão recomendada. |
+| **PED-04** | **`Plano até a prova` (`study-plan.ts`) é linear e cego ao desempenho:** Aloca tópicos uniformemente, ignora domínio atual/dificuldade, agenda apenas **1 revisão** no ponto médio (**0 revisões** para tópicos no último dia, pois `gap = 0`), sem teto diário de horas, sem dias de descanso e sem coordenação entre múltiplas provas. | **P1** | **M** | Replanejamento adaptativo por prova, carga real diária e curva de esquecimento FSRS (um dos maiores motivos de assinatura). |
+| **PED-05** | **Semáforo de prontidão (`readiness.ts`) tem distorções metodológicas:** (a) **Sem decaimento temporal** no acerto (erros de 2 meses atrás valem igual a hoje); (b) ignora nível de dificuldade (N1 = N5), discursivas, 3D e histologia; (c) **tempo bruto de foco conta 15% da nota** (meta fixa de 10h/14d, premiando horas passivas em vez de domínio); (d) `daysLeft` não entra no cálculo. | **P1** | **P** | Previsão de prontidão honesta e acionável (baseada em recuperabilidade FSRS + acerto ponderado por dificuldade e recência). |
+| **PED-06** | **Trilha do tópico (`topic-trail.ts`) mede volume e não domínio:** Rolar o resumo marca concluído (`readAt`); responder 5 questões mesmo errando todas conclui o passo `questoes`. | **P2** | **P** | Exigir ≥70% de acerto (ou revisão dos erros) + micro-checagem de 1 pergunta ao fim do resumo eleva retenção real. |
+| **PED-07** | **Intercalação (*interleaving*) ausente por padrão:** Flashcards e questões são estudados por baralho/eixo isolado (estudo em bloco), que gera ilusão de competência. | **P2** | **P** | Oferecer botão "Sessão intercalada da semana" misturando matérias da próxima prova. |
+| **PED-08** | **Gamificação saudável e prevenção de burnout:** Hoje há apenas streak simples na Home, sem dias de congelamento (*streak freeze*), sem alerta de sobrecarga diária (>3h seguidas ou >150 cartões/dia) e sem metas sustentáveis. Estudantes de Medicina têm altíssima taxa de burnout. | **P2** | **P** | Streak com "dia de descanso planejado" (1–2/semana) + alerta de exaustão + limite saudável de cartões novos/dia aumenta retenção de longo prazo sem culpa tóxica. |
