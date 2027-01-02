@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { BookOpen } from "lucide-react";
-import { readerHref, referencesForAxis } from "@/lib/data/study-references";
+import { readerHref, referencesForAxis } from "@/lib/repository/study-references";
 
 /**
  * Where to read about one eixo: the book, the section and the page, as a

@@ -11,13 +11,13 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { AnatomicalLocationMap } from "@/components/embriologia/anatomical-location-map";
-import { journeyStateForMorulaStep } from "@/lib/data/embriologia/anatomical-journey";
-import { MORULA_BLASTOCYST_STEPS, morulaStepAt } from "@/lib/data/embriologia/morula-blastocisto";
+import { journeyStateForMorulaStep } from "@/lib/repository/embriologia";
+import { MORULA_BLASTOCYST_STEPS, morulaStepAt } from "@/lib/repository/embriologia";
 import {
   PLAYBACK_SPEEDS,
   formatSpeedLabel,
   type PlaybackSpeed,
-} from "@/lib/data/embriologia/timelapse";
+} from "@/lib/repository/embriologia";
 import { cn } from "@/lib/utils";
 
 /**

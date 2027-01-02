@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/primitives";
 import { DeckHub, type HubGroup } from "@/components/flashcards/deck-hub";
-import { orderDecks } from "@/lib/data/flashcards/units";
+import { orderDecks } from "@/lib/repository/flashcards";
 import { assessmentLabel, countdownLabel, isExam } from "@/lib/domain/assessment-types";
 import { getDisciplines } from "@/lib/repository";
 import { getUpcomingAssessments } from "@/lib/repository/assessments";

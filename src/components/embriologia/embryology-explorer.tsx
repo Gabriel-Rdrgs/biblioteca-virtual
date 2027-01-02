@@ -21,7 +21,7 @@ import {
 import { Embryo3DViewer } from "@/components/embriologia/embryo-3d-viewer";
 import { EmbryoTimelapse } from "@/components/embriologia/embryo-timelapse";
 import { StageDiagram } from "@/components/embriologia/stage-diagram";
-import type { ClinicalScenarioId } from "@/lib/data/embriologia/timelapse";
+import type { ClinicalScenarioId } from "@/lib/repository/embriologia";
 import {
   filterDerivatives,
   pickLayerQuiz,

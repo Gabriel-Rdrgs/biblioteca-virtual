@@ -14,7 +14,7 @@ import { readManifest } from "@/lib/catalog-store";
 import { getAllAssessmentsForAdmin } from "@/lib/repository/assessments";
 import { getExams } from "@/lib/repository/exams";
 import { getAllSummariesForAdmin } from "@/lib/repository/summaries";
-import { questionAreas } from "@/lib/data/questions";
+import { questionAreas } from "@/lib/repository/exams";
 import { assessmentLabel } from "@/lib/domain/assessment-types";
 import { summaryLabel } from "@/lib/domain/summary-types";
 import {

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ReviewLauncher } from "@/components/anatomia/review-launcher";
-import { allTrainableMuscles } from "@/lib/data/anatomia";
+import { allTrainableMuscles } from "@/lib/repository/anatomia";
 
 export const metadata: Metadata = {
   title: "Revisar músculos",

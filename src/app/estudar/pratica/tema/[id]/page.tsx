@@ -7,7 +7,7 @@ import { RichText } from "@/components/flashcards/rich-text";
 import { PracticeFigure } from "@/components/pratica/practice-figure";
 import { StudiedToggle } from "@/components/pratica/practice-progress";
 import { Breadcrumbs } from "@/components/ui/primitives";
-import { figureUrl, getPracticeTopic, practiceData, TOPIC_ATLAS } from "@/lib/data/pratica";
+import { figureUrl, getPracticeTopic, practiceData, TOPIC_ATLAS } from "@/lib/repository/pratica";
 import { AREA_LABELS } from "@/lib/domain/practice";
 
 export function generateStaticParams() {

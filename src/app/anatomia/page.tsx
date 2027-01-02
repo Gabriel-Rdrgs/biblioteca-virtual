@@ -10,8 +10,8 @@ import {
   anatomyLessons,
   landmarkCount,
   regionIndex,
-} from "@/lib/data/anatomia";
-import { nerves } from "@/lib/data/anatomia/nervos";
+} from "@/lib/repository/anatomia";
+import { nerves } from "@/lib/repository/anatomia";
 import { fold, MODEL_CREDIT, structureNames } from "@/lib/domain/anatomy-types";
 import { NERVE_GROUP_LABELS } from "@/lib/domain/nerves";
 

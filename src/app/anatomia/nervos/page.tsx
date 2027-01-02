@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Cable } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/primitives";
-import { musclesOfNerveId } from "@/lib/data/anatomia";
-import { nerves } from "@/lib/data/anatomia/nervos";
+import { musclesOfNerveId } from "@/lib/repository/anatomia";
+import { nerves } from "@/lib/repository/anatomia";
 import { NERVE_GROUPS, NERVE_GROUP_LABELS, hasClinicalCard } from "@/lib/domain/nerves";
 
 export const metadata: Metadata = {

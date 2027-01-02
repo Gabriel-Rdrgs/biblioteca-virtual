@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LessonsBoard } from "@/components/anatomia/lessons-board";
 import { StudyToday } from "@/components/anatomia/study-today";
 import { Breadcrumbs } from "@/components/ui/primitives";
-import { allTrainableMuscles, anatomyData, anatomyLessons } from "@/lib/data/anatomia";
+import { allTrainableMuscles, anatomyData, anatomyLessons } from "@/lib/repository/anatomia";
 
 export const metadata: Metadata = {
   title: "Lições de anatomia",

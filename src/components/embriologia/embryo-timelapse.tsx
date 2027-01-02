@@ -17,7 +17,7 @@ import {
   Tag,
 } from "lucide-react";
 import { AnatomicalLocationMap } from "@/components/embriologia/anatomical-location-map";
-import { journeyStateAtDay } from "@/lib/data/embriologia/anatomical-journey";
+import { journeyStateAtDay } from "@/lib/repository/embriologia";
 import {
   CLINICAL_SCENARIOS,
   PLAYBACK_SPEEDS,
@@ -30,7 +30,7 @@ import {
   scenarioById,
   type ClinicalScenarioId,
   type PlaybackSpeed,
-} from "@/lib/data/embriologia/timelapse";
+} from "@/lib/repository/embriologia";
 import type { EmbryoStageId } from "@/lib/domain/embryology";
 import { cn } from "@/lib/utils";
 

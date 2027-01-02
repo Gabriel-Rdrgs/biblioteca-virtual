@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { EmbryologyExplorer } from "@/components/embriologia/embryology-explorer";
 import { Breadcrumbs, PageHeader } from "@/components/ui/primitives";
-import { EMBRYO_STAGES, GERM_DERIVATIVES, GERM_LAYERS } from "@/lib/data/embriologia";
+import { EMBRYO_STAGES, GERM_DERIVATIVES, GERM_LAYERS } from "@/lib/repository/embriologia";
 
 export const metadata: Metadata = {
   title: "Embriologia · Linha do tempo do desenvolvimento",

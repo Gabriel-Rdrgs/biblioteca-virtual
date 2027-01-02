@@ -6,10 +6,10 @@ import { ArrowRight, Cable, GitBranch, PenLine, Route, TriangleAlert } from "luc
 import { Topic3D } from "@/components/topics/topic-3d";
 import { Breadcrumbs } from "@/components/ui/primitives";
 import { SourceList } from "@/components/ui/source-list";
-import { anatomyData, musclesOfNerveId, nerveIndex, regionsOfNerve } from "@/lib/data/anatomia";
-import { getNerve, nerves } from "@/lib/data/anatomia/nervos";
-import { nerveLines } from "@/lib/data/anatomia/nervos-atlas";
-import { lessonsMentioning } from "@/lib/data/topicos/aulas";
+import { anatomyData, musclesOfNerveId, nerveIndex, regionsOfNerve } from "@/lib/repository/anatomia";
+import { getNerve, nerves } from "@/lib/repository/anatomia";
+import { nerveLines } from "@/lib/repository/anatomia";
+import { lessonsMentioning } from "@/lib/repository/anatomia";
 import { getTopic } from "@/lib/repository/topics";
 import { NERVE_GROUP_LABELS, hasClinicalCard } from "@/lib/domain/nerves";
 import { toSourceRefs } from "@/lib/domain/provenance";

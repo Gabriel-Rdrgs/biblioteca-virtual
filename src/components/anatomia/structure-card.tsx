@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Cable, Microscope } from "lucide-react";
-import { nervesOfInnervation } from "@/lib/data/anatomia/nervos";
+import { nervesOfInnervation } from "@/lib/repository/anatomia";
 import type { AnatomyRegion, AnatomyStructure, Landmark } from "@/lib/domain/anatomy-types";
 import { cn } from "@/lib/utils";
 

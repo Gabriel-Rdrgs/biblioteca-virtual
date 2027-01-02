@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { DrillBuilder } from "@/components/exam/drill-builder";
 import { PracticeLauncher } from "@/components/exam/practice-launcher";
-import { bankQuestions } from "@/lib/data/questions";
+import { bankQuestions } from "@/lib/repository/exams";
 import { getImageDecks } from "@/lib/repository/flashcards";
 import { getTopics } from "@/lib/repository/topics";
 import { PageHeader } from "@/components/ui/primitives";

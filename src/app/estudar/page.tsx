@@ -19,11 +19,11 @@ import {
 } from "lucide-react";
 import { PageHeader } from "@/components/ui/primitives";
 import { TodayCard } from "@/components/exam/today-card";
-import { anatomyData, landmarkCount } from "@/lib/data/anatomia";
-import { EMBRYO_STAGES, GERM_DERIVATIVES } from "@/lib/data/embriologia";
-import { histologyCatalog as histologySlides } from "@/lib/data/histologia/catalog";
-import { practiceData } from "@/lib/data/pratica";
-import { bankQuestions } from "@/lib/data/questions";
+import { anatomyData, landmarkCount } from "@/lib/repository/anatomia";
+import { EMBRYO_STAGES, GERM_DERIVATIVES } from "@/lib/repository/embriologia";
+import { histologyCatalog as histologySlides } from "@/lib/repository/histologia";
+import { practiceData } from "@/lib/repository/pratica";
+import { bankQuestions } from "@/lib/repository/exams";
 import {
   assessmentLabel,
   countdownLabel,

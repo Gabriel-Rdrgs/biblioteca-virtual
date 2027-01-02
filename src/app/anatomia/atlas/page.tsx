@@ -3,8 +3,8 @@ import { AnatomyAtlas, type AtlasSystem } from "@/components/anatomia/anatomy-at
 import { ReferenceFrames } from "@/components/anatomia/reference-frames";
 import { type ViewName } from "@/components/anatomia/anatomy-viewer";
 import { Breadcrumbs } from "@/components/ui/primitives";
-import { anatomyData, anatomyLandmarks } from "@/lib/data/anatomia";
-import { atlasNerves } from "@/lib/data/anatomia/nervos-atlas";
+import { anatomyData, anatomyLandmarks } from "@/lib/repository/anatomia";
+import { atlasNerves } from "@/lib/repository/anatomia";
 import { MODEL_CREDIT } from "@/lib/domain/anatomy-types";
 import { axisById, movementById, planeById, type AxisId, type PlaneId } from "@/lib/domain/body-frames";
 

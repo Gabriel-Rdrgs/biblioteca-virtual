@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { NameDrill } from "@/components/histologia/name-drill";
 import { Breadcrumbs } from "@/components/ui/primitives";
-import { SLIDES_CREDIT, histologySlides } from "@/lib/data/histologia";
+import { SLIDES_CREDIT, histologySlides } from "@/lib/repository/histologia";
 
 export const metadata: Metadata = {
   title: "Nomeie a estrutura · Histologia",

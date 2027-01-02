@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Box, ChevronRight, GraduationCap } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/primitives";
-import { anatomyLandmarks, anatomyLessons, getRegion, regionIndex } from "@/lib/data/anatomia";
+import { anatomyLandmarks, anatomyLessons, getRegion, regionIndex } from "@/lib/repository/anatomia";
 import type { AnatomyStructure } from "@/lib/domain/anatomy-types";
 
 export function generateStaticParams() {

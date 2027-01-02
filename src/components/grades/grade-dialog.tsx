@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { PencilLine } from "lucide-react";
-import { schemeFor } from "@/lib/data/grading";
+import { schemeFor } from "@/lib/repository/grading";
 import { Button, Dialog } from "@/components/ui/primitives";
 import { GradeSheet } from "./grade-sheet";
 

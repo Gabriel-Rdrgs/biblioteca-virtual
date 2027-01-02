@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PracticeExam } from "@/components/pratica/practice-exam";
 import { Breadcrumbs } from "@/components/ui/primitives";
-import { practiceData } from "@/lib/data/pratica";
+import { practiceData } from "@/lib/repository/pratica";
 
 export const metadata: Metadata = {
   title: "Simulado da prova prática · MAC I",

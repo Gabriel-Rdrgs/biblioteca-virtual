@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Breadcrumbs, PageHeader } from "@/components/ui/primitives";
 import { QuickRunner } from "@/components/exam/quick-runner";
 import { QuickSetup, type QuickArea } from "@/components/exam/quick-setup";
-import { bankQuestions } from "@/lib/data/questions";
+import { bankQuestions } from "@/lib/repository/exams";
 import { parseDifficultyParam } from "@/lib/domain/difficulty";
 import { getDisciplines } from "@/lib/repository";
 import { getQuestionAreas, pickQuickQuestions } from "@/lib/repository/exams";

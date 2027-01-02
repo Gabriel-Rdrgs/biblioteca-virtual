@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/ui/primitives";
 import {
   SLIDES_CREDIT,
   histologyCatalog as histologySlides,
-} from "@/lib/data/histologia/catalog";
+} from "@/lib/repository/histologia";
 
 export const metadata: Metadata = {
   title: "Que tecido é esse? · Histologia",

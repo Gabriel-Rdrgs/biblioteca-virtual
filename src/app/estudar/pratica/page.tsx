@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ChevronRight, Images, Timer } from "lucide-react";
 import { PracticeHistory, StudiedCount, StudiedMark } from "@/components/pratica/practice-progress";
 import { RichText } from "@/components/flashcards/rich-text";
-import { practiceData } from "@/lib/data/pratica";
+import { practiceData } from "@/lib/repository/pratica";
 import { AREA_LABELS, type PracticeArea } from "@/lib/domain/practice";
 
 export const metadata: Metadata = {

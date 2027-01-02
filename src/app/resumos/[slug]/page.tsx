@@ -5,7 +5,7 @@ import { ArrowLeft, Download, FileText } from "lucide-react";
 import { PdfReader } from "@/components/book/pdf-reader";
 import { SummaryView } from "@/components/topics/summary-view";
 import { PrintButton } from "@/components/topics/topic-tools";
-import { getNativeSummary } from "@/lib/data/resumos/nativos";
+import { getNativeSummary } from "@/lib/repository/summaries";
 import { isLesson, lessonDayLabel, lessonLabel, summaryLabel } from "@/lib/domain/summary-types";
 import { getDisciplines } from "@/lib/repository";
 import { getSummaryBySlug } from "@/lib/repository/summaries";

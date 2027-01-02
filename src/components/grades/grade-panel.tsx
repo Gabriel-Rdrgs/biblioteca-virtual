@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Trash2 } from "lucide-react";
-import { gradeSchemes } from "@/lib/data/grading";
+import { gradeSchemes } from "@/lib/repository/grading";
 import { formatGrade, semesterOverview } from "@/lib/domain/grading";
 import { clearGrades } from "@/lib/grade-storage";
 import { Badge, Button, Card } from "@/components/ui/primitives";

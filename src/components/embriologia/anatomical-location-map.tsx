@@ -4,7 +4,7 @@ import { MapPin } from "lucide-react";
 import {
   ANATOMICAL_ZONES,
   type AnatomicalJourneyState,
-} from "@/lib/data/embriologia/anatomical-journey";
+} from "@/lib/repository/embriologia";
 import { cn } from "@/lib/utils";
 
 interface AnatomicalLocationMapProps {

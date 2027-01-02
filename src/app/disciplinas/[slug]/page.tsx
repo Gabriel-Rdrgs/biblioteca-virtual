@@ -29,7 +29,7 @@ import { ModuleBrowser } from "@/components/topics/module-browser";
 import { ModuleCredits } from "@/components/topics/module-credits";
 import { getModuleTracks, moduleCredits } from "@/lib/repository/modules";
 import { SummaryTimeline } from "@/components/summaries/summary-timeline";
-import { orderDecks } from "@/lib/data/flashcards/units";
+import { orderDecks } from "@/lib/repository/flashcards";
 import { getDeckSummaries } from "@/lib/repository/flashcards";
 
 export async function generateMetadata({

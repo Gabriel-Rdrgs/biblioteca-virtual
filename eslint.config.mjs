@@ -23,6 +23,23 @@ const config = [
       ],
     },
   },
+  {
+    files: ["src/app/**/*.{ts,tsx}", "src/components/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["@/lib/data", "@/lib/data/*"],
+              message:
+                "Importe dados exclusivamente via `@/lib/repository/*` (fronteira única de dados).",
+            },
+          ],
+        },
+      ],
+    },
+  },
 ];
 
 export default config;

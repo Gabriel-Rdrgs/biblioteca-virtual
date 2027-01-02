@@ -8,7 +8,7 @@ import {
   GTEX_CREDIT,
   SYSTEM_LABELS,
   histologyCatalog as histologySlides,
-} from "@/lib/data/histologia/catalog";
+} from "@/lib/repository/histologia";
 import { thumbnailUrl } from "@/lib/domain/histology";
 
 export const metadata: Metadata = {

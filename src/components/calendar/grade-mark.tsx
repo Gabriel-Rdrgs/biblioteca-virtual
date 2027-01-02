@@ -1,6 +1,6 @@
 "use client";
 
-import { partForAssessment } from "@/lib/data/grading";
+import { partForAssessment } from "@/lib/repository/grading";
 import { formatGrade, outcomeFor } from "@/lib/domain/grading";
 import { useGradeBook } from "@/components/grades/use-grade-book";
 import { orientacao } from "@/components/grades/phrases";

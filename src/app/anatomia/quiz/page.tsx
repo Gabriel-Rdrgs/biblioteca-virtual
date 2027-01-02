@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AnatomyQuiz } from "@/components/anatomia/anatomy-quiz";
 import { Breadcrumbs, SectionHeading } from "@/components/ui/primitives";
-import { anatomyData, anatomyLandmarks } from "@/lib/data/anatomia";
+import { anatomyData, anatomyLandmarks } from "@/lib/repository/anatomia";
 import { MODEL_CREDIT } from "@/lib/domain/anatomy-types";
 
 export const metadata: Metadata = {

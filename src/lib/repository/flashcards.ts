@@ -1,4 +1,5 @@
 import { seedDecks } from "@/lib/data/flashcards";
+import { orderDecks } from "@/lib/data/flashcards/units";
 import { bankQuestions, questionAreas } from "@/lib/data/questions";
 import type { BankQuestion, QuestionArea } from "@/lib/domain/exam-types";
 import {
@@ -13,6 +14,8 @@ import {
 import type { DisciplineId } from "@/lib/domain/types";
 import { readSharedStore } from "@/lib/flashcard-store";
 import { MY_ERRORS_DECK_ID } from "@/lib/my-errors";
+
+export { orderDecks, seedDecks };
 
 /**
  * O lado de leitura dos flashcards — a mesma fronteira que o resto dos

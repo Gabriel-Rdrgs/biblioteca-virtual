@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NameTrainer } from "@/components/anatomia/name-trainer";
-import { anatomyLessons, getLesson, nextLesson, trainableMuscle } from "@/lib/data/anatomia";
+import { anatomyLessons, getLesson, nextLesson, trainableMuscle } from "@/lib/repository/anatomia";
 
 export function generateStaticParams() {
   return anatomyLessons.map((l) => ({ id: l.id }));

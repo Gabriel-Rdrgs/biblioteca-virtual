@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { GraduationCap } from "lucide-react";
-import { schemeFor } from "@/lib/data/grading";
+import { schemeFor } from "@/lib/repository/grading";
 import { filledParts, formatGrade, outcomeFor, termScore } from "@/lib/domain/grading";
 import { Badge, Card } from "@/components/ui/primitives";
 import { useGradeBook } from "./use-grade-book";

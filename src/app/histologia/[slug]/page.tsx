@@ -5,8 +5,8 @@ import { ArrowRight, PersonStanding, Route, TriangleAlert } from "lucide-react";
 import { RichText } from "@/components/flashcards/rich-text";
 import { SlideExplorer } from "@/components/histologia/slide-explorer";
 import { Breadcrumbs } from "@/components/ui/primitives";
-import { CATEGORY_LABELS, getSlideMeta } from "@/lib/data/histologia/catalog";
-import { loadSlide } from "@/lib/data/histologia/contours";
+import { CATEGORY_LABELS, getSlideMeta } from "@/lib/repository/histologia";
+import { loadSlide } from "@/lib/repository/histologia";
 import { getTopic } from "@/lib/repository/topics";
 
 export async function generateMetadata({

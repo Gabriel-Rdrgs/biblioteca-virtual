@@ -28,6 +28,8 @@ import type { DisciplineId } from "@/lib/domain/types";
 const byId = new Map<QuestionId, BankQuestion>(bankQuestions.map((q) => [q.id, q]));
 const areaById = new Map<AreaId, QuestionArea>(questionAreas.map((a) => [a.id, a]));
 
+export { bankQuestions, questionAreas };
+
 export function getQuestionAreas(disciplineId?: DisciplineId): readonly QuestionArea[] {
   return disciplineId
     ? questionAreas.filter((a) => a.disciplineId === disciplineId)

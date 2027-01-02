@@ -1,7 +1,10 @@
 import { readManifest } from "@/lib/catalog-store";
+import { getNativeSummary } from "@/lib/data/resumos/nativos";
 import { seedSummaries } from "@/lib/data/summaries";
 import type { CatalogManifest, DisciplineId } from "@/lib/domain/types";
 import { bySequence, type Summary } from "@/lib/domain/summary-types";
+
+export { getNativeSummary };
 
 /**
  * Lado de leitura dos resumos.
