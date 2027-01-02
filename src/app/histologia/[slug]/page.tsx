@@ -5,9 +5,12 @@ import { ArrowRight, PersonStanding, Route, TriangleAlert } from "lucide-react";
 import { RichText } from "@/components/flashcards/rich-text";
 import { SlideExplorer } from "@/components/histologia/slide-explorer";
 import { Breadcrumbs } from "@/components/ui/primitives";
-import { CATEGORY_LABELS, getSlideMeta } from "@/lib/repository/histologia";
-import { loadSlide } from "@/lib/repository/histologia";
+import { CATEGORY_LABELS, getSlideMeta, histologyCatalog, loadSlide } from "@/lib/repository/histologia";
 import { getTopic } from "@/lib/repository/topics";
+
+export function generateStaticParams() {
+  return histologyCatalog.map((slide) => ({ slug: slide.slug }));
+}
 
 export async function generateMetadata({
   params,
