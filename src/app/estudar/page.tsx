@@ -18,6 +18,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { PageHeader } from "@/components/ui/primitives";
+import { SafeImage } from "@/components/ui/safe-image";
 import { TodayCard } from "@/components/exam/today-card";
 import { anatomyData, landmarkCount } from "@/lib/repository/anatomia";
 import { EMBRYO_STAGES, GERM_DERIVATIVES } from "@/lib/repository/embriologia";
@@ -336,9 +337,8 @@ export default async function EstudarPage() {
           visual={
             <span aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-[36%] gap-2 p-3 sm:flex">
               {histologySlides.slice(0, 3).map((s) => (
-                <span key={s.slug} className="flex-1 overflow-hidden rounded-xl bg-white opacity-80">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={thumbnailUrl(s.slug)} alt="" className="size-full object-cover" />
+                <span key={s.slug} className="bg-surface-sunken flex-1 overflow-hidden rounded-xl opacity-80">
+                  <SafeImage src={thumbnailUrl(s.slug)} alt="" className="size-full object-cover" />
                 </span>
               ))}
             </span>

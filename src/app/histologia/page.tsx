@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Microscope as MicroscopeIcon, PenLine } from "lucide-react";
 import { SlideLibrary } from "@/components/histologia/slide-library";
 import { PageHeader } from "@/components/ui/primitives";
+import { SafeImage } from "@/components/ui/safe-image";
 import {
   CATEGORY_LABELS,
   GTEX_CREDIT,
@@ -42,8 +43,7 @@ export default function HistologyPage() {
           <span aria-hidden="true" className="absolute inset-y-0 right-0 flex w-1/2 gap-2 p-4 opacity-35">
             {preview.map((s) => (
               <span key={s.slug} className="flex-1 overflow-hidden rounded-xl bg-white">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={thumbnailUrl(s.slug)} alt="" className="size-full object-cover" />
+                <SafeImage src={thumbnailUrl(s.slug)} alt="" className="size-full object-cover" />
               </span>
             ))}
           </span>

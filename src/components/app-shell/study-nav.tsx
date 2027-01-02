@@ -2,7 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Baby, Microscope, PersonStanding, HeartPulse, type LucideIcon } from "lucide-react";
+import {
+  Baby,
+  FlaskConical,
+  HeartPulse,
+  Microscope,
+  PersonStanding,
+  type LucideIcon,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -31,7 +38,17 @@ export interface Section {
 const SECTIONS: readonly Section[] = [
   {
     label: "Seções de estudo",
-    roots: ["/estudar", "/topicos", "/flashcards", "/simulados", "/anatomia", "/histologia", "/progresso"],
+    roots: [
+      "/estudar",
+      "/topicos",
+      "/flashcards",
+      "/simulados",
+      "/anatomia",
+      "/histologia",
+      "/embriologia",
+      "/ferramentas",
+      "/progresso",
+    ],
     // Quatro abas (eram oito, e no celular metade ficava fora da tela):
     // o caminho, o treino, as ferramentas e como você está.
     tabs: [
@@ -41,7 +58,7 @@ const SECTIONS: readonly Section[] = [
         label: "Praticar",
         match: ["/flashcards", "/estudar/rapido", "/estudar/erros", "/estudar/pratica", "/estudar/imagem"],
       },
-      { href: "/anatomia", label: "Atlas", match: ["/histologia"] },
+      { href: "/anatomia", label: "Atlas", match: ["/histologia", "/embriologia", "/ferramentas"] },
       { href: "/progresso", label: "Desempenho" },
     ],
   },
@@ -79,6 +96,10 @@ const IMMERSIVE = [
   /^\/resumos\/[^/]+/,
 ];
 
+export function isImmersivePath(pathname: string): boolean {
+  return IMMERSIVE.some((re) => re.test(pathname));
+}
+
 function under(pathname: string, prefix: string): boolean {
   return pathname === prefix || pathname.startsWith(`${prefix}/`);
 }
@@ -90,7 +111,7 @@ function under(pathname: string, prefix: string): boolean {
 export function sectionNavFor(
   pathname: string,
 ): { readonly section: Section; readonly active: string | null } | null {
-  if (IMMERSIVE.some((re) => re.test(pathname))) return null;
+  if (isImmersivePath(pathname)) return null;
   const section = SECTIONS.find((s) => s.roots.some((r) => under(pathname, r)));
   if (!section) return null;
   // A aba mais específica ganha: /estudar/pratica é "Prova prática", não "Visão geral".
@@ -138,7 +159,8 @@ export function StudyNav() {
 
 /**
  * As ferramentas do Atlas, numa segunda linha que só aparece dentro dele.
- * As que ainda não existem já têm o lugar: quem procura sabe que vêm aí.
+ * Embriologia 2D/3D agora está destravada e o hub Laboratórios reúne todas as
+ * ferramentas da graduação.
  */
 export const ATLAS_TOOLS: readonly {
   readonly label: string;
@@ -148,7 +170,8 @@ export const ATLAS_TOOLS: readonly {
 }[] = [
   { label: "Anatomia 3D", href: "/anatomia", root: "/anatomia", icon: PersonStanding },
   { label: "Microscópio", href: "/histologia", root: "/histologia", icon: Microscope },
-  { label: "Embriologia", href: null, root: null, icon: Baby },
+  { label: "Embriologia 2D/3D", href: "/embriologia", root: "/embriologia", icon: Baby },
+  { label: "Laboratórios", href: "/ferramentas", root: "/ferramentas", icon: FlaskConical },
   { label: "HA · ausculta", href: null, root: null, icon: HeartPulse },
 ];
 
@@ -175,8 +198,10 @@ function AtlasTools({ pathname }: { pathname: string }) {
                 href={tool.href}
                 aria-current={on ? "page" : undefined}
                 className={cn(
-                  "inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-sm whitespace-nowrap transition-colors",
-                  on ? "bg-night text-white" : "bg-surface-sunken text-ink-muted hover:text-ink",
+                  "inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-sm whitespace-nowrap transition-all duration-150",
+                  on
+                    ? "bg-night text-gold ring-gold/30 font-medium shadow-sm ring-1"
+                    : "bg-surface-sunken text-ink-muted hover:text-ink hover:bg-surface-sunken-2",
                 )}
               >
                 {body}

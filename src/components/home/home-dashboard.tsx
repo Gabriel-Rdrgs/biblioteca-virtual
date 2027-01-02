@@ -342,7 +342,7 @@ function Hero({
       className="rounded-hero relative col-span-12 flex min-h-[330px] flex-col overflow-hidden bg-black p-5 text-white sm:p-7 lg:col-span-8"
     >
       <Image
-        src="/home/estrada.jpg"
+        src="/home/cortex-hero.jpg"
         alt=""
         fill
         priority

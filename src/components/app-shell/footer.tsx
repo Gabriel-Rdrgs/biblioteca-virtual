@@ -26,6 +26,7 @@ export function Footer() {
           >
             {[
               ["/estudar", "Estudar"],
+              ["/ferramentas", "Laboratórios"],
               ["/flashcards", "Flashcards"],
               ["/disciplinas", "Matérias"],
               ["/livros", "Biblioteca"],
@@ -35,6 +36,7 @@ export function Footer() {
               ["/notas", "Minhas notas"],
               ["/planos-de-ensino", "Planos de ensino"],
               ["/busca", "Busca"],
+              ["/creditos", "Créditos e licenças"],
               ["/uso-responsavel", "Combinados de uso"],
             ].map(([href, label]) => (
               <Link key={href} href={href!} className="text-ink-muted hover:text-primary">

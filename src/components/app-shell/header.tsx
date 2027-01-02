@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LogOut, Search } from "lucide-react";
+import { LogOut } from "lucide-react";
+import { CommandPalette } from "@/components/search/command-palette";
 import { Brasao } from "@/components/ui/brasao";
 import { isActive, navItems } from "@/lib/navigation";
 import { FocusPill } from "./focus-pill";
@@ -18,6 +19,7 @@ import { cn } from "@/lib/utils";
  */
 export function Header({ gated }: { gated: boolean }) {
   const pathname = usePathname();
+  const isAuthScreen = pathname === "/entrar" || pathname === "/admin/entrar";
 
   return (
     <header className="glass-bar border-line/70 sticky top-0 z-40 border-b print:hidden">
@@ -47,8 +49,10 @@ export function Header({ gated }: { gated: boolean }) {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[0.8125rem] whitespace-nowrap transition-colors lg:px-3.5",
-                  active ? "bg-primary text-on-primary" : "text-ink-muted hover:text-ink",
+                  "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[0.8125rem] whitespace-nowrap transition-all duration-150 lg:px-3.5",
+                  active
+                    ? "bg-primary text-on-primary shadow-sm"
+                    : "text-ink-muted hover:text-ink",
                 )}
               >
                 <Icon className="hidden size-3.5 lg:block" aria-hidden="true" />
@@ -61,16 +65,9 @@ export function Header({ gated }: { gated: boolean }) {
         <div className="flex shrink-0 items-center justify-end gap-2 whitespace-nowrap">
           <SessionPill />
           <FocusPill />
-          <Link
-            href="/busca"
-            className="bg-surface-sunken border-line text-ink hover:bg-surface-sunken-2 inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-[0.8125rem] transition-colors"
-          >
-            <Search className="size-4" aria-hidden="true" />
-            <span className="hidden xl:inline">Buscar</span>
-            <span className="sr-only xl:hidden">Buscar</span>
-          </Link>
+          {!isAuthScreen ? <CommandPalette /> : null}
           <ThemeToggle />
-          {gated ? (
+          {gated && !isAuthScreen ? (
             <form method="post" action="/api/sair">
               <button
                 type="submit"

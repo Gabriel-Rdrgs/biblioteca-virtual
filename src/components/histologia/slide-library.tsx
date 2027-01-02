@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Search, X } from "lucide-react";
+import { Microscope, Search, X } from "lucide-react";
+import { SafeImage } from "@/components/ui/safe-image";
 import {
   masteredStructures,
   thumbnailUrl,
@@ -175,14 +176,18 @@ export function SlideLibrary({
                         href={`/histologia/${slide.slug}`}
                         className="glass hover:glass-strong group flex h-full items-center gap-3 overflow-hidden rounded-2xl p-2 pr-4"
                       >
-                        <span className="relative block size-20 shrink-0 overflow-hidden rounded-xl bg-white">
-                          {/* Miniatura atrás da senha, servida pela rota da turma. */}
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
+                        <span className="bg-domain-histology-soft relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl">
+                          <SafeImage
                             src={thumbnailUrl(slide.slug)}
                             alt=""
                             loading="lazy"
-                            className="size-full object-contain p-1 transition-transform group-hover:scale-110"
+                            className="size-full bg-white object-contain p-1 transition-transform group-hover:scale-110"
+                            fallback={
+                              <Microscope
+                                className="text-domain-histology size-7 opacity-75"
+                                aria-hidden="true"
+                              />
+                            }
                           />
                         </span>
                         <span className="min-w-0 flex-1">

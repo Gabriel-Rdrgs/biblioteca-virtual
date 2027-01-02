@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft, ArrowRight, ChevronDown, Download, FileText, Users } from "lucide-react";
 import { BookGrid } from "@/components/book/book-grid";
 import { DisciplineGrades } from "@/components/grades/discipline-grades";
@@ -61,9 +61,12 @@ export const dynamic = "force-dynamic";
 export default async function DisciplinePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const discipline = await getDisciplineBySlug(slug);
-  if (!discipline) notFound();
-
   const all = await getDisciplines();
+  if (!discipline) {
+    const byId = all.find((d) => d.id.toLowerCase() === slug.toLowerCase());
+    if (byId) permanentRedirect(`/disciplinas/${byId.slug}`);
+    notFound();
+  }
   const index = all.findIndex((d) => d.id === discipline.id);
   const previous = index > 0 ? all[index - 1] : all[all.length - 1];
   const next = index < all.length - 1 ? all[index + 1] : all[0];

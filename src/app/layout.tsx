@@ -80,11 +80,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           ) : null}
           <Header gated={gated} />
           <StudyNav />
-          <main id="conteudo" className="flex-1 pb-24 md:pb-4">
+          <main id="conteudo" className="flex-1 pb-8 md:pb-4">
             {/* O painel das estruturas: um nome numa aula abre a ficha ao lado. */}
             <EntityDrawerProvider>{children}</EntityDrawerProvider>
           </main>
-          <Footer />
+          <div className="pb-24 md:pb-0">
+            <Footer />
+          </div>
         </div>
 
         <MobileNav />
