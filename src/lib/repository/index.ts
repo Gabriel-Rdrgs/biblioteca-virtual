@@ -2,6 +2,7 @@ import { books as seedBooks } from "@/lib/data/books";
 import { bookDisciplines as seedLinks } from "@/lib/data/book-disciplines";
 import { disciplines as seedDisciplines } from "@/lib/data/disciplines";
 import { teachingPlans as seedPlans } from "@/lib/data/teaching-plans";
+import { isCommercialMode } from "@/lib/domain/license";
 import { findDuplicateCandidates } from "@/lib/domain/dedupe";
 import { readManifest, updateManifest } from "@/lib/catalog-store";
 import { publicBook } from "@/lib/domain/public-view";
@@ -126,16 +127,31 @@ async function current(): Promise<BuiltCatalog> {
   return built.catalog;
 }
 
+function gateBook(entry: BookWithLinks): BookWithLinks {
+  if (!isCommercialMode() || entry.book.accessType !== "class_only") return entry;
+  return {
+    ...entry,
+    book: {
+      ...entry.book,
+      accessType: "reference_only",
+      file: undefined,
+    },
+  };
+}
+
 export async function getCatalog(): Promise<readonly BookWithLinks[]> {
-  return (await current()).visible;
+  const visible = (await current()).visible;
+  return isCommercialMode() ? visible.map(gateBook) : visible;
 }
 
 export async function getBookBySlug(slug: string): Promise<BookWithLinks | undefined> {
-  return (await current()).bySlug.get(slug);
+  const found = (await current()).bySlug.get(slug);
+  return found ? gateBook(found) : undefined;
 }
 
 export async function getBookById(id: string): Promise<BookWithLinks | undefined> {
-  return (await current()).byId.get(id);
+  const found = (await current()).byId.get(id);
+  return found ? gateBook(found) : undefined;
 }
 
 /** Every record, hidden ones included — for the admin area only. */

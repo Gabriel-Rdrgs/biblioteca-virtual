@@ -11,6 +11,11 @@ import {
   type FlashDeck,
   type Flashcard,
 } from "@/lib/domain/flashcard-types";
+import {
+  deckLicenseTier,
+  isAllowedInCurrentMode,
+  isCommercialMode,
+} from "@/lib/domain/license";
 import type { DisciplineId } from "@/lib/domain/types";
 import { readSharedStore } from "@/lib/flashcard-store";
 import { MY_ERRORS_DECK_ID } from "@/lib/my-errors";
@@ -151,12 +156,17 @@ export function getBankDecks(): readonly FlashDeck[] {
 /* ---------- leitura ---------- */
 
 export function getOfficialDecks(disciplineId?: DisciplineId): readonly FlashDeck[] {
-  return seedDecks.filter((deck) => !disciplineId || deck.disciplineId === disciplineId);
+  const commercial = isCommercialMode();
+  return seedDecks.filter(
+    (deck) =>
+      (!disciplineId || deck.disciplineId === disciplineId) &&
+      (!commercial || isAllowedInCurrentMode(deckLicenseTier(deck.id), "commercial")),
+  );
 }
 
 /** Oficiais e do banco, pelo endereço curto. */
 export function getStaticDeck(slug: string): FlashDeck | undefined {
-  return [...seedDecks, ...getBankDecks()].find((deck) => deck.slug === slug);
+  return [...getOfficialDecks(), ...getBankDecks()].find((deck) => deck.slug === slug);
 }
 
 export async function getSharedDecks(): Promise<readonly FlashDeck[]> {
