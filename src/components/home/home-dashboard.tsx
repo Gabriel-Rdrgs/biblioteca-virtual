@@ -40,6 +40,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { AmbientControls } from "@/components/home/ambient-controls";
+import { PortalShowcase } from "@/components/home/portal-showcase";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { inputClass } from "@/components/ui/field";
@@ -347,7 +348,7 @@ function Hero({
         fill
         priority
         sizes="(min-width: 1024px) 66vw, 100vw"
-        className="object-cover object-[center_55%]"
+        className="ken-burns object-cover object-[center_55%]"
       />
       <div
         aria-hidden="true"
@@ -1823,6 +1824,8 @@ export function HomeDashboard({
         next={continueInfo}
       />
       <CrestCard journey={journey} />
+
+      <PortalShowcase />
 
       <FocusTimer
         focus={focus}

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { m } from "framer-motion";
 import {
   Baby,
   FlaskConical,
@@ -10,6 +11,7 @@ import {
   PersonStanding,
   type LucideIcon,
 } from "lucide-react";
+import { SPRING_SNAPPY } from "@/components/motion/primitives";
 import { cn } from "@/lib/utils";
 
 /**
@@ -130,7 +132,10 @@ export function StudyNav() {
   const { section, active } = nav;
 
   return (
-    <nav aria-label={section.label} className="border-line/70 bg-canvas border-b print:hidden">
+    <nav
+      aria-label={section.label}
+      className="border-line/70 bg-canvas/75 border-b backdrop-blur-md print:hidden"
+    >
       <ul className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 [scrollbar-width:none] sm:px-6">
         {section.tabs.map((tab) => {
           const on = tab.href === active;
@@ -140,13 +145,19 @@ export function StudyNav() {
                 href={tab.href}
                 aria-current={on ? "page" : undefined}
                 className={cn(
-                  "-mb-px inline-flex border-b-2 px-3 py-3 text-sm whitespace-nowrap transition-colors",
-                  on
-                    ? "border-gold-deep text-ink font-medium"
-                    : "text-ink-muted hover:text-ink border-transparent",
+                  "relative inline-flex px-3 py-3 text-sm whitespace-nowrap transition-colors",
+                  on ? "text-ink font-medium" : "text-ink-muted hover:text-ink",
                 )}
               >
                 {tab.label}
+                {on ? (
+                  <m.span
+                    layoutId="study-tab-underline"
+                    transition={SPRING_SNAPPY}
+                    aria-hidden="true"
+                    className="bg-gold-deep absolute right-2 bottom-0 left-2 h-0.5 rounded-full"
+                  />
+                ) : null}
               </Link>
             </li>
           );

@@ -5,6 +5,8 @@ import { Header } from "@/components/app-shell/header";
 import { StudyNav } from "@/components/app-shell/study-nav";
 import { MobileNav } from "@/components/app-shell/mobile-nav";
 import { Footer } from "@/components/app-shell/footer";
+import { AmbientBackdrop } from "@/components/motion/ambient-backdrop";
+import { MotionProvider } from "@/components/motion/primitives";
 import { EntityDrawerProvider } from "@/components/topics/entity-drawer";
 import { gateConfigured } from "@/lib/auth";
 
@@ -68,28 +70,30 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Pular para o conteúdo
         </a>
 
-        <div className="ambient" aria-hidden="true" />
-        <div className="flex min-h-dvh flex-col">
-          {!gated ? (
-            <p
-              role="status"
-              className="bg-accent-soft text-accent border-line border-b px-4 py-1.5 text-center text-xs font-medium"
-            >
-              Acesso aberto: a senha da turma (ATLAS_SENHA_TURMA) ainda não foi configurada.
-            </p>
-          ) : null}
-          <Header gated={gated} />
-          <StudyNav />
-          <main id="conteudo" className="flex-1 pb-8 md:pb-4">
-            {/* O painel das estruturas: um nome numa aula abre a ficha ao lado. */}
-            <EntityDrawerProvider>{children}</EntityDrawerProvider>
-          </main>
-          <div className="pb-24 md:pb-0">
-            <Footer />
+        <AmbientBackdrop />
+        <MotionProvider>
+          <div className="flex min-h-dvh flex-col">
+            {!gated ? (
+              <p
+                role="status"
+                className="bg-accent-soft text-accent border-line border-b px-4 py-1.5 text-center text-xs font-medium"
+              >
+                Acesso aberto: a senha da turma (ATLAS_SENHA_TURMA) ainda não foi configurada.
+              </p>
+            ) : null}
+            <Header gated={gated} />
+            <StudyNav />
+            <main id="conteudo" className="flex-1 pb-8 md:pb-4">
+              {/* O painel das estruturas: um nome numa aula abre a ficha ao lado. */}
+              <EntityDrawerProvider>{children}</EntityDrawerProvider>
+            </main>
+            <div className="pb-24 md:pb-0">
+              <Footer />
+            </div>
           </div>
-        </div>
 
-        <MobileNav />
+          <MobileNav />
+        </MotionProvider>
       </body>
     </html>
   );

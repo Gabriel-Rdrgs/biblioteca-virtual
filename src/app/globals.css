@@ -1292,3 +1292,209 @@
 :root[data-theme="dark"] .accent-x-text {
   color: color-mix(in oklab, var(--accent-x, var(--ink)) 55%, white);
 }
+
+/* ============================================================================
+   Córtex Studio — Movimento, Fundo Vivo & Luz Especular
+   ============================================================================ */
+
+.ambient-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--canvas);
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform;
+  opacity: 0.42;
+}
+
+.ambient-orb-gold {
+  top: -16%;
+  left: -8%;
+  width: min(62vw, 760px);
+  height: min(62vw, 760px);
+  background: radial-gradient(circle, rgb(226 181 82 / 0.34) 0%, rgb(226 181 82 / 0.08) 48%, transparent 72%);
+  animation: cortex-drift-a 26s ease-in-out infinite alternate;
+}
+
+.ambient-orb-teal {
+  top: 22%;
+  right: -12%;
+  width: min(54vw, 660px);
+  height: min(54vw, 660px);
+  background: radial-gradient(circle, rgb(15 118 110 / 0.18) 0%, rgb(29 78 216 / 0.08) 50%, transparent 74%);
+  animation: cortex-drift-b 32s ease-in-out infinite alternate;
+}
+
+.ambient-orb-rose {
+  bottom: -20%;
+  left: 28%;
+  width: min(50vw, 620px);
+  height: min(50vw, 620px);
+  background: radial-gradient(circle, rgb(180 83 9 / 0.14) 0%, rgb(155 44 44 / 0.06) 50%, transparent 74%);
+  animation: cortex-drift-c 29s ease-in-out infinite alternate;
+}
+
+.ambient-pointer {
+  position: absolute;
+  inset: 0;
+  --mx: 50%;
+  --my: 22%;
+  background: radial-gradient(
+    520px circle at var(--mx) var(--my),
+    rgb(226 181 82 / 0.12),
+    transparent 65%
+  );
+  transition: opacity 0.4s ease;
+}
+
+.ambient-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ambient-orb {
+    opacity: 0.56;
+  }
+  :root:not([data-theme="light"]) .ambient-orb-gold {
+    background: radial-gradient(circle, rgb(226 181 82 / 0.22) 0%, rgb(184 134 42 / 0.07) 48%, transparent 72%);
+  }
+  :root:not([data-theme="light"]) .ambient-orb-teal {
+    background: radial-gradient(circle, rgb(45 212 191 / 0.14) 0%, rgb(59 130 246 / 0.06) 52%, transparent 74%);
+  }
+  :root:not([data-theme="light"]) .ambient-orb-rose {
+    background: radial-gradient(circle, rgb(217 119 6 / 0.14) 0%, rgb(185 28 28 / 0.06) 52%, transparent 74%);
+  }
+  :root:not([data-theme="light"]) .ambient-pointer {
+    background: radial-gradient(
+      560px circle at var(--mx) var(--my),
+      rgb(226 181 82 / 0.11),
+      transparent 65%
+    );
+  }
+}
+
+:root[data-theme="dark"] .ambient-orb {
+  opacity: 0.56;
+}
+:root[data-theme="dark"] .ambient-orb-gold {
+  background: radial-gradient(circle, rgb(226 181 82 / 0.22) 0%, rgb(184 134 42 / 0.07) 48%, transparent 72%);
+}
+:root[data-theme="dark"] .ambient-orb-teal {
+  background: radial-gradient(circle, rgb(45 212 191 / 0.14) 0%, rgb(59 130 246 / 0.06) 52%, transparent 74%);
+}
+:root[data-theme="dark"] .ambient-orb-rose {
+  background: radial-gradient(circle, rgb(217 119 6 / 0.14) 0%, rgb(185 28 28 / 0.06) 52%, transparent 74%);
+}
+:root[data-theme="dark"] .ambient-pointer {
+  background: radial-gradient(
+    560px circle at var(--mx) var(--my),
+    rgb(226 181 82 / 0.11),
+    transparent 65%
+  );
+}
+
+@keyframes cortex-drift-a {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vw, 4vh, 0) scale(1.08); }
+  100% { transform: translate3d(-3vw, 8vh, 0) scale(0.96); }
+}
+
+@keyframes cortex-drift-b {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-5vw, -6vh, 0) scale(1.06); }
+  100% { transform: translate3d(-8vw, 5vh, 0) scale(0.94); }
+}
+
+@keyframes cortex-drift-c {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(5vw, -5vh, 0) scale(1.07); }
+  100% { transform: translate3d(-4vw, -2vh, 0) scale(0.97); }
+}
+
+/* SpotlightCard: brilho especular reativo ao ponteiro + elevação elástica */
+.spotlight-card {
+  --sx: 50%;
+  --sy: 0%;
+  --spot-rgb: 226 181 82;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+}
+
+.spotlight-card[data-glow="anatomy"] { --spot-rgb: 248 113 113; }
+.spotlight-card[data-glow="histology"] { --spot-rgb: 192 132 252; }
+.spotlight-card[data-glow="embryology"] { --spot-rgb: 45 212 191; }
+.spotlight-card[data-glow="physiology"] { --spot-rgb: 96 165 250; }
+.spotlight-card[data-glow="clinical"] { --spot-rgb: 251 191 36; }
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--sx) var(--sy),
+    rgb(var(--spot-rgb) / 0.18),
+    transparent 65%
+  );
+  transition: opacity 0.35s ease;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 18px 42px -12px rgb(0 0 0 / 0.22),
+    0 0 0 1px rgb(var(--spot-rgb) / 0.24);
+}
+
+/* Ken Burns suave para fotos cinematográficas da home e dos portais */
+.ken-burns {
+  animation: cortex-ken-burns 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes cortex-ken-burns {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.075) translate3d(-1.2%, -0.8%, 0); }
+}
+
+/* Pulso vivo discreto para indicadores ativos */
+@keyframes cortex-breathe {
+  0%, 100% { opacity: 0.65; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.14); }
+}
+
+.cortex-breathe {
+  animation: cortex-breathe 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb,
+  .ken-burns,
+  .cortex-breathe {
+    animation: none !important;
+  }
+  .spotlight-card:hover {
+    transform: none;
+  }
+}
+
